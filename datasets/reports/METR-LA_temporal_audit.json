@@ -1,0 +1,9 @@
+{
+  "dataset_name": "METR-LA",
+  "is_monotonic": true,
+  "is_regular": true,
+  "missing_intervals": 0,
+  "duplicate_timestamps": 0,
+  "start_time": "2012-03-01 00:00:00",
+  "end_time": "2012-03-04 11:15:00"
+}

@@ -1,0 +1,11 @@
+{
+  "dataset_name": "METR-LA",
+  "total_records": 5000,
+  "start_time": "2012-03-01 00:00:00",
+  "end_time": "2012-03-18 08:35:00",
+  "is_monotonic": true,
+  "expected_frequency": "5min",
+  "missing_intervals": 0,
+  "duplicate_timestamps": 0,
+  "gap_timestamps": []
+}

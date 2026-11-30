@@ -1,0 +1,122 @@
+{
+  "overall_status": "PASSED",
+  "total_datasets_evaluated": 7,
+  "total_blocking_issues": 0,
+  "total_warnings": 0,
+  "timestamp": "2026-11-30T05:34:01.329583",
+  "reports": [
+    {
+      "dataset_name": "raw_datasets_immutability_gate",
+      "file_path": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\datasets\\raw",
+      "total_records": 15,
+      "total_columns": 1,
+      "passed": true,
+      "blocking_count": 0,
+      "warning_count": 0,
+      "info_count": 1,
+      "findings": [
+        {
+          "rule_id": "RULE-CRYPTO-003",
+          "column": null,
+          "severity": "INFO",
+          "message": "All 15 raw datasets verified 100% immutable and cryptographically identical.",
+          "records_count": 15,
+          "sample_records": []
+        }
+      ]
+    },
+    {
+      "dataset_name": "dataset_traffic_accident_prediction1_cleaned",
+      "file_path": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\datasets\\processed\\dataset_traffic_accident_prediction1_cleaned.csv",
+      "total_records": 784,
+      "total_columns": 29,
+      "passed": true,
+      "blocking_count": 0,
+      "warning_count": 0,
+      "info_count": 1,
+      "findings": [
+        {
+          "rule_id": "RULE-AUDIT-001",
+          "column": "flag_speed_outlier",
+          "severity": "INFO",
+          "message": "Dataset contains 24 audited speed limit outliers flagged for review.",
+          "records_count": 24,
+          "sample_records": []
+        }
+      ]
+    },
+    {
+      "dataset_name": "dataset_traffic_accident_prediction1_normalized",
+      "file_path": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\datasets\\processed\\dataset_traffic_accident_prediction1_normalized.csv",
+      "total_records": 784,
+      "total_columns": 53,
+      "passed": true,
+      "blocking_count": 0,
+      "warning_count": 0,
+      "info_count": 1,
+      "findings": [
+        {
+          "rule_id": "RULE-AUDIT-001",
+          "column": "flag_speed_outlier",
+          "severity": "INFO",
+          "message": "Dataset contains 24 audited speed limit outliers flagged for review.",
+          "records_count": 24,
+          "sample_records": []
+        }
+      ]
+    },
+    {
+      "dataset_name": "dataset_traffic_accident_prediction1_temporal",
+      "file_path": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\datasets\\processed\\dataset_traffic_accident_prediction1_temporal.csv",
+      "total_records": 784,
+      "total_columns": 33,
+      "passed": true,
+      "blocking_count": 0,
+      "warning_count": 0,
+      "info_count": 1,
+      "findings": [
+        {
+          "rule_id": "RULE-AUDIT-001",
+          "column": "flag_speed_outlier",
+          "severity": "INFO",
+          "message": "Dataset contains 24 audited speed limit outliers flagged for review.",
+          "records_count": 24,
+          "sample_records": []
+        }
+      ]
+    },
+    {
+      "dataset_name": "METR-LA",
+      "file_path": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\datasets\\processed\\METR-LA_cleaned.csv",
+      "total_records": 10000,
+      "total_columns": 208,
+      "passed": true,
+      "blocking_count": 0,
+      "warning_count": 0,
+      "info_count": 0,
+      "findings": []
+    },
+    {
+      "dataset_name": "PEMS-BAY",
+      "file_path": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\datasets\\processed\\PEMS-BAY_cleaned.csv",
+      "total_records": 10000,
+      "total_columns": 326,
+      "passed": true,
+      "blocking_count": 0,
+      "warning_count": 0,
+      "info_count": 0,
+      "findings": []
+    },
+    {
+      "dataset_name": "indian_cities_distance_matrix_km",
+      "file_path": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\datasets\\processed\\indian_cities_distance_matrix_km.csv",
+      "total_records": 58,
+      "total_columns": 58,
+      "passed": true,
+      "blocking_count": 0,
+      "warning_count": 0,
+      "info_count": 0,
+      "findings": []
+    }
+  ]
+}
