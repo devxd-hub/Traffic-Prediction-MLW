@@ -8,3 +8,7 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Processed large sensor network CSVs (regenerable anytime via pipeline)
+datasets/processed/METR-LA_*.csv
+datasets/processed/PEMS-BAY_*.csv

@@ -1,0 +1,132 @@
+{
+  "version": "A5.2024.1",
+  "created_at": "2026-11-30T05:33:49.925490",
+  "scalers": {
+    "Speed_Limit": {
+      "scaler_type": "standard",
+      "params": {
+        "mean": 70.5484693877551,
+        "std": 31.47938583185993
+      }
+    },
+    "Number_of_Vehicles": {
+      "scaler_type": "standard",
+      "params": {
+        "mean": 3.2831632653061225,
+        "std": 1.9740464486702702
+      }
+    },
+    "Driver_Age": {
+      "scaler_type": "standard",
+      "params": {
+        "mean": 43.734693877551024,
+        "std": 14.9875295240016
+      }
+    },
+    "Driver_Experience": {
+      "scaler_type": "standard",
+      "params": {
+        "mean": 38.724489795918366,
+        "std": 15.1460782370943
+      }
+    }
+  },
+  "encoders": {
+    "Weather": {
+      "encoding_type": "onehot",
+      "categories": [
+        "Clear",
+        "Foggy",
+        "Rainy",
+        "Snowy",
+        "Stormy",
+        "Unknown"
+      ]
+    },
+    "Road_Type": {
+      "encoding_type": "onehot",
+      "categories": [
+        "City Road",
+        "Highway",
+        "Mountain Road",
+        "Rural Road",
+        "Unknown"
+      ]
+    },
+    "Time_of_Day": {
+      "encoding_type": "onehot",
+      "categories": [
+        "Afternoon",
+        "Evening",
+        "Morning",
+        "Night",
+        "Unknown"
+      ]
+    },
+    "Accident_Severity": {
+      "encoding_type": "ordinal",
+      "categories": [
+        "Unknown",
+        "Low",
+        "Moderate",
+        "High"
+      ],
+      "mapping": {
+        "Unknown": 0,
+        "Low": 1,
+        "Moderate": 2,
+        "High": 3
+      }
+    },
+    "Road_Condition": {
+      "encoding_type": "onehot",
+      "categories": [
+        "Dry",
+        "Icy",
+        "Under Construction",
+        "Unknown",
+        "Wet"
+      ]
+    },
+    "Vehicle_Type": {
+      "encoding_type": "onehot",
+      "categories": [
+        "Bus",
+        "Car",
+        "Motorcycle",
+        "Truck",
+        "Unknown"
+      ]
+    },
+    "Road_Light_Condition": {
+      "encoding_type": "onehot",
+      "categories": [
+        "Artificial Light",
+        "Daylight",
+        "No Light",
+        "Unknown"
+      ]
+    }
+  },
+  "target_column": "Accident",
+  "binary_columns": [
+    "Driver_Alcohol",
+    "flag_speed_outlier",
+    "Driver_Age_was_missing",
+    "Driver_Experience_was_missing",
+    "Weather_was_missing",
+    "Road_Type_was_missing",
+    "Time_of_Day_was_missing",
+    "Traffic_Density_was_missing",
+    "Speed_Limit_was_missing",
+    "Number_of_Vehicles_was_missing",
+    "Driver_Alcohol_was_missing",
+    "Accident_Severity_was_missing",
+    "Road_Condition_was_missing",
+    "Vehicle_Type_was_missing",
+    "Road_Light_Condition_was_missing"
+  ],
+  "passthrough_columns": [
+    "original_row_index"
+  ]
+}

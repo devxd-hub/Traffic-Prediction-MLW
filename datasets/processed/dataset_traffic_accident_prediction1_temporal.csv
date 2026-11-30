@@ -1,0 +1,785 @@
+Weather,Road_Type,Time_of_Day,Traffic_Density,Speed_Limit,Number_of_Vehicles,Driver_Alcohol,Accident_Severity,Road_Condition,Vehicle_Type,Driver_Age,Driver_Experience,Road_Light_Condition,Accident,original_row_index,flag_speed_outlier,Driver_Age_was_missing,Driver_Experience_was_missing,Weather_was_missing,Road_Type_was_missing,Time_of_Day_was_missing,Traffic_Density_was_missing,Speed_Limit_was_missing,Number_of_Vehicles_was_missing,Driver_Alcohol_was_missing,Accident_Severity_was_missing,Road_Condition_was_missing,Vehicle_Type_was_missing,Road_Light_Condition_was_missing,time_of_day_approx_hour,time_of_day_sin,time_of_day_cos,is_rush_hour_estimate
+Rainy,City Road,Morning,1.0,100.0,5.0,0.0,Unknown,Wet,Car,51.0,48.0,Artificial Light,0.0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Rural Road,Night,1.0,120.0,3.0,0.0,Moderate,Wet,Truck,49.0,43.0,Artificial Light,0.0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Highway,Evening,1.0,60.0,4.0,0.0,Low,Icy,Car,54.0,52.0,Artificial Light,0.0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Afternoon,2.0,60.0,3.0,0.0,Low,Under Construction,Bus,34.0,31.0,Daylight,0.0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Morning,1.0,195.0,11.0,0.0,Low,Dry,Car,62.0,55.0,Artificial Light,1.0,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Rural Road,Night,0.0,120.0,3.0,0.0,Moderate,Unknown,Truck,49.0,43.0,Artificial Light,0.0,5,0,0,0,0,0,0,0,0,0,0,0,1,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Foggy,Highway,Afternoon,0.0,60.0,4.0,0.0,Low,Dry,Truck,27.0,26.0,Daylight,1.0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,City Road,Afternoon,0.0,60.0,4.0,0.0,Low,Dry,Car,29.0,22.0,Artificial Light,1.0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Stormy,Highway,Morning,1.0,60.0,2.0,0.0,High,Icy,Car,38.0,29.0,Artificial Light,0.0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,City Road,Afternoon,2.0,30.0,2.0,0.0,Low,Dry,Truck,50.0,48.0,Artificial Light,0.0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Mountain Road,Night,2.0,100.0,5.0,0.0,Low,Dry,Motorcycle,47.0,38.0,Artificial Light,1.0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Unknown,Rural Road,Afternoon,0.0,60.0,4.0,0.0,Unknown,Dry,Car,25.0,16.0,Artificial Light,0.0,12,0,0,0,1,0,0,0,0,0,0,1,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,City Road,Night,0.0,30.0,1.0,1.0,Moderate,Unknown,Motorcycle,67.0,63.0,Artificial Light,1.0,13,0,0,0,0,0,0,0,0,0,0,0,1,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Rural Road,Morning,0.0,60.0,1.0,0.0,Low,Unknown,Car,61.0,57.0,Artificial Light,0.0,14,0,0,0,0,0,0,0,1,0,0,0,1,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Rural Road,Night,0.0,60.0,5.0,0.0,Low,Wet,Truck,46.0,39.0,Artificial Light,0.0,15,0,0,1,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,City Road,Unknown,0.0,60.0,5.0,0.0,Moderate,Wet,Car,48.0,41.0,Daylight,0.0,16,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Snowy,Unknown,Afternoon,1.0,100.0,3.0,0.0,Unknown,Under Construction,Motorcycle,53.0,39.0,Artificial Light,0.0,17,0,0,1,0,1,0,0,0,0,0,1,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,City Road,Night,1.0,60.0,3.0,0.0,Moderate,Wet,Motorcycle,35.0,32.0,No Light,0.0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,City Road,Afternoon,1.0,50.0,1.0,0.0,Moderate,Dry,Car,59.0,53.0,Daylight,1.0,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Morning,2.0,60.0,2.0,0.0,Low,Dry,Car,27.0,23.0,Daylight,0.0,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Foggy,Rural Road,Evening,0.0,100.0,5.0,0.0,Moderate,Icy,Car,32.0,24.0,Unknown,0.0,21,0,0,0,0,0,0,0,0,0,0,0,0,0,1,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Morning,0.0,30.0,1.0,0.0,Low,Dry,Car,53.0,47.0,Daylight,0.0,22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Rural Road,Afternoon,0.0,30.0,4.0,1.0,Low,Under Construction,Unknown,69.0,64.0,Daylight,0.0,23,0,0,0,0,0,0,0,0,0,0,0,0,1,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Morning,1.0,50.0,3.0,0.0,Low,Unknown,Car,68.0,60.0,Daylight,1.0,24,0,0,0,0,0,0,0,0,0,0,0,1,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Afternoon,0.0,100.0,3.0,0.0,High,Wet,Car,28.0,25.0,Artificial Light,0.0,25,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Rural Road,Morning,1.0,60.0,2.0,1.0,Moderate,Under Construction,Car,40.0,38.0,Artificial Light,1.0,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Unknown,City Road,Evening,0.0,100.0,2.0,0.0,Low,Dry,Car,30.0,23.0,Artificial Light,0.0,27,0,0,0,1,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Stormy,Unknown,Afternoon,2.0,80.0,3.0,0.0,Moderate,Under Construction,Truck,60.0,57.0,Daylight,1.0,28,0,0,0,0,1,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Afternoon,1.0,80.0,3.0,0.0,Moderate,Under Construction,Unknown,66.0,65.0,Artificial Light,0.0,29,0,0,0,0,0,0,0,0,1,0,0,0,1,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Morning,1.0,80.0,1.0,0.0,Low,Dry,Car,43.0,24.0,No Light,0.0,30,0,1,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Unknown,Highway,Afternoon,1.0,30.0,5.0,0.0,Moderate,Dry,Car,63.0,55.0,Artificial Light,1.0,31,0,0,0,1,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Highway,Night,0.0,100.0,1.0,0.0,Low,Under Construction,Car,59.0,57.0,Artificial Light,0.0,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Morning,1.0,60.0,3.0,0.0,Low,Icy,Car,65.0,57.0,Artificial Light,1.0,33,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Mountain Road,Afternoon,1.0,60.0,1.0,0.0,Low,Dry,Car,18.0,13.0,No Light,0.0,34,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Stormy,Highway,Morning,1.0,60.0,5.0,0.0,Moderate,Dry,Car,33.0,31.0,Daylight,0.0,35,0,0,0,0,0,0,0,1,0,1,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,City Road,Evening,2.0,50.0,5.0,1.0,Low,Dry,Car,55.0,52.0,Unknown,0.0,36,0,0,0,0,0,0,0,0,0,0,0,0,0,1,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Evening,0.0,120.0,5.0,0.0,High,Dry,Car,38.0,34.0,Artificial Light,0.0,37,0,0,1,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Morning,2.0,100.0,5.0,0.0,Low,Under Construction,Car,46.0,39.0,Daylight,1.0,38,0,0,1,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,City Road,Night,0.0,60.0,4.0,0.0,High,Icy,Car,33.0,25.0,Artificial Light,1.0,39,0,0,0,0,0,0,0,1,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Unknown,Night,1.0,50.0,5.0,0.0,Low,Under Construction,Truck,45.0,36.0,Daylight,1.0,40,0,0,0,0,1,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Morning,0.0,60.0,5.0,0.0,Low,Under Construction,Car,40.0,37.0,Artificial Light,0.0,41,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Foggy,Highway,Night,0.0,60.0,5.0,0.0,Low,Dry,Car,69.0,63.0,Daylight,0.0,42,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Snowy,Unknown,Evening,2.0,50.0,5.0,1.0,Moderate,Dry,Car,33.0,32.0,Artificial Light,0.0,43,0,0,0,0,1,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Highway,Evening,0.0,60.0,1.0,1.0,Low,Wet,Car,22.0,21.0,Daylight,0.0,44,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Mountain Road,Afternoon,0.0,60.0,5.0,1.0,High,Dry,Bus,26.0,25.0,Daylight,0.0,45,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Night,1.0,30.0,1.0,0.0,Low,Wet,Car,59.0,54.0,Artificial Light,0.0,46,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Night,1.0,30.0,1.0,1.0,Moderate,Dry,Car,58.0,39.0,Daylight,1.0,47,0,0,1,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,City Road,Afternoon,1.0,60.0,5.0,0.0,Low,Dry,Truck,23.0,14.0,Daylight,0.0,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Evening,0.0,50.0,2.0,1.0,Low,Dry,Truck,43.0,39.0,Artificial Light,0.0,49,0,1,1,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Morning,0.0,60.0,4.0,1.0,Low,Dry,Car,52.0,48.0,Artificial Light,0.0,50,0,1,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Evening,0.0,80.0,5.0,0.0,Moderate,Wet,Car,57.0,55.0,Daylight,1.0,51,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Morning,0.0,60.0,4.0,0.0,Low,Dry,Car,26.0,25.0,Artificial Light,0.0,52,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Unknown,2.0,60.0,5.0,0.0,Low,Dry,Truck,34.0,25.0,Artificial Light,1.0,53,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Snowy,City Road,Morning,2.0,80.0,1.0,0.0,Low,Wet,Truck,27.0,19.0,Unknown,0.0,54,0,0,0,0,0,0,0,0,0,0,0,0,0,1,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,City Road,Afternoon,2.0,100.0,3.0,0.0,Low,Dry,Car,57.0,49.0,Unknown,0.0,55,0,0,0,0,0,0,0,0,0,0,0,0,0,1,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Highway,Afternoon,1.0,50.0,5.0,0.0,Low,Icy,Car,43.0,39.0,Artificial Light,1.0,56,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Afternoon,0.0,100.0,4.0,1.0,Moderate,Dry,Car,23.0,16.0,Artificial Light,0.0,58,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Highway,Evening,2.0,100.0,5.0,1.0,Low,Dry,Car,64.0,55.0,Daylight,1.0,59,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Morning,0.0,60.0,5.0,0.0,Moderate,Wet,Car,45.0,41.0,Artificial Light,0.0,60,0,0,0,0,0,0,0,1,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Unknown,Evening,1.0,50.0,2.0,0.0,Moderate,Under Construction,Car,67.0,58.0,No Light,0.0,61,0,0,0,0,1,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Afternoon,1.0,200.0,12.0,0.0,Moderate,Icy,Car,54.0,53.0,Artificial Light,0.0,62,1,0,0,0,0,0,0,0,0,1,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Evening,2.0,120.0,5.0,0.0,Low,Under Construction,Car,42.0,39.0,No Light,0.0,63,0,0,0,0,0,0,0,0,0,1,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Morning,2.0,50.0,1.0,0.0,Low,Dry,Car,67.0,66.0,Artificial Light,0.0,64,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Afternoon,1.0,80.0,3.0,1.0,Low,Dry,Car,56.0,48.0,No Light,0.0,65,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Rural Road,Morning,0.0,80.0,4.0,0.0,Low,Dry,Motorcycle,40.0,32.0,Daylight,0.0,66,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Night,1.0,30.0,1.0,0.0,Low,Dry,Car,54.0,54.0,Daylight,0.0,67,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Afternoon,2.0,80.0,3.0,0.0,Low,Dry,Car,52.0,43.0,Artificial Light,0.0,68,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Evening,2.0,60.0,4.0,0.0,Moderate,Wet,Car,44.0,37.0,Daylight,0.0,69,0,0,0,0,0,0,0,1,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Unknown,Mountain Road,Evening,1.0,206.0,13.0,0.0,Low,Icy,Motorcycle,20.0,17.0,Unknown,0.0,70,1,0,0,1,0,0,1,0,0,0,0,0,0,1,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Highway,Evening,2.0,30.0,5.0,0.0,High,Wet,Car,35.0,26.0,Artificial Light,1.0,71,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Afternoon,0.0,120.0,3.0,0.0,Moderate,Dry,Truck,43.0,39.0,Artificial Light,1.0,72,0,1,0,0,0,0,0,0,0,1,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Evening,1.0,80.0,3.0,0.0,Moderate,Icy,Car,35.0,31.0,Unknown,0.0,73,0,0,0,0,0,0,0,0,0,0,0,0,0,1,18,-1.0,-1.8369701987210297e-16,1
+Snowy,Highway,Morning,2.0,60.0,4.0,0.0,Low,Wet,Car,50.0,43.0,Daylight,1.0,74,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Afternoon,0.0,60.0,4.0,0.0,Low,Under Construction,Car,65.0,60.0,Daylight,0.0,75,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Afternoon,1.0,50.0,3.0,0.0,Moderate,Unknown,Motorcycle,41.0,38.0,Daylight,1.0,76,0,0,0,0,0,0,0,0,0,0,0,1,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Rural Road,Afternoon,0.0,60.0,2.0,0.0,Moderate,Under Construction,Car,59.0,53.0,Daylight,0.0,77,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Morning,2.0,50.0,3.0,0.0,Low,Icy,Car,24.0,21.0,Artificial Light,0.0,78,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Unknown,Highway,Night,1.0,30.0,3.0,0.0,Low,Wet,Car,59.0,54.0,Artificial Light,0.0,79,0,0,0,1,0,0,0,0,1,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Unknown,Highway,Evening,0.0,30.0,5.0,0.0,Moderate,Dry,Car,65.0,59.0,Daylight,1.0,80,0,0,0,1,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Afternoon,2.0,80.0,2.0,0.0,Low,Wet,Car,19.0,19.0,Daylight,0.0,81,0,0,0,0,0,0,0,0,0,1,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Evening,0.0,100.0,2.0,0.0,Low,Icy,Truck,37.0,29.0,Daylight,1.0,82,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Afternoon,0.0,60.0,2.0,0.0,Low,Dry,Car,26.0,23.0,Artificial Light,0.0,83,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,City Road,Afternoon,0.0,80.0,4.0,0.0,High,Unknown,Car,22.0,18.0,Artificial Light,0.0,84,0,0,1,0,0,0,0,0,0,0,0,1,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Rural Road,Morning,0.0,30.0,3.0,0.0,High,Dry,Car,42.0,42.0,Artificial Light,0.0,85,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Evening,0.0,80.0,2.0,0.0,Low,Icy,Car,69.0,64.0,Artificial Light,1.0,86,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Snowy,Highway,Night,2.0,50.0,4.0,0.0,High,Dry,Bus,21.0,14.0,Daylight,0.0,87,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Evening,2.0,60.0,5.0,1.0,Moderate,Icy,Car,68.0,65.0,Artificial Light,0.0,88,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Night,2.0,80.0,1.0,0.0,Low,Dry,Car,55.0,46.0,No Light,0.0,89,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,City Road,Afternoon,2.0,60.0,4.0,0.0,High,Wet,Unknown,41.0,41.0,Artificial Light,1.0,90,0,0,0,0,0,0,0,0,0,0,0,0,1,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Evening,0.0,60.0,2.0,1.0,Moderate,Dry,Truck,39.0,37.0,Artificial Light,1.0,91,0,0,0,0,0,0,0,1,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Mountain Road,Evening,2.0,50.0,2.0,0.0,High,Icy,Truck,21.0,18.0,No Light,0.0,92,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Mountain Road,Afternoon,0.0,60.0,1.0,0.0,Low,Dry,Bus,65.0,57.0,Artificial Light,0.0,93,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Mountain Road,Morning,0.0,50.0,4.0,0.0,Low,Icy,Car,55.0,52.0,No Light,0.0,94,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Mountain Road,Afternoon,1.0,100.0,2.0,0.0,Low,Dry,Unknown,28.0,26.0,Artificial Light,1.0,95,0,0,0,0,0,0,0,0,0,0,0,0,1,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Highway,Afternoon,2.0,50.0,5.0,0.0,Low,Under Construction,Motorcycle,30.0,21.0,Artificial Light,0.0,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Night,2.0,60.0,2.0,1.0,Low,Dry,Bus,65.0,57.0,Artificial Light,1.0,97,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Highway,Afternoon,2.0,80.0,3.0,1.0,Low,Dry,Motorcycle,62.0,60.0,Daylight,1.0,98,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Afternoon,1.0,50.0,3.0,0.0,Moderate,Dry,Car,24.0,22.0,Artificial Light,0.0,99,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,City Road,Morning,1.0,30.0,4.0,0.0,Unknown,Icy,Car,68.0,61.0,Daylight,0.0,100,0,0,0,0,0,0,0,0,0,0,1,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,City Road,Evening,1.0,80.0,2.0,0.0,Low,Dry,Unknown,19.0,13.0,Artificial Light,0.0,101,0,0,0,0,0,0,0,0,0,0,0,0,1,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Afternoon,1.0,30.0,5.0,1.0,Moderate,Icy,Car,54.0,53.0,Artificial Light,0.0,102,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,City Road,Afternoon,1.0,178.0,12.0,0.0,Moderate,Wet,Car,67.0,59.0,Daylight,1.0,103,1,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Afternoon,0.0,60.0,1.0,0.0,Low,Under Construction,Car,34.0,30.0,Daylight,0.0,104,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Afternoon,1.0,100.0,5.0,0.0,Moderate,Icy,Car,34.0,26.0,Artificial Light,0.0,106,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Morning,1.0,60.0,5.0,0.0,Moderate,Under Construction,Car,25.0,21.0,Artificial Light,1.0,107,0,0,1,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Evening,2.0,60.0,2.0,1.0,Low,Under Construction,Car,43.0,38.0,Artificial Light,1.0,108,0,1,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Afternoon,1.0,60.0,2.0,0.0,High,Dry,Motorcycle,21.0,19.0,Daylight,0.0,110,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Rural Road,Afternoon,1.0,60.0,1.0,0.0,High,Dry,Car,43.0,42.0,Artificial Light,1.0,111,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Unknown,Morning,2.0,30.0,2.0,0.0,Low,Icy,Car,52.0,51.0,Daylight,0.0,112,0,0,0,0,1,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,Rural Road,Evening,1.0,50.0,5.0,0.0,Low,Wet,Motorcycle,64.0,56.0,No Light,0.0,113,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Rural Road,Afternoon,1.0,60.0,1.0,0.0,Low,Icy,Car,60.0,56.0,Daylight,0.0,115,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Morning,0.0,80.0,1.0,0.0,Low,Wet,Motorcycle,50.0,42.0,No Light,0.0,116,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Mountain Road,Afternoon,1.0,60.0,1.0,0.0,Low,Dry,Car,18.0,14.0,No Light,0.0,117,0,0,1,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Rural Road,Morning,2.0,60.0,2.0,0.0,Moderate,Dry,Car,43.0,10.0,Daylight,1.0,118,0,1,0,0,0,0,0,0,0,1,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Rural Road,Morning,1.0,60.0,4.0,0.0,Low,Dry,Car,33.0,30.0,No Light,0.0,119,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Foggy,City Road,Afternoon,1.0,80.0,5.0,0.0,Unknown,Wet,Car,34.0,30.0,Artificial Light,0.0,120,0,0,1,0,0,0,0,0,0,0,1,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Evening,0.0,60.0,3.0,0.0,Low,Icy,Car,43.0,13.0,Artificial Light,0.0,121,0,1,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Morning,1.0,60.0,3.0,0.0,Low,Wet,Car,32.0,27.0,Daylight,0.0,122,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Unknown,Unknown,Unknown,1.0,208.0,11.0,0.0,Low,Icy,Motorcycle,52.0,50.0,Artificial Light,0.0,123,1,0,0,1,1,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Clear,City Road,Afternoon,2.0,50.0,5.0,1.0,Low,Dry,Car,36.0,33.0,Daylight,1.0,124,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Morning,0.0,80.0,1.0,0.0,Moderate,Dry,Motorcycle,36.0,36.0,Artificial Light,1.0,125,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Afternoon,1.0,50.0,5.0,0.0,Moderate,Dry,Car,27.0,20.0,Artificial Light,1.0,126,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,City Road,Night,0.0,60.0,3.0,0.0,Moderate,Dry,Car,45.0,43.0,Daylight,0.0,127,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Unknown,Rural Road,Night,1.0,80.0,4.0,0.0,Low,Wet,Car,68.0,67.0,Daylight,0.0,128,0,0,0,1,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Highway,Morning,0.0,60.0,4.0,0.0,Moderate,Dry,Car,69.0,69.0,No Light,1.0,129,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,City Road,Unknown,0.0,50.0,1.0,0.0,Moderate,Under Construction,Car,43.0,40.0,Artificial Light,0.0,130,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Snowy,City Road,Night,1.0,100.0,3.0,0.0,High,Dry,Bus,33.0,25.0,Artificial Light,0.0,131,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Evening,0.0,120.0,5.0,0.0,Moderate,Under Construction,Truck,53.0,53.0,Unknown,0.0,132,0,0,0,0,0,0,0,0,0,0,0,0,0,1,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Morning,2.0,50.0,1.0,0.0,Low,Dry,Car,62.0,53.0,Artificial Light,1.0,133,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Afternoon,2.0,50.0,1.0,0.0,Low,Under Construction,Truck,60.0,52.0,Artificial Light,0.0,134,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Highway,Evening,1.0,100.0,3.0,0.0,Moderate,Wet,Car,25.0,21.0,Artificial Light,0.0,135,0,0,1,0,0,0,0,0,1,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Afternoon,2.0,60.0,4.0,0.0,Low,Wet,Car,62.0,61.0,Unknown,0.0,137,0,0,0,0,0,0,0,0,0,0,0,0,0,1,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,City Road,Afternoon,0.0,100.0,4.0,0.0,High,Dry,Truck,63.0,62.0,Artificial Light,1.0,138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,City Road,Night,2.0,50.0,2.0,0.0,Moderate,Under Construction,Motorcycle,30.0,25.0,Daylight,0.0,139,0,0,0,0,0,0,0,0,0,1,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,City Road,Night,1.0,60.0,1.0,0.0,Low,Dry,Car,54.0,54.0,No Light,1.0,140,0,0,0,0,0,0,0,0,0,1,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Snowy,Highway,Afternoon,2.0,50.0,5.0,0.0,Low,Icy,Truck,58.0,55.0,Daylight,0.0,141,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Highway,Unknown,1.0,60.0,4.0,0.0,Unknown,Dry,Truck,48.0,44.0,No Light,1.0,142,0,0,0,0,0,1,1,0,0,0,1,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Rainy,Rural Road,Afternoon,0.0,80.0,2.0,0.0,Low,Dry,Car,45.0,39.0,Artificial Light,0.0,143,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Rural Road,Evening,2.0,80.0,2.0,0.0,Unknown,Dry,Car,35.0,31.0,Daylight,0.0,144,0,0,0,0,0,0,0,0,0,0,1,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Unknown,Highway,Evening,2.0,50.0,3.0,0.0,Low,Wet,Car,64.0,55.0,No Light,0.0,145,0,0,0,1,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Stormy,City Road,Evening,2.0,60.0,2.0,1.0,High,Dry,Truck,65.0,57.0,Daylight,0.0,146,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Evening,1.0,30.0,4.0,1.0,Moderate,Dry,Car,42.0,36.0,Artificial Light,0.0,147,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Rural Road,Morning,0.0,60.0,2.0,0.0,Low,Icy,Car,68.0,61.0,No Light,0.0,148,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Unknown,2.0,60.0,1.0,0.0,Low,Unknown,Car,46.0,39.0,Artificial Light,0.0,149,0,0,1,0,0,1,0,0,0,0,0,1,0,0,12,1.2246467991473532e-16,-1.0,0
+Unknown,Highway,Morning,1.0,80.0,3.0,0.0,Low,Dry,Car,30.0,27.0,Daylight,1.0,150,0,0,0,1,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Morning,1.0,80.0,1.0,1.0,Low,Wet,Car,47.0,39.0,Daylight,0.0,151,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,Rural Road,Evening,0.0,80.0,1.0,0.0,Unknown,Dry,Car,58.0,52.0,Daylight,0.0,152,0,0,0,0,0,0,0,0,0,0,1,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Morning,1.0,30.0,2.0,0.0,High,Under Construction,Car,44.0,43.0,Daylight,1.0,153,0,0,0,0,0,0,1,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Evening,2.0,80.0,1.0,0.0,Low,Unknown,Unknown,48.0,44.0,No Light,1.0,154,0,0,0,0,0,0,0,0,0,0,0,1,1,0,18,-1.0,-1.8369701987210297e-16,1
+Unknown,Highway,Afternoon,2.0,60.0,4.0,0.0,Low,Icy,Truck,26.0,26.0,Artificial Light,0.0,155,0,0,0,1,0,0,0,1,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Evening,1.0,100.0,2.0,0.0,Moderate,Dry,Unknown,68.0,60.0,Artificial Light,0.0,156,0,0,0,0,0,0,0,0,0,0,0,0,1,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Morning,1.0,100.0,1.0,0.0,Low,Wet,Car,18.0,10.0,Artificial Light,0.0,157,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Rural Road,Night,1.0,50.0,2.0,1.0,Low,Dry,Car,27.0,26.0,Artificial Light,1.0,158,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Unknown,Mountain Road,Night,2.0,80.0,3.0,0.0,Low,Unknown,Motorcycle,23.0,19.0,Artificial Light,0.0,159,0,0,1,1,0,0,0,0,0,0,0,1,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Highway,Evening,1.0,100.0,3.0,0.0,Low,Unknown,Car,41.0,33.0,Artificial Light,1.0,161,0,0,0,0,0,0,1,0,0,0,0,1,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Morning,1.0,60.0,1.0,0.0,Low,Dry,Car,32.0,29.0,Daylight,0.0,162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Unknown,1.0,50.0,2.0,0.0,Unknown,Dry,Car,28.0,19.0,Daylight,1.0,163,0,0,0,0,0,1,0,0,0,0,1,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Clear,City Road,Afternoon,0.0,213.0,11.0,0.0,Low,Dry,Motorcycle,65.0,56.0,Daylight,1.0,164,1,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Rural Road,Evening,2.0,50.0,4.0,0.0,Low,Dry,Car,46.0,42.0,Artificial Light,0.0,165,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Unknown,Morning,2.0,60.0,2.0,0.0,Low,Icy,Car,28.0,22.0,Artificial Light,1.0,166,0,0,0,0,1,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Evening,0.0,60.0,3.0,0.0,Low,Wet,Car,65.0,59.0,Artificial Light,0.0,167,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Highway,Morning,1.0,80.0,2.0,0.0,Moderate,Dry,Car,35.0,34.0,Artificial Light,1.0,168,0,0,0,0,0,0,1,0,0,1,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Foggy,Highway,Afternoon,1.0,80.0,3.0,0.0,Moderate,Dry,Car,43.0,26.0,No Light,0.0,169,0,1,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Evening,1.0,30.0,1.0,0.0,Low,Dry,Car,25.0,18.0,Daylight,0.0,170,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Unknown,Morning,0.0,30.0,3.0,0.0,Low,Dry,Car,21.0,13.0,No Light,1.0,171,0,0,0,0,1,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Evening,2.0,30.0,2.0,1.0,Low,Wet,Car,69.0,63.0,Daylight,0.0,172,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Night,0.0,120.0,3.0,0.0,Moderate,Dry,Motorcycle,20.0,19.0,Unknown,0.0,173,0,0,0,0,0,0,0,0,0,0,0,0,0,1,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Highway,Night,1.0,120.0,5.0,0.0,Moderate,Under Construction,Car,64.0,58.0,Artificial Light,0.0,174,0,0,0,0,0,0,1,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Evening,2.0,80.0,2.0,0.0,Moderate,Dry,Car,52.0,45.0,Daylight,0.0,175,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Rural Road,Evening,1.0,60.0,5.0,0.0,Moderate,Dry,Truck,37.0,33.0,Daylight,1.0,176,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Rural Road,Afternoon,1.0,80.0,3.0,0.0,Low,Dry,Motorcycle,56.0,53.0,Daylight,0.0,177,0,0,0,0,0,0,1,0,1,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Highway,Evening,0.0,60.0,2.0,0.0,Moderate,Dry,Unknown,62.0,53.0,Artificial Light,0.0,178,0,0,0,0,0,0,0,0,0,0,0,0,1,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Afternoon,0.0,100.0,2.0,0.0,Low,Dry,Car,43.0,22.0,Daylight,0.0,179,0,1,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Rural Road,Afternoon,1.0,50.0,1.0,0.0,Low,Dry,Car,29.0,22.0,No Light,1.0,180,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,City Road,Afternoon,2.0,60.0,3.0,0.0,Low,Dry,Car,37.0,30.0,Artificial Light,0.0,181,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Afternoon,0.0,80.0,4.0,0.0,High,Dry,Car,42.0,34.0,Unknown,1.0,182,0,0,0,0,0,0,0,0,0,0,0,0,0,1,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Unknown,Morning,1.0,100.0,5.0,0.0,Low,Wet,Truck,69.0,61.0,Daylight,0.0,183,0,0,0,0,1,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,City Road,Afternoon,1.0,50.0,4.0,0.0,Moderate,Dry,Car,49.0,47.0,Daylight,0.0,184,0,0,0,0,0,0,1,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Morning,0.0,60.0,4.0,1.0,High,Wet,Truck,36.0,27.0,Daylight,0.0,185,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,City Road,Evening,2.0,120.0,3.0,0.0,Unknown,Dry,Car,24.0,20.0,Daylight,0.0,186,0,0,1,0,0,0,0,0,0,0,1,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Unknown,Highway,Morning,2.0,80.0,5.0,0.0,Moderate,Wet,Car,57.0,54.0,Daylight,1.0,187,0,0,0,1,0,0,0,0,0,1,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,Highway,Night,0.0,50.0,2.0,1.0,Unknown,Dry,Car,60.0,54.0,Artificial Light,0.0,188,0,0,0,0,0,0,0,0,0,0,1,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Night,0.0,60.0,5.0,0.0,Moderate,Dry,Truck,36.0,31.0,Daylight,1.0,189,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Evening,0.0,60.0,2.0,1.0,Low,Wet,Unknown,52.0,50.0,Daylight,0.0,190,0,0,0,0,0,0,0,0,0,0,0,0,1,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Morning,2.0,30.0,3.0,0.0,High,Dry,Car,47.0,38.0,Artificial Light,0.0,191,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,Highway,Morning,0.0,30.0,1.0,0.0,Moderate,Wet,Motorcycle,24.0,15.0,Artificial Light,0.0,192,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Rural Road,Afternoon,2.0,30.0,1.0,0.0,Low,Wet,Truck,53.0,50.0,Daylight,1.0,193,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Afternoon,2.0,100.0,3.0,0.0,Low,Icy,Car,50.0,43.0,Artificial Light,1.0,194,0,0,0,0,0,0,0,0,1,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Afternoon,1.0,60.0,1.0,1.0,High,Icy,Bus,41.0,35.0,Daylight,1.0,195,0,0,0,0,0,0,1,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Morning,2.0,60.0,3.0,0.0,Moderate,Dry,Motorcycle,56.0,51.0,Artificial Light,0.0,196,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Unknown,Afternoon,1.0,60.0,5.0,0.0,Low,Dry,Car,50.0,41.0,Artificial Light,0.0,197,0,0,0,0,1,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Evening,2.0,80.0,2.0,0.0,High,Dry,Motorcycle,52.0,46.0,Daylight,0.0,198,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Unknown,2.0,50.0,2.0,0.0,Low,Icy,Car,34.0,26.0,Artificial Light,0.0,199,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Unknown,Highway,Morning,0.0,60.0,3.0,0.0,Low,Wet,Car,20.0,17.0,Artificial Light,0.0,200,0,0,0,1,0,0,0,0,0,1,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Unknown,Morning,2.0,100.0,1.0,0.0,Low,Dry,Car,37.0,31.0,Artificial Light,1.0,201,0,0,0,0,1,0,0,0,0,1,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Evening,1.0,60.0,3.0,0.0,Low,Dry,Car,28.0,23.0,Artificial Light,1.0,202,0,0,0,0,0,0,0,1,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Afternoon,1.0,60.0,2.0,0.0,Low,Dry,Car,35.0,27.0,Daylight,0.0,203,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Unknown,Highway,Evening,2.0,60.0,3.0,0.0,Moderate,Dry,Truck,48.0,40.0,Daylight,0.0,204,0,0,0,1,0,0,0,1,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Evening,2.0,60.0,3.0,0.0,Low,Under Construction,Car,46.0,41.0,Unknown,0.0,205,0,0,0,0,0,0,0,0,0,0,0,0,0,1,18,-1.0,-1.8369701987210297e-16,1
+Stormy,City Road,Evening,0.0,190.0,14.0,1.0,High,Dry,Car,69.0,62.0,Artificial Light,1.0,206,1,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,City Road,Morning,1.0,60.0,4.0,0.0,Low,Wet,Car,51.0,43.0,Daylight,1.0,207,0,0,0,0,0,0,1,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Morning,0.0,60.0,3.0,0.0,Low,Dry,Unknown,68.0,39.0,Artificial Light,0.0,208,0,0,1,0,0,0,0,0,1,0,0,0,1,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,Unknown,Afternoon,0.0,80.0,5.0,0.0,Low,Wet,Car,45.0,41.0,Artificial Light,1.0,209,0,0,0,0,1,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Afternoon,0.0,60.0,4.0,0.0,High,Icy,Car,19.0,15.0,Artificial Light,0.0,210,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,City Road,Night,2.0,100.0,3.0,0.0,Moderate,Under Construction,Car,44.0,37.0,Daylight,0.0,211,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Unknown,City Road,Morning,0.0,60.0,5.0,0.0,Low,Dry,Car,65.0,63.0,No Light,0.0,212,0,0,0,1,0,0,0,1,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Evening,1.0,196.0,11.0,0.0,Moderate,Icy,Car,38.0,32.0,Daylight,0.0,213,1,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Unknown,2.0,60.0,1.0,1.0,Moderate,Dry,Car,34.0,31.0,Artificial Light,1.0,214,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Clear,Highway,Night,0.0,60.0,1.0,0.0,Low,Icy,Car,31.0,22.0,Artificial Light,0.0,215,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,City Road,Evening,1.0,80.0,1.0,0.0,Low,Wet,Car,33.0,33.0,Daylight,0.0,216,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Afternoon,1.0,60.0,4.0,0.0,High,Dry,Car,18.0,11.0,Artificial Light,0.0,217,0,0,0,0,0,0,0,1,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Morning,0.0,100.0,4.0,0.0,Low,Icy,Unknown,50.0,50.0,Daylight,0.0,218,0,0,0,0,0,0,0,0,0,0,0,0,1,0,8,0.8660254037844387,-0.4999999999999998,1
+Stormy,Rural Road,Evening,1.0,80.0,2.0,0.0,Low,Icy,Car,21.0,14.0,Unknown,1.0,219,0,0,0,0,0,0,0,0,0,0,0,0,0,1,18,-1.0,-1.8369701987210297e-16,1
+Clear,Rural Road,Afternoon,1.0,50.0,3.0,0.0,Low,Dry,Motorcycle,35.0,34.0,Artificial Light,0.0,220,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Rural Road,Evening,2.0,80.0,3.0,1.0,Low,Wet,Car,18.0,15.0,Artificial Light,0.0,221,0,0,0,0,0,0,0,0,1,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Morning,1.0,80.0,1.0,0.0,Moderate,Icy,Car,45.0,36.0,No Light,0.0,222,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,City Road,Morning,1.0,30.0,4.0,1.0,Low,Dry,Car,69.0,62.0,Daylight,1.0,223,0,0,0,0,0,0,1,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Foggy,Highway,Afternoon,0.0,50.0,2.0,0.0,Low,Dry,Car,69.0,63.0,Daylight,0.0,224,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,City Road,Night,1.0,80.0,5.0,0.0,Low,Wet,Motorcycle,43.0,39.0,Artificial Light,0.0,225,0,0,1,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Snowy,City Road,Afternoon,1.0,50.0,3.0,0.0,Low,Unknown,Car,56.0,54.0,No Light,0.0,227,0,0,0,0,0,0,0,0,0,0,0,1,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,City Road,Night,0.0,188.0,10.0,1.0,Low,Icy,Car,33.0,27.0,Artificial Light,0.0,228,1,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Night,2.0,80.0,1.0,0.0,High,Icy,Car,46.0,41.0,Daylight,0.0,229,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Evening,2.0,100.0,4.0,0.0,Moderate,Icy,Truck,52.0,43.0,Daylight,0.0,230,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Highway,Afternoon,0.0,80.0,4.0,0.0,Moderate,Icy,Motorcycle,32.0,28.0,Artificial Light,0.0,231,0,0,1,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Morning,1.0,100.0,4.0,0.0,Moderate,Dry,Motorcycle,62.0,57.0,Artificial Light,1.0,232,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,City Road,Morning,1.0,50.0,4.0,0.0,Low,Dry,Car,36.0,33.0,Artificial Light,0.0,233,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Afternoon,0.0,60.0,2.0,0.0,Moderate,Dry,Truck,29.0,24.0,Daylight,0.0,234,0,0,0,0,0,0,0,0,0,1,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,City Road,Evening,1.0,60.0,3.0,0.0,Low,Icy,Car,36.0,32.0,Artificial Light,0.0,235,0,0,0,0,0,0,0,0,1,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Rural Road,Evening,1.0,50.0,3.0,0.0,Moderate,Under Construction,Car,67.0,39.0,No Light,0.0,236,0,0,1,0,0,0,0,0,1,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Afternoon,2.0,30.0,2.0,0.0,Low,Under Construction,Motorcycle,68.0,66.0,Daylight,0.0,237,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,City Road,Afternoon,2.0,30.0,3.0,0.0,Low,Dry,Car,62.0,59.0,Daylight,0.0,238,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Afternoon,2.0,100.0,3.0,0.0,High,Wet,Car,43.0,38.0,Artificial Light,0.0,239,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Rural Road,Night,2.0,50.0,3.0,0.0,Low,Icy,Car,54.0,48.0,Artificial Light,1.0,240,0,0,0,0,0,0,0,0,0,1,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Morning,1.0,60.0,5.0,0.0,Low,Wet,Truck,63.0,60.0,Artificial Light,0.0,241,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Stormy,Highway,Evening,1.0,195.0,14.0,0.0,Moderate,Dry,Car,46.0,38.0,No Light,0.0,242,1,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Unknown,2.0,100.0,1.0,1.0,Low,Dry,Motorcycle,48.0,46.0,Artificial Light,0.0,243,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Clear,Rural Road,Morning,1.0,194.0,3.0,1.0,Low,Under Construction,Truck,31.0,24.0,Artificial Light,0.0,244,1,0,0,0,0,0,0,0,1,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Mountain Road,Afternoon,1.0,60.0,4.0,0.0,High,Unknown,Car,42.0,41.0,Artificial Light,0.0,245,0,0,0,0,0,0,0,1,0,0,0,1,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Rural Road,Afternoon,2.0,80.0,3.0,0.0,Unknown,Dry,Truck,33.0,33.0,Daylight,0.0,246,0,0,0,0,0,0,0,0,0,0,1,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,City Road,Evening,1.0,60.0,3.0,0.0,Moderate,Icy,Car,59.0,51.0,Artificial Light,1.0,247,0,0,0,0,0,0,0,0,0,1,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Afternoon,1.0,80.0,1.0,1.0,Low,Dry,Car,37.0,31.0,Artificial Light,0.0,248,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Highway,Evening,2.0,60.0,1.0,0.0,Low,Dry,Car,43.0,43.0,Daylight,0.0,249,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Afternoon,2.0,100.0,4.0,0.0,Low,Under Construction,Truck,27.0,26.0,Daylight,0.0,250,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Unknown,Morning,0.0,60.0,3.0,0.0,Low,Wet,Car,18.0,10.0,Daylight,0.0,251,0,0,0,0,1,0,0,0,1,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,Mountain Road,Night,0.0,50.0,5.0,0.0,Unknown,Unknown,Car,32.0,31.0,Daylight,0.0,252,0,0,0,0,0,0,0,0,0,0,1,1,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Afternoon,1.0,80.0,5.0,0.0,Low,Icy,Car,29.0,28.0,Artificial Light,0.0,253,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Rural Road,Morning,0.0,100.0,4.0,0.0,Low,Unknown,Car,41.0,41.0,Artificial Light,0.0,254,0,0,0,0,0,0,0,0,0,0,0,1,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Evening,2.0,80.0,5.0,0.0,Low,Under Construction,Car,57.0,53.0,Unknown,0.0,255,0,1,0,0,0,0,0,0,0,0,0,0,0,1,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Morning,2.0,80.0,1.0,0.0,Low,Under Construction,Car,46.0,43.0,Artificial Light,0.0,256,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Afternoon,0.0,50.0,5.0,0.0,Moderate,Dry,Car,24.0,18.0,Daylight,0.0,257,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Rural Road,Afternoon,2.0,50.0,2.0,0.0,Moderate,Wet,Car,44.0,39.0,Artificial Light,1.0,258,0,0,1,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Mountain Road,Afternoon,0.0,50.0,4.0,1.0,Moderate,Dry,Motorcycle,66.0,59.0,Artificial Light,0.0,259,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,City Road,Morning,1.0,60.0,1.0,0.0,Moderate,Wet,Car,46.0,41.0,Daylight,0.0,260,0,0,0,0,0,0,1,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Unknown,0.0,60.0,3.0,0.0,Low,Dry,Car,63.0,61.0,Daylight,0.0,262,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Rainy,City Road,Evening,1.0,60.0,2.0,1.0,Low,Wet,Car,59.0,50.0,Daylight,0.0,263,0,0,0,0,0,0,0,1,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Snowy,Highway,Afternoon,1.0,60.0,5.0,0.0,Low,Dry,Truck,61.0,60.0,Artificial Light,0.0,264,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Evening,2.0,60.0,1.0,0.0,Moderate,Wet,Truck,50.0,45.0,Artificial Light,0.0,265,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Rural Road,Afternoon,2.0,80.0,5.0,0.0,Low,Wet,Car,42.0,36.0,Artificial Light,1.0,266,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Afternoon,1.0,80.0,3.0,0.0,Low,Dry,Car,24.0,24.0,Daylight,0.0,267,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Stormy,Highway,Morning,1.0,50.0,2.0,0.0,Low,Dry,Unknown,23.0,14.0,Daylight,0.0,268,0,0,0,0,0,0,0,0,0,0,0,0,1,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Morning,1.0,100.0,5.0,0.0,Low,Icy,Unknown,21.0,21.0,Artificial Light,0.0,269,0,0,0,0,0,0,0,0,0,0,0,0,1,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,City Road,Morning,0.0,50.0,3.0,0.0,High,Icy,Motorcycle,58.0,49.0,Artificial Light,0.0,271,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Rural Road,Evening,0.0,120.0,5.0,1.0,Moderate,Wet,Car,38.0,30.0,Artificial Light,0.0,272,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Highway,Afternoon,1.0,50.0,4.0,1.0,Moderate,Dry,Car,43.0,41.0,Unknown,0.0,273,0,0,0,0,0,0,1,0,0,0,0,0,0,1,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,City Road,Afternoon,2.0,50.0,5.0,0.0,High,Wet,Car,26.0,17.0,Artificial Light,0.0,275,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Evening,1.0,120.0,4.0,0.0,Low,Dry,Car,38.0,37.0,Artificial Light,1.0,277,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Snowy,Highway,Night,1.0,50.0,5.0,0.0,High,Dry,Car,20.0,16.0,Artificial Light,1.0,278,0,0,1,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Morning,2.0,100.0,2.0,0.0,Low,Dry,Car,48.0,43.0,Daylight,0.0,279,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Mountain Road,Morning,2.0,30.0,5.0,0.0,Low,Dry,Car,30.0,28.0,Artificial Light,0.0,280,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Unknown,1.0,50.0,5.0,0.0,Low,Dry,Car,46.0,37.0,No Light,0.0,281,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Unknown,Mountain Road,Evening,2.0,50.0,4.0,0.0,Moderate,Under Construction,Car,18.0,17.0,Daylight,1.0,282,0,0,0,1,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Afternoon,0.0,80.0,5.0,0.0,Low,Dry,Motorcycle,24.0,23.0,Daylight,0.0,283,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Evening,2.0,60.0,5.0,0.0,Low,Unknown,Car,52.0,52.0,Daylight,0.0,284,0,0,0,0,0,0,0,0,0,0,0,1,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Rural Road,Morning,1.0,30.0,1.0,0.0,Low,Dry,Car,21.0,21.0,Artificial Light,0.0,285,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Evening,0.0,100.0,4.0,1.0,Moderate,Wet,Car,33.0,26.0,Artificial Light,0.0,286,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Unknown,2.0,60.0,4.0,1.0,Low,Icy,Car,19.0,11.0,Artificial Light,0.0,287,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Clear,Highway,Afternoon,0.0,60.0,3.0,0.0,Low,Dry,Motorcycle,41.0,41.0,No Light,0.0,289,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Unknown,Morning,0.0,30.0,3.0,0.0,High,Dry,Car,27.0,27.0,Artificial Light,1.0,290,0,0,0,0,1,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Afternoon,1.0,50.0,3.0,0.0,Moderate,Dry,Car,26.0,17.0,Artificial Light,0.0,291,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Highway,Unknown,1.0,30.0,4.0,1.0,Moderate,Dry,Car,66.0,39.0,Daylight,1.0,293,0,0,1,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Clear,Highway,Afternoon,0.0,60.0,2.0,1.0,Low,Wet,Car,41.0,41.0,Artificial Light,1.0,294,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Unknown,Highway,Evening,1.0,100.0,4.0,0.0,Moderate,Dry,Truck,34.0,28.0,Artificial Light,0.0,295,0,0,0,1,0,0,1,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Mountain Road,Unknown,2.0,30.0,1.0,1.0,Moderate,Dry,Car,43.0,38.0,Daylight,0.0,296,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Stormy,Rural Road,Night,2.0,100.0,3.0,0.0,Low,Icy,Car,48.0,39.0,Daylight,1.0,297,0,0,0,0,0,0,0,0,0,1,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Evening,0.0,80.0,5.0,0.0,Low,Dry,Car,23.0,22.0,Daylight,1.0,298,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Unknown,Highway,Afternoon,2.0,80.0,2.0,0.0,Low,Dry,Car,24.0,23.0,Daylight,1.0,299,0,0,0,1,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Evening,2.0,100.0,3.0,0.0,Low,Icy,Car,34.0,34.0,Artificial Light,0.0,300,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Evening,2.0,50.0,3.0,0.0,Low,Dry,Car,49.0,44.0,Daylight,1.0,301,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Night,1.0,50.0,3.0,0.0,Moderate,Dry,Car,36.0,35.0,Artificial Light,1.0,302,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Unknown,Evening,2.0,80.0,1.0,0.0,Low,Dry,Car,65.0,60.0,Artificial Light,1.0,303,0,0,0,0,1,0,0,0,0,1,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Unknown,Mountain Road,Evening,1.0,60.0,1.0,1.0,Low,Dry,Car,30.0,25.0,Artificial Light,1.0,304,0,0,0,1,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Snowy,Highway,Afternoon,0.0,30.0,3.0,1.0,Low,Dry,Unknown,33.0,29.0,Daylight,1.0,305,0,0,0,0,0,0,0,0,0,0,0,0,1,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Afternoon,1.0,50.0,5.0,0.0,Moderate,Dry,Truck,40.0,36.0,Daylight,0.0,306,0,0,0,0,0,0,1,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Unknown,Rural Road,Evening,0.0,80.0,2.0,1.0,Low,Icy,Car,25.0,23.0,Daylight,0.0,308,0,0,0,1,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Unknown,Highway,Afternoon,1.0,60.0,4.0,0.0,Low,Icy,Truck,20.0,20.0,Daylight,0.0,309,0,0,0,1,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Rural Road,Afternoon,2.0,80.0,3.0,0.0,Moderate,Wet,Truck,64.0,57.0,Artificial Light,1.0,311,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Stormy,City Road,Afternoon,0.0,50.0,1.0,0.0,High,Dry,Car,22.0,14.0,Artificial Light,0.0,312,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Highway,Afternoon,0.0,50.0,5.0,0.0,Low,Dry,Unknown,38.0,37.0,Artificial Light,0.0,313,0,0,0,0,0,0,0,0,0,0,0,0,1,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,City Road,Morning,1.0,50.0,1.0,0.0,Low,Wet,Car,18.0,9.0,Artificial Light,0.0,314,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Stormy,Highway,Night,1.0,60.0,5.0,0.0,Low,Icy,Car,27.0,19.0,Daylight,1.0,315,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Foggy,Rural Road,Afternoon,2.0,60.0,4.0,1.0,Moderate,Under Construction,Car,58.0,54.0,Unknown,1.0,316,0,0,0,0,0,0,0,0,0,0,0,0,0,1,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Rural Road,Morning,1.0,100.0,2.0,0.0,Low,Dry,Truck,60.0,59.0,Artificial Light,1.0,317,0,0,0,0,0,0,1,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Evening,1.0,50.0,3.0,0.0,Low,Dry,Motorcycle,65.0,63.0,Artificial Light,1.0,318,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Afternoon,0.0,60.0,1.0,0.0,Moderate,Icy,Car,56.0,55.0,Daylight,0.0,319,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Highway,Evening,0.0,60.0,3.0,1.0,High,Dry,Car,53.0,53.0,Daylight,0.0,320,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Night,0.0,100.0,5.0,0.0,Moderate,Icy,Car,21.0,19.0,Artificial Light,0.0,321,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,City Road,Afternoon,2.0,60.0,1.0,0.0,Low,Dry,Motorcycle,60.0,52.0,Artificial Light,0.0,322,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Afternoon,2.0,100.0,2.0,0.0,Moderate,Dry,Car,42.0,41.0,Artificial Light,0.0,323,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Stormy,Rural Road,Evening,0.0,80.0,5.0,0.0,Low,Wet,Car,60.0,39.0,Artificial Light,1.0,325,0,0,1,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Snowy,City Road,Morning,1.0,100.0,1.0,1.0,Low,Icy,Car,36.0,34.0,Daylight,0.0,326,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,Mountain Road,Evening,2.0,80.0,2.0,1.0,Moderate,Dry,Car,23.0,22.0,Daylight,1.0,327,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Unknown,2.0,60.0,5.0,0.0,Low,Dry,Car,61.0,52.0,No Light,1.0,328,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Clear,Highway,Afternoon,0.0,50.0,3.0,0.0,Low,Unknown,Car,50.0,45.0,Artificial Light,0.0,329,0,0,0,0,0,0,0,0,0,0,0,1,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Afternoon,2.0,60.0,3.0,0.0,Low,Dry,Car,39.0,33.0,Daylight,0.0,330,0,0,0,0,0,0,0,0,1,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Afternoon,1.0,30.0,1.0,1.0,High,Wet,Car,36.0,31.0,Artificial Light,0.0,331,0,0,0,0,0,0,1,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Stormy,Highway,Afternoon,1.0,60.0,4.0,0.0,Moderate,Dry,Car,68.0,59.0,Artificial Light,1.0,332,0,0,0,0,0,0,0,1,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Morning,1.0,60.0,5.0,0.0,Low,Wet,Truck,59.0,53.0,Daylight,0.0,333,0,0,0,0,0,0,0,1,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,Highway,Afternoon,1.0,30.0,3.0,0.0,Moderate,Icy,Car,58.0,55.0,Artificial Light,0.0,334,0,0,0,0,0,0,0,0,1,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Highway,Morning,2.0,50.0,3.0,1.0,Moderate,Icy,Car,29.0,29.0,Artificial Light,0.0,335,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Night,1.0,60.0,5.0,0.0,Low,Dry,Bus,20.0,15.0,Artificial Light,1.0,336,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Afternoon,1.0,50.0,5.0,1.0,Moderate,Dry,Car,27.0,24.0,Artificial Light,0.0,337,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Highway,Morning,2.0,50.0,5.0,1.0,Low,Dry,Car,31.0,29.0,Artificial Light,0.0,338,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,City Road,Evening,1.0,100.0,4.0,0.0,Low,Icy,Bus,43.0,39.0,Daylight,0.0,339,0,1,1,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Unknown,2.0,80.0,3.0,0.0,Low,Unknown,Car,43.0,28.0,Daylight,0.0,340,0,1,0,0,0,1,0,0,0,0,0,1,0,0,12,1.2246467991473532e-16,-1.0,0
+Clear,Mountain Road,Morning,0.0,60.0,3.0,0.0,Low,Dry,Car,33.0,29.0,Daylight,0.0,341,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Evening,2.0,50.0,4.0,0.0,High,Dry,Motorcycle,27.0,18.0,No Light,0.0,342,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Afternoon,0.0,60.0,4.0,0.0,Low,Wet,Car,25.0,20.0,Unknown,0.0,343,0,0,0,0,0,0,0,0,0,0,0,0,0,1,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Evening,1.0,50.0,2.0,0.0,Low,Dry,Car,68.0,62.0,Artificial Light,0.0,344,0,0,0,0,0,0,1,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Afternoon,1.0,100.0,3.0,0.0,Moderate,Wet,Car,54.0,50.0,Artificial Light,0.0,345,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,City Road,Evening,2.0,60.0,3.0,0.0,Low,Wet,Truck,38.0,34.0,Artificial Light,0.0,347,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Evening,1.0,60.0,2.0,0.0,Low,Wet,Car,32.0,27.0,Artificial Light,0.0,348,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Mountain Road,Afternoon,1.0,30.0,5.0,1.0,Moderate,Wet,Car,38.0,36.0,Artificial Light,1.0,349,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Afternoon,0.0,60.0,1.0,0.0,Moderate,Under Construction,Motorcycle,43.0,40.0,Artificial Light,1.0,350,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Evening,0.0,50.0,1.0,1.0,Low,Wet,Truck,57.0,53.0,Daylight,1.0,351,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Unknown,2.0,60.0,1.0,0.0,Moderate,Wet,Car,53.0,49.0,Daylight,0.0,352,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Clear,Highway,Morning,1.0,60.0,3.0,0.0,Moderate,Under Construction,Truck,43.0,36.0,No Light,0.0,353,0,1,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Stormy,City Road,Evening,1.0,189.0,13.0,0.0,Low,Icy,Car,68.0,60.0,Artificial Light,0.0,355,1,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Snowy,City Road,Afternoon,2.0,60.0,3.0,0.0,Low,Unknown,Car,22.0,15.0,Artificial Light,1.0,356,0,0,0,0,0,0,0,1,0,0,0,1,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Highway,Afternoon,1.0,80.0,2.0,0.0,High,Icy,Car,30.0,25.0,Artificial Light,0.0,357,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Highway,Evening,1.0,30.0,5.0,0.0,Low,Dry,Car,52.0,45.0,Daylight,1.0,358,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Afternoon,2.0,30.0,4.0,0.0,Low,Wet,Truck,47.0,45.0,Daylight,0.0,359,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Evening,1.0,50.0,4.0,1.0,Low,Dry,Car,29.0,25.0,Artificial Light,0.0,360,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Morning,2.0,80.0,2.0,0.0,Low,Dry,Car,43.0,35.0,Artificial Light,1.0,361,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Unknown,Highway,Afternoon,0.0,50.0,2.0,0.0,Unknown,Dry,Car,51.0,51.0,Artificial Light,1.0,362,0,0,0,1,0,0,0,0,0,0,1,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Highway,Afternoon,1.0,50.0,2.0,0.0,Moderate,Wet,Motorcycle,19.0,19.0,Daylight,1.0,363,0,0,0,0,0,0,0,0,0,1,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Rural Road,Morning,0.0,60.0,2.0,0.0,Low,Unknown,Car,68.0,61.0,No Light,0.0,364,0,0,0,0,0,0,0,0,0,0,0,1,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Night,0.0,50.0,3.0,0.0,Moderate,Dry,Car,69.0,39.0,Unknown,0.0,365,0,0,1,0,0,0,0,0,0,0,0,0,0,1,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Afternoon,1.0,50.0,5.0,0.0,High,Icy,Car,23.0,17.0,Artificial Light,1.0,367,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,City Road,Afternoon,1.0,60.0,1.0,0.0,Moderate,Dry,Motorcycle,48.0,45.0,No Light,1.0,368,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Afternoon,2.0,60.0,4.0,0.0,Unknown,Unknown,Unknown,32.0,24.0,Artificial Light,1.0,369,0,0,0,0,0,0,0,0,0,0,1,1,1,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Morning,1.0,60.0,3.0,0.0,Low,Dry,Car,44.0,39.0,Daylight,0.0,370,0,0,0,0,0,0,0,1,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,City Road,Afternoon,2.0,50.0,4.0,0.0,Low,Dry,Unknown,20.0,15.0,Artificial Light,0.0,371,0,0,0,0,0,0,0,0,0,0,0,0,1,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Rural Road,Afternoon,2.0,100.0,4.0,0.0,Low,Dry,Car,40.0,36.0,Daylight,1.0,372,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Stormy,Highway,Afternoon,0.0,60.0,4.0,0.0,High,Under Construction,Motorcycle,46.0,44.0,Artificial Light,0.0,373,0,0,0,0,0,0,0,1,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Unknown,Evening,1.0,30.0,5.0,1.0,Low,Icy,Motorcycle,62.0,61.0,Daylight,1.0,375,0,0,0,0,1,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Rural Road,Afternoon,2.0,60.0,5.0,0.0,Unknown,Dry,Car,28.0,24.0,Artificial Light,0.0,376,0,0,0,0,0,0,0,0,0,0,1,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Unknown,Afternoon,0.0,100.0,1.0,0.0,Low,Under Construction,Car,24.0,18.0,Unknown,0.0,377,0,0,0,0,1,0,0,0,0,0,0,0,0,1,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Rural Road,Morning,2.0,60.0,2.0,1.0,Low,Icy,Car,18.0,18.0,Daylight,0.0,378,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Foggy,Highway,Afternoon,1.0,100.0,4.0,0.0,Low,Icy,Car,43.0,37.0,Daylight,0.0,379,0,0,0,0,0,0,1,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Afternoon,1.0,100.0,2.0,0.0,Moderate,Dry,Bus,26.0,18.0,Daylight,0.0,380,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Highway,Afternoon,0.0,50.0,3.0,0.0,Low,Wet,Car,66.0,65.0,Daylight,0.0,381,0,0,0,0,0,0,0,0,1,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,City Road,Afternoon,0.0,60.0,3.0,0.0,High,Icy,Car,34.0,27.0,Artificial Light,0.0,382,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Rural Road,Morning,1.0,80.0,4.0,0.0,Low,Dry,Bus,39.0,35.0,Artificial Light,1.0,383,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,City Road,Evening,1.0,80.0,5.0,0.0,Low,Icy,Car,43.0,41.0,Daylight,0.0,384,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Morning,0.0,30.0,3.0,0.0,Unknown,Dry,Car,27.0,26.0,Daylight,0.0,385,0,0,0,0,0,0,0,0,0,0,1,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Foggy,Highway,Morning,1.0,80.0,3.0,0.0,Low,Icy,Motorcycle,42.0,36.0,Unknown,1.0,386,0,0,0,0,0,0,0,0,0,0,0,0,0,1,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Rural Road,Afternoon,1.0,50.0,4.0,0.0,Low,Dry,Car,49.0,40.0,Daylight,0.0,387,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Unknown,2.0,50.0,1.0,0.0,Low,Unknown,Unknown,56.0,52.0,Artificial Light,0.0,388,0,0,0,0,0,1,0,0,0,0,0,1,1,0,12,1.2246467991473532e-16,-1.0,0
+Unknown,Highway,Morning,2.0,60.0,4.0,0.0,Moderate,Wet,Car,30.0,28.0,Artificial Light,1.0,389,0,0,0,1,0,0,0,1,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,Highway,Evening,1.0,100.0,3.0,0.0,Moderate,Wet,Car,54.0,53.0,Artificial Light,0.0,390,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Night,0.0,120.0,5.0,0.0,Moderate,Icy,Car,67.0,63.0,Daylight,1.0,391,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Rural Road,Evening,1.0,30.0,3.0,0.0,Unknown,Wet,Car,41.0,35.0,Artificial Light,1.0,392,0,0,0,0,0,0,0,0,0,0,1,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Unknown,Highway,Morning,0.0,80.0,1.0,1.0,Unknown,Wet,Car,55.0,49.0,Artificial Light,0.0,393,0,0,0,1,0,0,0,0,0,0,1,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Afternoon,2.0,60.0,5.0,0.0,Moderate,Dry,Unknown,34.0,32.0,Artificial Light,0.0,394,0,0,0,0,0,0,0,0,0,0,0,0,1,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Night,1.0,60.0,4.0,1.0,Low,Unknown,Truck,31.0,24.0,Daylight,0.0,395,0,0,0,0,0,0,0,0,0,0,0,1,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Highway,Night,2.0,100.0,4.0,0.0,Moderate,Wet,Car,22.0,21.0,Artificial Light,0.0,396,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,City Road,Morning,1.0,60.0,2.0,0.0,Low,Dry,Car,64.0,59.0,Unknown,0.0,397,0,0,0,0,0,0,0,0,0,0,0,0,0,1,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Morning,0.0,60.0,5.0,0.0,Unknown,Wet,Car,45.0,41.0,Artificial Light,0.0,398,0,0,0,0,0,0,0,0,0,0,1,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Mountain Road,Afternoon,2.0,120.0,2.0,0.0,Low,Icy,Unknown,50.0,45.0,Daylight,0.0,399,0,0,0,0,0,0,0,0,0,1,0,0,1,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Unknown,1.0,50.0,2.0,0.0,High,Dry,Car,29.0,25.0,Artificial Light,1.0,400,0,0,1,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Snowy,Rural Road,Evening,1.0,80.0,2.0,0.0,Low,Wet,Car,27.0,18.0,Daylight,1.0,401,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Evening,1.0,60.0,5.0,1.0,High,Dry,Car,26.0,17.0,Daylight,0.0,402,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Evening,2.0,30.0,1.0,1.0,Unknown,Icy,Car,68.0,67.0,Artificial Light,0.0,403,0,0,0,0,0,0,0,0,0,0,1,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Unknown,Afternoon,0.0,60.0,3.0,0.0,Low,Icy,Car,43.0,37.0,Artificial Light,0.0,404,0,0,0,0,1,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,City Road,Evening,0.0,100.0,1.0,0.0,Low,Dry,Car,35.0,26.0,Artificial Light,1.0,405,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Highway,Morning,0.0,60.0,2.0,0.0,Low,Dry,Truck,46.0,39.0,Daylight,0.0,406,0,0,1,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,Highway,Evening,1.0,100.0,5.0,0.0,Moderate,Under Construction,Car,47.0,39.0,Daylight,0.0,407,0,0,1,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Night,2.0,30.0,5.0,0.0,Low,Icy,Car,56.0,55.0,Daylight,1.0,408,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Snowy,City Road,Evening,1.0,50.0,2.0,0.0,Low,Wet,Car,67.0,65.0,Artificial Light,1.0,409,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Mountain Road,Evening,2.0,100.0,3.0,0.0,Moderate,Icy,Truck,59.0,57.0,Artificial Light,0.0,411,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Afternoon,1.0,30.0,1.0,0.0,Low,Wet,Car,25.0,24.0,Unknown,0.0,412,0,0,0,0,0,0,1,0,0,0,0,0,0,1,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Rural Road,Evening,0.0,100.0,5.0,0.0,Low,Dry,Car,28.0,21.0,Artificial Light,1.0,413,0,0,0,0,0,0,0,0,0,1,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Afternoon,0.0,60.0,4.0,0.0,High,Under Construction,Car,24.0,19.0,Artificial Light,0.0,414,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Afternoon,0.0,100.0,5.0,0.0,Moderate,Dry,Car,43.0,41.0,Daylight,0.0,415,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Stormy,City Road,Morning,1.0,60.0,1.0,1.0,Moderate,Under Construction,Motorcycle,52.0,50.0,Artificial Light,0.0,416,0,0,0,0,0,0,0,1,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Foggy,Highway,Afternoon,1.0,60.0,1.0,0.0,Moderate,Under Construction,Car,63.0,62.0,Artificial Light,0.0,417,0,0,0,0,0,0,0,0,0,1,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Evening,1.0,80.0,2.0,0.0,Moderate,Under Construction,Car,24.0,21.0,No Light,0.0,418,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Unknown,Morning,1.0,100.0,4.0,0.0,Moderate,Icy,Car,40.0,35.0,Artificial Light,1.0,419,0,0,0,0,1,0,1,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Morning,2.0,100.0,3.0,0.0,Low,Dry,Car,40.0,33.0,Unknown,0.0,420,0,0,0,0,0,0,0,0,1,0,0,0,0,1,8,0.8660254037844387,-0.4999999999999998,1
+Foggy,Highway,Morning,0.0,80.0,4.0,0.0,Low,Dry,Car,56.0,51.0,No Light,1.0,421,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,City Road,Afternoon,1.0,60.0,1.0,0.0,Low,Unknown,Car,49.0,47.0,No Light,0.0,422,0,0,0,0,0,0,1,0,0,0,0,1,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Rural Road,Afternoon,2.0,60.0,4.0,0.0,Low,Dry,Car,46.0,40.0,Daylight,0.0,423,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Stormy,Highway,Night,1.0,100.0,3.0,0.0,Moderate,Icy,Car,29.0,21.0,Daylight,0.0,424,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Morning,0.0,60.0,4.0,0.0,Moderate,Icy,Unknown,62.0,58.0,Artificial Light,1.0,425,0,1,0,0,0,0,0,0,0,0,0,0,1,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Rural Road,Afternoon,1.0,60.0,4.0,0.0,Low,Dry,Car,52.0,44.0,Artificial Light,0.0,426,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Mountain Road,Evening,0.0,60.0,4.0,0.0,Unknown,Dry,Car,69.0,60.0,Daylight,0.0,427,0,0,0,0,0,0,0,0,0,0,1,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Afternoon,1.0,60.0,2.0,0.0,Low,Dry,Unknown,41.0,41.0,Unknown,0.0,428,0,0,0,0,0,0,0,0,0,0,0,0,1,1,14,-0.4999999999999997,-0.8660254037844388,0
+Stormy,Mountain Road,Evening,2.0,50.0,3.0,0.0,Low,Dry,Bus,58.0,51.0,No Light,0.0,429,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Morning,2.0,120.0,3.0,0.0,Low,Wet,Car,43.0,40.0,Daylight,0.0,430,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Night,1.0,100.0,5.0,1.0,Moderate,Unknown,Car,67.0,64.0,Daylight,1.0,432,0,0,0,0,0,0,1,0,0,0,0,1,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Afternoon,1.0,100.0,2.0,0.0,Low,Dry,Car,20.0,15.0,Artificial Light,0.0,434,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Afternoon,2.0,60.0,5.0,0.0,Low,Unknown,Car,24.0,24.0,Artificial Light,1.0,435,0,0,0,0,0,0,0,0,0,0,0,1,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Rural Road,Night,0.0,60.0,5.0,0.0,Low,Wet,Truck,46.0,45.0,Artificial Light,0.0,436,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Night,2.0,60.0,4.0,0.0,Low,Dry,Car,55.0,51.0,Artificial Light,1.0,437,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Foggy,Rural Road,Night,0.0,50.0,1.0,0.0,Low,Dry,Car,65.0,63.0,Daylight,1.0,438,0,0,0,0,0,0,0,0,0,1,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Evening,1.0,50.0,3.0,0.0,Low,Dry,Car,44.0,40.0,Daylight,1.0,439,0,0,0,0,0,0,0,0,1,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Unknown,Morning,2.0,50.0,4.0,0.0,Low,Dry,Truck,22.0,18.0,Daylight,0.0,441,0,0,0,0,1,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,City Road,Evening,1.0,80.0,4.0,0.0,Low,Dry,Car,58.0,57.0,Daylight,1.0,442,0,0,0,0,0,0,1,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Unknown,Evening,2.0,100.0,4.0,0.0,Low,Dry,Car,27.0,18.0,Artificial Light,0.0,443,0,0,0,0,1,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Highway,Evening,0.0,50.0,3.0,0.0,Low,Dry,Car,64.0,62.0,Artificial Light,0.0,444,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Snowy,City Road,Night,2.0,80.0,1.0,0.0,Low,Dry,Car,57.0,54.0,Unknown,0.0,445,0,0,0,0,0,0,0,0,0,0,0,0,0,1,23,-0.25881904510252157,0.9659258262890681,0
+Clear,City Road,Morning,0.0,50.0,5.0,0.0,Moderate,Dry,Truck,68.0,61.0,Daylight,1.0,447,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Evening,2.0,80.0,4.0,0.0,Low,Under Construction,Car,58.0,54.0,Artificial Light,0.0,448,0,1,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Evening,0.0,60.0,3.0,0.0,Moderate,Dry,Car,29.0,25.0,No Light,1.0,449,0,0,1,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Afternoon,2.0,100.0,4.0,0.0,Low,Dry,Car,39.0,34.0,Artificial Light,1.0,450,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Night,1.0,100.0,5.0,0.0,Low,Wet,Motorcycle,47.0,39.0,Unknown,0.0,451,0,0,0,0,0,0,0,0,0,0,0,0,0,1,23,-0.25881904510252157,0.9659258262890681,0
+Snowy,City Road,Morning,1.0,100.0,2.0,0.0,Moderate,Dry,Car,43.0,18.0,Unknown,0.0,452,0,1,0,0,0,0,0,0,0,0,0,0,0,1,8,0.8660254037844387,-0.4999999999999998,1
+Stormy,Highway,Morning,0.0,60.0,1.0,0.0,Moderate,Dry,Car,21.0,19.0,Artificial Light,0.0,453,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Rural Road,Evening,1.0,80.0,5.0,0.0,Low,Under Construction,Car,59.0,54.0,Artificial Light,0.0,454,0,0,0,0,0,0,1,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Stormy,Highway,Morning,2.0,60.0,4.0,0.0,Low,Wet,Car,31.0,29.0,Artificial Light,0.0,455,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Mountain Road,Evening,1.0,60.0,3.0,1.0,Low,Dry,Car,30.0,25.0,Artificial Light,1.0,456,0,0,0,0,0,0,0,0,1,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Unknown,0.0,80.0,2.0,1.0,Low,Dry,Truck,23.0,19.0,Daylight,0.0,457,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Foggy,Mountain Road,Morning,2.0,193.0,11.0,0.0,Low,Icy,Truck,28.0,23.0,Artificial Light,1.0,458,1,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,City Road,Evening,1.0,60.0,5.0,0.0,Moderate,Dry,Bus,36.0,33.0,No Light,1.0,459,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Evening,0.0,100.0,1.0,0.0,Moderate,Wet,Car,67.0,64.0,Daylight,0.0,460,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Evening,2.0,80.0,2.0,0.0,Moderate,Icy,Bus,55.0,54.0,No Light,1.0,461,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Morning,0.0,100.0,2.0,0.0,Moderate,Dry,Car,41.0,36.0,Unknown,0.0,463,0,0,0,0,0,0,0,0,0,0,0,0,0,1,8,0.8660254037844387,-0.4999999999999998,1
+Clear,City Road,Evening,2.0,60.0,1.0,0.0,Low,Dry,Car,69.0,64.0,Daylight,0.0,464,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Highway,Afternoon,0.0,80.0,2.0,0.0,Low,Wet,Car,40.0,36.0,Daylight,0.0,465,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Afternoon,1.0,60.0,3.0,0.0,Low,Dry,Car,47.0,43.0,Artificial Light,0.0,466,0,1,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Rural Road,Evening,2.0,50.0,3.0,0.0,High,Icy,Car,23.0,15.0,Artificial Light,1.0,467,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Night,1.0,50.0,4.0,0.0,Moderate,Dry,Car,32.0,23.0,Artificial Light,0.0,469,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Snowy,Highway,Morning,2.0,100.0,2.0,0.0,Low,Wet,Car,46.0,44.0,Daylight,0.0,470,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Night,1.0,120.0,5.0,0.0,Moderate,Wet,Car,71.0,67.0,Daylight,0.0,471,0,1,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Stormy,Highway,Evening,2.0,120.0,2.0,1.0,Low,Icy,Car,40.0,40.0,Artificial Light,0.0,472,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Afternoon,0.0,50.0,3.0,0.0,Low,Dry,Motorcycle,41.0,37.0,Artificial Light,0.0,473,0,0,1,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Unknown,Afternoon,1.0,50.0,4.0,0.0,Low,Dry,Truck,19.0,12.0,Daylight,1.0,474,0,0,0,0,1,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Evening,0.0,50.0,5.0,0.0,Low,Icy,Car,65.0,57.0,Artificial Light,0.0,475,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Snowy,Highway,Morning,1.0,100.0,1.0,0.0,Low,Dry,Car,68.0,60.0,Daylight,0.0,476,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Stormy,Highway,Morning,2.0,80.0,3.0,0.0,Low,Wet,Car,40.0,37.0,Artificial Light,0.0,477,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Foggy,Rural Road,Evening,2.0,100.0,3.0,0.0,High,Unknown,Motorcycle,24.0,24.0,Daylight,0.0,479,0,0,0,0,0,0,0,0,0,0,0,1,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Night,1.0,100.0,3.0,0.0,High,Wet,Truck,67.0,64.0,Daylight,0.0,480,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Highway,Afternoon,2.0,80.0,3.0,0.0,Moderate,Icy,Car,30.0,28.0,Artificial Light,0.0,481,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,City Road,Morning,1.0,50.0,4.0,0.0,Low,Icy,Car,36.0,34.0,Daylight,1.0,482,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,City Road,Night,1.0,80.0,4.0,0.0,Low,Dry,Car,60.0,51.0,Daylight,0.0,483,0,0,0,0,0,0,1,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Afternoon,1.0,80.0,4.0,1.0,Low,Under Construction,Truck,40.0,35.0,Daylight,0.0,484,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,City Road,Afternoon,2.0,50.0,5.0,0.0,Moderate,Under Construction,Motorcycle,23.0,19.0,Daylight,0.0,486,0,0,1,0,0,0,0,0,0,1,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Afternoon,1.0,60.0,5.0,0.0,Low,Dry,Car,30.0,26.0,Daylight,0.0,488,0,0,1,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Rural Road,Morning,2.0,60.0,4.0,0.0,Low,Icy,Car,49.0,45.0,Artificial Light,0.0,489,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,Highway,Afternoon,2.0,80.0,2.0,1.0,Moderate,Icy,Truck,44.0,40.0,No Light,1.0,490,0,1,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Mountain Road,Evening,0.0,60.0,3.0,0.0,Low,Icy,Car,30.0,25.0,Artificial Light,0.0,492,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Snowy,Highway,Evening,2.0,50.0,3.0,0.0,Moderate,Dry,Car,25.0,22.0,Artificial Light,0.0,493,0,0,0,0,0,0,0,0,1,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Stormy,Highway,Night,0.0,50.0,2.0,0.0,High,Dry,Car,67.0,61.0,Daylight,1.0,494,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Foggy,Highway,Afternoon,0.0,100.0,4.0,0.0,Low,Dry,Truck,28.0,25.0,Artificial Light,1.0,495,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Morning,1.0,120.0,1.0,0.0,High,Dry,Car,59.0,54.0,Daylight,0.0,496,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Afternoon,0.0,60.0,3.0,0.0,Moderate,Under Construction,Car,54.0,49.0,Daylight,0.0,497,0,0,0,0,0,0,0,1,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Unknown,0.0,100.0,1.0,0.0,Low,Icy,Car,71.0,67.0,Artificial Light,0.0,498,0,1,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Clear,Rural Road,Morning,1.0,80.0,4.0,0.0,Moderate,Icy,Car,60.0,51.0,Artificial Light,0.0,499,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Morning,1.0,30.0,3.0,0.0,Low,Dry,Car,44.0,39.0,Artificial Light,0.0,500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Foggy,Highway,Afternoon,1.0,30.0,5.0,0.0,Low,Under Construction,Car,61.0,61.0,Daylight,1.0,501,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,City Road,Afternoon,1.0,60.0,5.0,0.0,Moderate,Dry,Car,30.0,27.0,Artificial Light,1.0,502,0,0,0,0,0,0,0,1,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Night,1.0,80.0,3.0,1.0,Moderate,Dry,Car,33.0,25.0,Daylight,0.0,503,0,0,0,0,0,0,0,0,1,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Highway,Evening,0.0,60.0,3.0,0.0,High,Icy,Car,18.0,9.0,Artificial Light,0.0,504,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Snowy,Rural Road,Night,2.0,80.0,3.0,1.0,Low,Dry,Car,51.0,44.0,Artificial Light,0.0,505,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Afternoon,1.0,50.0,4.0,0.0,Moderate,Dry,Motorcycle,58.0,55.0,Daylight,0.0,506,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Afternoon,2.0,100.0,1.0,1.0,Moderate,Icy,Car,49.0,45.0,Daylight,0.0,507,0,1,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Rural Road,Evening,1.0,80.0,5.0,0.0,Moderate,Wet,Unknown,36.0,28.0,Daylight,0.0,508,0,0,0,0,0,0,0,0,0,0,0,0,1,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Rural Road,Evening,0.0,60.0,5.0,0.0,Low,Dry,Truck,52.0,46.0,Daylight,1.0,509,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Snowy,City Road,Evening,0.0,50.0,1.0,0.0,Moderate,Wet,Car,69.0,61.0,Daylight,0.0,510,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Evening,0.0,30.0,3.0,0.0,Low,Dry,Car,35.0,34.0,No Light,0.0,511,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Snowy,City Road,Night,2.0,60.0,2.0,1.0,High,Dry,Car,20.0,14.0,Daylight,0.0,512,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Rural Road,Evening,2.0,50.0,4.0,0.0,Moderate,Dry,Bus,61.0,60.0,Daylight,0.0,513,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Afternoon,1.0,50.0,5.0,0.0,Moderate,Icy,Truck,39.0,39.0,Artificial Light,0.0,514,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,City Road,Unknown,1.0,60.0,2.0,0.0,Unknown,Dry,Car,43.0,37.0,Daylight,1.0,515,0,0,0,0,0,1,0,0,0,0,1,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Rainy,Highway,Evening,1.0,100.0,4.0,1.0,Low,Wet,Car,44.0,40.0,Artificial Light,0.0,516,0,1,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Morning,2.0,60.0,1.0,0.0,Low,Dry,Unknown,46.0,40.0,Artificial Light,0.0,517,0,0,0,0,0,0,0,0,0,0,0,0,1,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,Highway,Night,2.0,80.0,4.0,0.0,Low,Icy,Car,68.0,66.0,Daylight,0.0,518,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Morning,0.0,60.0,1.0,0.0,Low,Dry,Car,66.0,57.0,Artificial Light,0.0,520,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Mountain Road,Morning,2.0,100.0,1.0,0.0,Moderate,Dry,Car,61.0,55.0,Artificial Light,0.0,521,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Rural Road,Evening,2.0,50.0,2.0,0.0,High,Dry,Car,58.0,50.0,Artificial Light,0.0,522,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Rural Road,Afternoon,2.0,60.0,4.0,1.0,Low,Under Construction,Car,29.0,25.0,Artificial Light,1.0,523,0,0,1,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Afternoon,1.0,100.0,5.0,1.0,High,Under Construction,Car,42.0,41.0,No Light,1.0,524,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Night,2.0,50.0,3.0,0.0,Low,Icy,Car,43.0,37.0,Daylight,0.0,525,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,City Road,Night,1.0,189.0,14.0,0.0,Moderate,Unknown,Car,33.0,31.0,Daylight,1.0,526,1,0,0,0,0,0,0,0,0,0,0,1,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Foggy,City Road,Evening,2.0,30.0,2.0,0.0,Low,Wet,Car,63.0,62.0,Daylight,0.0,527,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Unknown,Evening,1.0,50.0,2.0,0.0,Low,Dry,Truck,49.0,47.0,Artificial Light,1.0,529,0,0,0,0,1,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Afternoon,1.0,30.0,3.0,0.0,Low,Wet,Motorcycle,26.0,22.0,Daylight,0.0,530,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Highway,Afternoon,0.0,60.0,5.0,1.0,Low,Dry,Car,57.0,56.0,Daylight,1.0,531,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Evening,0.0,100.0,2.0,0.0,Low,Dry,Motorcycle,34.0,30.0,Artificial Light,0.0,532,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Rural Road,Evening,2.0,60.0,5.0,0.0,Low,Icy,Car,23.0,19.0,No Light,1.0,533,0,0,1,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Night,1.0,50.0,5.0,0.0,Low,Dry,Motorcycle,33.0,31.0,Daylight,0.0,534,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Rural Road,Morning,0.0,80.0,4.0,1.0,Low,Under Construction,Car,52.0,52.0,Artificial Light,0.0,535,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,City Road,Evening,0.0,100.0,3.0,1.0,Low,Icy,Car,67.0,64.0,Artificial Light,0.0,536,0,0,0,0,0,0,0,0,1,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Highway,Night,0.0,60.0,5.0,0.0,Low,Dry,Car,69.0,39.0,Daylight,0.0,537,0,0,1,0,0,0,0,0,0,1,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,City Road,Morning,1.0,60.0,3.0,0.0,Moderate,Dry,Truck,23.0,14.0,Daylight,0.0,538,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,City Road,Night,0.0,60.0,4.0,0.0,Low,Dry,Motorcycle,63.0,62.0,Daylight,0.0,539,0,0,0,0,0,0,0,1,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,City Road,Morning,1.0,80.0,2.0,0.0,Low,Icy,Car,55.0,50.0,No Light,0.0,540,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Rural Road,Evening,1.0,100.0,1.0,0.0,Low,Icy,Car,62.0,55.0,Artificial Light,1.0,541,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Snowy,Rural Road,Evening,1.0,80.0,3.0,0.0,Low,Wet,Car,27.0,18.0,Daylight,1.0,542,0,0,0,0,0,0,0,0,1,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Afternoon,2.0,80.0,2.0,1.0,Moderate,Dry,Car,44.0,41.0,Unknown,0.0,543,0,0,0,0,0,0,0,0,0,0,0,0,0,1,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Morning,1.0,50.0,4.0,0.0,Moderate,Dry,Motorcycle,32.0,27.0,Daylight,1.0,544,0,0,0,0,0,0,1,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,Highway,Afternoon,1.0,60.0,4.0,0.0,Moderate,Dry,Truck,48.0,44.0,No Light,1.0,545,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Unknown,Morning,0.0,30.0,3.0,0.0,Low,Icy,Car,21.0,19.0,No Light,1.0,546,0,0,0,0,1,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,Highway,Afternoon,0.0,60.0,1.0,0.0,High,Under Construction,Car,22.0,17.0,Artificial Light,0.0,547,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Rural Road,Afternoon,1.0,60.0,3.0,0.0,Low,Dry,Car,20.0,13.0,Daylight,1.0,548,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Unknown,Morning,1.0,120.0,3.0,1.0,Low,Under Construction,Car,60.0,53.0,Daylight,0.0,549,0,0,0,0,1,0,0,0,1,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Unknown,1.0,60.0,3.0,0.0,Moderate,Under Construction,Truck,41.0,36.0,No Light,0.0,550,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Clear,City Road,Afternoon,1.0,100.0,3.0,0.0,Moderate,Under Construction,Car,38.0,38.0,Daylight,1.0,551,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Stormy,Highway,Afternoon,1.0,60.0,3.0,0.0,Low,Dry,Unknown,42.0,34.0,Artificial Light,0.0,552,0,0,0,0,0,0,0,0,0,0,0,0,1,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,City Road,Night,0.0,30.0,1.0,1.0,Moderate,Dry,Motorcycle,67.0,63.0,Artificial Light,1.0,553,0,1,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Snowy,Highway,Morning,2.0,60.0,1.0,0.0,High,Dry,Car,53.0,52.0,Daylight,0.0,554,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Foggy,Highway,Night,1.0,30.0,4.0,0.0,Unknown,Under Construction,Car,58.0,56.0,Daylight,0.0,555,0,0,0,0,0,0,0,0,0,0,1,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Morning,0.0,100.0,4.0,0.0,Low,Dry,Motorcycle,24.0,20.0,Artificial Light,1.0,556,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Stormy,Rural Road,Afternoon,0.0,60.0,1.0,1.0,Low,Dry,Car,41.0,41.0,Daylight,1.0,557,0,0,0,0,0,0,0,1,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Unknown,Night,0.0,100.0,2.0,0.0,Moderate,Dry,Car,40.0,40.0,Daylight,0.0,558,0,0,0,0,1,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Foggy,City Road,Evening,1.0,185.0,13.0,0.0,Unknown,Dry,Car,68.0,39.0,Artificial Light,0.0,559,1,0,1,0,0,0,0,0,0,0,1,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Afternoon,0.0,60.0,1.0,0.0,Low,Under Construction,Unknown,34.0,30.0,Daylight,0.0,560,0,0,0,0,0,0,0,0,0,1,0,0,1,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,City Road,Unknown,1.0,50.0,3.0,0.0,High,Icy,Car,35.0,26.0,Artificial Light,0.0,561,0,0,0,0,0,1,0,0,1,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Rainy,Unknown,Morning,0.0,60.0,4.0,1.0,Low,Dry,Car,48.0,48.0,Artificial Light,0.0,562,0,0,0,0,1,0,0,1,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Morning,0.0,80.0,1.0,0.0,Low,Dry,Car,22.0,22.0,Artificial Light,0.0,563,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Unknown,City Road,Afternoon,0.0,50.0,5.0,0.0,Unknown,Wet,Car,29.0,27.0,Daylight,0.0,564,0,0,0,1,0,0,0,0,0,0,1,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Morning,2.0,100.0,2.0,1.0,Low,Wet,Car,43.0,17.0,Artificial Light,0.0,565,0,1,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Stormy,Highway,Morning,0.0,60.0,3.0,0.0,Moderate,Dry,Car,54.0,53.0,Daylight,1.0,566,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Night,1.0,50.0,3.0,0.0,Low,Dry,Car,46.0,44.0,Artificial Light,1.0,567,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Morning,2.0,30.0,2.0,0.0,Low,Dry,Car,32.0,26.0,No Light,0.0,568,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Morning,2.0,80.0,2.0,0.0,Low,Dry,Truck,40.0,37.0,Artificial Light,1.0,569,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Stormy,Rural Road,Unknown,0.0,199.0,11.0,0.0,Low,Dry,Car,47.0,47.0,Artificial Light,1.0,570,1,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Clear,Unknown,Evening,1.0,60.0,5.0,0.0,Moderate,Wet,Car,34.0,33.0,Artificial Light,0.0,571,0,0,0,0,1,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Afternoon,2.0,60.0,1.0,0.0,Moderate,Dry,Car,32.0,30.0,Daylight,1.0,572,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Highway,Afternoon,0.0,50.0,3.0,0.0,Moderate,Dry,Bus,43.0,39.0,Daylight,0.0,573,0,0,0,0,0,0,0,0,1,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Highway,Evening,1.0,50.0,1.0,0.0,Moderate,Dry,Car,46.0,39.0,Daylight,0.0,574,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Morning,2.0,80.0,1.0,0.0,Moderate,Wet,Motorcycle,42.0,38.0,Daylight,0.0,575,0,0,1,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,Rural Road,Afternoon,1.0,50.0,3.0,0.0,Moderate,Dry,Car,67.0,62.0,Artificial Light,0.0,576,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Morning,0.0,60.0,5.0,0.0,Low,Wet,Motorcycle,53.0,48.0,Artificial Light,1.0,577,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Foggy,Highway,Morning,2.0,50.0,4.0,1.0,Low,Wet,Car,53.0,50.0,Artificial Light,0.0,578,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Mountain Road,Morning,2.0,50.0,1.0,0.0,Moderate,Dry,Motorcycle,61.0,54.0,Artificial Light,0.0,579,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Rural Road,Unknown,0.0,192.0,10.0,1.0,Moderate,Dry,Motorcycle,60.0,53.0,Artificial Light,0.0,580,1,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Foggy,Rural Road,Afternoon,1.0,30.0,4.0,1.0,Moderate,Unknown,Car,29.0,26.0,Artificial Light,0.0,581,0,0,0,0,0,0,0,0,0,0,0,1,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,City Road,Evening,2.0,80.0,4.0,0.0,Low,Icy,Car,22.0,19.0,Artificial Light,1.0,582,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Afternoon,0.0,120.0,1.0,0.0,Moderate,Dry,Car,46.0,40.0,Artificial Light,1.0,584,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Rural Road,Afternoon,1.0,50.0,5.0,0.0,Moderate,Dry,Car,58.0,58.0,Artificial Light,1.0,585,0,0,0,0,0,0,1,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Morning,0.0,100.0,4.0,0.0,Low,Dry,Car,39.0,35.0,Unknown,0.0,586,0,0,0,0,0,0,0,0,0,0,0,0,0,1,8,0.8660254037844387,-0.4999999999999998,1
+Clear,City Road,Evening,0.0,60.0,4.0,0.0,High,Dry,Car,58.0,49.0,No Light,0.0,587,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Unknown,Morning,0.0,30.0,3.0,0.0,Low,Icy,Car,59.0,56.0,No Light,0.0,588,0,0,0,0,1,0,0,0,1,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,City Road,Night,0.0,60.0,2.0,0.0,Low,Dry,Car,35.0,34.0,Artificial Light,0.0,589,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Foggy,Unknown,Morning,0.0,100.0,3.0,0.0,High,Icy,Car,46.0,43.0,Artificial Light,0.0,590,0,0,0,0,1,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Night,1.0,80.0,3.0,1.0,Low,Dry,Car,32.0,24.0,Artificial Light,0.0,592,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,City Road,Morning,0.0,80.0,2.0,0.0,Low,Dry,Car,19.0,14.0,Artificial Light,0.0,593,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Morning,1.0,100.0,5.0,0.0,Low,Under Construction,Motorcycle,19.0,13.0,Daylight,0.0,594,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,City Road,Afternoon,1.0,60.0,3.0,0.0,Low,Wet,Car,21.0,17.0,Artificial Light,1.0,595,0,0,0,0,0,0,0,0,0,1,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,City Road,Afternoon,1.0,50.0,2.0,0.0,Low,Dry,Car,34.0,27.0,Artificial Light,0.0,596,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Evening,2.0,80.0,3.0,0.0,Moderate,Dry,Truck,48.0,40.0,Daylight,0.0,597,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Unknown,Highway,Evening,1.0,30.0,5.0,0.0,Low,Dry,Car,59.0,59.0,Daylight,0.0,598,0,0,0,1,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Rural Road,Afternoon,2.0,100.0,2.0,0.0,Low,Icy,Car,63.0,59.0,Artificial Light,0.0,599,0,1,0,0,0,0,0,0,0,1,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Stormy,Unknown,Evening,2.0,30.0,3.0,0.0,Unknown,Icy,Car,46.0,46.0,No Light,1.0,600,0,0,0,0,1,0,0,0,0,0,1,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Rural Road,Afternoon,1.0,50.0,3.0,0.0,Low,Wet,Car,49.0,46.0,Artificial Light,0.0,601,0,0,0,0,0,0,0,0,1,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Morning,0.0,60.0,4.0,0.0,Low,Wet,Car,48.0,41.0,Artificial Light,0.0,602,0,0,0,0,0,0,0,1,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Evening,2.0,80.0,2.0,0.0,High,Dry,Unknown,52.0,46.0,Daylight,0.0,603,0,0,0,0,0,0,0,0,0,0,0,0,1,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Evening,1.0,213.0,14.0,0.0,Low,Dry,Car,59.0,58.0,No Light,0.0,604,1,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Afternoon,1.0,100.0,1.0,0.0,Low,Under Construction,Truck,49.0,40.0,Artificial Light,0.0,605,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Rural Road,Afternoon,2.0,60.0,3.0,0.0,Low,Icy,Bus,48.0,39.0,Daylight,1.0,606,0,0,1,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Afternoon,1.0,30.0,3.0,0.0,Unknown,Dry,Motorcycle,40.0,32.0,Daylight,0.0,607,0,0,0,0,0,0,0,0,0,0,1,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Unknown,City Road,Morning,1.0,50.0,1.0,0.0,Low,Under Construction,Motorcycle,59.0,50.0,Daylight,0.0,608,0,0,0,1,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Foggy,City Road,Evening,0.0,50.0,3.0,0.0,Low,Under Construction,Motorcycle,61.0,61.0,Daylight,1.0,609,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Unknown,City Road,Morning,1.0,60.0,2.0,0.0,Moderate,Dry,Car,33.0,31.0,Artificial Light,0.0,610,0,0,0,1,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,City Road,Afternoon,1.0,30.0,3.0,0.0,Low,Dry,Car,58.0,54.0,No Light,0.0,612,0,1,0,0,0,0,1,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Rural Road,Morning,1.0,50.0,5.0,0.0,High,Icy,Truck,50.0,41.0,No Light,1.0,613,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Afternoon,1.0,30.0,5.0,0.0,Moderate,Dry,Car,63.0,55.0,Artificial Light,1.0,614,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Highway,Morning,1.0,100.0,3.0,0.0,Low,Under Construction,Car,64.0,57.0,Artificial Light,1.0,615,0,0,0,0,0,0,1,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Rural Road,Night,0.0,30.0,3.0,1.0,Low,Dry,Car,51.0,42.0,No Light,0.0,616,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,City Road,Morning,1.0,100.0,4.0,0.0,Low,Icy,Unknown,53.0,48.0,Artificial Light,0.0,618,0,0,0,0,0,0,0,0,0,1,0,0,1,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,City Road,Afternoon,2.0,50.0,2.0,0.0,Moderate,Wet,Car,34.0,30.0,Daylight,1.0,619,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Rural Road,Afternoon,0.0,80.0,1.0,0.0,Low,Unknown,Car,64.0,61.0,Daylight,0.0,620,0,0,0,0,0,0,0,0,0,0,0,1,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Unknown,Highway,Evening,1.0,50.0,2.0,0.0,Low,Under Construction,Truck,61.0,52.0,Daylight,1.0,621,0,0,0,1,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Rural Road,Afternoon,2.0,120.0,5.0,0.0,Low,Wet,Car,19.0,17.0,Daylight,0.0,622,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Mountain Road,Morning,2.0,60.0,4.0,0.0,Moderate,Dry,Motorcycle,45.0,40.0,No Light,0.0,623,0,0,0,0,0,0,0,1,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Unknown,Highway,Morning,2.0,100.0,5.0,0.0,Unknown,Wet,Unknown,27.0,24.0,Artificial Light,0.0,624,0,0,0,1,0,0,0,0,0,0,1,0,1,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Afternoon,2.0,30.0,1.0,0.0,Low,Icy,Car,39.0,30.0,Artificial Light,0.0,625,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Mountain Road,Night,0.0,50.0,1.0,0.0,Low,Icy,Motorcycle,40.0,39.0,Artificial Light,0.0,626,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Highway,Evening,2.0,60.0,2.0,0.0,Low,Dry,Car,18.0,18.0,Daylight,0.0,627,0,0,0,0,0,0,0,1,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Night,2.0,50.0,5.0,0.0,Moderate,Under Construction,Car,67.0,62.0,Daylight,0.0,628,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Rural Road,Evening,0.0,80.0,3.0,1.0,Moderate,Dry,Truck,47.0,40.0,Daylight,0.0,630,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Rural Road,Afternoon,0.0,30.0,4.0,0.0,Low,Dry,Car,54.0,53.0,Daylight,0.0,631,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Unknown,Highway,Afternoon,1.0,30.0,3.0,0.0,Low,Dry,Motorcycle,47.0,46.0,Artificial Light,0.0,632,0,0,0,1,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,City Road,Morning,2.0,60.0,4.0,0.0,Moderate,Dry,Car,36.0,32.0,Artificial Light,0.0,633,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Morning,0.0,100.0,5.0,0.0,Low,Wet,Motorcycle,41.0,32.0,Artificial Light,1.0,634,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Evening,2.0,30.0,3.0,0.0,Low,Dry,Unknown,64.0,63.0,Daylight,0.0,635,0,0,0,0,0,0,0,0,0,0,0,0,1,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Mountain Road,Morning,0.0,50.0,4.0,0.0,Moderate,Under Construction,Car,41.0,33.0,Daylight,0.0,636,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Foggy,City Road,Evening,0.0,60.0,2.0,1.0,Low,Icy,Car,29.0,28.0,Daylight,0.0,637,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Snowy,City Road,Evening,2.0,100.0,5.0,0.0,Low,Icy,Truck,60.0,57.0,Artificial Light,0.0,638,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Evening,2.0,60.0,2.0,0.0,Moderate,Dry,Car,51.0,44.0,Artificial Light,0.0,639,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Rural Road,Night,1.0,120.0,2.0,0.0,Moderate,Icy,Bus,68.0,67.0,Artificial Light,0.0,641,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Foggy,Highway,Morning,1.0,80.0,3.0,0.0,Low,Dry,Car,21.0,13.0,Daylight,0.0,642,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Morning,1.0,80.0,1.0,0.0,Low,Dry,Car,26.0,24.0,No Light,0.0,643,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Stormy,City Road,Afternoon,2.0,100.0,4.0,0.0,Low,Icy,Car,68.0,65.0,No Light,0.0,644,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Afternoon,1.0,120.0,1.0,0.0,Low,Dry,Car,27.0,26.0,Daylight,0.0,645,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,City Road,Evening,1.0,80.0,5.0,0.0,Low,Dry,Unknown,30.0,22.0,Daylight,0.0,646,0,0,0,0,0,0,0,0,0,0,0,0,1,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Afternoon,0.0,80.0,4.0,0.0,Moderate,Wet,Car,66.0,61.0,Artificial Light,0.0,647,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Unknown,City Road,Unknown,2.0,50.0,1.0,1.0,Low,Dry,Unknown,59.0,55.0,Daylight,1.0,648,0,1,0,1,0,1,0,0,0,0,0,0,1,0,12,1.2246467991473532e-16,-1.0,0
+Clear,Rural Road,Night,0.0,60.0,2.0,0.0,Low,Dry,Car,38.0,34.0,Artificial Light,1.0,649,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Highway,Afternoon,1.0,120.0,3.0,0.0,High,Wet,Bus,64.0,61.0,Artificial Light,0.0,650,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Evening,0.0,60.0,3.0,0.0,Moderate,Dry,Car,26.0,25.0,Artificial Light,1.0,651,0,0,0,0,0,0,0,0,1,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Mountain Road,Evening,1.0,50.0,3.0,0.0,Low,Dry,Car,48.0,45.0,Artificial Light,0.0,652,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Unknown,Afternoon,2.0,60.0,2.0,0.0,Moderate,Unknown,Car,37.0,30.0,Daylight,0.0,653,0,0,0,0,1,0,0,0,0,0,0,1,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Rural Road,Afternoon,1.0,80.0,1.0,0.0,Low,Dry,Car,52.0,52.0,Artificial Light,1.0,654,0,0,0,0,0,0,0,0,0,1,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Morning,0.0,60.0,1.0,0.0,Unknown,Dry,Car,48.0,39.0,Daylight,1.0,655,0,0,0,0,0,0,0,0,0,0,1,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Rural Road,Night,1.0,50.0,2.0,1.0,Low,Dry,Motorcycle,42.0,35.0,Artificial Light,1.0,656,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Snowy,Rural Road,Evening,2.0,30.0,4.0,0.0,High,Dry,Truck,45.0,45.0,Daylight,0.0,657,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Evening,0.0,80.0,4.0,0.0,Moderate,Dry,Car,28.0,20.0,Artificial Light,1.0,658,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Mountain Road,Afternoon,1.0,60.0,4.0,0.0,Low,Under Construction,Car,46.0,42.0,Artificial Light,0.0,659,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Night,2.0,100.0,1.0,0.0,Unknown,Dry,Car,43.0,38.0,Daylight,0.0,660,0,1,0,0,0,0,0,0,0,1,1,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Evening,0.0,50.0,4.0,0.0,Low,Icy,Car,37.0,31.0,Artificial Light,1.0,661,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,City Road,Afternoon,0.0,50.0,2.0,0.0,Low,Icy,Car,58.0,49.0,Artificial Light,1.0,662,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Highway,Morning,2.0,60.0,5.0,0.0,High,Wet,Car,51.0,47.0,Artificial Light,0.0,663,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Rural Road,Evening,1.0,100.0,1.0,1.0,High,Dry,Truck,54.0,46.0,Artificial Light,0.0,664,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Morning,2.0,60.0,3.0,0.0,High,Dry,Car,48.0,48.0,Artificial Light,1.0,665,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Foggy,Unknown,Afternoon,1.0,80.0,2.0,0.0,Low,Dry,Car,27.0,25.0,Daylight,0.0,666,0,0,0,0,1,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Morning,2.0,198.0,11.0,0.0,Low,Under Construction,Car,62.0,60.0,Artificial Light,0.0,667,1,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,City Road,Morning,0.0,60.0,2.0,0.0,Low,Under Construction,Car,64.0,58.0,No Light,0.0,668,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Rural Road,Afternoon,0.0,100.0,4.0,1.0,Low,Under Construction,Car,21.0,17.0,Artificial Light,0.0,669,0,0,1,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Morning,1.0,192.0,10.0,0.0,Low,Dry,Car,19.0,18.0,Artificial Light,1.0,670,1,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Foggy,City Road,Evening,2.0,60.0,4.0,0.0,Low,Icy,Car,31.0,30.0,Daylight,1.0,672,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Snowy,Rural Road,Afternoon,2.0,30.0,5.0,1.0,Moderate,Dry,Car,56.0,50.0,Artificial Light,1.0,673,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Rural Road,Morning,1.0,60.0,5.0,0.0,Low,Icy,Truck,32.0,31.0,No Light,0.0,674,0,0,0,0,0,0,1,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Afternoon,0.0,80.0,5.0,0.0,Low,Dry,Car,22.0,14.0,Daylight,0.0,675,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Highway,Afternoon,2.0,80.0,1.0,0.0,Low,Dry,Car,54.0,54.0,Artificial Light,0.0,676,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Unknown,City Road,Night,1.0,50.0,2.0,0.0,Low,Icy,Car,38.0,38.0,Unknown,0.0,677,0,0,0,1,0,0,1,0,0,0,0,0,0,1,23,-0.25881904510252157,0.9659258262890681,0
+Unknown,Rural Road,Morning,2.0,50.0,2.0,0.0,Low,Icy,Car,24.0,24.0,Daylight,0.0,678,0,0,0,1,0,0,0,0,0,1,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,City Road,Evening,0.0,60.0,5.0,0.0,Moderate,Dry,Car,23.0,19.0,Unknown,1.0,679,0,0,0,0,0,0,0,0,0,0,0,0,0,1,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Night,2.0,30.0,2.0,1.0,Moderate,Dry,Car,60.0,55.0,Artificial Light,1.0,680,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Snowy,Highway,Afternoon,2.0,50.0,4.0,0.0,Unknown,Wet,Car,44.0,35.0,Daylight,0.0,681,0,0,0,0,0,0,0,0,0,0,1,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,City Road,Afternoon,1.0,80.0,5.0,0.0,High,Wet,Car,37.0,34.0,Daylight,0.0,682,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Mountain Road,Night,1.0,60.0,1.0,0.0,Moderate,Under Construction,Car,58.0,58.0,Daylight,0.0,683,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Foggy,Highway,Morning,1.0,50.0,3.0,0.0,Low,Wet,Car,57.0,53.0,No Light,0.0,684,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Stormy,Highway,Evening,0.0,60.0,1.0,0.0,Unknown,Dry,Car,23.0,20.0,Artificial Light,1.0,685,0,0,0,0,0,0,0,1,0,0,1,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Afternoon,1.0,50.0,3.0,0.0,Low,Dry,Unknown,46.0,42.0,Daylight,0.0,686,0,1,0,0,0,0,0,0,0,0,0,0,1,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Night,1.0,80.0,4.0,0.0,Moderate,Dry,Car,69.0,66.0,Unknown,0.0,687,0,0,0,0,0,0,1,0,0,0,0,0,0,1,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Mountain Road,Afternoon,2.0,30.0,5.0,0.0,Low,Dry,Car,27.0,25.0,Artificial Light,0.0,689,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Afternoon,1.0,30.0,1.0,0.0,Low,Wet,Car,65.0,61.0,Artificial Light,0.0,690,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Morning,1.0,30.0,3.0,0.0,Low,Dry,Motorcycle,69.0,64.0,Daylight,0.0,691,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Unknown,Evening,2.0,50.0,3.0,0.0,Moderate,Dry,Car,54.0,47.0,No Light,0.0,692,0,0,0,0,1,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Snowy,City Road,Afternoon,0.0,60.0,4.0,0.0,High,Icy,Car,52.0,51.0,Daylight,0.0,693,0,0,0,0,0,0,0,1,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Highway,Morning,1.0,80.0,4.0,1.0,Moderate,Dry,Car,33.0,27.0,Daylight,0.0,694,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Evening,1.0,80.0,3.0,0.0,Moderate,Wet,Motorcycle,48.0,42.0,Daylight,1.0,695,0,0,0,0,0,0,0,0,1,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Morning,2.0,60.0,5.0,0.0,Low,Wet,Motorcycle,42.0,39.0,Daylight,0.0,696,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,City Road,Evening,1.0,80.0,3.0,0.0,High,Icy,Truck,27.0,20.0,Daylight,1.0,697,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,City Road,Afternoon,2.0,50.0,2.0,0.0,Moderate,Wet,Truck,55.0,47.0,Daylight,0.0,698,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Evening,0.0,100.0,3.0,1.0,Low,Dry,Truck,47.0,40.0,Daylight,1.0,699,0,0,0,0,0,0,0,0,1,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Evening,1.0,60.0,4.0,0.0,Moderate,Icy,Car,39.0,35.0,Daylight,1.0,700,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Mountain Road,Morning,1.0,60.0,3.0,0.0,Low,Dry,Car,59.0,51.0,Artificial Light,0.0,701,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Evening,0.0,120.0,2.0,0.0,Low,Dry,Truck,43.0,33.0,Artificial Light,0.0,702,0,1,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,City Road,Evening,0.0,80.0,3.0,0.0,Moderate,Under Construction,Motorcycle,22.0,18.0,Daylight,0.0,703,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Unknown,1.0,206.0,11.0,0.0,Low,Icy,Car,39.0,35.0,Unknown,0.0,704,1,0,0,0,0,1,0,0,0,0,0,0,0,1,12,1.2246467991473532e-16,-1.0,0
+Clear,City Road,Afternoon,0.0,60.0,3.0,0.0,Low,Dry,Truck,22.0,13.0,Daylight,1.0,705,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Unknown,Rural Road,Evening,2.0,60.0,3.0,0.0,Moderate,Dry,Car,20.0,16.0,Artificial Light,0.0,706,0,0,1,1,0,0,0,1,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Unknown,Highway,Unknown,1.0,50.0,4.0,0.0,Low,Dry,Car,52.0,48.0,Daylight,0.0,707,0,0,0,1,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Clear,Highway,Afternoon,1.0,80.0,5.0,0.0,Moderate,Dry,Car,38.0,35.0,Daylight,0.0,708,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Morning,1.0,50.0,3.0,1.0,Unknown,Under Construction,Motorcycle,27.0,22.0,Daylight,0.0,709,0,0,0,0,0,0,0,0,0,0,1,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Night,2.0,60.0,1.0,0.0,Moderate,Wet,Car,45.0,42.0,Daylight,0.0,710,0,0,0,0,0,0,0,0,0,1,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Highway,Night,2.0,80.0,3.0,0.0,Low,Dry,Car,41.0,33.0,Artificial Light,0.0,711,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,City Road,Afternoon,2.0,60.0,2.0,0.0,Low,Icy,Car,53.0,51.0,Artificial Light,0.0,712,0,0,0,0,0,0,0,1,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Mountain Road,Evening,0.0,212.0,10.0,0.0,Low,Wet,Truck,27.0,27.0,Artificial Light,0.0,714,1,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Evening,2.0,60.0,2.0,0.0,Moderate,Unknown,Car,59.0,57.0,Daylight,1.0,715,0,0,0,0,0,0,0,1,0,0,0,1,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Night,1.0,30.0,5.0,0.0,Low,Icy,Car,55.0,54.0,Daylight,0.0,716,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Snowy,Highway,Morning,2.0,100.0,2.0,0.0,Moderate,Wet,Car,26.0,17.0,Daylight,0.0,717,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Afternoon,2.0,60.0,1.0,0.0,Low,Icy,Car,57.0,55.0,Artificial Light,0.0,718,0,0,0,0,0,0,0,0,0,1,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Afternoon,0.0,60.0,5.0,0.0,Moderate,Dry,Car,36.0,32.0,Artificial Light,0.0,719,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Highway,Night,1.0,60.0,1.0,0.0,Moderate,Icy,Unknown,60.0,52.0,No Light,1.0,720,0,0,0,0,0,0,0,0,0,0,0,0,1,0,23,-0.25881904510252157,0.9659258262890681,0
+Snowy,Highway,Afternoon,2.0,30.0,1.0,0.0,Moderate,Dry,Truck,39.0,37.0,Artificial Light,1.0,721,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,City Road,Night,1.0,80.0,4.0,0.0,Moderate,Dry,Car,24.0,22.0,Daylight,0.0,722,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Mountain Road,Evening,1.0,30.0,5.0,0.0,Moderate,Icy,Car,19.0,15.0,Artificial Light,0.0,723,0,0,1,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Morning,0.0,80.0,5.0,0.0,Moderate,Dry,Car,69.0,65.0,Daylight,0.0,724,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Night,1.0,30.0,4.0,1.0,Low,Icy,Car,54.0,51.0,No Light,0.0,725,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,City Road,Morning,2.0,50.0,4.0,0.0,Low,Dry,Car,58.0,58.0,Daylight,1.0,726,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Stormy,City Road,Evening,1.0,100.0,4.0,0.0,Low,Under Construction,Car,66.0,65.0,Artificial Light,0.0,728,0,0,0,0,0,0,0,0,0,1,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Afternoon,2.0,181.0,10.0,0.0,Moderate,Under Construction,Car,62.0,54.0,Unknown,0.0,729,1,0,0,0,0,0,0,0,0,0,0,0,0,1,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,City Road,Night,1.0,60.0,1.0,0.0,Low,Dry,Truck,32.0,26.0,Artificial Light,1.0,730,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Stormy,Rural Road,Afternoon,2.0,30.0,2.0,0.0,Moderate,Icy,Motorcycle,47.0,43.0,Daylight,0.0,731,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Rural Road,Evening,1.0,60.0,2.0,0.0,High,Dry,Car,20.0,18.0,Daylight,0.0,732,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Evening,0.0,50.0,1.0,0.0,Low,Unknown,Car,32.0,31.0,Artificial Light,1.0,733,0,0,0,0,0,0,0,0,0,1,0,1,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Unknown,1.0,60.0,4.0,0.0,Low,Dry,Car,51.0,44.0,Unknown,0.0,735,0,0,0,0,0,1,0,1,0,0,0,0,0,1,12,1.2246467991473532e-16,-1.0,0
+Clear,Highway,Night,1.0,80.0,3.0,0.0,Low,Icy,Car,46.0,39.0,Daylight,0.0,736,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Rural Road,Afternoon,1.0,50.0,3.0,1.0,Low,Icy,Car,43.0,30.0,Daylight,0.0,737,0,1,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Unknown,Night,1.0,80.0,4.0,0.0,Low,Dry,Unknown,64.0,56.0,Daylight,1.0,738,0,0,0,0,1,0,0,0,0,0,0,0,1,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Afternoon,1.0,60.0,4.0,0.0,Low,Wet,Car,33.0,24.0,Artificial Light,1.0,739,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Morning,2.0,80.0,5.0,0.0,Moderate,Dry,Car,33.0,30.0,Artificial Light,0.0,740,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,City Road,Evening,0.0,60.0,5.0,0.0,Low,Dry,Truck,66.0,62.0,Daylight,1.0,741,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Unknown,Evening,1.0,60.0,4.0,0.0,Unknown,Dry,Car,66.0,62.0,Artificial Light,0.0,742,0,1,0,0,1,0,0,0,0,0,1,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Afternoon,1.0,60.0,2.0,1.0,Moderate,Icy,Motorcycle,58.0,54.0,Artificial Light,0.0,743,0,1,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Highway,Afternoon,1.0,60.0,5.0,0.0,Low,Icy,Car,24.0,23.0,No Light,0.0,744,0,0,0,0,0,0,0,1,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Highway,Evening,1.0,60.0,1.0,1.0,Unknown,Dry,Car,29.0,22.0,Artificial Light,0.0,745,0,0,0,0,0,0,1,0,0,0,1,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Rural Road,Afternoon,0.0,100.0,3.0,0.0,Low,Dry,Car,58.0,54.0,Artificial Light,0.0,746,0,1,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Evening,2.0,60.0,5.0,1.0,Unknown,Icy,Motorcycle,67.0,61.0,Artificial Light,1.0,747,0,0,0,0,0,0,0,1,0,0,1,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Highway,Evening,1.0,50.0,3.0,1.0,High,Icy,Car,61.0,60.0,Daylight,0.0,748,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Unknown,2.0,60.0,1.0,1.0,Low,Dry,Car,36.0,27.0,Artificial Light,0.0,749,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Clear,Highway,Evening,1.0,80.0,3.0,0.0,Low,Unknown,Car,57.0,53.0,Daylight,1.0,751,0,1,0,0,0,0,0,0,1,0,0,1,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Afternoon,0.0,60.0,2.0,0.0,Low,Icy,Car,65.0,62.0,Artificial Light,0.0,752,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Evening,1.0,50.0,1.0,0.0,Low,Dry,Truck,19.0,10.0,Artificial Light,1.0,753,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,City Road,Morning,2.0,60.0,3.0,0.0,Moderate,Wet,Car,46.0,41.0,Daylight,0.0,754,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Evening,1.0,60.0,3.0,0.0,Low,Dry,Motorcycle,67.0,67.0,Artificial Light,0.0,755,0,0,0,0,0,0,0,1,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Evening,0.0,30.0,1.0,0.0,Low,Wet,Car,33.0,25.0,Daylight,0.0,756,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Evening,2.0,50.0,1.0,0.0,Low,Dry,Car,53.0,44.0,Daylight,0.0,757,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Rural Road,Morning,1.0,50.0,5.0,0.0,Moderate,Wet,Car,50.0,42.0,Artificial Light,0.0,758,0,0,0,0,0,0,1,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Unknown,City Road,Morning,2.0,50.0,2.0,0.0,Low,Wet,Truck,43.0,23.0,Daylight,0.0,759,0,1,0,1,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,Highway,Morning,2.0,60.0,2.0,0.0,Low,Dry,Motorcycle,26.0,24.0,Artificial Light,0.0,760,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Afternoon,2.0,100.0,4.0,0.0,Low,Dry,Motorcycle,56.0,52.0,Artificial Light,0.0,761,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Morning,1.0,50.0,5.0,1.0,Low,Dry,Truck,51.0,47.0,Artificial Light,0.0,762,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Night,2.0,50.0,3.0,0.0,Low,Wet,Car,43.0,34.0,Artificial Light,1.0,764,0,0,0,0,0,0,0,0,1,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Foggy,City Road,Evening,2.0,50.0,3.0,0.0,Moderate,Unknown,Car,19.0,13.0,Artificial Light,0.0,765,0,0,0,0,0,0,0,0,0,0,0,1,0,0,18,-1.0,-1.8369701987210297e-16,1
+Stormy,Highway,Afternoon,0.0,60.0,5.0,1.0,Moderate,Unknown,Truck,18.0,10.0,Artificial Light,0.0,766,0,0,0,0,0,0,0,0,0,0,0,1,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Highway,Afternoon,1.0,100.0,2.0,0.0,Low,Icy,Car,34.0,27.0,Daylight,1.0,767,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Evening,1.0,80.0,3.0,0.0,Moderate,Dry,Bus,34.0,26.0,Artificial Light,0.0,768,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Snowy,Highway,Afternoon,0.0,60.0,2.0,0.0,Low,Dry,Car,48.0,40.0,Artificial Light,0.0,769,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Stormy,Highway,Night,1.0,60.0,4.0,0.0,Moderate,Dry,Car,30.0,24.0,Artificial Light,0.0,771,0,0,0,0,0,0,1,1,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Snowy,Highway,Afternoon,1.0,50.0,4.0,0.0,Unknown,Wet,Car,49.0,44.0,Artificial Light,0.0,772,0,0,0,0,0,0,0,0,0,0,1,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Rural Road,Afternoon,0.0,100.0,3.0,0.0,Low,Dry,Car,66.0,62.0,Daylight,0.0,776,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Afternoon,2.0,60.0,2.0,0.0,Low,Dry,Bus,35.0,27.0,Unknown,1.0,778,0,0,0,0,0,0,0,0,0,0,0,0,0,1,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Rural Road,Afternoon,2.0,50.0,1.0,0.0,Low,Wet,Car,50.0,46.0,Artificial Light,0.0,779,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Afternoon,1.0,60.0,3.0,0.0,Low,Dry,Car,22.0,13.0,Artificial Light,0.0,780,0,0,0,0,0,0,0,0,1,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Stormy,City Road,Afternoon,0.0,60.0,1.0,0.0,Low,Under Construction,Motorcycle,44.0,38.0,No Light,1.0,781,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Rural Road,Afternoon,0.0,80.0,5.0,0.0,Moderate,Icy,Car,43.0,39.0,No Light,0.0,782,0,1,1,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,City Road,Evening,0.0,60.0,3.0,0.0,Moderate,Dry,Motorcycle,51.0,49.0,Daylight,1.0,783,0,0,0,0,0,0,0,1,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,Highway,Unknown,1.0,50.0,2.0,0.0,Moderate,Under Construction,Car,65.0,62.0,Artificial Light,0.0,784,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Clear,Highway,Afternoon,0.0,80.0,1.0,0.0,Low,Dry,Car,50.0,50.0,Unknown,1.0,785,0,0,0,0,0,0,0,0,0,0,0,0,0,1,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Unknown,Unknown,0.0,80.0,2.0,0.0,Low,Under Construction,Car,35.0,29.0,Daylight,1.0,786,0,0,0,0,1,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Clear,City Road,Evening,0.0,60.0,2.0,0.0,Low,Wet,Car,23.0,17.0,Daylight,0.0,787,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Morning,1.0,120.0,3.0,1.0,Low,Icy,Unknown,54.0,49.0,No Light,1.0,789,0,0,0,0,0,0,0,0,0,0,0,0,1,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,Highway,Afternoon,0.0,80.0,5.0,0.0,Low,Dry,Truck,39.0,38.0,Artificial Light,0.0,790,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Morning,1.0,100.0,5.0,0.0,Low,Wet,Truck,69.0,61.0,Daylight,0.0,791,0,0,0,0,0,0,1,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,City Road,Evening,1.0,100.0,2.0,0.0,Low,Unknown,Unknown,67.0,67.0,Artificial Light,0.0,792,0,0,0,0,0,0,0,0,0,0,0,1,1,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Evening,1.0,120.0,3.0,0.0,Low,Unknown,Car,25.0,17.0,Artificial Light,0.0,793,0,0,0,0,0,0,1,0,0,0,0,1,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Evening,2.0,60.0,4.0,0.0,Moderate,Unknown,Car,66.0,60.0,Artificial Light,0.0,794,0,0,0,0,0,0,0,0,0,0,0,1,0,0,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Afternoon,1.0,60.0,3.0,0.0,Low,Under Construction,Car,67.0,65.0,Artificial Light,0.0,795,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Night,1.0,100.0,1.0,0.0,Low,Under Construction,Car,53.0,53.0,Artificial Light,1.0,796,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Rural Road,Afternoon,2.0,80.0,3.0,0.0,Moderate,Unknown,Car,36.0,31.0,Daylight,1.0,797,0,0,0,0,0,0,0,0,0,0,0,1,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Night,1.0,50.0,5.0,0.0,Unknown,Dry,Car,25.0,17.0,Daylight,0.0,798,0,0,0,0,0,0,0,0,0,0,1,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Rural Road,Afternoon,1.0,100.0,1.0,0.0,Low,Dry,Truck,43.0,16.0,Daylight,1.0,799,0,1,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Stormy,Highway,Night,1.0,50.0,4.0,1.0,Low,Under Construction,Motorcycle,68.0,64.0,Artificial Light,0.0,800,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Afternoon,2.0,80.0,2.0,0.0,Moderate,Unknown,Bus,24.0,22.0,Daylight,0.0,801,0,0,0,0,0,0,0,0,0,0,0,1,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Morning,0.0,30.0,1.0,0.0,High,Dry,Car,69.0,62.0,Artificial Light,0.0,802,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,City Road,Afternoon,1.0,60.0,2.0,0.0,Low,Under Construction,Car,57.0,55.0,Artificial Light,0.0,803,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Night,2.0,80.0,3.0,0.0,Low,Unknown,Car,53.0,51.0,Artificial Light,0.0,804,0,0,0,0,0,0,0,0,0,0,0,1,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Foggy,Rural Road,Evening,0.0,50.0,1.0,0.0,Low,Dry,Car,23.0,17.0,Daylight,0.0,805,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,City Road,Afternoon,1.0,80.0,1.0,0.0,Low,Wet,Car,43.0,42.0,Artificial Light,1.0,806,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,Rural Road,Night,1.0,80.0,4.0,0.0,Low,Under Construction,Car,48.0,39.0,Artificial Light,0.0,807,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Clear,Highway,Unknown,0.0,50.0,4.0,0.0,Low,Wet,Car,58.0,56.0,Daylight,0.0,808,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Stormy,City Road,Afternoon,1.0,100.0,2.0,0.0,High,Wet,Car,68.0,62.0,Daylight,0.0,809,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Afternoon,0.0,100.0,5.0,0.0,Low,Icy,Car,33.0,31.0,Artificial Light,0.0,810,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Afternoon,2.0,80.0,4.0,0.0,Low,Under Construction,Truck,31.0,27.0,Artificial Light,0.0,811,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,Highway,Afternoon,1.0,120.0,2.0,1.0,Low,Dry,Bus,46.0,40.0,Daylight,0.0,812,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Snowy,City Road,Evening,2.0,60.0,5.0,0.0,Moderate,Dry,Bus,19.0,17.0,Unknown,0.0,813,0,0,0,0,0,0,0,1,0,0,0,0,0,1,18,-1.0,-1.8369701987210297e-16,1
+Unknown,Unknown,Morning,0.0,60.0,1.0,1.0,Low,Icy,Truck,28.0,20.0,Unknown,0.0,814,0,0,0,1,1,0,0,0,0,0,0,0,0,1,8,0.8660254037844387,-0.4999999999999998,1
+Rainy,City Road,Unknown,0.0,80.0,4.0,0.0,Moderate,Icy,Car,33.0,30.0,Daylight,1.0,816,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Rainy,Highway,Night,1.0,60.0,5.0,0.0,Moderate,Dry,Car,27.0,22.0,Artificial Light,1.0,817,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Unknown,Unknown,Evening,1.0,60.0,2.0,0.0,Unknown,Dry,Car,32.0,26.0,No Light,0.0,818,0,0,0,1,1,0,1,0,0,0,1,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Highway,Evening,1.0,60.0,3.0,0.0,Moderate,Icy,Car,61.0,56.0,Artificial Light,0.0,819,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,City Road,Afternoon,0.0,100.0,2.0,0.0,Moderate,Under Construction,Car,37.0,37.0,Artificial Light,0.0,820,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Stormy,City Road,Unknown,0.0,80.0,1.0,0.0,Moderate,Icy,Car,57.0,48.0,Artificial Light,1.0,821,0,0,0,0,0,1,0,0,0,0,0,0,0,0,12,1.2246467991473532e-16,-1.0,0
+Rainy,Highway,Afternoon,1.0,80.0,1.0,0.0,High,Dry,Truck,24.0,23.0,No Light,0.0,822,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Afternoon,1.0,50.0,5.0,0.0,Moderate,Dry,Unknown,25.0,18.0,Daylight,0.0,823,0,0,0,0,0,0,0,0,0,0,0,0,1,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Afternoon,1.0,100.0,2.0,1.0,Moderate,Wet,Car,56.0,51.0,Artificial Light,0.0,824,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,City Road,Afternoon,2.0,100.0,3.0,0.0,Low,Dry,Car,21.0,12.0,Artificial Light,0.0,825,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Rainy,Highway,Afternoon,2.0,100.0,2.0,0.0,Low,Wet,Car,64.0,60.0,Daylight,0.0,826,0,1,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Evening,0.0,178.0,3.0,0.0,Low,Wet,Car,36.0,35.0,Unknown,0.0,827,1,0,0,0,0,0,0,0,1,0,0,0,0,1,18,-1.0,-1.8369701987210297e-16,1
+Clear,City Road,Afternoon,2.0,50.0,3.0,0.0,Moderate,Dry,Car,20.0,19.0,Daylight,0.0,828,0,0,0,0,0,0,0,0,1,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Foggy,City Road,Morning,1.0,80.0,3.0,0.0,Moderate,Dry,Car,21.0,16.0,Artificial Light,0.0,829,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Clear,Highway,Morning,1.0,100.0,2.0,0.0,Moderate,Wet,Car,56.0,48.0,Artificial Light,1.0,830,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,Highway,Morning,0.0,30.0,2.0,1.0,Moderate,Under Construction,Unknown,43.0,39.0,Artificial Light,0.0,831,0,1,0,0,0,0,0,0,0,0,0,0,1,0,8,0.8660254037844387,-0.4999999999999998,1
+Snowy,City Road,Evening,1.0,50.0,3.0,0.0,Unknown,Wet,Car,18.0,12.0,Artificial Light,0.0,832,0,0,0,0,0,0,0,0,0,0,1,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Rainy,Rural Road,Afternoon,0.0,60.0,4.0,0.0,Moderate,Dry,Car,53.0,45.0,Daylight,0.0,833,0,0,0,0,0,0,0,1,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Night,2.0,30.0,4.0,0.0,Low,Dry,Car,23.0,15.0,Daylight,0.0,835,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,-0.25881904510252157,0.9659258262890681,0
+Rainy,Rural Road,Evening,2.0,60.0,4.0,0.0,Low,Dry,Motorcycle,52.0,46.0,Daylight,1.0,836,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,-1.0,-1.8369701987210297e-16,1
+Foggy,Highway,Afternoon,2.0,60.0,3.0,0.0,Low,Dry,Car,25.0,19.0,Artificial Light,0.0,838,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0
+Clear,Highway,Afternoon,1.0,60.0,4.0,0.0,Low,Dry,Motorcycle,29.0,21.0,Artificial Light,0.0,839,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,-0.4999999999999997,-0.8660254037844388,0

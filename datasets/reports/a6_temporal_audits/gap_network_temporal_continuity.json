@@ -1,0 +1,13 @@
+{
+  "dataset_name": "gap_network",
+  "total_records": 3,
+  "start_time": "2024-01-01 00:00:00",
+  "end_time": "2024-01-01 00:15:00",
+  "is_monotonic": false,
+  "expected_frequency": "5min",
+  "missing_intervals": 1,
+  "duplicate_timestamps": 0,
+  "gap_timestamps": [
+    "2024-01-01 00:10:00"
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "dataset_name": "dataset_traffic_accident_prediction1",
+  "source_file": "dataset_traffic_accident_prediction1.csv",
+  "initial_row_count": 840,
+  "steps": [
+    {
+      "module": "cleaning",
+      "operation": "strip_string_columns",
+      "parameters": {},
+      "records_affected": 840,
+      "notes": null
+    },
+    {
+      "module": "cleaning",
+      "operation": "impute_categorical_unknown",
+      "parameters": {
+        "column": "Weather",
+        "fill_value": "Unknown"
+      },
+      "records_affected": 42,
+      "notes": null
+    },
+    {
+      "module": "cleaning",
+      "operation": "impute_categorical_unknown",
+      "parameters": {
+        "column": "Road_Type",
+        "fill_value": "Unknown"
+      },
+      "records_affected": 42,
+      "notes": null
+    },
+    {
+      "module": "cleaning",
+      "operation": "impute_categorical_unknown",
+      "parameters": {
+        "column": "Time_of_Day",
+        "fill_value": "Unknown"
+      },
+      "records_affected": 42,
+      "notes": null
+    },
+    {
+      "module": "cleaning",
+      "operation": "impute_numeric_median",
+      "parameters": {
+        "column": "Traffic_Density",
+        "median": 1.0
+      },
+      "records_affected": 42,
+      "notes": null
+    },
+    {
+      "module": "cleaning",
+      "operation": "impute_numeric_median",
+      "parameters": {
+        "column": "Speed_Limit",
+        "median": 60.0
+      },
+      "records_affected": 42,
+      "notes": null
+    },
+    {
+      "module": "cleaning",
+      "operation": "impute_numeric_median",
+      "parameters": {
+        "column": "Number_of_Vehicles",
+        "median": 3.0
+      },
+      "records_affected": 42,
+      "notes": null
+    },
+    {
+      "module": "cleaning",
+      "operation": "impute_numeric_median",
+      "parameters": {
+        "column": "Driver_Alcohol",
+        "median": 0.0
+      },
+      "records_affected": 42,
+      "notes": null
+    },
+    {
+      "module": "cleaning",
+      "operation": "impute_categorical_unknown",
+      "parameters": {
+        "column": "Accident_Severity",
+        "fill_value": "Unknown"
+      },
+      "records_affected": 42,
+      "notes": null
+    },
+    {
+      "module": "cleaning",
+      "operation": "impute_categorical_unknown",
+      "parameters": {
+        "column": "Road_Condition",
+        "fill_value": "Unknown"
+      },
+      "records_affected": 42,
+      "notes": null
+    },
+    {
+      "module": "cleaning",
+      "operation": "impute_categorical_unknown",
+      "parameters": {
+        "column": "Vehicle_Type",
+        "fill_value": "Unknown"
+      },
+      "records_affected": 42,
+      "notes": null
+    },
+    {
+      "module": "cleaning",
+      "operation": "impute_numeric_median",
+      "parameters": {
+        "column": "Driver_Age",
+        "median": 43.0
+      },
+      "records_affected": 42,
+      "notes": null
+    },
+    {
+      "module": "cleaning",
+      "operation": "impute_numeric_median",
+      "parameters": {
+        "column": "Driver_Experience",
+        "median": 39.0
+      },
+      "records_affected": 42,
+      "notes": null
+    },
+    {
+      "module": "cleaning",
+      "operation": "impute_categorical_unknown",
+      "parameters": {
+        "column": "Road_Light_Condition",
+        "fill_value": "Unknown"
+      },
+      "records_affected": 42,
+      "notes": null
+    },
+    {
+      "module": "cleaning",
+      "operation": "quarantine_records",
+      "parameters": {
+        "quarantined_count": 42
+      },
+      "records_affected": 42,
+      "notes": "Isolated blocking records without data loss."
+    }
+  ]
+}
