@@ -1,0 +1,73 @@
+{
+  "schema_version": "A37.1.0",
+  "run": {
+    "run_id": "9270bce2-f145-4e68-88ba-3ce59b7a0f4b",
+    "experiment_id": "ddc3a6c7-d479-4039-bb41-202fafa3d185",
+    "experiment_name": "roadguard/anomaly_detection/evaluation",
+    "run_name": "a31-anomaly-evaluation",
+    "task_id": "A31",
+    "model_name": "isolation_forest (Selected)",
+    "model_version": "A30.1.0-isolation_forest",
+    "status": "FINISHED",
+    "start_time_utc": "2026-12-07T16:08:41.886162+00:00",
+    "end_time_utc": "2026-12-07T16:08:41.886162+00:00",
+    "tags": {}
+  },
+  "parameters": {},
+  "metrics": {},
+  "datasets": [],
+  "evaluation_metadata": {
+    "evaluation_dataset": "metr_la_and_pems_bay_val_test",
+    "selected_model": "isolation_forest"
+  },
+  "artifacts": [
+    {
+      "artifact_name": "a31_evaluation_report.json",
+      "artifact_type": "report",
+      "artifact_path": "reports/anomaly/evaluation/a31_evaluation_report.json",
+      "exists_on_disk": true,
+      "size_bytes": 56490,
+      "sha256_checksum": "bfa9d0c1e25f84837e89d4e2102bfd9d89d6fd0580c3c0149f4485fca60064f5",
+      "note": null
+    },
+    {
+      "artifact_name": "evaluation_summary.md",
+      "artifact_type": "report",
+      "artifact_path": "reports/anomaly/evaluation/evaluation_summary.md",
+      "exists_on_disk": true,
+      "size_bytes": 1395,
+      "sha256_checksum": "8338435447694d275c376182b7f67d61cf59098a0572f96cbc266cf0c82399ac",
+      "note": null
+    },
+    {
+      "artifact_name": "model_comparison_a31.csv",
+      "artifact_type": "report",
+      "artifact_path": "reports/anomaly/evaluation/model_comparison_a31.csv",
+      "exists_on_disk": true,
+      "size_bytes": 751,
+      "sha256_checksum": "44a0326114fa52b2a7d62730b8606c9d3b7da812b45d274dca23089fc5f772dd",
+      "note": null
+    }
+  ],
+  "environment_info": {
+    "python_version": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "package_versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.4.1",
+      "tensorflow": "2.20.0",
+      "shap": "0.52.0",
+      "joblib": "1.5.2",
+      "networkx": "3.6.1"
+    }
+  },
+  "reproducibility_status": "REPRODUCIBLE_UNLABELED_AUDIT",
+  "missing_metadata": [
+    "no_real_incident_labels_on_metr_la_pems_bay"
+  ],
+  "notes": []
+}

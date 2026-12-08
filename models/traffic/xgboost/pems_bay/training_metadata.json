@@ -1,0 +1,26 @@
+{
+  "dataset_id": "pems_bay",
+  "xgboost_version": "3.4.1",
+  "random_state": 42,
+  "max_train_samples": 2000000,
+  "training_runs": {
+    "15min": {
+      "train_samples_used": 2000000,
+      "val_samples_used": 1692468,
+      "best_iteration": null,
+      "n_estimators_configured": 300
+    },
+    "30min": {
+      "train_samples_used": 2000000,
+      "val_samples_used": 1691493,
+      "best_iteration": null,
+      "n_estimators_configured": 300
+    },
+    "60min": {
+      "train_samples_used": 2000000,
+      "val_samples_used": 1689543,
+      "best_iteration": null,
+      "n_estimators_configured": 300
+    }
+  }
+}

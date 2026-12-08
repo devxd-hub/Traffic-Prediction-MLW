@@ -1,0 +1,5 @@
+{
+  "score_definition": "Negated LOF novelty score_samples (higher = sparser local k-NN density = more anomalous)",
+  "threshold_method": "Train reference quantile 0.99",
+  "threshold_value": 1.644243
+}

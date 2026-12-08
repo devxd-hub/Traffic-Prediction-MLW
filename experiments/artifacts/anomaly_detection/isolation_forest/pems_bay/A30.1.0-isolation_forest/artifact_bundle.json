@@ -1,0 +1,64 @@
+{
+  "schema_version": "A38.1.0",
+  "bundle_id": "anomaly_detection/isolation_forest/pems_bay/A30.1.0-isolation_forest",
+  "model_family": "anomaly_detection",
+  "model_name": "isolation_forest",
+  "scope": "pems_bay",
+  "model_version": "A30.1.0-isolation_forest",
+  "run_id": "ac0eb523-a897-47ca-8b36-1f27c0c58636",
+  "primary_model_role": "model",
+  "status": "REGISTERED",
+  "calibration_status": null,
+  "registered_at_utc": "2026-12-08T07:31:44.896337+00:00",
+  "files": [
+    {
+      "role": "model",
+      "artifact_type": "model",
+      "path": "models/anomaly/pems_bay/isolation_forest/model.joblib",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 1135849,
+      "sha256_checksum": "df89c6c71f51bc38b626260bfe20fab85114aaa3eb6500611ca3460dca1d0359"
+    },
+    {
+      "role": "preprocessing",
+      "artifact_type": "preprocessing",
+      "path": "models/anomaly/pems_bay/baseline_stats.npz",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 38430,
+      "sha256_checksum": "90f2cef09ee5108c718e9aa40179b422ac840914bc15084cfba563954b9905b4"
+    },
+    {
+      "role": "feature_schema",
+      "artifact_type": "config",
+      "path": "models/anomaly/pems_bay/feature_schema.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 225,
+      "sha256_checksum": "6b4cced8baac1ae50c1a293144eda0d725271d421d727f44bd75e3280daf2241"
+    },
+    {
+      "role": "config",
+      "artifact_type": "config",
+      "path": "models/anomaly/pems_bay/isolation_forest/model_config.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 141,
+      "sha256_checksum": "b685d101ab5679b32eaae2ca71a64b4c47328355f9db94accb4f1fda3890b25a"
+    },
+    {
+      "role": "threshold_config",
+      "artifact_type": "config",
+      "path": "models/anomaly/pems_bay/isolation_forest/threshold_config.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 205,
+      "sha256_checksum": "2fe65f84eb75384bd24c478399ad66198113ebd2d806f77fef92d8aefd29ffe5"
+    }
+  ],
+  "metadata_summary": {
+    "selected_primary_a31": true,
+    "ground_truth_labels": false
+  }
+}

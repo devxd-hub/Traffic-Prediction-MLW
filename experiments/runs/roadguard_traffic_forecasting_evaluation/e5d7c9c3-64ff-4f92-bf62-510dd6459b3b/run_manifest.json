@@ -1,0 +1,212 @@
+{
+  "schema_version": "A37.1.0",
+  "run": {
+    "run_id": "e5d7c9c3-64ff-4f92-bf62-510dd6459b3b",
+    "experiment_id": "4b5bf9f1-9ac6-487c-87aa-8a3ddba06d60",
+    "experiment_name": "roadguard/traffic_forecasting/evaluation",
+    "run_name": "a22-forecast-model-selection",
+    "task_id": "A22",
+    "model_name": "XGBoost (Selected Primary)",
+    "model_version": "A22-selection-xgboost-primary",
+    "status": "FINISHED",
+    "start_time_utc": "2026-12-07T10:43:26.376015+00:00",
+    "end_time_utc": "2026-12-07T10:43:26.376015+00:00",
+    "tags": {}
+  },
+  "parameters": {},
+  "metrics": {},
+  "datasets": [],
+  "evaluation_metadata": {
+    "evaluation_dataset": "metr_la_and_pems_bay_aligned_test",
+    "comparison_summary": [
+      {
+        "Model": "Persistence",
+        "Dataset": "METR-LA",
+        "Dataset_ID": "metr_la",
+        "Horizon": "15min",
+        "MAE": 3.4946,
+        "RMSE": 6.3913,
+        "MAPE_pct": 8.6028,
+        "sMAPE_pct": 7.8514,
+        "Evaluated_Samples": 1244368,
+        "Masked_Samples": 172340,
+        "Inference_Sec": 2.0012,
+        "Artifact_MB": 0.0
+      },
+      {
+        "Model": "Historical Mean",
+        "Dataset": "METR-LA",
+        "Dataset_ID": "metr_la",
+        "Horizon": "15min",
+        "MAE": 7.5212,
+        "RMSE": 11.9419,
+        "MAPE_pct": 24.8453,
+        "sMAPE_pct": 15.8539,
+        "Evaluated_Samples": 1244368,
+        "Masked_Samples": 172340,
+        "Inference_Sec": 0.002,
+        "Artifact_MB": 0.0
+      },
+      {
+        "Model": "Seasonal Naive (24h)",
+        "Dataset": "METR-LA",
+        "Dataset_ID": "metr_la",
+        "Horizon": "15min",
+        "MAE": 5.7892,
+        "RMSE": 10.9763,
+        "MAPE_pct": 16.4537,
+        "sMAPE_pct": 12.7924,
+        "Evaluated_Samples": 1244368,
+        "Masked_Samples": 172340,
+        "Inference_Sec": 0.1865,
+        "Artifact_MB": 0.0
+      },
+      {
+        "Model": "XGBoost",
+        "Dataset": "METR-LA",
+        "Dataset_ID": "metr_la",
+        "Horizon": "15min",
+        "MAE": 3.1498,
+        "RMSE": 5.6969,
+        "MAPE_pct": 8.5285,
+        "sMAPE_pct": 7.1735,
+        "Evaluated_Samples": 1244368,
+        "Masked_Samples": 172340,
+        "Inference_Sec": 0.6005,
+        "Artifact_MB": 1.3547
+      },
+      {
+        "Model": "LSTM (Multi-Horizon)",
+        "Dataset": "METR-LA",
+        "Dataset_ID": "metr_la",
+        "Horizon": "15min",
+        "MAE": 3.2233,
+        "RMSE": 6.0242,
+        "MAPE_pct": 9.1692,
+        "sMAPE_pct": 7.3779,
+        "Evaluated_Samples": 1244368,
+        "Masked_Samples": 172340,
+        "Inference_Sec": 17.0749,
+        "Artifact_MB": 0.421
+      },
+      {
+        "Model": "Persistence",
+        "Dataset": "METR-LA",
+        "Dataset_ID": "metr_la",
+        "Horizon": "30min",
+        "MAE": 4.198,
+        "RMSE": 8.011,
+        "MAPE_pct": 10.8399,
+        "sMAPE_pct": 9.4904,
+        "Evaluated_Samples": 1243750,
+        "Masked_Samples": 172958,
+        "Inference_Sec": 2.0012,
+        "Artifact_MB": 0.0
+      },
+      {
+        "Model": "Historical Mean",
+        "Dataset": "METR-LA",
+        "Dataset_ID": "metr_la",
+        "Horizon": "30min",
+        "MAE": 7.5222,
+        "RMSE": 11.9438,
+        "MAPE_pct": 24.8532,
+        "sMAPE_pct": 15.8572,
+        "Evaluated_Samples": 1243750,
+        "Masked_Samples": 172958,
+        "Inference_Sec": 0.002,
+        "Artifact_MB": 0.0
+      },
+      {
+        "Model": "Seasonal Naive (24h)",
+        "Dataset": "METR-LA",
+        "Dataset_ID": "metr_la",
+        "Horizon": "30min",
+        "MAE": 5.7895,
+        "RMSE": 10.9779,
+        "MAPE_pct": 16.4576,
+        "sMAPE_pct": 12.7944,
+        "Evaluated_Samples": 1243750,
+        "Masked_Samples": 172958,
+        "Inference_Sec": 0.1706,
+        "Artifact_MB": 0.0
+      },
+      {
+        "Model": "XGBoost",
+        "Dataset": "METR-LA",
+        "Dataset_ID": "metr_la",
+        "Horizon": "30min",
+        "MAE": 3.8336,
+        "RMSE": 6.8822,
+        "MAPE_pct": 11.0244,
+        "sMAPE_pct": 8.6832,
+        "Evaluated_Samples": 1243750,
+        "Masked_Samples": 172958,
+        "Inference_Sec": 0.5958,
+        "Artifact_MB": 1.3793
+      },
+      {
+        "Model": "LSTM (Multi-Horizon)",
+        "Dataset": "METR-LA",
+        "Dataset_ID": "metr_la",
+        "Horizon": "30min",
+        "MAE": 3.697,
+        "RMSE": 7.1623,
+        "MAPE_pct": 10.7212,
+        "sMAPE_pct": 8.3893,
+        "Evaluated_Samples": 1243750,
+        "Masked_Samples": 172958,
+        "Inference_Sec": 17.0749,
+        "Artifact_MB": 0.421
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "artifact_name": "model_comparison.json",
+      "artifact_type": "report",
+      "artifact_path": "reports/traffic_forecasting/model_comparison.json",
+      "exists_on_disk": true,
+      "size_bytes": 204314,
+      "sha256_checksum": "a5d7145ac4ce7203fe98f6ca30ddc4f59c9ecba1045a3c3cf5805f89c97768ca",
+      "note": null
+    },
+    {
+      "artifact_name": "model_comparison.csv",
+      "artifact_type": "report",
+      "artifact_path": "reports/traffic_forecasting/model_comparison.csv",
+      "exists_on_disk": true,
+      "size_bytes": 2945,
+      "sha256_checksum": "555879b8d363a3bf36020a839eeef085e494b3bad0c321a0ca086b69445d9808",
+      "note": null
+    },
+    {
+      "artifact_name": "evaluation_report.md",
+      "artifact_type": "report",
+      "artifact_path": "reports/traffic_forecasting/evaluation_report.md",
+      "exists_on_disk": true,
+      "size_bytes": 7742,
+      "sha256_checksum": "2fafb73a897f7c014946ac77b6c475612605fb21a1c99c5a0e6b274dd4d9d2df",
+      "note": null
+    }
+  ],
+  "environment_info": {
+    "python_version": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "package_versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.4.1",
+      "tensorflow": "2.20.0",
+      "shap": "0.52.0",
+      "joblib": "1.5.2",
+      "networkx": "3.6.1"
+    }
+  },
+  "reproducibility_status": "REPRODUCIBLE",
+  "missing_metadata": [],
+  "notes": []
+}

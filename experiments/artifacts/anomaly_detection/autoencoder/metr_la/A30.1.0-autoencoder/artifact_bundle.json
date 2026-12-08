@@ -1,0 +1,64 @@
+{
+  "schema_version": "A38.1.0",
+  "bundle_id": "anomaly_detection/autoencoder/metr_la/A30.1.0-autoencoder",
+  "model_family": "anomaly_detection",
+  "model_name": "autoencoder",
+  "scope": "metr_la",
+  "model_version": "A30.1.0-autoencoder",
+  "run_id": "dacbf985-a3d4-4bb5-ab27-6d44e82596a4",
+  "primary_model_role": "model",
+  "status": "REGISTERED",
+  "calibration_status": null,
+  "registered_at_utc": "2026-12-08T07:31:44.821814+00:00",
+  "files": [
+    {
+      "role": "model",
+      "artifact_type": "model",
+      "path": "models/anomaly/metr_la/autoencoder/model.keras",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 38756,
+      "sha256_checksum": "a8873d68c1b293fbafd9bd47f3b46648ec80ca2cf752edb10031e40794f902bd"
+    },
+    {
+      "role": "preprocessing",
+      "artifact_type": "preprocessing",
+      "path": "models/anomaly/metr_la/baseline_stats.npz",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 39656,
+      "sha256_checksum": "f9a288938356f4ffbace6e3a196ccc9400da868d17485d3720caa0005065f63e"
+    },
+    {
+      "role": "feature_schema",
+      "artifact_type": "config",
+      "path": "models/anomaly/metr_la/feature_schema.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 225,
+      "sha256_checksum": "6b4cced8baac1ae50c1a293144eda0d725271d421d727f44bd75e3280daf2241"
+    },
+    {
+      "role": "config",
+      "artifact_type": "config",
+      "path": "models/anomaly/metr_la/autoencoder/model_config.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 210,
+      "sha256_checksum": "5837217b4278d0b737605d87a09ee700499f456a85974062e3a90d065987b726"
+    },
+    {
+      "role": "threshold_config",
+      "artifact_type": "config",
+      "path": "models/anomaly/metr_la/autoencoder/threshold_config.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 191,
+      "sha256_checksum": "00f0e1627a0bcdf1e1eda32f434bba1106118f30d058b2d65ae30a75550ff373"
+    }
+  ],
+  "metadata_summary": {
+    "selected_primary_a31": false,
+    "ground_truth_labels": false
+  }
+}

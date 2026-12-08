@@ -1,0 +1,240 @@
+{
+  "schema_version": "A37.1.0",
+  "run": {
+    "run_id": "c20edc34-1942-44b7-a78f-99fc8942df5d",
+    "experiment_id": "75947b79-9928-4f10-b5cc-affbfc30e313",
+    "experiment_name": "roadguard/traffic_forecasting/lstm",
+    "run_name": "a20-pems_bay-lstm-multihorizon",
+    "task_id": "A20",
+    "model_name": "LSTM (Multi-Horizon)",
+    "model_version": "keras-lstm-pems_bay-a20",
+    "status": "FINISHED",
+    "start_time_utc": "2026-12-07T10:22:02.079330+00:00",
+    "end_time_utc": "2026-12-07T10:22:02.079330+00:00",
+    "tags": {
+      "dataset_id": "pems_bay",
+      "framework": "tensorflow 2.20.0"
+    }
+  },
+  "parameters": {
+    "algorithm": "tensorflow.keras.layers.LSTM",
+    "random_seed": 42,
+    "input_tensor_shape": [
+      null,
+      12,
+      11
+    ],
+    "output_tensor_shape": [
+      null,
+      3
+    ],
+    "hyperparameters": {
+      "history_window_steps": 12,
+      "lstm_units_1": 64,
+      "lstm_units_2": 32,
+      "dense_units": 32,
+      "dropout_rate": 0.15,
+      "learning_rate": 0.001,
+      "batch_size": 512,
+      "epochs": 12,
+      "early_stopping_patience": 3,
+      "max_train_sequences": 150000,
+      "max_val_sequences": 50000,
+      "eval_batch_size": 4096
+    },
+    "training_summary": {
+      "train_sequences_used": 150000,
+      "val_sequences_used": 50000,
+      "epochs_ran": 12,
+      "best_epoch": 12,
+      "training_duration_sec": 108.9934,
+      "val_inference_duration_sec": 18.2031,
+      "test_inference_duration_sec": 35.3095,
+      "history": {
+        "loss": [
+          31.331753,
+          6.664316,
+          5.595425,
+          4.637463,
+          4.569999,
+          4.506057,
+          4.439563,
+          4.384072,
+          4.327267,
+          4.252259,
+          4.158792,
+          4.059662
+        ],
+        "val_loss": [
+          5.65981,
+          5.695927,
+          2.616055,
+          2.355809,
+          2.354439,
+          2.286592,
+          2.251223,
+          2.295666,
+          2.344827,
+          2.238172,
+          2.24535,
+          2.19596
+        ]
+      }
+    }
+  },
+  "metrics": {
+    "val_15min_mae": 1.6448,
+    "val_15min_rmse": 3.3237,
+    "val_15min_mape_pct": 3.6638,
+    "val_15min_smape_pct": 3.3841,
+    "test_15min_mae": 1.5719,
+    "test_15min_rmse": 3.197,
+    "test_15min_mape_pct": 3.4577,
+    "test_15min_smape_pct": 3.1663,
+    "val_30min_mae": 2.0587,
+    "val_30min_rmse": 4.5658,
+    "val_30min_mape_pct": 4.7674,
+    "val_30min_smape_pct": 4.255,
+    "test_30min_mae": 1.9172,
+    "test_30min_rmse": 4.2375,
+    "test_30min_mape_pct": 4.3473,
+    "test_30min_smape_pct": 3.8733,
+    "val_60min_mae": 2.8983,
+    "val_60min_rmse": 6.6006,
+    "val_60min_mape_pct": 7.0449,
+    "val_60min_smape_pct": 6.0063,
+    "test_60min_mae": 2.5842,
+    "test_60min_rmse": 5.8759,
+    "test_60min_mape_pct": 6.0686,
+    "test_60min_smape_pct": 5.2306
+  },
+  "datasets": [
+    {
+      "dataset_name": "pems_bay",
+      "dataset_source": "PEMS-BAY",
+      "target_variable": "traffic_speed",
+      "dataset_version": "A17_harmonized_splits",
+      "dataset_fingerprint": "scaler_sha256:556d55a193403ec2a83f4ab07d3e6ccd0cce824146bd3a923e2565eb1324705f",
+      "dimensions": {
+        "num_sensors": 325,
+        "total_timestamps": 52116,
+        "sampling_interval_minutes": 5,
+        "train_archive_exists": true
+      },
+      "feature_schema": [
+        "traffic_speed_scaled",
+        "speed_change_scaled",
+        "speed_rolling_std_scaled",
+        "sensor_baseline_scaled",
+        "hour_sin",
+        "hour_cos",
+        "day_sin",
+        "day_cos",
+        "is_weekend",
+        "is_rush_hour",
+        "is_zero_dropout"
+      ],
+      "split_info": {
+        "train": {
+          "rows": 36481,
+          "start": "2017-01-01 00:00:00",
+          "end": "2017-05-07 17:00:00"
+        },
+        "val": {
+          "rows": 5211,
+          "start": "2017-05-07 17:05:00",
+          "end": "2017-05-25 19:15:00"
+        },
+        "test": {
+          "rows": 10424,
+          "start": "2017-05-25 19:20:00",
+          "end": "2017-06-30 23:55:00"
+        }
+      },
+      "missing_fields": []
+    }
+  ],
+  "evaluation_metadata": {
+    "evaluation_dataset": "pems_bay",
+    "evaluation_period": {
+      "rows": 10424,
+      "start": "2017-05-25 19:20:00",
+      "end": "2017-06-30 23:55:00"
+    }
+  },
+  "artifacts": [
+    {
+      "artifact_name": "lstm_multihorizon.keras",
+      "artifact_type": "model",
+      "artifact_path": "models/traffic/lstm/pems_bay/lstm_multihorizon.keras",
+      "exists_on_disk": true,
+      "size_bytes": 441428,
+      "sha256_checksum": "5c466ac50dedf83bf5b33e07c57c0c750b68f4a81f2a7ef5574234b063a1b1c7",
+      "note": null
+    },
+    {
+      "artifact_name": "model_config.json",
+      "artifact_type": "config",
+      "artifact_path": "models/traffic/lstm/pems_bay/model_config.json",
+      "exists_on_disk": true,
+      "size_bytes": 411,
+      "sha256_checksum": "19d4f43f248cfb6bdfb1b47bb28ab0ccb967ab12f8cacde867a6925416b1bb6d",
+      "note": null
+    },
+    {
+      "artifact_name": "feature_order.json",
+      "artifact_type": "config",
+      "artifact_path": "models/traffic/lstm/pems_bay/feature_order.json",
+      "exists_on_disk": true,
+      "size_bytes": 232,
+      "sha256_checksum": "d0ae4fcf6dec2a8070e77d436d937c5c0f480b2d8ae2c6d540fd0c8ab03d2bcc",
+      "note": null
+    },
+    {
+      "artifact_name": "scaling_parameters.json",
+      "artifact_type": "preprocessing",
+      "artifact_path": "models/traffic/lstm/pems_bay/scaling_parameters.json",
+      "exists_on_disk": true,
+      "size_bytes": 6681,
+      "sha256_checksum": "e33e9a8a4084408b9f5a96f724beca2d62238c1891ea1bd70c8bfee866a4963c",
+      "note": null
+    },
+    {
+      "artifact_name": "lstm_results.json",
+      "artifact_type": "report",
+      "artifact_path": "reports/traffic_forecasting/lstm_results.json",
+      "exists_on_disk": true,
+      "size_bytes": 7462,
+      "sha256_checksum": "ab3ca8bdc2c1acbf9e8f6e7a5f684e239333044650f3de9458d7684f6f333460",
+      "note": null
+    },
+    {
+      "artifact_name": "lstm_report.md",
+      "artifact_type": "report",
+      "artifact_path": "reports/traffic_forecasting/lstm_report.md",
+      "exists_on_disk": true,
+      "size_bytes": 2879,
+      "sha256_checksum": "ea7829dc5949a63a0f8bdcab6e9ec23c68e8e479f9460262a0684a4d5a1eebc1",
+      "note": null
+    }
+  ],
+  "environment_info": {
+    "python_version": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "package_versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.4.1",
+      "tensorflow": "2.20.0",
+      "shap": "0.52.0",
+      "joblib": "1.5.2",
+      "networkx": "3.6.1"
+    }
+  },
+  "reproducibility_status": "REPRODUCIBLE_WITH_KERAS_HOME_ENV",
+  "missing_metadata": [],
+  "notes": []
+}

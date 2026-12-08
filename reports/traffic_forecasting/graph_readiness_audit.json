@@ -1,0 +1,64 @@
+{
+  "generated_at_utc": "2026-12-07T10:27:55.784085+00:00",
+  "audit": {
+    "ready_for_graph_forecasting": false,
+    "status": "BLOCKED",
+    "checks": {
+      "graph_exists": false,
+      "graph_validation_passed": false,
+      "road_ids_stable": false,
+      "canonical_ordering_verified": false,
+      "adjacency_dimensions_valid": false,
+      "edge_index_valid": false,
+      "sensor_coordinates_available": false,
+      "sensor_mappings_verified": false,
+      "temporal_alignment_feasible": false
+    },
+    "blocking_reasons": [
+      "No sensor GPS coordinates (latitude/longitude) exist in sensor_metadata_inventory.csv (0/532 sensors geocoded); METR-LA and PEMS-BAY sensors cannot be snapped to road segments.",
+      "Constructed A14 road graph not found at E:\\PROJECTS\\ROADGUARD-1\\datasets\\processed\\road_network (live OSMnx road extraction for METR-LA / PEMS-BAY has not been executed)."
+    ],
+    "warnings": [],
+    "sensor_summary": {
+      "total_sensors": 532,
+      "by_dataset": {
+        "pems_bay": 325,
+        "metr_la": 207
+      },
+      "sensors_with_coordinates": 0,
+      "sensors_with_road_id": 0,
+      "sensors_with_graph_edge_id": 0
+    },
+    "graph_summary": {}
+  },
+  "architecture_comparison": [
+    {
+      "architecture": "DCRNN (Diffusion Convolutional Recurrent Neural Network)",
+      "data_requirements": "Dense (T, N, F) sensor speed series aligned 1:1 with N graph nodes.",
+      "graph_requirements": "Directed weighted graph adjacency (forward & backward random-walk transition matrices).",
+      "computational_cost": "High on CPU: sequential recurrent steps across sequence length L x graph diffusion.",
+      "implementation_complexity": "High (custom DCGRU cells in TensorFlow/Keras).",
+      "roadguard_compatibility": "High topological alignment with A15 directed road_adjacency_matrix.npz once sensors map to road IDs."
+    },
+    {
+      "architecture": "STGCN (Spatio-Temporal Graph Convolutional Network)",
+      "data_requirements": "Dense (T, N, F) sensor matrix mapped to N graph nodes.",
+      "graph_requirements": "Typically undirected/symmetric normalized Laplacian (requires symmetrizing A15 directed matrix).",
+      "computational_cost": "Moderate: 1D temporal convolutions + Chebyshev/GCN spatial convolutions.",
+      "implementation_complexity": "Moderate.",
+      "roadguard_compatibility": "Partial: undirected assumption discards A15 one-way directional asymmetry unless modified."
+    },
+    {
+      "architecture": "Graph WaveNet",
+      "data_requirements": "Dense (T, N, F) sensor matrix mapped to N graph nodes.",
+      "graph_requirements": "Directed forward/backward diffusion matrices + optional learned adaptive adjacency.",
+      "computational_cost": "Low-Moderate: parallelizable dilated causal 1D convolutions (no RNN bottleneck on CPU).",
+      "implementation_complexity": "Moderate in TensorFlow/Keras.",
+      "roadguard_compatibility": "Best fit: uses A15 directed adjacency directly while compensating for unmapped/missing road links via adaptive adjacency."
+    }
+  ],
+  "selected_architecture": {
+    "name": "Graph WaveNet",
+    "reason": "Graph WaveNet preserves ROADGUARD's A15 directed road-network adjacency via bidirectional diffusion transitions, avoids slow sequential RNN unrolling on CPU by using dilated causal temporal convolutions, and introduces a learned adaptive adjacency term that compensates for imperfect/missing real-world road links once sensor GPS coordinates become available."
+  }
+}

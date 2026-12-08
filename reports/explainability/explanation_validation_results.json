@@ -1,0 +1,293 @@
+{
+  "schema_version": "A35.1.0",
+  "traffic_validation": {
+    "global_checks": [
+      {
+        "dataset": "metr_la",
+        "horizon": 15,
+        "global_contract_passed": true,
+        "background_seed_stability": {
+          "spearman_rho": 0.997549,
+          "top5_overlap_count": 5,
+          "top5_jaccard": 1.0
+        }
+      },
+      {
+        "dataset": "metr_la",
+        "horizon": 30,
+        "global_contract_passed": true,
+        "background_seed_stability": {
+          "spearman_rho": 0.990196,
+          "top5_overlap_count": 5,
+          "top5_jaccard": 1.0
+        }
+      },
+      {
+        "dataset": "metr_la",
+        "horizon": 60,
+        "global_contract_passed": true,
+        "background_seed_stability": {
+          "spearman_rho": 1.0,
+          "top5_overlap_count": 5,
+          "top5_jaccard": 1.0
+        }
+      },
+      {
+        "dataset": "pems_bay",
+        "horizon": 15,
+        "global_contract_passed": true,
+        "background_seed_stability": {
+          "spearman_rho": 0.982843,
+          "top5_overlap_count": 4,
+          "top5_jaccard": 0.666667
+        }
+      },
+      {
+        "dataset": "pems_bay",
+        "horizon": 30,
+        "global_contract_passed": true,
+        "background_seed_stability": {
+          "spearman_rho": 0.980392,
+          "top5_overlap_count": 4,
+          "top5_jaccard": 0.666667
+        }
+      },
+      {
+        "dataset": "pems_bay",
+        "horizon": 60,
+        "global_contract_passed": true,
+        "background_seed_stability": {
+          "spearman_rho": 0.995098,
+          "top5_overlap_count": 5,
+          "top5_jaccard": 1.0
+        }
+      }
+    ],
+    "local_contract_passed": true,
+    "repeatability": {
+      "check_name": "repeatability_determinism",
+      "model_key": "traffic_xgboost",
+      "passed": true,
+      "metrics": {
+        "repeats": 3,
+        "max_abs_shap_diff": 0.0,
+        "unique_model_versions": [
+          "xgboost-3.4.1-metr_la-15min"
+        ],
+        "distinct_prediction_ids": 3
+      },
+      "notes": "Exact deterministic attributions across repeated calls."
+    },
+    "small_perturbation_plus_0_5_mph": {
+      "cosine_similarity": 0.999656,
+      "l1_distance": 0.284607,
+      "l2_distance": 0.163863,
+      "max_abs_feature_diff": 0.15663,
+      "top_k_jaccard": 0.666667,
+      "output_delta": 0.040719
+    },
+    "congestion_drop_minus_25_mph": {
+      "cosine_similarity": -0.85473,
+      "l1_distance": 22.273972,
+      "l2_distance": 15.252701,
+      "max_abs_feature_diff": 14.909646,
+      "top_k_jaccard": 0.428571,
+      "output_delta": -15.881662
+    },
+    "traffic_speed_shap_base_vs_drop": [
+      2.926073,
+      -11.983573
+    ],
+    "zero_speed_dropout_handling": {
+      "contract_passed": true,
+      "origin_is_zero_shap": 0.4356,
+      "origin_is_zero_val": 1.0
+    },
+    "horizon_15_vs_60_version_check": {
+      "version_15m": "xgboost-3.4.1-metr_la-15min",
+      "version_60m": "xgboost-3.4.1-metr_la-60min",
+      "versions_distinct": true,
+      "similarity_15m_vs_60m": {
+        "cosine_similarity": 0.780901,
+        "l1_distance": 4.391306,
+        "l2_distance": 1.977617,
+        "max_abs_feature_diff": 1.35804,
+        "top_k_jaccard": 0.428571,
+        "output_delta": -0.507755
+      }
+    },
+    "latencies_ms": {
+      "first_call_with_init_ms": 5.855,
+      "cached_local_explain_ms": 4.649
+    }
+  },
+  "risk_validation": {
+    "global_contracts": {
+      "logistic_regression": true,
+      "random_forest": true,
+      "xgboost": true
+    },
+    "background_seed_stability_logreg": {
+      "spearman_rho": 0.982408,
+      "top5_overlap_count": 5,
+      "top5_jaccard": 1.0
+    },
+    "cross_model_global_agreement": {
+      "logreg_vs_rf": {
+        "spearman_rho": 0.606604,
+        "top5_overlap_count": 2,
+        "top5_jaccard": 0.25
+      },
+      "logreg_vs_xgb": {
+        "spearman_rho": 0.601812,
+        "top5_overlap_count": 1,
+        "top5_jaccard": 0.111111
+      },
+      "rf_vs_xgb": {
+        "spearman_rho": 0.804267,
+        "top5_overlap_count": 4,
+        "top5_jaccard": 0.666667
+      }
+    },
+    "local_contracts": {
+      "clear": true,
+      "hazard": true,
+      "missing_weather": true
+    },
+    "repeatability": {
+      "check_name": "repeatability_determinism",
+      "model_key": "accident_risk_logistic_regression",
+      "passed": true,
+      "metrics": {
+        "repeats": 3,
+        "max_abs_shap_diff": 0.0,
+        "unique_model_versions": [
+          "A26.1.0-logreg"
+        ],
+        "distinct_prediction_ids": 3
+      },
+      "notes": "Exact deterministic attributions across repeated calls."
+    },
+    "small_perturbation_speed_limit_plus_2": {
+      "cosine_similarity": 0.999931,
+      "l1_distance": 0.006526,
+      "l2_distance": 0.006526,
+      "max_abs_feature_diff": 0.006526,
+      "top_k_jaccard": 1.0,
+      "output_delta": -0.006526
+    },
+    "regime_contrast_clear_vs_hazard": {
+      "cosine_similarity": 0.089351,
+      "l1_distance": 2.813786,
+      "l2_distance": 0.78184,
+      "max_abs_feature_diff": 0.390076,
+      "top_k_jaccard": 0.25,
+      "output_delta": -1.075847
+    },
+    "isolated_alcohol_0_to_1_shap": {
+      "alcohol_0": -0.023487,
+      "alcohol_1": 0.136651,
+      "delta": 0.160138
+    },
+    "missing_weather_handling": {
+      "Weather_was_missing_val": 1.0,
+      "Weather_was_missing_shap": -0.08263,
+      "Weather_Unknown_val": 1.0,
+      "Weather_Unknown_shap": -0.08263,
+      "warnings_count": 2
+    },
+    "latencies_ms": {
+      "first_call_with_init_ms": 22.617,
+      "cached_local_explain_ms": 23.476
+    }
+  },
+  "anomaly_validation": {
+    "global_checks": {
+      "metr_la": {
+        "contract_passed": true,
+        "background_seed_stability": {
+          "spearman_rho": 0.987879,
+          "top5_overlap_count": 5,
+          "top5_jaccard": 1.0
+        }
+      },
+      "pems_bay": {
+        "contract_passed": true,
+        "background_seed_stability": {
+          "spearman_rho": 0.951515,
+          "top5_overlap_count": 5,
+          "top5_jaccard": 1.0
+        }
+      }
+    },
+    "local_contracts": {
+      "normal": true,
+      "shock": true
+    },
+    "repeatability": {
+      "check_name": "repeatability_determinism",
+      "model_key": "anomaly_isolation_forest",
+      "passed": true,
+      "metrics": {
+        "repeats": 3,
+        "max_abs_shap_diff": 0.0,
+        "unique_model_versions": [
+          "A30.1.0-isolation_forest"
+        ],
+        "distinct_prediction_ids": 1
+      },
+      "notes": "Exact deterministic attributions across repeated calls."
+    },
+    "small_perturbation_0_1_z": {
+      "cosine_similarity": 0.999685,
+      "l1_distance": 0.046561,
+      "l2_distance": 0.021809,
+      "max_abs_feature_diff": 0.015906,
+      "top_k_jaccard": 1.0,
+      "output_delta": 0.035292
+    },
+    "shock_perturbation_vs_normal": {
+      "cosine_similarity": -0.09863,
+      "l1_distance": 6.337365,
+      "l2_distance": 3.330495,
+      "max_abs_feature_diff": 2.481479,
+      "top_k_jaccard": 0.666667,
+      "output_delta": -5.305491
+    },
+    "shock_depth_delta": -5.305491,
+    "traffic_speed_z_depth_shap_norm_vs_shock": [
+      0.223558,
+      -2.257921
+    ],
+    "latencies_ms": {
+      "first_call_with_init_ms": 1.003,
+      "cached_local_explain_ms": 0.887
+    }
+  },
+  "graph_guard": {
+    "task_id": "A34",
+    "schema_version": "A33.1.0",
+    "applicable": false,
+    "status": "NOT_APPLICABLE_BLOCKED_ON_A21",
+    "candidate_architecture": "Graph WaveNet",
+    "trained_graph_artifacts_found": [],
+    "graph_readiness_status": "BLOCKED",
+    "graph_readiness_checks": {
+      "graph_exists": false,
+      "graph_validation_passed": false,
+      "road_ids_stable": false,
+      "canonical_ordering_verified": false,
+      "adjacency_dimensions_valid": false,
+      "edge_index_valid": false,
+      "sensor_coordinates_available": false,
+      "sensor_mappings_verified": false,
+      "temporal_alignment_feasible": false
+    },
+    "missing_prerequisites": [
+      "No sensor GPS coordinates (latitude/longitude) exist in sensor_metadata_inventory.csv (0/532 sensors geocoded); METR-LA and PEMS-BAY sensors cannot be snapped to road segments.",
+      "Constructed A14 road graph not found at E:\\PROJECTS\\ROADGUARD-1\\datasets\\processed\\road_network (live OSMnx road extraction for METR-LA / PEMS-BAY has not been executed).",
+      "No trained graph forecasting artifacts found under 'E:\\PROJECTS\\ROADGUARD-1\\models\\traffic' (checked ['graph_wavenet', 'dcrnn', 'stgcn']); A22 selected per-sensor XGBoost instead."
+    ],
+    "non_causal_disclaimer": "Model feature attributions explain statistical sensitivity of the trained model's numerical output relative to its training background; they do not establish real-world causality or confirm incident root causes."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "dataset_id": "pems_bay",
+  "zero_is_missing": true,
+  "scaler_params": {
+    "traffic_speed": {
+      "mean": 62.737806,
+      "std": 9.433876,
+      "train_valid_count": 11856153
+    },
+    "hour_sin": {
+      "mean": 0.001541,
+      "std": 0.706955,
+      "train_valid_count": 11856325
+    },
+    "hour_cos": {
+      "mean": -0.001292,
+      "std": 0.707256,
+      "train_valid_count": 11856325
+    },
+    "day_sin": {
+      "mean": -0.004136,
+      "std": 0.707511,
+      "train_valid_count": 11856325
+    },
+    "day_cos": {
+      "mean": 0.003299,
+      "std": 0.706683,
+      "train_valid_count": 11856325
+    },
+    "is_weekend": {
+      "mean": 0.289493,
+      "std": 0.453527,
+      "train_valid_count": 11856325
+    },
+    "is_rush_hour": {
+      "mean": 0.333242,
+      "std": 0.471372,
+      "train_valid_count": 11856325
+    },
+    "speed_lag_1": {
+      "mean": 62.737772,
+      "std": 9.433947,
+      "train_valid_count": 11855828
+    },
+    "speed_lag_2": {
+      "mean": 62.737737,
+      "std": 9.434025,
+      "train_valid_count": 11855503
+    },
+    "speed_rolling_mean": {
+      "mean": 62.73748,
+      "std": 9.024415,
+      "train_valid_count": 11856000
+    },
+    "speed_rolling_std": {
+      "mean": 1.499643,
+      "std": 2.316624,
+      "train_valid_count": 11855675
+    },
+    "speed_change": {
+      "mean": -0.000123,
+      "std": 1.767914,
+      "train_valid_count": 11856000
+    }
+  },
+  "scaled_speed_features": [
+    "speed_lag_1",
+    "speed_lag_11",
+    "speed_lag_2",
+    "speed_lag_3",
+    "speed_lag_6",
+    "speed_rolling_mean",
+    "traffic_speed"
+  ]
+}

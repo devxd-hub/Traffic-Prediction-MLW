@@ -1,0 +1,64 @@
+{
+  "schema_version": "A38.1.0",
+  "bundle_id": "anomaly_detection/local_outlier_factor/pems_bay/A30.1.0-local_outlier_factor",
+  "model_family": "anomaly_detection",
+  "model_name": "local_outlier_factor",
+  "scope": "pems_bay",
+  "model_version": "A30.1.0-local_outlier_factor",
+  "run_id": "bed1ecc4-949d-436b-9768-122d955cf7b4",
+  "primary_model_role": "model",
+  "status": "REGISTERED",
+  "calibration_status": null,
+  "registered_at_utc": "2026-12-08T07:31:44.969135+00:00",
+  "files": [
+    {
+      "role": "model",
+      "artifact_type": "model",
+      "path": "models/anomaly/pems_bay/local_outlier_factor/model.joblib",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 2259690,
+      "sha256_checksum": "e98fef5085bc1d2d698f306afff9cf9c5884d9897a5961e9537aa63169cbeb2f"
+    },
+    {
+      "role": "preprocessing",
+      "artifact_type": "preprocessing",
+      "path": "models/anomaly/pems_bay/baseline_stats.npz",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 38430,
+      "sha256_checksum": "90f2cef09ee5108c718e9aa40179b422ac840914bc15084cfba563954b9905b4"
+    },
+    {
+      "role": "feature_schema",
+      "artifact_type": "config",
+      "path": "models/anomaly/pems_bay/feature_schema.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 225,
+      "sha256_checksum": "6b4cced8baac1ae50c1a293144eda0d725271d421d727f44bd75e3280daf2241"
+    },
+    {
+      "role": "config",
+      "artifact_type": "config",
+      "path": "models/anomaly/pems_bay/local_outlier_factor/model_config.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 154,
+      "sha256_checksum": "62c496d06d2b94d4f944f3d5a0b3743619309459c4cef77a02687f6b80e26db2"
+    },
+    {
+      "role": "threshold_config",
+      "artifact_type": "config",
+      "path": "models/anomaly/pems_bay/local_outlier_factor/threshold_config.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 206,
+      "sha256_checksum": "9190023f0708ada5aa22901d1624021d68bca793b2998ecf88f746fc6605230c"
+    }
+  ],
+  "metadata_summary": {
+    "selected_primary_a31": false,
+    "ground_truth_labels": false
+  }
+}

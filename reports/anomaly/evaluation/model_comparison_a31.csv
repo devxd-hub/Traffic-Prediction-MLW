@@ -1,0 +1,7 @@
+Dataset,Model,Evaluated_Test_Obs,Test_Flag_Pct,Early_vs_Late_Pct,Rush_vs_OffPeak_Pct,Sensor_Median_to_Max_Pct,Benign_FreeFlow_FP_Pct,Slowdown_or_Drop_Explain_Pct
+METR-LA,conditional_z_baseline,1247252,1.2979,1.3534 / 1.2369,1.5865 / 1.1518,0.662 / 8.507,0.0,100.0
+METR-LA,isolation_forest,1247252,1.1558,1.0708 / 1.2492,1.4706 / 0.9965,0.695 / 8.068,0.0,96.72
+METR-LA,autoencoder,1247252,1.0402,0.9488 / 1.1407,1.6089 / 0.7523,0.697 / 12.708,7.43,71.54
+PEMS-BAY,conditional_z_baseline,3387583,1.376,1.1475 / 1.6045,1.8826 / 1.1238,0.787 / 17.642,0.0,98.65
+PEMS-BAY,isolation_forest,3387583,1.1806,1.1014 / 1.2598,1.8447 / 0.85,0.796 / 8.855,0.01,85.64
+PEMS-BAY,autoencoder,3387583,1.2596,1.1578 / 1.3615,2.0766 / 0.853,0.71 / 12.059,6.75,62.18

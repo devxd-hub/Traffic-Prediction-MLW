@@ -1,0 +1,64 @@
+{
+  "schema_version": "A38.1.0",
+  "bundle_id": "anomaly_detection/autoencoder/pems_bay/A30.1.0-autoencoder",
+  "model_family": "anomaly_detection",
+  "model_name": "autoencoder",
+  "scope": "pems_bay",
+  "model_version": "A30.1.0-autoencoder",
+  "run_id": "7701a615-1a8e-45aa-a748-1bb4185e53f2",
+  "primary_model_role": "model",
+  "status": "REGISTERED",
+  "calibration_status": null,
+  "registered_at_utc": "2026-12-08T07:31:44.932235+00:00",
+  "files": [
+    {
+      "role": "model",
+      "artifact_type": "model",
+      "path": "models/anomaly/pems_bay/autoencoder/model.keras",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 38762,
+      "sha256_checksum": "2f95b3ee3c19cc45e047e813c8225014c985c919a40643581ae37bb686558d57"
+    },
+    {
+      "role": "preprocessing",
+      "artifact_type": "preprocessing",
+      "path": "models/anomaly/pems_bay/baseline_stats.npz",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 38430,
+      "sha256_checksum": "90f2cef09ee5108c718e9aa40179b422ac840914bc15084cfba563954b9905b4"
+    },
+    {
+      "role": "feature_schema",
+      "artifact_type": "config",
+      "path": "models/anomaly/pems_bay/feature_schema.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 225,
+      "sha256_checksum": "6b4cced8baac1ae50c1a293144eda0d725271d421d727f44bd75e3280daf2241"
+    },
+    {
+      "role": "config",
+      "artifact_type": "config",
+      "path": "models/anomaly/pems_bay/autoencoder/model_config.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 210,
+      "sha256_checksum": "c6ab503a57954147f977219fb4d9e8a24f0b899411d5353cad44cd82597ff5c2"
+    },
+    {
+      "role": "threshold_config",
+      "artifact_type": "config",
+      "path": "models/anomaly/pems_bay/autoencoder/threshold_config.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 191,
+      "sha256_checksum": "20de948d1d24fc6605cb0224b2bbed5c407eadb9f7c20d9fbb44422a6f7b0299"
+    }
+  ],
+  "metadata_summary": {
+    "selected_primary_a31": false,
+    "ground_truth_labels": false
+  }
+}

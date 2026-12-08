@@ -1,0 +1,5 @@
+{
+  "score_definition": "Mean squared reconstruction error across 10 standardized features",
+  "threshold_method": "Train reconstruction MSE quantile 0.99",
+  "threshold_value": 0.76736
+}

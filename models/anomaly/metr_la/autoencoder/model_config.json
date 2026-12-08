@@ -1,0 +1,14 @@
+{
+  "model_id": "autoencoder",
+  "architecture": [
+    10,
+    16,
+    4,
+    16,
+    10
+  ],
+  "epochs_run": 8,
+  "final_val_loss": 0.160197,
+  "train_samples_used": 150000,
+  "random_state": 42
+}

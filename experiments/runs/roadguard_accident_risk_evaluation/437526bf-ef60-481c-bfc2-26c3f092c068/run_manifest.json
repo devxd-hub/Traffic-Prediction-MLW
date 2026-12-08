@@ -1,0 +1,74 @@
+{
+  "schema_version": "A37.1.0",
+  "run": {
+    "run_id": "437526bf-ef60-481c-bfc2-26c3f092c068",
+    "experiment_id": "51d10702-da42-4be4-ad5e-0d6f2fcf5300",
+    "experiment_name": "roadguard/accident_risk/evaluation",
+    "run_name": "a27-risk-evaluation-calibration-audit",
+    "task_id": "A27",
+    "model_name": "logistic_regression (Selected)",
+    "model_version": "A26.1.0-logreg",
+    "status": "FINISHED",
+    "start_time_utc": "2026-12-07T15:42:13.914260+00:00",
+    "end_time_utc": "2026-12-07T15:42:13.914260+00:00",
+    "tags": {}
+  },
+  "parameters": {},
+  "metrics": {},
+  "datasets": [],
+  "evaluation_metadata": {
+    "evaluation_dataset": "accident_risk_test_n118",
+    "calibration_status": "NOT_CALIBRATED"
+  },
+  "artifacts": [
+    {
+      "artifact_name": "evaluation_report.json",
+      "artifact_type": "report",
+      "artifact_path": "reports/accident_risk/evaluation/evaluation_report.json",
+      "exists_on_disk": true,
+      "size_bytes": 39970,
+      "sha256_checksum": "2b292e431d2ae8e77e7a6f5a156889a8cd3985d9a86ecb8ebf3d63debd9807f1",
+      "note": null
+    },
+    {
+      "artifact_name": "evaluation_summary.md",
+      "artifact_type": "report",
+      "artifact_path": "reports/accident_risk/evaluation/evaluation_summary.md",
+      "exists_on_disk": true,
+      "size_bytes": 872,
+      "sha256_checksum": "7026f7a25f7d62845eba55fc1e774dfe084db96eb231965831472520f30e4692",
+      "note": null
+    },
+    {
+      "artifact_name": "model_comparison_a27.csv",
+      "artifact_type": "report",
+      "artifact_path": "reports/accident_risk/evaluation/model_comparison_a27.csv",
+      "exists_on_disk": true,
+      "size_bytes": 483,
+      "sha256_checksum": "784620519f9a756cb9953476d82e02c657619bf821496f9149dad333cea9b3d1",
+      "note": null
+    }
+  ],
+  "environment_info": {
+    "python_version": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "package_versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.4.1",
+      "tensorflow": "2.20.0",
+      "shap": "0.52.0",
+      "joblib": "1.5.2",
+      "networkx": "3.6.1"
+    }
+  },
+  "reproducibility_status": "REPRODUCIBLE_UNLABEL_NOISE_CAVEAT",
+  "missing_metadata": [
+    "calibration_rejected_insufficient_val_data",
+    "no_calendar_period"
+  ],
+  "notes": []
+}

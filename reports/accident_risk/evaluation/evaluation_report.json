@@ -1,0 +1,1365 @@
+{
+  "generated_at_utc": "2026-12-07T15:42:13.914260+00:00",
+  "data_audit": {
+    "feature_count": 59,
+    "target_column": "accident_risk_label",
+    "preprocessing_version": "A5.2024.1",
+    "splits": {
+      "train": {
+        "rows": 549,
+        "positive_1": 164,
+        "negative_0": 385
+      },
+      "val": {
+        "rows": 117,
+        "positive_1": 35,
+        "negative_0": 82
+      },
+      "test": {
+        "rows": 118,
+        "positive_1": 35,
+        "negative_0": 83
+      }
+    }
+  },
+  "comparison_table": [
+    {
+      "Model": "logistic_regression",
+      "Test_ROC_AUC": 0.6475,
+      "Test_PR_AUC": 0.4674,
+      "Test_Brier": 0.233,
+      "Test_ECE": 0.1905,
+      "Default_Th": 0.5,
+      "Default_Precision": 0.3443,
+      "Default_Recall": 0.6,
+      "Default_F1": 0.4375,
+      "Selected_Th_Val": 0.4,
+      "Selected_Precision": 0.3488,
+      "Selected_Recall": 0.8571,
+      "Selected_F1": 0.4959,
+      "Calibration_Applied": false
+    },
+    {
+      "Model": "random_forest",
+      "Test_ROC_AUC": 0.6382,
+      "Test_PR_AUC": 0.4464,
+      "Test_Brier": 0.2311,
+      "Test_ECE": 0.1764,
+      "Default_Th": 0.5,
+      "Default_Precision": 0.4211,
+      "Default_Recall": 0.4571,
+      "Default_F1": 0.4384,
+      "Selected_Th_Val": 0.4,
+      "Selected_Precision": 0.3238,
+      "Selected_Recall": 0.9714,
+      "Selected_F1": 0.4857,
+      "Calibration_Applied": false
+    },
+    {
+      "Model": "xgboost",
+      "Test_ROC_AUC": 0.5797,
+      "Test_PR_AUC": 0.3411,
+      "Test_Brier": 0.2414,
+      "Test_ECE": 0.1811,
+      "Default_Th": 0.5,
+      "Default_Precision": 0.3478,
+      "Default_Recall": 0.4571,
+      "Default_F1": 0.3951,
+      "Selected_Th_Val": 0.4,
+      "Selected_Precision": 0.3297,
+      "Selected_Recall": 0.8571,
+      "Selected_F1": 0.4762,
+      "Calibration_Applied": false
+    }
+  ],
+  "highlights": {
+    "selected_recommended_model": "logistic_regression",
+    "best_by_roc_auc": "logistic_regression",
+    "best_by_pr_auc": "logistic_regression",
+    "best_by_default_recall": "logistic_regression",
+    "best_by_default_precision": "random_forest",
+    "selection_rationale": "logistic_regression achieves the highest test ROC-AUC and PR-AUC, highest default-threshold recall, zero train-to-test overfitting gap, minimal artifact size, and direct linear interpretability."
+  },
+  "models": {
+    "logistic_regression": {
+      "model_identifier": "logistic_regression",
+      "model_version": "A26.1.0-logreg",
+      "artifact_path": "E:\\PROJECTS\\ROADGUARD-1\\models\\accident_risk\\baseline\\logistic_regression\\model.joblib",
+      "test_report_default_0_50": {
+        "status": "OK",
+        "present_classes": [
+          0,
+          1
+        ],
+        "undefined_metrics": [],
+        "threshold": 0.5,
+        "samples": 118,
+        "support_class_0": 83,
+        "support_class_1": 35,
+        "roc_auc": 0.6475,
+        "pr_auc": 0.4674,
+        "brier_score": 0.233,
+        "log_loss": 0.6567,
+        "accuracy": 0.5424,
+        "balanced_accuracy": 0.559,
+        "precision_pos": 0.3443,
+        "recall_pos": 0.6,
+        "f1_pos": 0.4375,
+        "false_positive_rate": 0.4819,
+        "false_negative_rate": 0.4,
+        "confusion_matrix": {
+          "tn": 43,
+          "fp": 40,
+          "fn": 14,
+          "tp": 21
+        },
+        "class_wise": {
+          "class_0_negative": {
+            "precision": 0.7544,
+            "recall": 0.5181,
+            "f1": 0.6143,
+            "support": 83
+          },
+          "class_1_positive": {
+            "precision": 0.3443,
+            "recall": 0.6,
+            "f1": 0.4375,
+            "support": 35
+          }
+        }
+      },
+      "threshold_selection_from_val": {
+        "selected_threshold": 0.4,
+        "selection_rule": "Validation F1 maximization subject to Recall >= 0.55",
+        "validation_metrics_at_threshold": {
+          "threshold": 0.4,
+          "precision_pos": 0.2824,
+          "recall_pos": 0.6857,
+          "f1_pos": 0.4,
+          "balanced_accuracy": 0.4709,
+          "accuracy": 0.3846,
+          "fpr": 0.7439,
+          "fnr": 0.3143,
+          "tn": 21,
+          "fp": 61,
+          "fn": 11,
+          "tp": 24
+        }
+      },
+      "test_report_selected_threshold": {
+        "status": "OK",
+        "present_classes": [
+          0,
+          1
+        ],
+        "undefined_metrics": [],
+        "threshold": 0.4,
+        "samples": 118,
+        "support_class_0": 83,
+        "support_class_1": 35,
+        "roc_auc": 0.6475,
+        "pr_auc": 0.4674,
+        "brier_score": 0.233,
+        "log_loss": 0.6567,
+        "accuracy": 0.4831,
+        "balanced_accuracy": 0.5912,
+        "precision_pos": 0.3488,
+        "recall_pos": 0.8571,
+        "f1_pos": 0.4959,
+        "false_positive_rate": 0.6747,
+        "false_negative_rate": 0.1429,
+        "confusion_matrix": {
+          "tn": 27,
+          "fp": 56,
+          "fn": 5,
+          "tp": 30
+        },
+        "class_wise": {
+          "class_0_negative": {
+            "precision": 0.8438,
+            "recall": 0.3253,
+            "f1": 0.4696,
+            "support": 83
+          },
+          "class_1_positive": {
+            "precision": 0.3488,
+            "recall": 0.8571,
+            "f1": 0.4959,
+            "support": 35
+          }
+        }
+      },
+      "threshold_sweep_test": [
+        {
+          "threshold": 0.3,
+          "precision_pos": 0.3301,
+          "recall_pos": 0.9714,
+          "f1_pos": 0.4928,
+          "balanced_accuracy": 0.5701,
+          "accuracy": 0.4068,
+          "fpr": 0.8313,
+          "fnr": 0.0286,
+          "tn": 14,
+          "fp": 69,
+          "fn": 1,
+          "tp": 34
+        },
+        {
+          "threshold": 0.35,
+          "precision_pos": 0.3438,
+          "recall_pos": 0.9429,
+          "f1_pos": 0.5038,
+          "balanced_accuracy": 0.5919,
+          "accuracy": 0.4492,
+          "fpr": 0.759,
+          "fnr": 0.0571,
+          "tn": 20,
+          "fp": 63,
+          "fn": 2,
+          "tp": 33
+        },
+        {
+          "threshold": 0.4,
+          "precision_pos": 0.3488,
+          "recall_pos": 0.8571,
+          "f1_pos": 0.4959,
+          "balanced_accuracy": 0.5912,
+          "accuracy": 0.4831,
+          "fpr": 0.6747,
+          "fnr": 0.1429,
+          "tn": 27,
+          "fp": 56,
+          "fn": 5,
+          "tp": 30
+        },
+        {
+          "threshold": 0.45,
+          "precision_pos": 0.3649,
+          "recall_pos": 0.7714,
+          "f1_pos": 0.4954,
+          "balanced_accuracy": 0.6026,
+          "accuracy": 0.5339,
+          "fpr": 0.5663,
+          "fnr": 0.2286,
+          "tn": 36,
+          "fp": 47,
+          "fn": 8,
+          "tp": 27
+        },
+        {
+          "threshold": 0.5,
+          "precision_pos": 0.3443,
+          "recall_pos": 0.6,
+          "f1_pos": 0.4375,
+          "balanced_accuracy": 0.559,
+          "accuracy": 0.5424,
+          "fpr": 0.4819,
+          "fnr": 0.4,
+          "tn": 43,
+          "fp": 40,
+          "fn": 14,
+          "tp": 21
+        },
+        {
+          "threshold": 0.55,
+          "precision_pos": 0.3864,
+          "recall_pos": 0.4857,
+          "f1_pos": 0.4304,
+          "balanced_accuracy": 0.5802,
+          "accuracy": 0.6186,
+          "fpr": 0.3253,
+          "fnr": 0.5143,
+          "tn": 56,
+          "fp": 27,
+          "fn": 18,
+          "tp": 17
+        },
+        {
+          "threshold": 0.6,
+          "precision_pos": 0.5417,
+          "recall_pos": 0.3714,
+          "f1_pos": 0.4407,
+          "balanced_accuracy": 0.6194,
+          "accuracy": 0.7203,
+          "fpr": 0.1325,
+          "fnr": 0.6286,
+          "tn": 72,
+          "fp": 11,
+          "fn": 22,
+          "tp": 13
+        },
+        {
+          "threshold": 0.65,
+          "precision_pos": 0.5,
+          "recall_pos": 0.1714,
+          "f1_pos": 0.2553,
+          "balanced_accuracy": 0.5496,
+          "accuracy": 0.7034,
+          "fpr": 0.0723,
+          "fnr": 0.8286,
+          "tn": 77,
+          "fp": 6,
+          "fn": 29,
+          "tp": 6
+        }
+      ],
+      "calibration_analysis": {
+        "calibration_applied": false,
+        "recommended_calibration_method": null,
+        "status": "NOT_APPLIED_INSUFFICIENT_VALIDATION_DATA",
+        "sufficiency_reasons": [
+          "Validation sample count n=117 < required 200.",
+          "Validation positives=35 < required 50.",
+          "Validation ROC-AUC=0.4439 <= 0.50 indicates unstable small-fold ordering.",
+          "Platt scaling fit negative slope (-0.3421), inverting score monotonicity.",
+          "Isotonic regression collapses continuous scores into only 7 step levels.",
+          "Isotonic calibration drops test ROC-AUC from 0.6475 to 0.6250."
+        ],
+        "validation_context": {
+          "val_samples": 117,
+          "val_positives": 35,
+          "val_roc_auc": 0.4439
+        },
+        "uncalibrated_test": {
+          "test_roc_auc": 0.6475,
+          "observed_prevalence": 0.2966,
+          "brier_score": 0.233,
+          "log_loss": 0.6567,
+          "ece": 0.1905,
+          "mce": 0.2391,
+          "score_distribution": {
+            "min": 0.233,
+            "p10": 0.2812,
+            "p25": 0.3782,
+            "median": 0.5111,
+            "mean": 0.4871,
+            "p75": 0.5822,
+            "p90": 0.6495,
+            "max": 0.7334
+          },
+          "reliability_bins": [
+            {
+              "bin": "[0.00, 0.20)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.20, 0.40)",
+              "count": 32,
+              "mean_predicted": 0.3102,
+              "observed_frequency": 0.1562
+            },
+            {
+              "bin": "[0.40, 0.60)",
+              "count": 62,
+              "mean_predicted": 0.5133,
+              "observed_frequency": 0.2742
+            },
+            {
+              "bin": "[0.60, 0.80)",
+              "count": 24,
+              "mean_predicted": 0.6553,
+              "observed_frequency": 0.5417
+            },
+            {
+              "bin": "[0.80, 1.00]",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            }
+          ]
+        },
+        "platt_sigmoid_test": {
+          "available": true,
+          "slope": -0.3421,
+          "intercept": -0.9152,
+          "test_roc_auc": 0.3525,
+          "observed_prevalence": 0.2966,
+          "brier_score": 0.2189,
+          "log_loss": 0.6328,
+          "ece": 0.005,
+          "mce": 0.005,
+          "score_distribution": {
+            "min": 0.2207,
+            "p10": 0.2449,
+            "p25": 0.2633,
+            "median": 0.2828,
+            "mean": 0.2916,
+            "p75": 0.3219,
+            "p90": 0.3557,
+            "max": 0.3757
+          },
+          "reliability_bins": [
+            {
+              "bin": "[0.00, 0.20)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.20, 0.40)",
+              "count": 118,
+              "mean_predicted": 0.2916,
+              "observed_frequency": 0.2966
+            },
+            {
+              "bin": "[0.40, 0.60)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.60, 0.80)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.80, 1.00]",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            }
+          ]
+        },
+        "isotonic_test": {
+          "available": true,
+          "unique_output_levels": 7,
+          "test_roc_auc": 0.625,
+          "observed_prevalence": 0.2966,
+          "brier_score": 0.2059,
+          "log_loss": 0.6014,
+          "ece": 0.0059,
+          "mce": 0.0059,
+          "score_distribution": {
+            "min": 0.2778,
+            "p10": 0.2778,
+            "p25": 0.3085,
+            "median": 0.3085,
+            "mean": 0.3025,
+            "p75": 0.3085,
+            "p90": 0.3085,
+            "max": 0.3333
+          },
+          "reliability_bins": [
+            {
+              "bin": "[0.00, 0.20)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.20, 0.40)",
+              "count": 118,
+              "mean_predicted": 0.3025,
+              "observed_frequency": 0.2966
+            },
+            {
+              "bin": "[0.40, 0.60)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.60, 0.80)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.80, 1.00]",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            }
+          ]
+        }
+      },
+      "relative_risk_tiers": {
+        "method": "Validation Score Tertiles (33.3rd / 66.7th percentiles fit on val only)",
+        "cutoffs": {
+          "low_max_exclusive": 0.4183,
+          "moderate_max_exclusive": 0.5104
+        },
+        "terminology_note": "Relative scenario propensity tiers inside training distribution \u2014 NOT calibrated road safety risk.",
+        "test_tier_breakdown": [
+          {
+            "tier": "LOW_RELATIVE_RISK",
+            "test_count": 34,
+            "test_positives": 6,
+            "observed_accident_rate_pct": 17.65
+          },
+          {
+            "tier": "MODERATE_RELATIVE_RISK",
+            "test_count": 25,
+            "test_positives": 9,
+            "observed_accident_rate_pct": 36.0
+          },
+          {
+            "tier": "ELEVATED_RELATIVE_RISK",
+            "test_count": 59,
+            "test_positives": 20,
+            "observed_accident_rate_pct": 33.9
+          }
+        ]
+      }
+    },
+    "random_forest": {
+      "model_identifier": "random_forest",
+      "model_version": "A26.1.0-rf",
+      "artifact_path": "E:\\PROJECTS\\ROADGUARD-1\\models\\accident_risk\\baseline\\random_forest\\model.joblib",
+      "test_report_default_0_50": {
+        "status": "OK",
+        "present_classes": [
+          0,
+          1
+        ],
+        "undefined_metrics": [],
+        "threshold": 0.5,
+        "samples": 118,
+        "support_class_0": 83,
+        "support_class_1": 35,
+        "roc_auc": 0.6382,
+        "pr_auc": 0.4464,
+        "brier_score": 0.2311,
+        "log_loss": 0.6549,
+        "accuracy": 0.6525,
+        "balanced_accuracy": 0.596,
+        "precision_pos": 0.4211,
+        "recall_pos": 0.4571,
+        "f1_pos": 0.4384,
+        "false_positive_rate": 0.2651,
+        "false_negative_rate": 0.5429,
+        "confusion_matrix": {
+          "tn": 61,
+          "fp": 22,
+          "fn": 19,
+          "tp": 16
+        },
+        "class_wise": {
+          "class_0_negative": {
+            "precision": 0.7625,
+            "recall": 0.7349,
+            "f1": 0.7485,
+            "support": 83
+          },
+          "class_1_positive": {
+            "precision": 0.4211,
+            "recall": 0.4571,
+            "f1": 0.4384,
+            "support": 35
+          }
+        }
+      },
+      "threshold_selection_from_val": {
+        "selected_threshold": 0.4,
+        "selection_rule": "Validation F1 maximization subject to Recall >= 0.55",
+        "validation_metrics_at_threshold": {
+          "threshold": 0.4,
+          "precision_pos": 0.3077,
+          "recall_pos": 0.9143,
+          "f1_pos": 0.4604,
+          "balanced_accuracy": 0.5181,
+          "accuracy": 0.359,
+          "fpr": 0.878,
+          "fnr": 0.0857,
+          "tn": 10,
+          "fp": 72,
+          "fn": 3,
+          "tp": 32
+        }
+      },
+      "test_report_selected_threshold": {
+        "status": "OK",
+        "present_classes": [
+          0,
+          1
+        ],
+        "undefined_metrics": [],
+        "threshold": 0.4,
+        "samples": 118,
+        "support_class_0": 83,
+        "support_class_1": 35,
+        "roc_auc": 0.6382,
+        "pr_auc": 0.4464,
+        "brier_score": 0.2311,
+        "log_loss": 0.6549,
+        "accuracy": 0.3898,
+        "balanced_accuracy": 0.558,
+        "precision_pos": 0.3238,
+        "recall_pos": 0.9714,
+        "f1_pos": 0.4857,
+        "false_positive_rate": 0.8554,
+        "false_negative_rate": 0.0286,
+        "confusion_matrix": {
+          "tn": 12,
+          "fp": 71,
+          "fn": 1,
+          "tp": 34
+        },
+        "class_wise": {
+          "class_0_negative": {
+            "precision": 0.9231,
+            "recall": 0.1446,
+            "f1": 0.25,
+            "support": 83
+          },
+          "class_1_positive": {
+            "precision": 0.3238,
+            "recall": 0.9714,
+            "f1": 0.4857,
+            "support": 35
+          }
+        }
+      },
+      "threshold_sweep_test": [
+        {
+          "threshold": 0.3,
+          "precision_pos": 0.2966,
+          "recall_pos": 1.0,
+          "f1_pos": 0.4575,
+          "balanced_accuracy": 0.5,
+          "accuracy": 0.2966,
+          "fpr": 1.0,
+          "fnr": 0.0,
+          "tn": 0,
+          "fp": 83,
+          "fn": 0,
+          "tp": 35
+        },
+        {
+          "threshold": 0.35,
+          "precision_pos": 0.2991,
+          "recall_pos": 1.0,
+          "f1_pos": 0.4605,
+          "balanced_accuracy": 0.506,
+          "accuracy": 0.3051,
+          "fpr": 0.988,
+          "fnr": 0.0,
+          "tn": 1,
+          "fp": 82,
+          "fn": 0,
+          "tp": 35
+        },
+        {
+          "threshold": 0.4,
+          "precision_pos": 0.3238,
+          "recall_pos": 0.9714,
+          "f1_pos": 0.4857,
+          "balanced_accuracy": 0.558,
+          "accuracy": 0.3898,
+          "fpr": 0.8554,
+          "fnr": 0.0286,
+          "tn": 12,
+          "fp": 71,
+          "fn": 1,
+          "tp": 34
+        },
+        {
+          "threshold": 0.45,
+          "precision_pos": 0.3462,
+          "recall_pos": 0.7714,
+          "f1_pos": 0.4779,
+          "balanced_accuracy": 0.5785,
+          "accuracy": 0.5,
+          "fpr": 0.6145,
+          "fnr": 0.2286,
+          "tn": 32,
+          "fp": 51,
+          "fn": 8,
+          "tp": 27
+        },
+        {
+          "threshold": 0.5,
+          "precision_pos": 0.4211,
+          "recall_pos": 0.4571,
+          "f1_pos": 0.4384,
+          "balanced_accuracy": 0.596,
+          "accuracy": 0.6525,
+          "fpr": 0.2651,
+          "fnr": 0.5429,
+          "tn": 61,
+          "fp": 22,
+          "fn": 19,
+          "tp": 16
+        },
+        {
+          "threshold": 0.55,
+          "precision_pos": 0.5385,
+          "recall_pos": 0.2,
+          "f1_pos": 0.2917,
+          "balanced_accuracy": 0.5639,
+          "accuracy": 0.7119,
+          "fpr": 0.0723,
+          "fnr": 0.8,
+          "tn": 77,
+          "fp": 6,
+          "fn": 28,
+          "tp": 7
+        },
+        {
+          "threshold": 0.6,
+          "precision_pos": 0.0,
+          "recall_pos": 0.0,
+          "f1_pos": 0.0,
+          "balanced_accuracy": 0.5,
+          "accuracy": 0.7034,
+          "fpr": 0.0,
+          "fnr": 1.0,
+          "tn": 83,
+          "fp": 0,
+          "fn": 35,
+          "tp": 0
+        },
+        {
+          "threshold": 0.65,
+          "precision_pos": 0.0,
+          "recall_pos": 0.0,
+          "f1_pos": 0.0,
+          "balanced_accuracy": 0.5,
+          "accuracy": 0.7034,
+          "fpr": 0.0,
+          "fnr": 1.0,
+          "tn": 83,
+          "fp": 0,
+          "fn": 35,
+          "tp": 0
+        }
+      ],
+      "calibration_analysis": {
+        "calibration_applied": false,
+        "recommended_calibration_method": null,
+        "status": "NOT_APPLIED_INSUFFICIENT_VALIDATION_DATA",
+        "sufficiency_reasons": [
+          "Validation sample count n=117 < required 200.",
+          "Validation positives=35 < required 50.",
+          "Validation ROC-AUC=0.4836 <= 0.50 indicates unstable small-fold ordering.",
+          "Platt scaling fit negative slope (-0.1998), inverting score monotonicity.",
+          "Isotonic regression collapses continuous scores into only 4 step levels.",
+          "Isotonic calibration drops test ROC-AUC from 0.6382 to 0.6055."
+        ],
+        "validation_context": {
+          "val_samples": 117,
+          "val_positives": 35,
+          "val_roc_auc": 0.4836
+        },
+        "uncalibrated_test": {
+          "test_roc_auc": 0.6382,
+          "observed_prevalence": 0.2966,
+          "brier_score": 0.2311,
+          "log_loss": 0.6549,
+          "ece": 0.1764,
+          "mce": 0.2983,
+          "score_distribution": {
+            "min": 0.3472,
+            "p10": 0.3966,
+            "p25": 0.4388,
+            "median": 0.4728,
+            "mean": 0.4731,
+            "p75": 0.5148,
+            "p90": 0.5535,
+            "max": 0.5875
+          },
+          "reliability_bins": [
+            {
+              "bin": "[0.00, 0.20)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.20, 0.40)",
+              "count": 13,
+              "mean_predicted": 0.3752,
+              "observed_frequency": 0.0769
+            },
+            {
+              "bin": "[0.40, 0.60)",
+              "count": 105,
+              "mean_predicted": 0.4852,
+              "observed_frequency": 0.3238
+            },
+            {
+              "bin": "[0.60, 0.80)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.80, 1.00]",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            }
+          ]
+        },
+        "platt_sigmoid_test": {
+          "available": true,
+          "slope": -0.1998,
+          "intercept": -0.8825,
+          "test_roc_auc": 0.3618,
+          "observed_prevalence": 0.2966,
+          "brier_score": 0.2107,
+          "log_loss": 0.613,
+          "ece": 0.0007,
+          "mce": 0.0007,
+          "score_distribution": {
+            "min": 0.2783,
+            "p10": 0.2839,
+            "p25": 0.2902,
+            "median": 0.2972,
+            "mean": 0.2973,
+            "p75": 0.3029,
+            "p90": 0.3103,
+            "max": 0.3195
+          },
+          "reliability_bins": [
+            {
+              "bin": "[0.00, 0.20)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.20, 0.40)",
+              "count": 118,
+              "mean_predicted": 0.2973,
+              "observed_frequency": 0.2966
+            },
+            {
+              "bin": "[0.40, 0.60)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.60, 0.80)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.80, 1.00]",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            }
+          ]
+        },
+        "isotonic_test": {
+          "available": true,
+          "unique_output_levels": 4,
+          "test_roc_auc": 0.6055,
+          "observed_prevalence": 0.2966,
+          "brier_score": 0.2019,
+          "log_loss": 0.5921,
+          "ece": 0.0246,
+          "mce": 0.0477,
+          "score_distribution": {
+            "min": 0.2308,
+            "p10": 0.2308,
+            "p25": 0.2935,
+            "median": 0.2935,
+            "mean": 0.305,
+            "p75": 0.2935,
+            "p90": 0.4,
+            "max": 0.4465
+          },
+          "reliability_bins": [
+            {
+              "bin": "[0.00, 0.20)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.20, 0.40)",
+              "count": 98,
+              "mean_predicted": 0.2852,
+              "observed_frequency": 0.2653
+            },
+            {
+              "bin": "[0.40, 0.60)",
+              "count": 20,
+              "mean_predicted": 0.4023,
+              "observed_frequency": 0.45
+            },
+            {
+              "bin": "[0.60, 0.80)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.80, 1.00]",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            }
+          ]
+        }
+      },
+      "relative_risk_tiers": {
+        "method": "Validation Score Tertiles (33.3rd / 66.7th percentiles fit on val only)",
+        "cutoffs": {
+          "low_max_exclusive": 0.4383,
+          "moderate_max_exclusive": 0.48
+        },
+        "terminology_note": "Relative scenario propensity tiers inside training distribution \u2014 NOT calibrated road safety risk.",
+        "test_tier_breakdown": [
+          {
+            "tier": "LOW_RELATIVE_RISK",
+            "test_count": 28,
+            "test_positives": 4,
+            "observed_accident_rate_pct": 14.29
+          },
+          {
+            "tier": "MODERATE_RELATIVE_RISK",
+            "test_count": 37,
+            "test_positives": 11,
+            "observed_accident_rate_pct": 29.73
+          },
+          {
+            "tier": "ELEVATED_RELATIVE_RISK",
+            "test_count": 53,
+            "test_positives": 20,
+            "observed_accident_rate_pct": 37.74
+          }
+        ]
+      }
+    },
+    "xgboost": {
+      "model_identifier": "xgboost",
+      "model_version": "A26.1.0-xgb",
+      "artifact_path": "E:\\PROJECTS\\ROADGUARD-1\\models\\accident_risk\\baseline\\xgboost\\model.ubj",
+      "test_report_default_0_50": {
+        "status": "OK",
+        "present_classes": [
+          0,
+          1
+        ],
+        "undefined_metrics": [],
+        "threshold": 0.5,
+        "samples": 118,
+        "support_class_0": 83,
+        "support_class_1": 35,
+        "roc_auc": 0.5797,
+        "pr_auc": 0.3411,
+        "brier_score": 0.2414,
+        "log_loss": 0.6752,
+        "accuracy": 0.5847,
+        "balanced_accuracy": 0.5478,
+        "precision_pos": 0.3478,
+        "recall_pos": 0.4571,
+        "f1_pos": 0.3951,
+        "false_positive_rate": 0.3614,
+        "false_negative_rate": 0.5429,
+        "confusion_matrix": {
+          "tn": 53,
+          "fp": 30,
+          "fn": 19,
+          "tp": 16
+        },
+        "class_wise": {
+          "class_0_negative": {
+            "precision": 0.7361,
+            "recall": 0.6386,
+            "f1": 0.6839,
+            "support": 83
+          },
+          "class_1_positive": {
+            "precision": 0.3478,
+            "recall": 0.4571,
+            "f1": 0.3951,
+            "support": 35
+          }
+        }
+      },
+      "threshold_selection_from_val": {
+        "selected_threshold": 0.4,
+        "selection_rule": "Validation F1 maximization subject to Recall >= 0.55",
+        "validation_metrics_at_threshold": {
+          "threshold": 0.4,
+          "precision_pos": 0.2841,
+          "recall_pos": 0.7143,
+          "f1_pos": 0.4065,
+          "balanced_accuracy": 0.473,
+          "accuracy": 0.3761,
+          "fpr": 0.7683,
+          "fnr": 0.2857,
+          "tn": 19,
+          "fp": 63,
+          "fn": 10,
+          "tp": 25
+        }
+      },
+      "test_report_selected_threshold": {
+        "status": "OK",
+        "present_classes": [
+          0,
+          1
+        ],
+        "undefined_metrics": [],
+        "threshold": 0.4,
+        "samples": 118,
+        "support_class_0": 83,
+        "support_class_1": 35,
+        "roc_auc": 0.5797,
+        "pr_auc": 0.3411,
+        "brier_score": 0.2414,
+        "log_loss": 0.6752,
+        "accuracy": 0.4407,
+        "balanced_accuracy": 0.5611,
+        "precision_pos": 0.3297,
+        "recall_pos": 0.8571,
+        "f1_pos": 0.4762,
+        "false_positive_rate": 0.7349,
+        "false_negative_rate": 0.1429,
+        "confusion_matrix": {
+          "tn": 22,
+          "fp": 61,
+          "fn": 5,
+          "tp": 30
+        },
+        "class_wise": {
+          "class_0_negative": {
+            "precision": 0.8148,
+            "recall": 0.2651,
+            "f1": 0.4,
+            "support": 83
+          },
+          "class_1_positive": {
+            "precision": 0.3297,
+            "recall": 0.8571,
+            "f1": 0.4762,
+            "support": 35
+          }
+        }
+      },
+      "threshold_sweep_test": [
+        {
+          "threshold": 0.3,
+          "precision_pos": 0.3125,
+          "recall_pos": 1.0,
+          "f1_pos": 0.4762,
+          "balanced_accuracy": 0.5361,
+          "accuracy": 0.3475,
+          "fpr": 0.9277,
+          "fnr": 0.0,
+          "tn": 6,
+          "fp": 77,
+          "fn": 0,
+          "tp": 35
+        },
+        {
+          "threshold": 0.35,
+          "precision_pos": 0.3333,
+          "recall_pos": 1.0,
+          "f1_pos": 0.5,
+          "balanced_accuracy": 0.5783,
+          "accuracy": 0.4068,
+          "fpr": 0.8434,
+          "fnr": 0.0,
+          "tn": 13,
+          "fp": 70,
+          "fn": 0,
+          "tp": 35
+        },
+        {
+          "threshold": 0.4,
+          "precision_pos": 0.3297,
+          "recall_pos": 0.8571,
+          "f1_pos": 0.4762,
+          "balanced_accuracy": 0.5611,
+          "accuracy": 0.4407,
+          "fpr": 0.7349,
+          "fnr": 0.1429,
+          "tn": 22,
+          "fp": 61,
+          "fn": 5,
+          "tp": 30
+        },
+        {
+          "threshold": 0.45,
+          "precision_pos": 0.3571,
+          "recall_pos": 0.7143,
+          "f1_pos": 0.4762,
+          "balanced_accuracy": 0.5861,
+          "accuracy": 0.5339,
+          "fpr": 0.5422,
+          "fnr": 0.2857,
+          "tn": 38,
+          "fp": 45,
+          "fn": 10,
+          "tp": 25
+        },
+        {
+          "threshold": 0.5,
+          "precision_pos": 0.3478,
+          "recall_pos": 0.4571,
+          "f1_pos": 0.3951,
+          "balanced_accuracy": 0.5478,
+          "accuracy": 0.5847,
+          "fpr": 0.3614,
+          "fnr": 0.5429,
+          "tn": 53,
+          "fp": 30,
+          "fn": 19,
+          "tp": 16
+        },
+        {
+          "threshold": 0.55,
+          "precision_pos": 0.3333,
+          "recall_pos": 0.3143,
+          "f1_pos": 0.3235,
+          "balanced_accuracy": 0.5246,
+          "accuracy": 0.6102,
+          "fpr": 0.2651,
+          "fnr": 0.6857,
+          "tn": 61,
+          "fp": 22,
+          "fn": 24,
+          "tp": 11
+        },
+        {
+          "threshold": 0.6,
+          "precision_pos": 0.2667,
+          "recall_pos": 0.1143,
+          "f1_pos": 0.16,
+          "balanced_accuracy": 0.4909,
+          "accuracy": 0.6441,
+          "fpr": 0.1325,
+          "fnr": 0.8857,
+          "tn": 72,
+          "fp": 11,
+          "fn": 31,
+          "tp": 4
+        },
+        {
+          "threshold": 0.65,
+          "precision_pos": 0.25,
+          "recall_pos": 0.0571,
+          "f1_pos": 0.093,
+          "balanced_accuracy": 0.4924,
+          "accuracy": 0.6695,
+          "fpr": 0.0723,
+          "fnr": 0.9429,
+          "tn": 77,
+          "fp": 6,
+          "fn": 33,
+          "tp": 2
+        }
+      ],
+      "calibration_analysis": {
+        "calibration_applied": false,
+        "recommended_calibration_method": null,
+        "status": "NOT_APPLIED_INSUFFICIENT_VALIDATION_DATA",
+        "sufficiency_reasons": [
+          "Validation sample count n=117 < required 200.",
+          "Validation positives=35 < required 50.",
+          "Validation ROC-AUC=0.4592 <= 0.50 indicates unstable small-fold ordering.",
+          "Platt scaling fit negative slope (-0.1454), inverting score monotonicity.",
+          "Isotonic regression collapses continuous scores into only 6 step levels.",
+          "Isotonic calibration drops test ROC-AUC from 0.5797 to 0.5081."
+        ],
+        "validation_context": {
+          "val_samples": 117,
+          "val_positives": 35,
+          "val_roc_auc": 0.4592
+        },
+        "uncalibrated_test": {
+          "test_roc_auc": 0.5797,
+          "observed_prevalence": 0.2966,
+          "brier_score": 0.2414,
+          "log_loss": 0.6752,
+          "ece": 0.1811,
+          "mce": 0.4004,
+          "score_distribution": {
+            "min": 0.124,
+            "p10": 0.3433,
+            "p25": 0.4094,
+            "median": 0.4708,
+            "mean": 0.4777,
+            "p75": 0.5592,
+            "p90": 0.617,
+            "max": 0.7422
+          },
+          "reliability_bins": [
+            {
+              "bin": "[0.00, 0.20)",
+              "count": 1,
+              "mean_predicted": 0.124,
+              "observed_frequency": 0.0
+            },
+            {
+              "bin": "[0.20, 0.40)",
+              "count": 26,
+              "mean_predicted": 0.3418,
+              "observed_frequency": 0.1923
+            },
+            {
+              "bin": "[0.40, 0.60)",
+              "count": 76,
+              "mean_predicted": 0.4915,
+              "observed_frequency": 0.3421
+            },
+            {
+              "bin": "[0.60, 0.80)",
+              "count": 15,
+              "mean_predicted": 0.667,
+              "observed_frequency": 0.2667
+            },
+            {
+              "bin": "[0.80, 1.00]",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            }
+          ]
+        },
+        "platt_sigmoid_test": {
+          "available": true,
+          "slope": -0.1454,
+          "intercept": -0.8702,
+          "test_roc_auc": 0.4203,
+          "observed_prevalence": 0.2966,
+          "brier_score": 0.2106,
+          "log_loss": 0.6125,
+          "ece": 0.0017,
+          "mce": 0.0017,
+          "score_distribution": {
+            "min": 0.2643,
+            "p10": 0.281,
+            "p25": 0.2881,
+            "median": 0.2988,
+            "mean": 0.2983,
+            "p75": 0.3064,
+            "p90": 0.3152,
+            "max": 0.3575
+          },
+          "reliability_bins": [
+            {
+              "bin": "[0.00, 0.20)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.20, 0.40)",
+              "count": 118,
+              "mean_predicted": 0.2983,
+              "observed_frequency": 0.2966
+            },
+            {
+              "bin": "[0.40, 0.60)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.60, 0.80)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.80, 1.00]",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            }
+          ]
+        },
+        "isotonic_test": {
+          "available": true,
+          "unique_output_levels": 6,
+          "test_roc_auc": 0.5081,
+          "observed_prevalence": 0.2966,
+          "brier_score": 0.2201,
+          "log_loss": 0.6312,
+          "ece": 0.06,
+          "mce": 0.5,
+          "score_distribution": {
+            "min": 0.2,
+            "p10": 0.2737,
+            "p25": 0.2737,
+            "median": 0.2737,
+            "mean": 0.3016,
+            "p75": 0.2737,
+            "p90": 0.2857,
+            "max": 0.6667
+          },
+          "reliability_bins": [
+            {
+              "bin": "[0.00, 0.20)",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            },
+            {
+              "bin": "[0.20, 0.40)",
+              "count": 109,
+              "mean_predicted": 0.2729,
+              "observed_frequency": 0.3028
+            },
+            {
+              "bin": "[0.40, 0.60)",
+              "count": 1,
+              "mean_predicted": 0.5,
+              "observed_frequency": 0.0
+            },
+            {
+              "bin": "[0.60, 0.80)",
+              "count": 8,
+              "mean_predicted": 0.6667,
+              "observed_frequency": 0.25
+            },
+            {
+              "bin": "[0.80, 1.00]",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_frequency": null
+            }
+          ]
+        }
+      },
+      "relative_risk_tiers": {
+        "method": "Validation Score Tertiles (33.3rd / 66.7th percentiles fit on val only)",
+        "cutoffs": {
+          "low_max_exclusive": 0.4313,
+          "moderate_max_exclusive": 0.5042
+        },
+        "terminology_note": "Relative scenario propensity tiers inside training distribution \u2014 NOT calibrated road safety risk.",
+        "test_tier_breakdown": [
+          {
+            "tier": "LOW_RELATIVE_RISK",
+            "test_count": 42,
+            "test_positives": 9,
+            "observed_accident_rate_pct": 21.43
+          },
+          {
+            "tier": "MODERATE_RELATIVE_RISK",
+            "test_count": 31,
+            "test_positives": 11,
+            "observed_accident_rate_pct": 35.48
+          },
+          {
+            "tier": "ELEVATED_RELATIVE_RISK",
+            "test_count": 45,
+            "test_positives": 15,
+            "observed_accident_rate_pct": 33.33
+          }
+        ]
+      }
+    }
+  },
+  "plots": {
+    "roc_curves": "E:\\PROJECTS\\ROADGUARD-1\\reports\\accident_risk\\evaluation\\plots\\roc_curves_test.png",
+    "pr_curves": "E:\\PROJECTS\\ROADGUARD-1\\reports\\accident_risk\\evaluation\\plots\\pr_curves_test.png",
+    "calibration_plot": "E:\\PROJECTS\\ROADGUARD-1\\reports\\accident_risk\\evaluation\\plots\\calibration_reliability_test.png",
+    "probability_distributions": "E:\\PROJECTS\\ROADGUARD-1\\reports\\accident_risk\\evaluation\\plots\\probability_distributions_test.png",
+    "threshold_plot": "E:\\PROJECTS\\ROADGUARD-1\\reports\\accident_risk\\evaluation\\plots\\threshold_tradeoffs_test.png",
+    "confusion_matrices": "E:\\PROJECTS\\ROADGUARD-1\\reports\\accident_risk\\evaluation\\plots\\confusion_matrices_test.png"
+  }
+}

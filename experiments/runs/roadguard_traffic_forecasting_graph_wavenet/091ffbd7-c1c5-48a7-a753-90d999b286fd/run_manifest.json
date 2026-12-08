@@ -1,0 +1,82 @@
+{
+  "schema_version": "A37.1.0",
+  "run": {
+    "run_id": "091ffbd7-c1c5-48a7-a753-90d999b286fd",
+    "experiment_id": "2167ced9-2092-48db-a04d-19d6cfeb378c",
+    "experiment_name": "roadguard/traffic_forecasting/graph_wavenet",
+    "run_name": "a21-graph-wavenet-audit",
+    "task_id": "A21",
+    "model_name": "Graph WaveNet",
+    "model_version": null,
+    "status": "BLOCKED",
+    "start_time_utc": "2026-12-07T10:27:55.784085+00:00",
+    "end_time_utc": "2026-12-07T10:27:55.784085+00:00",
+    "tags": {
+      "blocked_reason": "missing_sensor_coords_and_osmnx_graph"
+    }
+  },
+  "parameters": {
+    "selected_architecture": "Graph WaveNet",
+    "readiness_checks": {
+      "graph_exists": false,
+      "graph_validation_passed": false,
+      "road_ids_stable": false,
+      "canonical_ordering_verified": false,
+      "adjacency_dimensions_valid": false,
+      "edge_index_valid": false,
+      "sensor_coordinates_available": false,
+      "sensor_mappings_verified": false,
+      "temporal_alignment_feasible": false
+    },
+    "blocking_reasons": [
+      "No sensor GPS coordinates (latitude/longitude) exist in sensor_metadata_inventory.csv (0/532 sensors geocoded); METR-LA and PEMS-BAY sensors cannot be snapped to road segments.",
+      "Constructed A14 road graph not found at E:\\PROJECTS\\ROADGUARD-1\\datasets\\processed\\road_network (live OSMnx road extraction for METR-LA / PEMS-BAY has not been executed)."
+    ]
+  },
+  "metrics": {},
+  "datasets": [],
+  "evaluation_metadata": {},
+  "artifacts": [
+    {
+      "artifact_name": "graph_readiness_audit.json",
+      "artifact_type": "report",
+      "artifact_path": "reports/traffic_forecasting/graph_readiness_audit.json",
+      "exists_on_disk": true,
+      "size_bytes": 3573,
+      "sha256_checksum": "8b80e217cab1b5aacbe09cea30e03c2625883090d189af6ffe98fa9567c3ba46",
+      "note": null
+    },
+    {
+      "artifact_name": "graph_forecasting_report.md",
+      "artifact_type": "report",
+      "artifact_path": "reports/traffic_forecasting/graph_forecasting_report.md",
+      "exists_on_disk": true,
+      "size_bytes": 4261,
+      "sha256_checksum": "7e65321e7987ba833ddb2b5a07dd02aa0b590212983527269039050d099b6e3c",
+      "note": null
+    }
+  ],
+  "environment_info": {
+    "python_version": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "package_versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.4.1",
+      "tensorflow": "2.20.0",
+      "shap": "0.52.0",
+      "joblib": "1.5.2",
+      "networkx": "3.6.1"
+    }
+  },
+  "reproducibility_status": "BLOCKED_MISSING_SENSOR_COORDS_AND_ROAD_GRAPH",
+  "missing_metadata": [
+    "0_of_532_sensors_have_gps_coordinates",
+    "datasets/processed/road_network_missing",
+    "no_trained_model_weights"
+  ],
+  "notes": []
+}

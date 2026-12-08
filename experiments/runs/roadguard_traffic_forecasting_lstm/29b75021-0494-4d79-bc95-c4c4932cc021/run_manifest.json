@@ -1,0 +1,236 @@
+{
+  "schema_version": "A37.1.0",
+  "run": {
+    "run_id": "29b75021-0494-4d79-bc95-c4c4932cc021",
+    "experiment_id": "75947b79-9928-4f10-b5cc-affbfc30e313",
+    "experiment_name": "roadguard/traffic_forecasting/lstm",
+    "run_name": "a20-metr_la-lstm-multihorizon",
+    "task_id": "A20",
+    "model_name": "LSTM (Multi-Horizon)",
+    "model_version": "keras-lstm-metr_la-a20",
+    "status": "FINISHED",
+    "start_time_utc": "2026-12-07T10:22:02.079330+00:00",
+    "end_time_utc": "2026-12-07T10:22:02.079330+00:00",
+    "tags": {
+      "dataset_id": "metr_la",
+      "framework": "tensorflow 2.20.0"
+    }
+  },
+  "parameters": {
+    "algorithm": "tensorflow.keras.layers.LSTM",
+    "random_seed": 42,
+    "input_tensor_shape": [
+      null,
+      12,
+      11
+    ],
+    "output_tensor_shape": [
+      null,
+      3
+    ],
+    "hyperparameters": {
+      "history_window_steps": 12,
+      "lstm_units_1": 64,
+      "lstm_units_2": 32,
+      "dense_units": 32,
+      "dropout_rate": 0.15,
+      "learning_rate": 0.001,
+      "batch_size": 512,
+      "epochs": 12,
+      "early_stopping_patience": 3,
+      "max_train_sequences": 150000,
+      "max_val_sequences": 50000,
+      "eval_batch_size": 4096
+    },
+    "training_summary": {
+      "train_sequences_used": 150000,
+      "val_sequences_used": 50000,
+      "epochs_ran": 10,
+      "best_epoch": 7,
+      "training_duration_sec": 79.9684,
+      "val_inference_duration_sec": 7.2623,
+      "test_inference_duration_sec": 14.0248,
+      "history": {
+        "loss": [
+          29.93915,
+          9.006559,
+          9.003291,
+          7.606436,
+          5.636821,
+          5.534659,
+          5.450073,
+          5.392407,
+          5.324738,
+          5.26352
+        ],
+        "val_loss": [
+          8.121477,
+          8.154702,
+          8.196916,
+          3.806036,
+          3.758285,
+          3.586449,
+          3.511153,
+          3.622319,
+          3.692918,
+          3.534745
+        ]
+      }
+    }
+  },
+  "metrics": {
+    "val_15min_mae": 2.9641,
+    "val_15min_rmse": 5.6138,
+    "val_15min_mape_pct": 8.2812,
+    "val_15min_smape_pct": 6.6512,
+    "test_15min_mae": 3.2233,
+    "test_15min_rmse": 6.0242,
+    "test_15min_mape_pct": 9.1692,
+    "test_15min_smape_pct": 7.3779,
+    "val_30min_mae": 3.3786,
+    "val_30min_rmse": 6.6877,
+    "val_30min_mape_pct": 9.6407,
+    "val_30min_smape_pct": 7.5261,
+    "test_30min_mae": 3.697,
+    "test_30min_rmse": 7.1623,
+    "test_30min_mape_pct": 10.7212,
+    "test_30min_smape_pct": 8.3893,
+    "val_60min_mae": 4.1546,
+    "val_60min_rmse": 8.2932,
+    "val_60min_mape_pct": 12.1374,
+    "val_60min_smape_pct": 9.1466,
+    "test_60min_mae": 4.6028,
+    "test_60min_rmse": 8.9146,
+    "test_60min_mape_pct": 13.6408,
+    "test_60min_smape_pct": 10.3
+  },
+  "datasets": [
+    {
+      "dataset_name": "metr_la",
+      "dataset_source": "METR-LA",
+      "target_variable": "traffic_speed",
+      "dataset_version": "A17_harmonized_splits",
+      "dataset_fingerprint": "scaler_sha256:05c46fddcafaa77202618e6ec76ed41178ca9edb2f1339c0de1152e502a3a41f",
+      "dimensions": {
+        "num_sensors": 207,
+        "total_timestamps": 34272,
+        "sampling_interval_minutes": 5,
+        "train_archive_exists": true
+      },
+      "feature_schema": [
+        "traffic_speed_scaled",
+        "speed_change_scaled",
+        "speed_rolling_std_scaled",
+        "sensor_baseline_scaled",
+        "hour_sin",
+        "hour_cos",
+        "day_sin",
+        "day_cos",
+        "is_weekend",
+        "is_rush_hour",
+        "is_zero_dropout"
+      ],
+      "split_info": {
+        "train": {
+          "rows": 23990,
+          "start": "2012-03-01 00:00:00",
+          "end": "2012-05-23 07:05:00"
+        },
+        "val": {
+          "rows": 3427,
+          "start": "2012-05-23 07:10:00",
+          "end": "2012-06-04 04:40:00"
+        },
+        "test": {
+          "rows": 6855,
+          "start": "2012-06-04 04:45:00",
+          "end": "2012-06-27 23:55:00"
+        }
+      },
+      "missing_fields": []
+    }
+  ],
+  "evaluation_metadata": {
+    "evaluation_dataset": "metr_la",
+    "evaluation_period": {
+      "rows": 6855,
+      "start": "2012-06-04 04:45:00",
+      "end": "2012-06-27 23:55:00"
+    }
+  },
+  "artifacts": [
+    {
+      "artifact_name": "lstm_multihorizon.keras",
+      "artifact_type": "model",
+      "artifact_path": "models/traffic/lstm/metr_la/lstm_multihorizon.keras",
+      "exists_on_disk": true,
+      "size_bytes": 441428,
+      "sha256_checksum": "a7a0dd5cb99d87c61a0c74e3fbbf5690647c500c8243101edc373b2bb9ff0b6d",
+      "note": null
+    },
+    {
+      "artifact_name": "model_config.json",
+      "artifact_type": "config",
+      "artifact_path": "models/traffic/lstm/metr_la/model_config.json",
+      "exists_on_disk": true,
+      "size_bytes": 411,
+      "sha256_checksum": "19d4f43f248cfb6bdfb1b47bb28ab0ccb967ab12f8cacde867a6925416b1bb6d",
+      "note": null
+    },
+    {
+      "artifact_name": "feature_order.json",
+      "artifact_type": "config",
+      "artifact_path": "models/traffic/lstm/metr_la/feature_order.json",
+      "exists_on_disk": true,
+      "size_bytes": 232,
+      "sha256_checksum": "d0ae4fcf6dec2a8070e77d436d937c5c0f480b2d8ae2c6d540fd0c8ab03d2bcc",
+      "note": null
+    },
+    {
+      "artifact_name": "scaling_parameters.json",
+      "artifact_type": "preprocessing",
+      "artifact_path": "models/traffic/lstm/metr_la/scaling_parameters.json",
+      "exists_on_disk": true,
+      "size_bytes": 4803,
+      "sha256_checksum": "35477062aceb41b7501daacd3129fcf7a26da7cc7a05f082954353c33563bed8",
+      "note": null
+    },
+    {
+      "artifact_name": "lstm_results.json",
+      "artifact_type": "report",
+      "artifact_path": "reports/traffic_forecasting/lstm_results.json",
+      "exists_on_disk": true,
+      "size_bytes": 7462,
+      "sha256_checksum": "ab3ca8bdc2c1acbf9e8f6e7a5f684e239333044650f3de9458d7684f6f333460",
+      "note": null
+    },
+    {
+      "artifact_name": "lstm_report.md",
+      "artifact_type": "report",
+      "artifact_path": "reports/traffic_forecasting/lstm_report.md",
+      "exists_on_disk": true,
+      "size_bytes": 2879,
+      "sha256_checksum": "ea7829dc5949a63a0f8bdcab6e9ec23c68e8e479f9460262a0684a4d5a1eebc1",
+      "note": null
+    }
+  ],
+  "environment_info": {
+    "python_version": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "package_versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.4.1",
+      "tensorflow": "2.20.0",
+      "shap": "0.52.0",
+      "joblib": "1.5.2",
+      "networkx": "3.6.1"
+    }
+  },
+  "reproducibility_status": "REPRODUCIBLE_WITH_KERAS_HOME_ENV",
+  "missing_metadata": [],
+  "notes": []
+}

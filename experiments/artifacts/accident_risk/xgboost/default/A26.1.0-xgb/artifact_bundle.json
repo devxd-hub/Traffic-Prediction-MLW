@@ -1,0 +1,73 @@
+{
+  "schema_version": "A38.1.0",
+  "bundle_id": "accident_risk/xgboost/default/A26.1.0-xgb",
+  "model_family": "accident_risk",
+  "model_name": "xgboost",
+  "scope": "default",
+  "model_version": "A26.1.0-xgb",
+  "run_id": "114c674b-2b0d-48af-a048-80d0a1c0ad50",
+  "primary_model_role": "model",
+  "status": "REGISTERED",
+  "calibration_status": "NOT_CALIBRATED_INSUFFICIENT_VAL_DATA",
+  "registered_at_utc": "2026-12-08T07:31:44.741904+00:00",
+  "files": [
+    {
+      "role": "model",
+      "artifact_type": "model",
+      "path": "models/accident_risk/baseline/xgboost/model.ubj",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 112591,
+      "sha256_checksum": "c8ca66d7b6aa7003fa299c25f935322f89347699189f9a156e3bd47b89b3e374"
+    },
+    {
+      "role": "model_metadata",
+      "artifact_type": "metadata",
+      "path": "models/accident_risk/baseline/xgboost/model_metadata.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 2536,
+      "sha256_checksum": "ef9aef8d81164de76675f2e87b4de2ade18611f48919b4b51e5d21e12a89c828"
+    },
+    {
+      "role": "preprocessing",
+      "artifact_type": "preprocessing",
+      "path": "datasets/processed/accident_risk/preprocessing_metadata.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 3628,
+      "sha256_checksum": "9d0520af1f342a4df5d0023a62e26908df6661d904fb80139d5602667e2b50a3"
+    },
+    {
+      "role": "imputation_medians",
+      "artifact_type": "preprocessing",
+      "path": "datasets/processed/accident_risk/imputation_medians_train_only.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 344,
+      "sha256_checksum": "79d89d42eb7554d951f0dcd5e0468dc4230bc882c707a578e875f3f361ba6e93"
+    },
+    {
+      "role": "feature_schema",
+      "artifact_type": "config",
+      "path": "datasets/processed/accident_risk/schemas/feature_schema.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 3194,
+      "sha256_checksum": "53a184e79f57addf46c388d09c9fd560ce595238358883846cb6d83940e88f8b"
+    },
+    {
+      "role": "evaluation_metrics",
+      "artifact_type": "report",
+      "path": "reports/accident_risk/evaluation/evaluation_report.json",
+      "required": false,
+      "exists_on_disk": true,
+      "size_bytes": 39970,
+      "sha256_checksum": "2b292e431d2ae8e77e7a6f5a156889a8cd3985d9a86ecb8ebf3d63debd9807f1"
+    }
+  ],
+  "metadata_summary": {
+    "selected_primary_a27": false,
+    "feature_count": 59
+  }
+}

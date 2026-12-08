@@ -1,0 +1,14 @@
+{
+  "Traffic_Density": 1.0,
+  "Speed_Limit": 60.0,
+  "Number_of_Vehicles": 3.0,
+  "Driver_Alcohol": 0.0,
+  "Driver_Age": 43.0,
+  "Driver_Experience": 40.0,
+  "Weather": "Unknown",
+  "Road_Type": "Unknown",
+  "Time_of_Day": "Unknown",
+  "Road_Condition": "Unknown",
+  "Vehicle_Type": "Unknown",
+  "Road_Light_Condition": "Unknown"
+}

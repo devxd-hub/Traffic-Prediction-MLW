@@ -1,0 +1,5 @@
+{
+  "score_definition": "Negated sklearn IsolationForest.score_samples (higher = shorter tree path = more anomalous)",
+  "threshold_method": "Train score quantile 0.99",
+  "threshold_value": 0.634456
+}

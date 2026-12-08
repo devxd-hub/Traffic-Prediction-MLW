@@ -1,0 +1,131 @@
+{
+  "dataset_id": "pems_bay",
+  "source_dataset": "PEMS-BAY",
+  "framework": "tensorflow 2.20.0",
+  "multi_horizon_strategy": "single_multi_output_model",
+  "input_tensor_shape": [
+    null,
+    12,
+    11
+  ],
+  "output_tensor_shape": [
+    null,
+    3
+  ],
+  "num_sensors": 325,
+  "feature_names": [
+    "traffic_speed_scaled",
+    "speed_change_scaled",
+    "speed_rolling_std_scaled",
+    "sensor_baseline_scaled",
+    "hour_sin",
+    "hour_cos",
+    "day_sin",
+    "day_cos",
+    "is_weekend",
+    "is_rush_hour",
+    "is_zero_dropout"
+  ],
+  "horizons": {
+    "15min": {
+      "horizon_minutes": 15,
+      "horizon_steps": 3,
+      "val": {
+        "mae": 1.6448,
+        "rmse": 3.3237,
+        "mape_pct": 3.6638,
+        "smape_pct": 3.3841,
+        "evaluated_count": 1688893,
+        "masked_count": 1107
+      },
+      "test": {
+        "mae": 1.5719,
+        "rmse": 3.197,
+        "mape_pct": 3.4577,
+        "smape_pct": 3.1663,
+        "evaluated_count": 3383033,
+        "masked_count": 1192
+      }
+    },
+    "30min": {
+      "horizon_minutes": 30,
+      "horizon_steps": 6,
+      "val": {
+        "mae": 2.0587,
+        "rmse": 4.5658,
+        "mape_pct": 4.7674,
+        "smape_pct": 4.255,
+        "evaluated_count": 1687918,
+        "masked_count": 2082
+      },
+      "test": {
+        "mae": 1.9172,
+        "rmse": 4.2375,
+        "mape_pct": 4.3473,
+        "smape_pct": 3.8733,
+        "evaluated_count": 3382058,
+        "masked_count": 2167
+      }
+    },
+    "60min": {
+      "horizon_minutes": 60,
+      "horizon_steps": 12,
+      "val": {
+        "mae": 2.8983,
+        "rmse": 6.6006,
+        "mape_pct": 7.0449,
+        "smape_pct": 6.0063,
+        "evaluated_count": 1685968,
+        "masked_count": 4032
+      },
+      "test": {
+        "mae": 2.5842,
+        "rmse": 5.8759,
+        "mape_pct": 6.0686,
+        "smape_pct": 5.2306,
+        "evaluated_count": 3380108,
+        "masked_count": 4117
+      }
+    }
+  },
+  "training_summary": {
+    "train_sequences_used": 150000,
+    "val_sequences_used": 50000,
+    "epochs_ran": 12,
+    "best_epoch": 12,
+    "training_duration_sec": 108.9934,
+    "val_inference_duration_sec": 18.2031,
+    "test_inference_duration_sec": 35.3095,
+    "history": {
+      "loss": [
+        31.331753,
+        6.664316,
+        5.595425,
+        4.637463,
+        4.569999,
+        4.506057,
+        4.439563,
+        4.384072,
+        4.327267,
+        4.252259,
+        4.158792,
+        4.059662
+      ],
+      "val_loss": [
+        5.65981,
+        5.695927,
+        2.616055,
+        2.355809,
+        2.354439,
+        2.286592,
+        2.251223,
+        2.295666,
+        2.344827,
+        2.238172,
+        2.24535,
+        2.19596
+      ]
+    }
+  },
+  "checkpoint_path": "E:\\PROJECTS\\ROADGUARD-1\\models\\traffic\\lstm\\pems_bay\\lstm_multihorizon.keras"
+}

@@ -1,0 +1,19 @@
+[
+  "traffic_speed",
+  "speed_lag_1",
+  "speed_lag_2",
+  "speed_lag_3",
+  "speed_lag_6",
+  "speed_lag_11",
+  "speed_rolling_mean",
+  "speed_rolling_std",
+  "speed_change",
+  "hour_sin",
+  "hour_cos",
+  "day_sin",
+  "day_cos",
+  "is_weekend",
+  "is_rush_hour",
+  "origin_is_zero",
+  "sensor_index"
+]

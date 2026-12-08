@@ -1,0 +1,131 @@
+{
+  "schema_version": "A37.1.0",
+  "run": {
+    "run_id": "d32b4e11-3d9e-4ec2-86ff-8f524262474e",
+    "experiment_id": "f12aa455-17b6-41d6-a93e-84b49dd90996",
+    "experiment_name": "roadguard/traffic_forecasting/baselines",
+    "run_name": "a18-metr_la-historical_mean",
+    "task_id": "A18",
+    "model_name": "Historical Mean",
+    "model_version": "baseline-a18",
+    "status": "FINISHED",
+    "start_time_utc": "2026-12-07T09:58:14.965871+00:00",
+    "end_time_utc": "2026-12-07T09:58:14.965871+00:00",
+    "tags": {
+      "dataset_id": "metr_la",
+      "pipeline": "A18"
+    }
+  },
+  "parameters": {
+    "algorithm": "historical_mean",
+    "random_seed": null,
+    "horizons_minutes": [
+      15,
+      30,
+      60
+    ],
+    "preprocessing": "zero_dropouts_masked"
+  },
+  "metrics": {
+    "test_15min_mae": 7.5166,
+    "test_15min_rmse": 11.9345,
+    "test_15min_mape_pct": 24.8149,
+    "test_15min_smape_pct": 15.8407,
+    "test_30min_mae": 7.5179,
+    "test_30min_rmse": 11.9365,
+    "test_30min_mape_pct": 24.8231,
+    "test_30min_smape_pct": 15.8443,
+    "test_60min_mae": 7.5204,
+    "test_60min_rmse": 11.9406,
+    "test_60min_mape_pct": 24.8397,
+    "test_60min_smape_pct": 15.8515,
+    "val_15min_mae": 7.5177,
+    "val_30min_mae": 7.5113,
+    "val_60min_mae": 7.4944
+  },
+  "datasets": [
+    {
+      "dataset_name": "metr_la",
+      "dataset_source": "METR-LA",
+      "target_variable": "traffic_speed",
+      "dataset_version": "A17_harmonized_splits",
+      "dataset_fingerprint": "scaler_sha256:05c46fddcafaa77202618e6ec76ed41178ca9edb2f1339c0de1152e502a3a41f",
+      "dimensions": {
+        "num_sensors": 207,
+        "total_timestamps": 34272,
+        "sampling_interval_minutes": 5,
+        "train_archive_exists": true
+      },
+      "feature_schema": [
+        "traffic_speed"
+      ],
+      "split_info": {
+        "train": {
+          "rows": 23990,
+          "start": "2012-03-01 00:00:00",
+          "end": "2012-05-23 07:05:00"
+        },
+        "val": {
+          "rows": 3427,
+          "start": "2012-05-23 07:10:00",
+          "end": "2012-06-04 04:40:00"
+        },
+        "test": {
+          "rows": 6855,
+          "start": "2012-06-04 04:45:00",
+          "end": "2012-06-27 23:55:00"
+        }
+      },
+      "missing_fields": []
+    }
+  ],
+  "evaluation_metadata": {
+    "evaluation_dataset": "metr_la",
+    "evaluation_period": {
+      "rows": 6855,
+      "start": "2012-06-04 04:45:00",
+      "end": "2012-06-27 23:55:00"
+    }
+  },
+  "artifacts": [
+    {
+      "artifact_name": "baseline_results.json",
+      "artifact_type": "report",
+      "artifact_path": "reports/traffic_forecasting/baseline_results.json",
+      "exists_on_disk": true,
+      "size_bytes": 12678,
+      "sha256_checksum": "1f1b17e8aa9129bb65351da986b077c5c94d9f548d8b3f86477e29b05ca61308",
+      "note": null
+    },
+    {
+      "artifact_name": "baseline_report.md",
+      "artifact_type": "report",
+      "artifact_path": "reports/traffic_forecasting/baseline_report.md",
+      "exists_on_disk": true,
+      "size_bytes": 4483,
+      "sha256_checksum": "be289d73ca8fc77711c4a45efc771f5466b6fd2048e1fc07d0ef53779edccf64",
+      "note": null
+    }
+  ],
+  "environment_info": {
+    "python_version": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "package_versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.4.1",
+      "tensorflow": "2.20.0",
+      "shap": "0.52.0",
+      "joblib": "1.5.2",
+      "networkx": "3.6.1"
+    }
+  },
+  "reproducibility_status": "REPRODUCIBLE_IF_SPLITS_PRESENT",
+  "missing_metadata": [
+    "no_serialized_model_binary_heuristic_only"
+  ],
+  "notes": []
+}

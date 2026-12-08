@@ -1,0 +1,7 @@
+{
+  "model_id": "local_outlier_factor",
+  "novelty": true,
+  "n_neighbors": 20,
+  "reference_train_samples": 10000,
+  "eval_subsample_cap": 100000
+}

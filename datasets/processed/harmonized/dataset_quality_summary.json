@@ -1,0 +1,119 @@
+{
+  "dataset_traffic_accident_prediction1": {
+    "rows": 840,
+    "missing_cells": 588,
+    "duplicate_rows": 14,
+    "columns": [
+      "Weather",
+      "Road_Type",
+      "Time_of_Day",
+      "Traffic_Density",
+      "Speed_Limit",
+      "Number_of_Vehicles",
+      "Driver_Alcohol",
+      "Accident_Severity",
+      "Road_Condition",
+      "Vehicle_Type",
+      "Driver_Age",
+      "Driver_Experience",
+      "Road_Light_Condition",
+      "Accident"
+    ]
+  },
+  "METR-LA": {
+    "total_observations": 7094304,
+    "nan_observations": 0,
+    "zero_readings": 575302,
+    "zero_reading_pct": 8.1094,
+    "negative_readings": 0,
+    "above_120_mph_readings": 0,
+    "constant_sensors_count": 0,
+    "constant_sensors": [],
+    "min_speed": 0.0,
+    "max_speed": 70.0,
+    "mean_speed_including_zeros": 53.719,
+    "mean_speed_nonzero": 58.4597,
+    "sampling_gaps": []
+  },
+  "PEMS-BAY": {
+    "total_observations": 16937700,
+    "nan_observations": 0,
+    "zero_readings": 521,
+    "zero_reading_pct": 0.0031,
+    "negative_readings": 0,
+    "above_120_mph_readings": 0,
+    "constant_sensors_count": 0,
+    "constant_sensors": [],
+    "min_speed": 0.0,
+    "max_speed": 85.1,
+    "mean_speed_including_zeros": 62.6196,
+    "mean_speed_nonzero": 62.6215,
+    "sampling_gaps": [
+      {
+        "from": "2017-03-12 01:55:00",
+        "to": "2017-03-12 03:00:00",
+        "delta": "0 days 01:05:00"
+      }
+    ]
+  },
+  "road-accidents-2024-cities-accidents-fatalities": {
+    "rows": 51,
+    "missing_cells": 7,
+    "duplicate_rows": 0
+  },
+  "road-accidents-2024-cities-fatalities-mode": {
+    "rows": 51,
+    "missing_cells": 1,
+    "duplicate_rows": 0
+  },
+  "road-accidents-2024-cities-fatalities-traffic-violation": {
+    "rows": 51,
+    "missing_cells": 52,
+    "duplicate_rows": 0
+  },
+  "road-accidents-2024-fatality-road-user": {
+    "rows": 19,
+    "missing_cells": 9,
+    "duplicate_rows": 0
+  },
+  "road-accidents-2024-safety-device": {
+    "rows": 5,
+    "missing_cells": 0,
+    "duplicate_rows": 0
+  },
+  "road-accidents-2024-states-fatalities": {
+    "rows": 39,
+    "missing_cells": 33,
+    "duplicate_rows": 0
+  },
+  "road-accidents-2024-states-road-accidents": {
+    "rows": 39,
+    "missing_cells": 37,
+    "duplicate_rows": 0
+  },
+  "road-accidents-2024-type-of-collision": {
+    "rows": 19,
+    "missing_cells": 27,
+    "duplicate_rows": 0
+  },
+  "road-accidents-2024-type-of-license": {
+    "rows": 9,
+    "missing_cells": 4,
+    "duplicate_rows": 0
+  },
+  "road-accidents-2024-type-of-violation": {
+    "rows": 13,
+    "missing_cells": 18,
+    "duplicate_rows": 0
+  },
+  "road-accidents-2024-victims-crime-vehicle": {
+    "rows": 20,
+    "missing_cells": 29,
+    "duplicate_rows": 0
+  },
+  "road-accidents-registrations-density-2014-24": {
+    "rows": 15,
+    "missing_cells": 31,
+    "duplicate_rows": 0
+  }
+}

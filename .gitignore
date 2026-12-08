@@ -12,3 +12,21 @@ wheels/
 # Processed large sensor network CSVs (regenerable anytime via pipeline)
 datasets/processed/METR-LA_*.csv
 datasets/processed/PEMS-BAY_*.csv
+
+# Trained model binaries
+models/**/*.ubj
+models/**/*.pkl
+models/**/*.joblib
+models/**/*.keras
+models/**/*.h5
+models/**/*.npz
+
+# Mutable experiment-tracking SQLite database (JSON manifests stay lightweight & inspectable)
+experiments/*.db
+experiments/*.db-journal
+experiments/*.db-wal
+
+# Large generated processed datasets (exceed GitHub 100MB limit)
+datasets/processed/harmonized/traffic_harmonized.csv
+datasets/processed/harmonized/traffic_harmonized.parquet
+datasets/processed/traffic_forecasting/splits/*.npz

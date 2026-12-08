@@ -1,0 +1,19 @@
+{
+  "schema_version": "A24.1.0",
+  "target_column": "accident_risk_label",
+  "source_column": "Accident",
+  "target_type": "binary_classification_for_relative_risk_scoring",
+  "classes": {
+    "0": "No accident recorded in scenario (negative)",
+    "1": "Accident recorded in scenario (positive)"
+  },
+  "output_interpretation": "Model score in [0.0, 1.0] represents RELATIVE scenario risk ranking inside the training distribution, NOT calibrated real-world probability per trip or road-km.",
+  "relative_risk_tiers": {
+    "LOW": "score < 0.30",
+    "MODERATE": "0.30 <= score < 0.60",
+    "HIGH": "score >= 0.60"
+  },
+  "excluded_target_candidates": {
+    "Accident_Severity": "Excluded from both target and inputs: populated on 527 non-null rows where Accident=0.0 and represents post-event outcome severity."
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "dataset_id": "metr_la",
+  "source_dataset": "METR-LA",
+  "framework": "tensorflow 2.20.0",
+  "multi_horizon_strategy": "single_multi_output_model",
+  "input_tensor_shape": [
+    null,
+    12,
+    11
+  ],
+  "output_tensor_shape": [
+    null,
+    3
+  ],
+  "num_sensors": 207,
+  "feature_names": [
+    "traffic_speed_scaled",
+    "speed_change_scaled",
+    "speed_rolling_std_scaled",
+    "sensor_baseline_scaled",
+    "hour_sin",
+    "hour_cos",
+    "day_sin",
+    "day_cos",
+    "is_weekend",
+    "is_rush_hour",
+    "is_zero_dropout"
+  ],
+  "horizons": {
+    "15min": {
+      "horizon_minutes": 15,
+      "horizon_steps": 3,
+      "val": {
+        "mae": 2.9641,
+        "rmse": 5.6138,
+        "mape_pct": 8.2812,
+        "smape_pct": 6.6512,
+        "evaluated_count": 657145,
+        "masked_count": 49967
+      },
+      "test": {
+        "mae": 3.2233,
+        "rmse": 6.0242,
+        "mape_pct": 9.1692,
+        "smape_pct": 7.3779,
+        "evaluated_count": 1244368,
+        "masked_count": 172340
+      }
+    },
+    "30min": {
+      "horizon_minutes": 30,
+      "horizon_steps": 6,
+      "val": {
+        "mae": 3.3786,
+        "rmse": 6.6877,
+        "mape_pct": 9.6407,
+        "smape_pct": 7.5261,
+        "evaluated_count": 656538,
+        "masked_count": 50574
+      },
+      "test": {
+        "mae": 3.697,
+        "rmse": 7.1623,
+        "mape_pct": 10.7212,
+        "smape_pct": 8.3893,
+        "evaluated_count": 1243750,
+        "masked_count": 172958
+      }
+    },
+    "60min": {
+      "horizon_minutes": 60,
+      "horizon_steps": 12,
+      "val": {
+        "mae": 4.1546,
+        "rmse": 8.2932,
+        "mape_pct": 12.1374,
+        "smape_pct": 9.1466,
+        "evaluated_count": 655319,
+        "masked_count": 51793
+      },
+      "test": {
+        "mae": 4.6028,
+        "rmse": 8.9146,
+        "mape_pct": 13.6408,
+        "smape_pct": 10.3,
+        "evaluated_count": 1242514,
+        "masked_count": 174194
+      }
+    }
+  },
+  "training_summary": {
+    "train_sequences_used": 150000,
+    "val_sequences_used": 50000,
+    "epochs_ran": 10,
+    "best_epoch": 7,
+    "training_duration_sec": 79.9684,
+    "val_inference_duration_sec": 7.2623,
+    "test_inference_duration_sec": 14.0248,
+    "history": {
+      "loss": [
+        29.93915,
+        9.006559,
+        9.003291,
+        7.606436,
+        5.636821,
+        5.534659,
+        5.450073,
+        5.392407,
+        5.324738,
+        5.26352
+      ],
+      "val_loss": [
+        8.121477,
+        8.154702,
+        8.196916,
+        3.806036,
+        3.758285,
+        3.586449,
+        3.511153,
+        3.622319,
+        3.692918,
+        3.534745
+      ]
+    }
+  },
+  "checkpoint_path": "E:\\PROJECTS\\ROADGUARD-1\\models\\traffic\\lstm\\metr_la\\lstm_multihorizon.keras"
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "A38.1.0",
+  "bundle_id": "traffic_forecasting/lstm/metr_la/keras-lstm-metr_la-a20",
+  "model_family": "traffic_forecasting",
+  "model_name": "lstm",
+  "scope": "metr_la",
+  "model_version": "keras-lstm-metr_la-a20",
+  "run_id": "29b75021-0494-4d79-bc95-c4c4932cc021",
+  "primary_model_role": "model",
+  "status": "REGISTERED",
+  "calibration_status": null,
+  "registered_at_utc": "2026-12-08T07:31:44.552861+00:00",
+  "files": [
+    {
+      "role": "model",
+      "artifact_type": "model",
+      "path": "models/traffic/lstm/metr_la/lstm_multihorizon.keras",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 441428,
+      "sha256_checksum": "a7a0dd5cb99d87c61a0c74e3fbbf5690647c500c8243101edc373b2bb9ff0b6d"
+    },
+    {
+      "role": "preprocessing",
+      "artifact_type": "preprocessing",
+      "path": "models/traffic/lstm/metr_la/scaling_parameters.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 4803,
+      "sha256_checksum": "35477062aceb41b7501daacd3129fcf7a26da7cc7a05f082954353c33563bed8"
+    },
+    {
+      "role": "feature_schema",
+      "artifact_type": "config",
+      "path": "models/traffic/lstm/metr_la/feature_order.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 232,
+      "sha256_checksum": "d0ae4fcf6dec2a8070e77d436d937c5c0f480b2d8ae2c6d540fd0c8ab03d2bcc"
+    },
+    {
+      "role": "config",
+      "artifact_type": "config",
+      "path": "models/traffic/lstm/metr_la/model_config.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 411,
+      "sha256_checksum": "19d4f43f248cfb6bdfb1b47bb28ab0ccb967ab12f8cacde867a6925416b1bb6d"
+    },
+    {
+      "role": "training_metadata",
+      "artifact_type": "metadata",
+      "path": "models/traffic/lstm/metr_la/training_metadata.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 640,
+      "sha256_checksum": "df329a34c616948f426888b21fc66c20826e42e05d6da1e2fbe7dd4002ee1f1d"
+    },
+    {
+      "role": "evaluation_metrics",
+      "artifact_type": "report",
+      "path": "models/traffic/lstm/metr_la/evaluation_metrics.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 2891,
+      "sha256_checksum": "61cb33c5e6cf023642832d7ef6bf2c8a4d4ab13e10bacbb1bb8fcaa7da6af9ea"
+    }
+  ],
+  "metadata_summary": {
+    "horizons_minutes": [
+      15,
+      30,
+      60
+    ],
+    "selected_primary_a22": false
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "A38.1.0",
+  "bundle_id": "traffic_forecasting/lstm/pems_bay/keras-lstm-pems_bay-a20",
+  "model_family": "traffic_forecasting",
+  "model_name": "lstm",
+  "scope": "pems_bay",
+  "model_version": "keras-lstm-pems_bay-a20",
+  "run_id": "c20edc34-1942-44b7-a78f-99fc8942df5d",
+  "primary_model_role": "model",
+  "status": "REGISTERED",
+  "calibration_status": null,
+  "registered_at_utc": "2026-12-08T07:31:44.635587+00:00",
+  "files": [
+    {
+      "role": "model",
+      "artifact_type": "model",
+      "path": "models/traffic/lstm/pems_bay/lstm_multihorizon.keras",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 441428,
+      "sha256_checksum": "5c466ac50dedf83bf5b33e07c57c0c750b68f4a81f2a7ef5574234b063a1b1c7"
+    },
+    {
+      "role": "preprocessing",
+      "artifact_type": "preprocessing",
+      "path": "models/traffic/lstm/pems_bay/scaling_parameters.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 6681,
+      "sha256_checksum": "e33e9a8a4084408b9f5a96f724beca2d62238c1891ea1bd70c8bfee866a4963c"
+    },
+    {
+      "role": "feature_schema",
+      "artifact_type": "config",
+      "path": "models/traffic/lstm/pems_bay/feature_order.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 232,
+      "sha256_checksum": "d0ae4fcf6dec2a8070e77d436d937c5c0f480b2d8ae2c6d540fd0c8ab03d2bcc"
+    },
+    {
+      "role": "config",
+      "artifact_type": "config",
+      "path": "models/traffic/lstm/pems_bay/model_config.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 411,
+      "sha256_checksum": "19d4f43f248cfb6bdfb1b47bb28ab0ccb967ab12f8cacde867a6925416b1bb6d"
+    },
+    {
+      "role": "training_metadata",
+      "artifact_type": "metadata",
+      "path": "models/traffic/lstm/pems_bay/training_metadata.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 710,
+      "sha256_checksum": "01b00c10cd743ed72dcebf517c632da14a00f588417a309222f30974ad49d68e"
+    },
+    {
+      "role": "evaluation_metrics",
+      "artifact_type": "report",
+      "path": "models/traffic/lstm/pems_bay/evaluation_metrics.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 2964,
+      "sha256_checksum": "7bee83dd5e09416b667122e8354ae8612641399f6eb1fed52ede3f4c8cd5cb28"
+    }
+  ],
+  "metadata_summary": {
+    "horizons_minutes": [
+      15,
+      30,
+      60
+    ],
+    "selected_primary_a22": false
+  }
+}

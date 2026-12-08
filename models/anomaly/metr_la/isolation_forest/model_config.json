@@ -1,0 +1,7 @@
+{
+  "model_id": "isolation_forest",
+  "n_estimators": 100,
+  "max_samples": 256,
+  "train_samples_used": 150000,
+  "random_state": 42
+}

@@ -1,0 +1,13 @@
+[
+  "traffic_speed_scaled",
+  "speed_change_scaled",
+  "speed_rolling_std_scaled",
+  "sensor_baseline_scaled",
+  "hour_sin",
+  "hour_cos",
+  "day_sin",
+  "day_cos",
+  "is_weekend",
+  "is_rush_hour",
+  "is_zero_dropout"
+]

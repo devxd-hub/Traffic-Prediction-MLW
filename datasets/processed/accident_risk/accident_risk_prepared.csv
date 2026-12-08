@@ -1,0 +1,785 @@
+Weather,Road_Type,Time_of_Day,Traffic_Density,Speed_Limit,Number_of_Vehicles,Driver_Alcohol,Road_Condition,Vehicle_Type,Driver_Age,Driver_Experience,Road_Light_Condition,original_row_index,flag_speed_outlier,Driver_Age_was_missing,Driver_Experience_was_missing,Weather_was_missing,Road_Type_was_missing,Time_of_Day_was_missing,Traffic_Density_was_missing,Speed_Limit_was_missing,Number_of_Vehicles_was_missing,Driver_Alcohol_was_missing,Road_Condition_was_missing,Vehicle_Type_was_missing,Road_Light_Condition_was_missing,accident_risk_label,split,time_of_day_approx_hour,time_of_day_sin,time_of_day_cos,is_rush_hour_estimate,is_adverse_weather,is_adverse_road_condition,is_low_visibility,driver_age_minus_experience,driver_license_margin_flag,missing_feature_count,record_id
+Rainy,City Road,Morning,1.0,100.0,5.0,0.0,Wet,Car,51.0,48.0,Artificial Light,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,3.0,1,0,RISK_REC_0000
+Clear,Rural Road,Night,1.0,120.0,3.0,0.0,Wet,Truck,49.0,43.0,Artificial Light,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,test,23,-0.25881904,0.9659258,0,0,1,1,6.0,1,1,RISK_REC_0001
+Rainy,Highway,Evening,1.0,60.0,4.0,0.0,Icy,Car,54.0,52.0,Artificial Light,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,2.0,1,0,RISK_REC_0002
+Clear,City Road,Afternoon,2.0,60.0,3.0,0.0,Under Construction,Bus,34.0,31.0,Daylight,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,0,3.0,1,0,RISK_REC_0003
+Rainy,Highway,Morning,1.0,195.0,11.0,0.0,Dry,Car,62.0,55.0,Artificial Light,4,1,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,1,0,1,7.0,1,0,RISK_REC_0004
+Clear,Rural Road,Night,0.0,120.0,3.0,0.0,Unknown,Truck,49.0,43.0,Artificial Light,5,0,0,0,0,0,0,0,0,0,0,1,0,0,0,train,23,-0.25881904,0.9659258,0,0,0,1,6.0,1,1,RISK_REC_0005
+Foggy,Highway,Afternoon,0.0,60.0,4.0,0.0,Dry,Truck,27.0,26.0,Daylight,6,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,0,1,1.0,1,0,RISK_REC_0006
+Rainy,City Road,Afternoon,0.0,60.0,4.0,0.0,Dry,Car,29.0,22.0,Artificial Light,7,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,0,1,7.0,1,0,RISK_REC_0007
+Stormy,Highway,Morning,1.0,60.0,2.0,0.0,Icy,Car,38.0,29.0,Artificial Light,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,1,1,1,9.0,1,0,RISK_REC_0008
+Rainy,City Road,Afternoon,2.0,30.0,2.0,0.0,Dry,Truck,50.0,48.0,Artificial Light,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,2.0,1,0,RISK_REC_0009
+Clear,Mountain Road,Night,2.0,100.0,5.0,0.0,Dry,Motorcycle,47.0,38.0,Artificial Light,11,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,23,-0.25881904,0.9659258,0,0,0,1,9.0,1,0,RISK_REC_0011
+Unknown,Rural Road,Afternoon,0.0,60.0,4.0,0.0,Dry,Car,25.0,16.0,Artificial Light,12,0,0,0,1,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,1,9.0,1,1,RISK_REC_0012
+Rainy,City Road,Night,0.0,30.0,1.0,1.0,Unknown,Motorcycle,67.0,63.0,Artificial Light,13,0,0,0,0,0,0,0,0,0,0,1,0,0,1,train,23,-0.25881904,0.9659258,0,1,0,1,4.0,1,1,RISK_REC_0013
+Clear,Rural Road,Morning,0.0,60.0,1.0,0.0,Unknown,Car,61.0,57.0,Artificial Light,14,0,0,0,0,0,0,0,1,0,0,1,0,0,0,train,8,0.8660254,-0.5,1,0,0,1,4.0,1,2,RISK_REC_0014
+Clear,Rural Road,Night,0.0,60.0,5.0,0.0,Wet,Truck,46.0,40.0,Artificial Light,15,0,0,1,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,0,1,1,6.0,1,1,RISK_REC_0015
+Rainy,City Road,Unknown,0.0,60.0,5.0,0.0,Wet,Car,48.0,41.0,Daylight,16,0,0,0,0,0,1,0,0,0,0,0,0,0,0,test,12,1.2246469e-16,-1.0,0,1,1,0,7.0,1,1,RISK_REC_0016
+Snowy,Unknown,Afternoon,1.0,100.0,3.0,0.0,Under Construction,Motorcycle,53.0,40.0,Artificial Light,17,0,0,1,0,1,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,13.0,1,2,RISK_REC_0017
+Foggy,City Road,Night,1.0,60.0,3.0,0.0,Wet,Motorcycle,35.0,32.0,No Light,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,1,1,3.0,1,0,RISK_REC_0018
+Clear,City Road,Afternoon,1.0,50.0,1.0,0.0,Dry,Car,59.0,53.0,Daylight,19,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,0,0,6.0,1,0,RISK_REC_0019
+Clear,City Road,Morning,2.0,60.0,2.0,0.0,Dry,Car,27.0,23.0,Daylight,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,0,0,0,4.0,1,0,RISK_REC_0020
+Foggy,Rural Road,Evening,0.0,100.0,5.0,0.0,Icy,Car,32.0,24.0,Unknown,21,0,0,0,0,0,0,0,0,0,0,0,0,1,0,val,18,-1.0,-1.8369701e-16,1,1,1,1,8.0,1,1,RISK_REC_0021
+Clear,Highway,Morning,0.0,30.0,1.0,0.0,Dry,Car,53.0,47.0,Daylight,22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,8,0.8660254,-0.5,1,0,0,0,6.0,1,0,RISK_REC_0022
+Rainy,Rural Road,Afternoon,0.0,30.0,4.0,1.0,Under Construction,Unknown,69.0,64.0,Daylight,23,0,0,0,0,0,0,0,0,0,0,0,1,0,0,train,14,-0.5,-0.8660254,0,1,1,0,5.0,1,1,RISK_REC_0023
+Rainy,Highway,Morning,1.0,50.0,3.0,0.0,Unknown,Car,68.0,60.0,Daylight,24,0,0,0,0,0,0,0,0,0,0,1,0,0,1,train,8,0.8660254,-0.5,1,1,0,0,8.0,1,1,RISK_REC_0024
+Rainy,Highway,Afternoon,0.0,100.0,3.0,0.0,Wet,Car,28.0,25.0,Artificial Light,25,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,1,1,1,3.0,1,0,RISK_REC_0025
+Foggy,Rural Road,Morning,1.0,60.0,2.0,1.0,Under Construction,Car,40.0,38.0,Artificial Light,26,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,1,1,1,2.0,1,0,RISK_REC_0026
+Unknown,City Road,Evening,0.0,100.0,2.0,0.0,Dry,Car,30.0,23.0,Artificial Light,27,0,0,0,1,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,1,7.0,1,1,RISK_REC_0027
+Stormy,Unknown,Afternoon,2.0,80.0,3.0,0.0,Under Construction,Truck,60.0,57.0,Daylight,28,0,0,0,0,1,0,0,0,0,0,0,0,0,1,val,14,-0.5,-0.8660254,0,1,1,1,3.0,1,1,RISK_REC_0028
+Clear,City Road,Afternoon,1.0,80.0,3.0,0.0,Under Construction,Unknown,66.0,65.0,Artificial Light,29,0,0,0,0,0,0,0,0,1,0,0,1,0,0,train,14,-0.5,-0.8660254,0,0,1,1,1.0,1,2,RISK_REC_0029
+Rainy,Highway,Morning,1.0,80.0,1.0,0.0,Dry,Car,43.0,24.0,No Light,30,0,1,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,19.0,0,1,RISK_REC_0030
+Unknown,Highway,Afternoon,1.0,30.0,5.0,0.0,Dry,Car,63.0,55.0,Artificial Light,31,0,0,0,1,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,0,1,8.0,1,1,RISK_REC_0031
+Foggy,Highway,Night,0.0,100.0,1.0,0.0,Under Construction,Car,59.0,57.0,Artificial Light,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,23,-0.25881904,0.9659258,0,1,1,1,2.0,1,0,RISK_REC_0032
+Clear,Highway,Morning,1.0,60.0,3.0,0.0,Icy,Car,65.0,57.0,Artificial Light,33,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,0,1,1,8.0,1,0,RISK_REC_0033
+Rainy,Mountain Road,Afternoon,1.0,60.0,1.0,0.0,Dry,Car,18.0,13.0,No Light,34,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,1,0,1,5.0,1,0,RISK_REC_0034
+Stormy,Highway,Morning,1.0,60.0,5.0,0.0,Dry,Car,33.0,31.0,Daylight,35,0,0,0,0,0,0,0,1,0,1,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,2.0,1,2,RISK_REC_0035
+Clear,City Road,Evening,2.0,50.0,5.0,1.0,Dry,Car,55.0,52.0,Unknown,36,0,0,0,0,0,0,0,0,0,0,0,0,1,0,train,18,-1.0,-1.8369701e-16,1,0,0,0,3.0,1,1,RISK_REC_0036
+Rainy,Highway,Evening,0.0,120.0,5.0,0.0,Dry,Car,38.0,34.0,Artificial Light,37,0,0,1,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,1,4.0,1,1,RISK_REC_0037
+Clear,Highway,Morning,2.0,100.0,5.0,0.0,Under Construction,Car,46.0,40.0,Daylight,38,0,0,1,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,0,1,0,6.0,1,1,RISK_REC_0038
+Clear,City Road,Night,0.0,60.0,4.0,0.0,Icy,Car,33.0,25.0,Artificial Light,39,0,0,0,0,0,0,0,1,0,0,0,0,0,1,train,23,-0.25881904,0.9659258,0,0,1,1,8.0,1,1,RISK_REC_0039
+Rainy,Unknown,Night,1.0,50.0,5.0,0.0,Under Construction,Truck,45.0,36.0,Daylight,40,0,0,0,0,1,0,0,0,0,0,0,0,0,1,test,23,-0.25881904,0.9659258,0,1,1,0,9.0,1,1,RISK_REC_0040
+Clear,Highway,Morning,0.0,60.0,5.0,0.0,Under Construction,Car,40.0,37.0,Artificial Light,41,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,1,3.0,1,0,RISK_REC_0041
+Foggy,Highway,Night,0.0,60.0,5.0,0.0,Dry,Car,69.0,63.0,Daylight,42,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,0,1,6.0,1,0,RISK_REC_0042
+Snowy,Unknown,Evening,2.0,50.0,5.0,1.0,Dry,Car,33.0,32.0,Artificial Light,43,0,0,0,0,1,0,0,0,0,0,0,0,0,0,val,18,-1.0,-1.8369701e-16,1,1,0,1,1.0,1,1,RISK_REC_0043
+Foggy,Highway,Evening,0.0,60.0,1.0,1.0,Wet,Car,22.0,21.0,Daylight,44,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,1.0,1,0,RISK_REC_0044
+Rainy,Mountain Road,Afternoon,0.0,60.0,5.0,1.0,Dry,Bus,26.0,25.0,Daylight,45,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,0,1.0,1,0,RISK_REC_0045
+Clear,Highway,Night,1.0,30.0,1.0,0.0,Wet,Car,59.0,54.0,Artificial Light,46,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,0,1,1,5.0,1,0,RISK_REC_0046
+Clear,Highway,Night,1.0,30.0,1.0,1.0,Dry,Car,58.0,40.0,Daylight,47,0,0,1,0,0,0,0,0,0,0,0,0,0,1,train,23,-0.25881904,0.9659258,0,0,0,0,18.0,0,1,RISK_REC_0047
+Clear,City Road,Afternoon,1.0,60.0,5.0,0.0,Dry,Truck,23.0,14.0,Daylight,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,14,-0.5,-0.8660254,0,0,0,0,9.0,1,0,RISK_REC_0048
+Clear,Highway,Evening,0.0,50.0,2.0,1.0,Dry,Truck,43.0,39.0,Artificial Light,49,0,1,1,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,1,4.0,1,2,RISK_REC_0049
+Rainy,City Road,Morning,0.0,60.0,4.0,1.0,Dry,Car,52.0,48.0,Artificial Light,50,0,1,0,0,0,0,0,0,0,0,0,0,0,0,test,8,0.8660254,-0.5,1,1,0,1,4.0,1,1,RISK_REC_0050
+Clear,Highway,Evening,0.0,80.0,5.0,0.0,Wet,Car,57.0,55.0,Daylight,51,0,0,0,0,0,0,0,0,0,0,0,0,0,1,val,18,-1.0,-1.8369701e-16,1,0,1,0,2.0,1,0,RISK_REC_0051
+Clear,Highway,Morning,0.0,60.0,4.0,0.0,Dry,Car,26.0,25.0,Artificial Light,52,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,0,1,1.0,1,0,RISK_REC_0052
+Clear,Highway,Unknown,2.0,60.0,5.0,0.0,Dry,Truck,34.0,25.0,Artificial Light,53,0,0,0,0,0,1,0,0,0,0,0,0,0,1,test,12,1.2246469e-16,-1.0,0,0,0,1,9.0,1,1,RISK_REC_0053
+Snowy,City Road,Morning,2.0,80.0,1.0,0.0,Wet,Truck,27.0,19.0,Unknown,54,0,0,0,0,0,0,0,0,0,0,0,0,1,0,train,8,0.8660254,-0.5,1,1,1,0,8.0,1,1,RISK_REC_0054
+Rainy,City Road,Afternoon,2.0,100.0,3.0,0.0,Dry,Car,57.0,49.0,Unknown,55,0,0,0,0,0,0,0,0,0,0,0,0,1,0,train,14,-0.5,-0.8660254,0,1,0,0,8.0,1,1,RISK_REC_0055
+Foggy,Highway,Afternoon,1.0,50.0,5.0,0.0,Icy,Car,43.0,39.0,Artificial Light,56,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,1,1,4.0,1,0,RISK_REC_0056
+Rainy,Highway,Afternoon,0.0,100.0,4.0,1.0,Dry,Car,23.0,16.0,Artificial Light,58,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,7.0,1,0,RISK_REC_0058
+Foggy,Highway,Evening,2.0,100.0,5.0,1.0,Dry,Car,64.0,55.0,Daylight,59,0,0,0,0,0,0,0,0,0,0,0,0,0,1,test,18,-1.0,-1.8369701e-16,1,1,0,1,9.0,1,0,RISK_REC_0059
+Clear,Highway,Morning,0.0,60.0,5.0,0.0,Wet,Car,45.0,41.0,Artificial Light,60,0,0,0,0,0,0,0,1,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,0,1,1,4.0,1,1,RISK_REC_0060
+Rainy,Unknown,Evening,1.0,50.0,2.0,0.0,Under Construction,Car,67.0,58.0,No Light,61,0,0,0,0,1,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,9.0,1,1,RISK_REC_0061
+Rainy,City Road,Afternoon,1.0,200.0,12.0,0.0,Icy,Car,54.0,53.0,Artificial Light,62,1,0,0,0,0,0,0,0,0,1,0,0,0,0,test,14,-0.5,-0.8660254,0,1,1,1,1.0,1,1,RISK_REC_0062
+Clear,Highway,Evening,2.0,120.0,5.0,0.0,Under Construction,Car,42.0,39.0,No Light,63,0,0,0,0,0,0,0,0,0,1,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,0,1,1,3.0,1,1,RISK_REC_0063
+Clear,City Road,Morning,2.0,50.0,1.0,0.0,Dry,Car,67.0,66.0,Artificial Light,64,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,0,1,1.0,1,0,RISK_REC_0064
+Clear,Highway,Afternoon,1.0,80.0,3.0,1.0,Dry,Car,56.0,48.0,No Light,65,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,1,8.0,1,0,RISK_REC_0065
+Foggy,Rural Road,Morning,0.0,80.0,4.0,0.0,Dry,Motorcycle,40.0,32.0,Daylight,66,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,8.0,1,0,RISK_REC_0066
+Rainy,Highway,Night,1.0,30.0,1.0,0.0,Dry,Car,54.0,54.0,Daylight,67,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,0,0,0.0,1,0,RISK_REC_0067
+Clear,Highway,Afternoon,2.0,80.0,3.0,0.0,Dry,Car,52.0,43.0,Artificial Light,68,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,1,9.0,1,0,RISK_REC_0068
+Clear,Highway,Evening,2.0,60.0,4.0,0.0,Wet,Car,44.0,37.0,Daylight,69,0,0,0,0,0,0,0,1,0,0,0,0,0,0,val,18,-1.0,-1.8369701e-16,1,0,1,0,7.0,1,1,RISK_REC_0069
+Unknown,Mountain Road,Evening,1.0,206.0,13.0,0.0,Icy,Motorcycle,20.0,17.0,Unknown,70,1,0,0,1,0,0,1,0,0,0,0,0,1,0,test,18,-1.0,-1.8369701e-16,1,0,1,0,3.0,1,3,RISK_REC_0070
+Foggy,Highway,Evening,2.0,30.0,5.0,0.0,Wet,Car,35.0,26.0,Artificial Light,71,0,0,0,0,0,0,0,0,0,0,0,0,0,1,val,18,-1.0,-1.8369701e-16,1,1,1,1,9.0,1,0,RISK_REC_0071
+Rainy,Highway,Afternoon,0.0,120.0,3.0,0.0,Dry,Truck,43.0,39.0,Artificial Light,72,0,1,0,0,0,0,0,0,0,1,0,0,0,1,val,14,-0.5,-0.8660254,0,1,0,1,4.0,1,2,RISK_REC_0072
+Clear,City Road,Evening,1.0,80.0,3.0,0.0,Icy,Car,35.0,31.0,Unknown,73,0,0,0,0,0,0,0,0,0,0,0,0,1,0,train,18,-1.0,-1.8369701e-16,1,0,1,0,4.0,1,1,RISK_REC_0073
+Snowy,Highway,Morning,2.0,60.0,4.0,0.0,Wet,Car,50.0,43.0,Daylight,74,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,1,1,0,7.0,1,0,RISK_REC_0074
+Rainy,Highway,Afternoon,0.0,60.0,4.0,0.0,Under Construction,Car,65.0,60.0,Daylight,75,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,0,5.0,1,0,RISK_REC_0075
+Clear,Highway,Afternoon,1.0,50.0,3.0,0.0,Unknown,Motorcycle,41.0,38.0,Daylight,76,0,0,0,0,0,0,0,0,0,0,1,0,0,1,train,14,-0.5,-0.8660254,0,0,0,0,3.0,1,1,RISK_REC_0076
+Rainy,Rural Road,Afternoon,0.0,60.0,2.0,0.0,Under Construction,Car,59.0,53.0,Daylight,77,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,14,-0.5,-0.8660254,0,1,1,0,6.0,1,0,RISK_REC_0077
+Clear,Highway,Morning,2.0,50.0,3.0,0.0,Icy,Car,24.0,21.0,Artificial Light,78,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,1,3.0,1,0,RISK_REC_0078
+Unknown,Highway,Night,1.0,30.0,3.0,0.0,Wet,Car,59.0,54.0,Artificial Light,79,0,0,0,1,0,0,0,0,1,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,0,1,1,5.0,1,2,RISK_REC_0079
+Unknown,Highway,Evening,0.0,30.0,5.0,0.0,Dry,Car,65.0,59.0,Daylight,80,0,0,0,1,0,0,0,0,0,0,0,0,0,1,val,18,-1.0,-1.8369701e-16,1,0,0,0,6.0,1,1,RISK_REC_0080
+Clear,Highway,Afternoon,2.0,80.0,2.0,0.0,Wet,Car,19.0,19.0,Daylight,81,0,0,0,0,0,0,0,0,0,1,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,0,0.0,1,1,RISK_REC_0081
+Rainy,Highway,Evening,0.0,100.0,2.0,0.0,Icy,Truck,37.0,29.0,Daylight,82,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,1,0,8.0,1,0,RISK_REC_0082
+Rainy,Highway,Afternoon,0.0,60.0,2.0,0.0,Dry,Car,26.0,23.0,Artificial Light,83,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,3.0,1,0,RISK_REC_0083
+Rainy,City Road,Afternoon,0.0,80.0,4.0,0.0,Unknown,Car,22.0,18.0,Artificial Light,84,0,0,1,0,0,0,0,0,0,0,1,0,0,0,test,14,-0.5,-0.8660254,0,1,0,1,4.0,1,2,RISK_REC_0084
+Foggy,Rural Road,Morning,0.0,30.0,3.0,0.0,Dry,Car,42.0,42.0,Artificial Light,85,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,0.0,1,0,RISK_REC_0085
+Clear,Highway,Evening,0.0,80.0,2.0,0.0,Icy,Car,69.0,64.0,Artificial Light,86,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,1,1,5.0,1,0,RISK_REC_0086
+Snowy,Highway,Night,2.0,50.0,4.0,0.0,Dry,Bus,21.0,14.0,Daylight,87,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,0,0,7.0,1,0,RISK_REC_0087
+Clear,Highway,Evening,2.0,60.0,5.0,1.0,Icy,Car,68.0,65.0,Artificial Light,88,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,1,1,3.0,1,0,RISK_REC_0088
+Clear,City Road,Night,2.0,80.0,1.0,0.0,Dry,Car,55.0,46.0,No Light,89,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,0,0,1,9.0,1,0,RISK_REC_0089
+Clear,City Road,Afternoon,2.0,60.0,4.0,0.0,Wet,Unknown,41.0,41.0,Artificial Light,90,0,0,0,0,0,0,0,0,0,0,0,1,0,1,val,14,-0.5,-0.8660254,0,0,1,1,0.0,1,1,RISK_REC_0090
+Clear,Highway,Evening,0.0,60.0,2.0,1.0,Dry,Truck,39.0,37.0,Artificial Light,91,0,0,0,0,0,0,0,1,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,0,1,2.0,1,1,RISK_REC_0091
+Foggy,Mountain Road,Evening,2.0,50.0,2.0,0.0,Icy,Truck,21.0,18.0,No Light,92,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,3.0,1,0,RISK_REC_0092
+Clear,Mountain Road,Afternoon,0.0,60.0,1.0,0.0,Dry,Bus,65.0,57.0,Artificial Light,93,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,0,0,1,8.0,1,0,RISK_REC_0093
+Snowy,Mountain Road,Morning,0.0,50.0,4.0,0.0,Icy,Car,55.0,52.0,No Light,94,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,3.0,1,0,RISK_REC_0094
+Clear,Mountain Road,Afternoon,1.0,100.0,2.0,0.0,Dry,Unknown,28.0,26.0,Artificial Light,95,0,0,0,0,0,0,0,0,0,0,0,1,0,1,train,14,-0.5,-0.8660254,0,0,0,1,2.0,1,1,RISK_REC_0095
+Snowy,Highway,Afternoon,2.0,50.0,5.0,0.0,Under Construction,Motorcycle,30.0,21.0,Artificial Light,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,1,1,1,9.0,1,0,RISK_REC_0096
+Clear,Highway,Night,2.0,60.0,2.0,1.0,Dry,Bus,65.0,57.0,Artificial Light,97,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,23,-0.25881904,0.9659258,0,0,0,1,8.0,1,0,RISK_REC_0097
+Rainy,Highway,Afternoon,2.0,80.0,3.0,1.0,Dry,Motorcycle,62.0,60.0,Daylight,98,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,0,0,2.0,1,0,RISK_REC_0098
+Clear,Highway,Afternoon,1.0,50.0,3.0,0.0,Dry,Car,24.0,22.0,Artificial Light,99,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,1,2.0,1,0,RISK_REC_0099
+Foggy,City Road,Morning,1.0,30.0,4.0,0.0,Icy,Car,68.0,61.0,Daylight,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,7.0,1,0,RISK_REC_0100
+Clear,City Road,Evening,1.0,80.0,2.0,0.0,Dry,Unknown,19.0,13.0,Artificial Light,101,0,0,0,0,0,0,0,0,0,0,0,1,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,1,6.0,1,1,RISK_REC_0101
+Rainy,City Road,Afternoon,1.0,30.0,5.0,1.0,Icy,Car,54.0,53.0,Artificial Light,102,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,1,1,1,1.0,1,0,RISK_REC_0102
+Rainy,City Road,Afternoon,1.0,178.0,12.0,0.0,Wet,Car,67.0,59.0,Daylight,103,1,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,1,0,8.0,1,0,RISK_REC_0103
+Rainy,Highway,Afternoon,0.0,60.0,1.0,0.0,Under Construction,Car,34.0,30.0,Daylight,104,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,0,4.0,1,0,RISK_REC_0104
+Clear,City Road,Afternoon,1.0,100.0,5.0,0.0,Icy,Car,34.0,26.0,Artificial Light,106,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,0,1,1,8.0,1,0,RISK_REC_0106
+Rainy,Highway,Morning,1.0,60.0,5.0,0.0,Under Construction,Car,25.0,21.0,Artificial Light,107,0,0,1,0,0,0,0,0,0,0,0,0,0,1,val,8,0.8660254,-0.5,1,1,1,1,4.0,1,1,RISK_REC_0107
+Rainy,Highway,Evening,2.0,60.0,2.0,1.0,Under Construction,Car,43.0,38.0,Artificial Light,108,0,1,0,0,0,0,0,0,0,0,0,0,0,1,val,18,-1.0,-1.8369701e-16,1,1,1,1,5.0,1,1,RISK_REC_0108
+Rainy,City Road,Afternoon,1.0,60.0,2.0,0.0,Dry,Motorcycle,21.0,19.0,Daylight,110,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,0,2.0,1,0,RISK_REC_0110
+Snowy,Rural Road,Afternoon,1.0,60.0,1.0,0.0,Dry,Car,43.0,42.0,Artificial Light,111,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,0,1,1.0,1,0,RISK_REC_0111
+Rainy,Unknown,Morning,2.0,30.0,2.0,0.0,Icy,Car,52.0,51.0,Daylight,112,0,0,0,0,1,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,0,1.0,1,1,RISK_REC_0112
+Snowy,Rural Road,Evening,1.0,50.0,5.0,0.0,Wet,Motorcycle,64.0,56.0,No Light,113,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,1,1,1,8.0,1,0,RISK_REC_0113
+Clear,Rural Road,Afternoon,1.0,60.0,1.0,0.0,Icy,Car,60.0,56.0,Daylight,115,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,0,4.0,1,0,RISK_REC_0115
+Clear,City Road,Morning,0.0,80.0,1.0,0.0,Wet,Motorcycle,50.0,42.0,No Light,116,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,8,0.8660254,-0.5,1,0,1,1,8.0,1,0,RISK_REC_0116
+Rainy,Mountain Road,Afternoon,1.0,60.0,1.0,0.0,Dry,Car,18.0,14.0,No Light,117,0,0,1,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,4.0,1,1,RISK_REC_0117
+Clear,Rural Road,Morning,2.0,60.0,2.0,0.0,Dry,Car,43.0,10.0,Daylight,118,0,1,0,0,0,0,0,0,0,1,0,0,0,1,train,8,0.8660254,-0.5,1,0,0,0,33.0,0,2,RISK_REC_0118
+Rainy,Rural Road,Morning,1.0,60.0,4.0,0.0,Dry,Car,33.0,30.0,No Light,119,0,0,0,0,0,0,0,0,0,1,0,0,0,0,val,8,0.8660254,-0.5,1,1,0,1,3.0,1,1,RISK_REC_0119
+Foggy,City Road,Afternoon,1.0,80.0,5.0,0.0,Wet,Car,34.0,30.0,Artificial Light,120,0,0,1,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,4.0,1,1,RISK_REC_0120
+Rainy,Highway,Evening,0.0,60.0,3.0,0.0,Icy,Car,43.0,13.0,Artificial Light,121,0,1,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,30.0,0,1,RISK_REC_0121
+Clear,City Road,Morning,1.0,60.0,3.0,0.0,Wet,Car,32.0,27.0,Daylight,122,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,0,1,0,5.0,1,0,RISK_REC_0122
+Unknown,Unknown,Unknown,1.0,208.0,11.0,0.0,Icy,Motorcycle,52.0,50.0,Artificial Light,123,1,0,0,1,1,1,0,0,0,0,0,0,0,0,train,12,1.2246469e-16,-1.0,0,0,1,1,2.0,1,3,RISK_REC_0123
+Clear,City Road,Afternoon,2.0,50.0,5.0,1.0,Dry,Car,36.0,33.0,Daylight,124,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,0,0,3.0,1,0,RISK_REC_0124
+Clear,City Road,Morning,0.0,80.0,1.0,0.0,Dry,Motorcycle,36.0,36.0,Artificial Light,125,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,0,0,1,0.0,1,0,RISK_REC_0125
+Clear,Highway,Afternoon,1.0,50.0,5.0,0.0,Dry,Car,27.0,20.0,Artificial Light,126,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,0,1,7.0,1,0,RISK_REC_0126
+Snowy,City Road,Night,0.0,60.0,3.0,0.0,Dry,Car,45.0,43.0,Daylight,127,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,0,0,2.0,1,0,RISK_REC_0127
+Unknown,Rural Road,Night,1.0,80.0,4.0,0.0,Wet,Car,68.0,67.0,Daylight,128,0,0,0,1,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,0,1,0,1.0,1,1,RISK_REC_0128
+Rainy,Highway,Morning,0.0,60.0,4.0,0.0,Dry,Car,69.0,69.0,No Light,129,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,1,0,1,0.0,1,0,RISK_REC_0129
+Clear,City Road,Unknown,0.0,50.0,1.0,0.0,Under Construction,Car,43.0,40.0,Artificial Light,130,0,0,0,0,0,1,0,0,0,0,0,0,0,0,val,12,1.2246469e-16,-1.0,0,0,1,1,3.0,1,1,RISK_REC_0130
+Snowy,City Road,Night,1.0,100.0,3.0,0.0,Dry,Bus,33.0,25.0,Artificial Light,131,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,0,1,8.0,1,0,RISK_REC_0131
+Clear,Highway,Evening,0.0,120.0,5.0,0.0,Under Construction,Truck,53.0,53.0,Unknown,132,0,0,0,0,0,0,0,0,0,0,0,0,1,0,test,18,-1.0,-1.8369701e-16,1,0,1,0,0.0,1,1,RISK_REC_0132
+Clear,City Road,Morning,2.0,50.0,1.0,0.0,Dry,Car,62.0,53.0,Artificial Light,133,0,0,0,0,0,0,0,0,0,0,0,0,0,1,test,8,0.8660254,-0.5,1,0,0,1,9.0,1,0,RISK_REC_0133
+Clear,Highway,Afternoon,2.0,50.0,1.0,0.0,Under Construction,Truck,60.0,52.0,Artificial Light,134,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,1,8.0,1,0,RISK_REC_0134
+Foggy,Highway,Evening,1.0,100.0,3.0,0.0,Wet,Car,25.0,21.0,Artificial Light,135,0,0,1,0,0,0,0,0,1,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,4.0,1,2,RISK_REC_0135
+Clear,Highway,Afternoon,2.0,60.0,4.0,0.0,Wet,Car,62.0,61.0,Unknown,137,0,0,0,0,0,0,0,0,0,0,0,0,1,0,val,14,-0.5,-0.8660254,0,0,1,0,1.0,1,1,RISK_REC_0137
+Foggy,City Road,Afternoon,0.0,100.0,4.0,0.0,Dry,Truck,63.0,62.0,Artificial Light,138,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,0,1,1.0,1,0,RISK_REC_0138
+Rainy,City Road,Night,2.0,50.0,2.0,0.0,Under Construction,Motorcycle,30.0,25.0,Daylight,139,0,0,0,0,0,0,0,0,0,1,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,1,0,5.0,1,1,RISK_REC_0139
+Clear,City Road,Night,1.0,60.0,1.0,0.0,Dry,Car,54.0,54.0,No Light,140,0,0,0,0,0,0,0,0,0,1,0,0,0,1,test,23,-0.25881904,0.9659258,0,0,0,1,0.0,1,1,RISK_REC_0140
+Snowy,Highway,Afternoon,2.0,50.0,5.0,0.0,Icy,Truck,58.0,55.0,Daylight,141,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,0,3.0,1,0,RISK_REC_0141
+Snowy,Highway,Unknown,1.0,60.0,4.0,0.0,Dry,Truck,48.0,44.0,No Light,142,0,0,0,0,0,1,1,0,0,0,0,0,0,1,train,12,1.2246469e-16,-1.0,0,1,0,1,4.0,1,2,RISK_REC_0142
+Rainy,Rural Road,Afternoon,0.0,80.0,2.0,0.0,Dry,Car,45.0,39.0,Artificial Light,143,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,14,-0.5,-0.8660254,0,1,0,1,6.0,1,0,RISK_REC_0143
+Clear,Rural Road,Evening,2.0,80.0,2.0,0.0,Dry,Car,35.0,31.0,Daylight,144,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,0,4.0,1,0,RISK_REC_0144
+Unknown,Highway,Evening,2.0,50.0,3.0,0.0,Wet,Car,64.0,55.0,No Light,145,0,0,0,1,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,1,1,9.0,1,1,RISK_REC_0145
+Stormy,City Road,Evening,2.0,60.0,2.0,1.0,Dry,Truck,65.0,57.0,Daylight,146,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,1,8.0,1,0,RISK_REC_0146
+Clear,City Road,Evening,1.0,30.0,4.0,1.0,Dry,Car,42.0,36.0,Artificial Light,147,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,1,6.0,1,0,RISK_REC_0147
+Clear,Rural Road,Morning,0.0,60.0,2.0,0.0,Icy,Car,68.0,61.0,No Light,148,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,1,7.0,1,0,RISK_REC_0148
+Rainy,Highway,Unknown,2.0,60.0,1.0,0.0,Unknown,Car,46.0,40.0,Artificial Light,149,0,0,1,0,0,1,0,0,0,0,1,0,0,0,test,12,1.2246469e-16,-1.0,0,1,0,1,6.0,1,3,RISK_REC_0149
+Unknown,Highway,Morning,1.0,80.0,3.0,0.0,Dry,Car,30.0,27.0,Daylight,150,0,0,0,1,0,0,0,0,0,0,0,0,0,1,test,8,0.8660254,-0.5,1,0,0,0,3.0,1,1,RISK_REC_0150
+Rainy,Highway,Morning,1.0,80.0,1.0,1.0,Wet,Car,47.0,39.0,Daylight,151,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,0,8.0,1,0,RISK_REC_0151
+Snowy,Rural Road,Evening,0.0,80.0,1.0,0.0,Dry,Car,58.0,52.0,Daylight,152,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,0,6.0,1,0,RISK_REC_0152
+Rainy,Highway,Morning,1.0,30.0,2.0,0.0,Under Construction,Car,44.0,43.0,Daylight,153,0,0,0,0,0,0,1,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,1,1,0,1.0,1,1,RISK_REC_0153
+Clear,Highway,Evening,2.0,80.0,1.0,0.0,Unknown,Unknown,48.0,44.0,No Light,154,0,0,0,0,0,0,0,0,0,0,1,1,0,1,train,18,-1.0,-1.8369701e-16,1,0,0,1,4.0,1,2,RISK_REC_0154
+Unknown,Highway,Afternoon,2.0,60.0,4.0,0.0,Icy,Truck,26.0,26.0,Artificial Light,155,0,0,0,1,0,0,0,1,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,0,1,1,0.0,1,2,RISK_REC_0155
+Clear,Highway,Evening,1.0,100.0,2.0,0.0,Dry,Unknown,68.0,60.0,Artificial Light,156,0,0,0,0,0,0,0,0,0,0,0,1,0,0,val,18,-1.0,-1.8369701e-16,1,0,0,1,8.0,1,1,RISK_REC_0156
+Rainy,City Road,Morning,1.0,100.0,1.0,0.0,Wet,Car,18.0,10.0,Artificial Light,157,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,8.0,1,0,RISK_REC_0157
+Clear,Rural Road,Night,1.0,50.0,2.0,1.0,Dry,Car,27.0,26.0,Artificial Light,158,0,0,0,0,0,0,0,0,0,0,0,0,0,1,test,23,-0.25881904,0.9659258,0,0,0,1,1.0,1,0,RISK_REC_0158
+Unknown,Mountain Road,Night,2.0,80.0,3.0,0.0,Unknown,Motorcycle,23.0,19.0,Artificial Light,159,0,0,1,1,0,0,0,0,0,0,1,0,0,0,val,23,-0.25881904,0.9659258,0,0,0,1,4.0,1,3,RISK_REC_0159
+Rainy,Highway,Evening,1.0,100.0,3.0,0.0,Unknown,Car,41.0,33.0,Artificial Light,161,0,0,0,0,0,0,1,0,0,0,1,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,0,1,8.0,1,2,RISK_REC_0161
+Rainy,Highway,Morning,1.0,60.0,1.0,0.0,Dry,Car,32.0,29.0,Daylight,162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,1,0,0,3.0,1,0,RISK_REC_0162
+Clear,Highway,Unknown,1.0,50.0,2.0,0.0,Dry,Car,28.0,19.0,Daylight,163,0,0,0,0,0,1,0,0,0,0,0,0,0,1,train,12,1.2246469e-16,-1.0,0,0,0,0,9.0,1,1,RISK_REC_0163
+Clear,City Road,Afternoon,0.0,213.0,11.0,0.0,Dry,Motorcycle,65.0,56.0,Daylight,164,1,0,0,0,0,0,0,0,0,0,0,0,0,1,val,14,-0.5,-0.8660254,0,0,0,0,9.0,1,0,RISK_REC_0164
+Rainy,Rural Road,Evening,2.0,50.0,4.0,0.0,Dry,Car,46.0,42.0,Artificial Light,165,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,1,4.0,1,0,RISK_REC_0165
+Clear,Unknown,Morning,2.0,60.0,2.0,0.0,Icy,Car,28.0,22.0,Artificial Light,166,0,0,0,0,1,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,0,1,1,6.0,1,1,RISK_REC_0166
+Rainy,Highway,Evening,0.0,60.0,3.0,0.0,Wet,Car,65.0,59.0,Artificial Light,167,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,6.0,1,0,RISK_REC_0167
+Foggy,Highway,Morning,1.0,80.0,2.0,0.0,Dry,Car,35.0,34.0,Artificial Light,168,0,0,0,0,0,0,1,0,0,1,0,0,0,1,train,8,0.8660254,-0.5,1,1,0,1,1.0,1,2,RISK_REC_0168
+Foggy,Highway,Afternoon,1.0,80.0,3.0,0.0,Dry,Car,43.0,26.0,No Light,169,0,1,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,1,0,1,17.0,0,1,RISK_REC_0169
+Rainy,Highway,Evening,1.0,30.0,1.0,0.0,Dry,Car,25.0,18.0,Daylight,170,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,0,7.0,1,0,RISK_REC_0170
+Clear,Unknown,Morning,0.0,30.0,3.0,0.0,Dry,Car,21.0,13.0,No Light,171,0,0,0,0,1,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,0,0,1,8.0,1,1,RISK_REC_0171
+Rainy,Highway,Evening,2.0,30.0,2.0,1.0,Wet,Car,69.0,63.0,Daylight,172,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,1,1,0,6.0,1,0,RISK_REC_0172
+Rainy,Highway,Night,0.0,120.0,3.0,0.0,Dry,Motorcycle,20.0,19.0,Unknown,173,0,0,0,0,0,0,0,0,0,0,0,0,1,0,train,23,-0.25881904,0.9659258,0,1,0,0,1.0,1,1,RISK_REC_0173
+Rainy,Highway,Night,1.0,120.0,5.0,0.0,Under Construction,Car,64.0,58.0,Artificial Light,174,0,0,0,0,0,0,1,0,0,0,0,0,0,0,test,23,-0.25881904,0.9659258,0,1,1,1,6.0,1,1,RISK_REC_0174
+Clear,Highway,Evening,2.0,80.0,2.0,0.0,Dry,Car,52.0,45.0,Daylight,175,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,18,-1.0,-1.8369701e-16,1,0,0,0,7.0,1,0,RISK_REC_0175
+Clear,Rural Road,Evening,1.0,60.0,5.0,0.0,Dry,Truck,37.0,33.0,Daylight,176,0,0,0,0,0,0,0,0,0,0,0,0,0,1,test,18,-1.0,-1.8369701e-16,1,0,0,0,4.0,1,0,RISK_REC_0176
+Clear,Rural Road,Afternoon,1.0,80.0,3.0,0.0,Dry,Motorcycle,56.0,53.0,Daylight,177,0,0,0,0,0,0,1,0,1,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,0,3.0,1,2,RISK_REC_0177
+Foggy,Highway,Evening,0.0,60.0,2.0,0.0,Dry,Unknown,62.0,53.0,Artificial Light,178,0,0,0,0,0,0,0,0,0,0,0,1,0,0,test,18,-1.0,-1.8369701e-16,1,1,0,1,9.0,1,1,RISK_REC_0178
+Clear,Highway,Afternoon,0.0,100.0,2.0,0.0,Dry,Car,43.0,22.0,Daylight,179,0,1,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,0,0,0,21.0,0,1,RISK_REC_0179
+Clear,Rural Road,Afternoon,1.0,50.0,1.0,0.0,Dry,Car,29.0,22.0,No Light,180,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,0,1,7.0,1,0,RISK_REC_0180
+Rainy,City Road,Afternoon,2.0,60.0,3.0,0.0,Dry,Car,37.0,30.0,Artificial Light,181,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,7.0,1,0,RISK_REC_0181
+Rainy,Highway,Afternoon,0.0,80.0,4.0,0.0,Dry,Car,42.0,34.0,Unknown,182,0,0,0,0,0,0,0,0,0,0,0,0,1,1,train,14,-0.5,-0.8660254,0,1,0,0,8.0,1,1,RISK_REC_0182
+Clear,Unknown,Morning,1.0,100.0,5.0,0.0,Wet,Truck,69.0,61.0,Daylight,183,0,0,0,0,1,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,0,8.0,1,1,RISK_REC_0183
+Clear,City Road,Afternoon,1.0,50.0,4.0,0.0,Dry,Car,49.0,47.0,Daylight,184,0,0,0,0,0,0,1,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,0,2.0,1,1,RISK_REC_0184
+Clear,Highway,Morning,0.0,60.0,4.0,1.0,Wet,Truck,36.0,27.0,Daylight,185,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,0,1,0,9.0,1,0,RISK_REC_0185
+Rainy,City Road,Evening,2.0,120.0,3.0,0.0,Dry,Car,24.0,20.0,Daylight,186,0,0,1,0,0,0,0,0,0,0,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,1,0,0,4.0,1,1,RISK_REC_0186
+Unknown,Highway,Morning,2.0,80.0,5.0,0.0,Wet,Car,57.0,54.0,Daylight,187,0,0,0,1,0,0,0,0,0,1,0,0,0,1,train,8,0.8660254,-0.5,1,0,1,0,3.0,1,2,RISK_REC_0187
+Snowy,Highway,Night,0.0,50.0,2.0,1.0,Dry,Car,60.0,54.0,Artificial Light,188,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,23,-0.25881904,0.9659258,0,1,0,1,6.0,1,0,RISK_REC_0188
+Clear,Highway,Night,0.0,60.0,5.0,0.0,Dry,Truck,36.0,31.0,Daylight,189,0,0,0,0,0,0,0,0,0,0,0,0,0,1,val,23,-0.25881904,0.9659258,0,0,0,0,5.0,1,0,RISK_REC_0189
+Clear,Highway,Evening,0.0,60.0,2.0,1.0,Wet,Unknown,52.0,50.0,Daylight,190,0,0,0,0,0,0,0,0,0,0,0,1,0,0,train,18,-1.0,-1.8369701e-16,1,0,1,0,2.0,1,1,RISK_REC_0190
+Clear,City Road,Morning,2.0,30.0,3.0,0.0,Dry,Car,47.0,38.0,Artificial Light,191,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,8,0.8660254,-0.5,1,0,0,1,9.0,1,0,RISK_REC_0191
+Snowy,Highway,Morning,0.0,30.0,1.0,0.0,Wet,Motorcycle,24.0,15.0,Artificial Light,192,0,0,0,0,0,0,0,0,0,1,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,9.0,1,1,RISK_REC_0192
+Clear,Rural Road,Afternoon,2.0,30.0,1.0,0.0,Wet,Truck,53.0,50.0,Daylight,193,0,0,0,0,0,0,0,0,0,0,0,0,0,1,test,14,-0.5,-0.8660254,0,0,1,0,3.0,1,0,RISK_REC_0193
+Clear,City Road,Afternoon,2.0,100.0,3.0,0.0,Icy,Car,50.0,43.0,Artificial Light,194,0,0,0,0,0,0,0,0,1,0,0,0,0,1,val,14,-0.5,-0.8660254,0,0,1,1,7.0,1,1,RISK_REC_0194
+Clear,City Road,Afternoon,1.0,60.0,1.0,1.0,Icy,Bus,41.0,35.0,Daylight,195,0,0,0,0,0,0,1,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,1,0,6.0,1,1,RISK_REC_0195
+Clear,Highway,Morning,2.0,60.0,3.0,0.0,Dry,Motorcycle,56.0,51.0,Artificial Light,196,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,0,1,5.0,1,0,RISK_REC_0196
+Clear,Unknown,Afternoon,1.0,60.0,5.0,0.0,Dry,Car,50.0,41.0,Artificial Light,197,0,0,0,0,1,0,0,0,0,0,0,0,0,0,val,14,-0.5,-0.8660254,0,0,0,1,9.0,1,1,RISK_REC_0197
+Rainy,Highway,Evening,2.0,80.0,2.0,0.0,Dry,Motorcycle,52.0,46.0,Daylight,198,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,0,6.0,1,0,RISK_REC_0198
+Clear,City Road,Unknown,2.0,50.0,2.0,0.0,Icy,Car,34.0,26.0,Artificial Light,199,0,0,0,0,0,1,0,0,0,0,0,0,0,0,val,12,1.2246469e-16,-1.0,0,0,1,1,8.0,1,1,RISK_REC_0199
+Unknown,Highway,Morning,0.0,60.0,3.0,0.0,Wet,Car,20.0,17.0,Artificial Light,200,0,0,0,1,0,0,0,0,0,1,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,1,3.0,1,2,RISK_REC_0200
+Clear,Unknown,Morning,2.0,100.0,1.0,0.0,Dry,Car,37.0,31.0,Artificial Light,201,0,0,0,0,1,0,0,0,0,1,0,0,0,1,train,8,0.8660254,-0.5,1,0,0,1,6.0,1,2,RISK_REC_0201
+Clear,Highway,Evening,1.0,60.0,3.0,0.0,Dry,Car,28.0,23.0,Artificial Light,202,0,0,0,0,0,0,0,1,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,0,1,5.0,1,1,RISK_REC_0202
+Rainy,Highway,Afternoon,1.0,60.0,2.0,0.0,Dry,Car,35.0,27.0,Daylight,203,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,0,8.0,1,0,RISK_REC_0203
+Unknown,Highway,Evening,2.0,60.0,3.0,0.0,Dry,Truck,48.0,40.0,Daylight,204,0,0,0,1,0,0,0,1,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,0,8.0,1,2,RISK_REC_0204
+Rainy,Highway,Evening,2.0,60.0,3.0,0.0,Under Construction,Car,46.0,41.0,Unknown,205,0,0,0,0,0,0,0,0,0,0,0,0,1,0,train,18,-1.0,-1.8369701e-16,1,1,1,0,5.0,1,1,RISK_REC_0205
+Stormy,City Road,Evening,0.0,190.0,14.0,1.0,Dry,Car,69.0,62.0,Artificial Light,206,1,0,0,0,0,0,0,0,0,0,0,0,0,1,test,18,-1.0,-1.8369701e-16,1,1,0,1,7.0,1,0,RISK_REC_0206
+Foggy,City Road,Morning,1.0,60.0,4.0,0.0,Wet,Car,51.0,43.0,Daylight,207,0,0,0,0,0,0,1,0,0,0,0,0,0,1,test,8,0.8660254,-0.5,1,1,1,1,8.0,1,1,RISK_REC_0207
+Rainy,Highway,Morning,0.0,60.0,3.0,0.0,Dry,Unknown,68.0,40.0,Artificial Light,208,0,0,1,0,0,0,0,0,1,0,0,1,0,0,train,8,0.8660254,-0.5,1,1,0,1,28.0,0,3,RISK_REC_0208
+Snowy,Unknown,Afternoon,0.0,80.0,5.0,0.0,Wet,Car,45.0,41.0,Artificial Light,209,0,0,0,0,1,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,1,1,4.0,1,1,RISK_REC_0209
+Clear,Highway,Afternoon,0.0,60.0,4.0,0.0,Icy,Car,19.0,15.0,Artificial Light,210,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,1,4.0,1,0,RISK_REC_0210
+Rainy,City Road,Night,2.0,100.0,3.0,0.0,Under Construction,Car,44.0,37.0,Daylight,211,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,23,-0.25881904,0.9659258,0,1,1,0,7.0,1,0,RISK_REC_0211
+Unknown,City Road,Morning,0.0,60.0,5.0,0.0,Dry,Car,65.0,63.0,No Light,212,0,0,0,1,0,0,0,1,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,0,1,2.0,1,2,RISK_REC_0212
+Rainy,Highway,Evening,1.0,196.0,11.0,0.0,Icy,Car,38.0,32.0,Daylight,213,1,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,0,6.0,1,0,RISK_REC_0213
+Clear,City Road,Unknown,2.0,60.0,1.0,1.0,Dry,Car,34.0,31.0,Artificial Light,214,0,0,0,0,0,1,0,0,0,0,0,0,0,1,train,12,1.2246469e-16,-1.0,0,0,0,1,3.0,1,1,RISK_REC_0214
+Clear,Highway,Night,0.0,60.0,1.0,0.0,Icy,Car,31.0,22.0,Artificial Light,215,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,0,1,1,9.0,1,0,RISK_REC_0215
+Rainy,City Road,Evening,1.0,80.0,1.0,0.0,Wet,Car,33.0,33.0,Daylight,216,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,1,1,0,0.0,1,0,RISK_REC_0216
+Rainy,Highway,Afternoon,1.0,60.0,4.0,0.0,Dry,Car,18.0,11.0,Artificial Light,217,0,0,0,0,0,0,0,1,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,1,0,1,7.0,1,1,RISK_REC_0217
+Clear,Highway,Morning,0.0,100.0,4.0,0.0,Icy,Unknown,50.0,50.0,Daylight,218,0,0,0,0,0,0,0,0,0,0,0,1,0,0,train,8,0.8660254,-0.5,1,0,1,0,0.0,1,1,RISK_REC_0218
+Stormy,Rural Road,Evening,1.0,80.0,2.0,0.0,Icy,Car,21.0,14.0,Unknown,219,0,0,0,0,0,0,0,0,0,0,0,0,1,1,test,18,-1.0,-1.8369701e-16,1,1,1,1,7.0,1,1,RISK_REC_0219
+Clear,Rural Road,Afternoon,1.0,50.0,3.0,0.0,Dry,Motorcycle,35.0,34.0,Artificial Light,220,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,1,1.0,1,0,RISK_REC_0220
+Clear,Rural Road,Evening,2.0,80.0,3.0,1.0,Wet,Car,18.0,15.0,Artificial Light,221,0,0,0,0,0,0,0,0,1,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,1,1,3.0,1,1,RISK_REC_0221
+Clear,Highway,Morning,1.0,80.0,1.0,0.0,Icy,Car,45.0,36.0,No Light,222,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,1,9.0,1,0,RISK_REC_0222
+Rainy,City Road,Morning,1.0,30.0,4.0,1.0,Dry,Car,69.0,62.0,Daylight,223,0,0,0,0,0,0,1,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,1,0,0,7.0,1,1,RISK_REC_0223
+Foggy,Highway,Afternoon,0.0,50.0,2.0,0.0,Dry,Car,69.0,63.0,Daylight,224,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,6.0,1,0,RISK_REC_0224
+Foggy,City Road,Night,1.0,80.0,5.0,0.0,Wet,Motorcycle,43.0,39.0,Artificial Light,225,0,0,1,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,1,1,4.0,1,1,RISK_REC_0225
+Snowy,City Road,Afternoon,1.0,50.0,3.0,0.0,Unknown,Car,56.0,54.0,No Light,227,0,0,0,0,0,0,0,0,0,0,1,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,2.0,1,1,RISK_REC_0227
+Foggy,City Road,Night,0.0,188.0,10.0,1.0,Icy,Car,33.0,27.0,Artificial Light,228,1,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,1,1,6.0,1,0,RISK_REC_0228
+Clear,Highway,Night,2.0,80.0,1.0,0.0,Icy,Car,46.0,41.0,Daylight,229,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,0,1,0,5.0,1,0,RISK_REC_0229
+Clear,Highway,Evening,2.0,100.0,4.0,0.0,Icy,Truck,52.0,43.0,Daylight,230,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,1,0,9.0,1,0,RISK_REC_0230
+Foggy,Highway,Afternoon,0.0,80.0,4.0,0.0,Icy,Motorcycle,32.0,28.0,Artificial Light,231,0,0,1,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,4.0,1,1,RISK_REC_0231
+Clear,Highway,Morning,1.0,100.0,4.0,0.0,Dry,Motorcycle,62.0,57.0,Artificial Light,232,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,0,0,1,5.0,1,0,RISK_REC_0232
+Rainy,City Road,Morning,1.0,50.0,4.0,0.0,Dry,Car,36.0,33.0,Artificial Light,233,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,3.0,1,0,RISK_REC_0233
+Rainy,Highway,Afternoon,0.0,60.0,2.0,0.0,Dry,Truck,29.0,24.0,Daylight,234,0,0,0,0,0,0,0,0,0,1,0,0,0,0,val,14,-0.5,-0.8660254,0,1,0,0,5.0,1,1,RISK_REC_0234
+Rainy,City Road,Evening,1.0,60.0,3.0,0.0,Icy,Car,36.0,32.0,Artificial Light,235,0,0,0,0,0,0,0,0,1,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,4.0,1,1,RISK_REC_0235
+Rainy,Rural Road,Evening,1.0,50.0,3.0,0.0,Under Construction,Car,67.0,40.0,No Light,236,0,0,1,0,0,0,0,0,1,0,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,1,1,1,27.0,0,2,RISK_REC_0236
+Rainy,City Road,Afternoon,2.0,30.0,2.0,0.0,Under Construction,Motorcycle,68.0,66.0,Daylight,237,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,0,2.0,1,0,RISK_REC_0237
+Foggy,City Road,Afternoon,2.0,30.0,3.0,0.0,Dry,Car,62.0,59.0,Daylight,238,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,3.0,1,0,RISK_REC_0238
+Rainy,Highway,Afternoon,2.0,100.0,3.0,0.0,Wet,Car,43.0,38.0,Artificial Light,239,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,5.0,1,0,RISK_REC_0239
+Clear,Rural Road,Night,2.0,50.0,3.0,0.0,Icy,Car,54.0,48.0,Artificial Light,240,0,0,0,0,0,0,0,0,0,1,0,0,0,1,train,23,-0.25881904,0.9659258,0,0,1,1,6.0,1,1,RISK_REC_0240
+Clear,Highway,Morning,1.0,60.0,5.0,0.0,Wet,Truck,63.0,60.0,Artificial Light,241,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,1,3.0,1,0,RISK_REC_0241
+Stormy,Highway,Evening,1.0,195.0,14.0,0.0,Dry,Car,46.0,38.0,No Light,242,1,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,1,8.0,1,0,RISK_REC_0242
+Rainy,City Road,Unknown,2.0,100.0,1.0,1.0,Dry,Motorcycle,48.0,46.0,Artificial Light,243,0,0,0,0,0,1,0,0,0,0,0,0,0,0,train,12,1.2246469e-16,-1.0,0,1,0,1,2.0,1,1,RISK_REC_0243
+Clear,Rural Road,Morning,1.0,194.0,3.0,1.0,Under Construction,Truck,31.0,24.0,Artificial Light,244,1,0,0,0,0,0,0,0,1,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,1,7.0,1,1,RISK_REC_0244
+Rainy,Mountain Road,Afternoon,1.0,60.0,4.0,0.0,Unknown,Car,42.0,41.0,Artificial Light,245,0,0,0,0,0,0,0,1,0,0,1,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,1.0,1,2,RISK_REC_0245
+Rainy,Rural Road,Afternoon,2.0,80.0,3.0,0.0,Dry,Truck,33.0,33.0,Daylight,246,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,0,0.0,1,0,RISK_REC_0246
+Foggy,City Road,Evening,1.0,60.0,3.0,0.0,Icy,Car,59.0,51.0,Artificial Light,247,0,0,0,0,0,0,0,0,0,1,0,0,0,1,test,18,-1.0,-1.8369701e-16,1,1,1,1,8.0,1,1,RISK_REC_0247
+Clear,City Road,Afternoon,1.0,80.0,1.0,1.0,Dry,Car,37.0,31.0,Artificial Light,248,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,0,0,1,6.0,1,0,RISK_REC_0248
+Foggy,Highway,Evening,2.0,60.0,1.0,0.0,Dry,Car,43.0,43.0,Daylight,249,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,1,0.0,1,0,RISK_REC_0249
+Clear,Highway,Afternoon,2.0,100.0,4.0,0.0,Under Construction,Truck,27.0,26.0,Daylight,250,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,0,1.0,1,0,RISK_REC_0250
+Clear,Unknown,Morning,0.0,60.0,3.0,0.0,Wet,Car,18.0,10.0,Daylight,251,0,0,0,0,1,0,0,0,1,0,0,0,0,0,val,8,0.8660254,-0.5,1,0,1,0,8.0,1,2,RISK_REC_0251
+Snowy,Mountain Road,Night,0.0,50.0,5.0,0.0,Unknown,Car,32.0,31.0,Daylight,252,0,0,0,0,0,0,0,0,0,0,1,0,0,0,train,23,-0.25881904,0.9659258,0,1,0,0,1.0,1,1,RISK_REC_0252
+Clear,Highway,Afternoon,1.0,80.0,5.0,0.0,Icy,Car,29.0,28.0,Artificial Light,253,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,1,1.0,1,0,RISK_REC_0253
+Rainy,Rural Road,Morning,0.0,100.0,4.0,0.0,Unknown,Car,41.0,41.0,Artificial Light,254,0,0,0,0,0,0,0,0,0,0,1,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,0.0,1,1,RISK_REC_0254
+Clear,Highway,Evening,2.0,80.0,5.0,0.0,Under Construction,Car,57.0,53.0,Unknown,255,0,1,0,0,0,0,0,0,0,0,0,0,1,0,train,18,-1.0,-1.8369701e-16,1,0,1,0,4.0,1,2,RISK_REC_0255
+Rainy,City Road,Morning,2.0,80.0,1.0,0.0,Under Construction,Car,46.0,43.0,Artificial Light,256,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,3.0,1,0,RISK_REC_0256
+Clear,Highway,Afternoon,0.0,50.0,5.0,0.0,Dry,Car,24.0,18.0,Daylight,257,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,0,6.0,1,0,RISK_REC_0257
+Snowy,Rural Road,Afternoon,2.0,50.0,2.0,0.0,Wet,Car,44.0,40.0,Artificial Light,258,0,0,1,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,1,1,4.0,1,1,RISK_REC_0258
+Clear,Mountain Road,Afternoon,0.0,50.0,4.0,1.0,Dry,Motorcycle,66.0,59.0,Artificial Light,259,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,0,0,1,7.0,1,0,RISK_REC_0259
+Foggy,City Road,Morning,1.0,60.0,1.0,0.0,Wet,Car,46.0,41.0,Daylight,260,0,0,0,0,0,0,1,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,5.0,1,1,RISK_REC_0260
+Rainy,Highway,Unknown,0.0,60.0,3.0,0.0,Dry,Car,63.0,61.0,Daylight,262,0,0,0,0,0,1,0,0,0,0,0,0,0,0,train,12,1.2246469e-16,-1.0,0,1,0,0,2.0,1,1,RISK_REC_0262
+Rainy,City Road,Evening,1.0,60.0,2.0,1.0,Wet,Car,59.0,50.0,Daylight,263,0,0,0,0,0,0,0,1,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,0,9.0,1,1,RISK_REC_0263
+Snowy,Highway,Afternoon,1.0,60.0,5.0,0.0,Dry,Truck,61.0,60.0,Artificial Light,264,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,1.0,1,0,RISK_REC_0264
+Clear,Highway,Evening,2.0,60.0,1.0,0.0,Wet,Truck,50.0,45.0,Artificial Light,265,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,0,1,1,5.0,1,0,RISK_REC_0265
+Clear,Rural Road,Afternoon,2.0,80.0,5.0,0.0,Wet,Car,42.0,36.0,Artificial Light,266,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,1,1,6.0,1,0,RISK_REC_0266
+Clear,Highway,Afternoon,1.0,80.0,3.0,0.0,Dry,Car,24.0,24.0,Daylight,267,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,0,0.0,1,0,RISK_REC_0267
+Stormy,Highway,Morning,1.0,50.0,2.0,0.0,Dry,Unknown,23.0,14.0,Daylight,268,0,0,0,0,0,0,0,0,0,0,0,1,0,0,train,8,0.8660254,-0.5,1,1,0,1,9.0,1,1,RISK_REC_0268
+Clear,Highway,Morning,1.0,100.0,5.0,0.0,Icy,Unknown,21.0,21.0,Artificial Light,269,0,0,0,0,0,0,0,0,0,0,0,1,0,0,train,8,0.8660254,-0.5,1,0,1,1,0.0,1,1,RISK_REC_0269
+Rainy,City Road,Morning,0.0,50.0,3.0,0.0,Icy,Motorcycle,58.0,49.0,Artificial Light,271,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,9.0,1,0,RISK_REC_0271
+Rainy,Rural Road,Evening,0.0,120.0,5.0,1.0,Wet,Car,38.0,30.0,Artificial Light,272,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,1,1,1,8.0,1,0,RISK_REC_0272
+Foggy,Highway,Afternoon,1.0,50.0,4.0,1.0,Dry,Car,43.0,41.0,Unknown,273,0,0,0,0,0,0,1,0,0,0,0,0,1,0,val,14,-0.5,-0.8660254,0,1,0,1,2.0,1,2,RISK_REC_0273
+Foggy,City Road,Afternoon,2.0,50.0,5.0,0.0,Wet,Car,26.0,17.0,Artificial Light,275,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,14,-0.5,-0.8660254,0,1,1,1,9.0,1,0,RISK_REC_0275
+Clear,City Road,Evening,1.0,120.0,4.0,0.0,Dry,Car,38.0,37.0,Artificial Light,277,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,0,1,1.0,1,0,RISK_REC_0277
+Snowy,Highway,Night,1.0,50.0,5.0,0.0,Dry,Car,20.0,16.0,Artificial Light,278,0,0,1,0,0,0,0,0,0,0,0,0,0,1,train,23,-0.25881904,0.9659258,0,1,0,1,4.0,1,1,RISK_REC_0278
+Clear,Highway,Morning,2.0,100.0,2.0,0.0,Dry,Car,48.0,43.0,Daylight,279,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,0,0,0,5.0,1,0,RISK_REC_0279
+Rainy,Mountain Road,Morning,2.0,30.0,5.0,0.0,Dry,Car,30.0,28.0,Artificial Light,280,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,2.0,1,0,RISK_REC_0280
+Clear,Highway,Unknown,1.0,50.0,5.0,0.0,Dry,Car,46.0,37.0,No Light,281,0,0,0,0,0,1,0,0,0,0,0,0,0,0,train,12,1.2246469e-16,-1.0,0,0,0,1,9.0,1,1,RISK_REC_0281
+Unknown,Mountain Road,Evening,2.0,50.0,4.0,0.0,Under Construction,Car,18.0,17.0,Daylight,282,0,0,0,1,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,1,0,1.0,1,1,RISK_REC_0282
+Rainy,Highway,Afternoon,0.0,80.0,5.0,0.0,Dry,Motorcycle,24.0,23.0,Daylight,283,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,0,1.0,1,0,RISK_REC_0283
+Clear,Highway,Evening,2.0,60.0,5.0,0.0,Unknown,Car,52.0,52.0,Daylight,284,0,0,0,0,0,0,0,0,0,0,1,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,0,0.0,1,1,RISK_REC_0284
+Clear,Rural Road,Morning,1.0,30.0,1.0,0.0,Dry,Car,21.0,21.0,Artificial Light,285,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,8,0.8660254,-0.5,1,0,0,1,0.0,1,0,RISK_REC_0285
+Clear,Highway,Evening,0.0,100.0,4.0,1.0,Wet,Car,33.0,26.0,Artificial Light,286,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,1,1,7.0,1,0,RISK_REC_0286
+Clear,Highway,Unknown,2.0,60.0,4.0,1.0,Icy,Car,19.0,11.0,Artificial Light,287,0,0,0,0,0,1,0,0,0,0,0,0,0,0,train,12,1.2246469e-16,-1.0,0,0,1,1,8.0,1,1,RISK_REC_0287
+Clear,Highway,Afternoon,0.0,60.0,3.0,0.0,Dry,Motorcycle,41.0,41.0,No Light,289,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,1,0.0,1,0,RISK_REC_0289
+Clear,Unknown,Morning,0.0,30.0,3.0,0.0,Dry,Car,27.0,27.0,Artificial Light,290,0,0,0,0,1,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,0,0,1,0.0,1,1,RISK_REC_0290
+Clear,Highway,Afternoon,1.0,50.0,3.0,0.0,Dry,Car,26.0,17.0,Artificial Light,291,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,14,-0.5,-0.8660254,0,0,0,1,9.0,1,0,RISK_REC_0291
+Snowy,Highway,Unknown,1.0,30.0,4.0,1.0,Dry,Car,66.0,40.0,Daylight,293,0,0,1,0,0,1,0,0,0,0,0,0,0,1,train,12,1.2246469e-16,-1.0,0,1,0,0,26.0,0,2,RISK_REC_0293
+Clear,Highway,Afternoon,0.0,60.0,2.0,1.0,Wet,Car,41.0,41.0,Artificial Light,294,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,1,1,0.0,1,0,RISK_REC_0294
+Unknown,Highway,Evening,1.0,100.0,4.0,0.0,Dry,Truck,34.0,28.0,Artificial Light,295,0,0,0,1,0,0,1,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,1,6.0,1,2,RISK_REC_0295
+Clear,Mountain Road,Unknown,2.0,30.0,1.0,1.0,Dry,Car,43.0,38.0,Daylight,296,0,0,0,0,0,1,0,0,0,0,0,0,0,0,train,12,1.2246469e-16,-1.0,0,0,0,0,5.0,1,1,RISK_REC_0296
+Stormy,Rural Road,Night,2.0,100.0,3.0,0.0,Icy,Car,48.0,39.0,Daylight,297,0,0,0,0,0,0,0,0,0,1,0,0,0,1,train,23,-0.25881904,0.9659258,0,1,1,1,9.0,1,1,RISK_REC_0297
+Clear,Highway,Evening,0.0,80.0,5.0,0.0,Dry,Car,23.0,22.0,Daylight,298,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,0,0,1.0,1,0,RISK_REC_0298
+Unknown,Highway,Afternoon,2.0,80.0,2.0,0.0,Dry,Car,24.0,23.0,Daylight,299,0,0,0,1,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,0,0,1.0,1,1,RISK_REC_0299
+Rainy,Highway,Evening,2.0,100.0,3.0,0.0,Icy,Car,34.0,34.0,Artificial Light,300,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,0.0,1,0,RISK_REC_0300
+Clear,City Road,Evening,2.0,50.0,3.0,0.0,Dry,Car,49.0,44.0,Daylight,301,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,0,0,5.0,1,0,RISK_REC_0301
+Clear,Highway,Night,1.0,50.0,3.0,0.0,Dry,Car,36.0,35.0,Artificial Light,302,0,0,0,0,0,0,0,0,0,0,0,0,0,1,test,23,-0.25881904,0.9659258,0,0,0,1,1.0,1,0,RISK_REC_0302
+Rainy,Unknown,Evening,2.0,80.0,1.0,0.0,Dry,Car,65.0,60.0,Artificial Light,303,0,0,0,0,1,0,0,0,0,1,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,0,1,5.0,1,2,RISK_REC_0303
+Unknown,Mountain Road,Evening,1.0,60.0,1.0,1.0,Dry,Car,30.0,25.0,Artificial Light,304,0,0,0,1,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,0,1,5.0,1,1,RISK_REC_0304
+Snowy,Highway,Afternoon,0.0,30.0,3.0,1.0,Dry,Unknown,33.0,29.0,Daylight,305,0,0,0,0,0,0,0,0,0,0,0,1,0,1,train,14,-0.5,-0.8660254,0,1,0,0,4.0,1,1,RISK_REC_0305
+Rainy,Highway,Afternoon,1.0,50.0,5.0,0.0,Dry,Truck,40.0,36.0,Daylight,306,0,0,0,0,0,0,1,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,0,4.0,1,1,RISK_REC_0306
+Unknown,Rural Road,Evening,0.0,80.0,2.0,1.0,Icy,Car,25.0,23.0,Daylight,308,0,0,0,1,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,1,0,2.0,1,1,RISK_REC_0308
+Unknown,Highway,Afternoon,1.0,60.0,4.0,0.0,Icy,Truck,20.0,20.0,Daylight,309,0,0,0,1,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,0,0.0,1,1,RISK_REC_0309
+Rainy,Rural Road,Afternoon,2.0,80.0,3.0,0.0,Wet,Truck,64.0,57.0,Artificial Light,311,0,0,0,0,0,0,0,0,0,0,0,0,0,1,val,14,-0.5,-0.8660254,0,1,1,1,7.0,1,0,RISK_REC_0311
+Stormy,City Road,Afternoon,0.0,50.0,1.0,0.0,Dry,Car,22.0,14.0,Artificial Light,312,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,14,-0.5,-0.8660254,0,1,0,1,8.0,1,0,RISK_REC_0312
+Snowy,Highway,Afternoon,0.0,50.0,5.0,0.0,Dry,Unknown,38.0,37.0,Artificial Light,313,0,0,0,0,0,0,0,0,0,0,0,1,0,0,train,14,-0.5,-0.8660254,0,1,0,1,1.0,1,1,RISK_REC_0313
+Rainy,City Road,Morning,1.0,50.0,1.0,0.0,Wet,Car,18.0,9.0,Artificial Light,314,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,9.0,1,0,RISK_REC_0314
+Stormy,Highway,Night,1.0,60.0,5.0,0.0,Icy,Car,27.0,19.0,Daylight,315,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,23,-0.25881904,0.9659258,0,1,1,1,8.0,1,0,RISK_REC_0315
+Foggy,Rural Road,Afternoon,2.0,60.0,4.0,1.0,Under Construction,Car,58.0,54.0,Unknown,316,0,0,0,0,0,0,0,0,0,0,0,0,1,1,train,14,-0.5,-0.8660254,0,1,1,1,4.0,1,1,RISK_REC_0316
+Clear,Rural Road,Morning,1.0,100.0,2.0,0.0,Dry,Truck,60.0,59.0,Artificial Light,317,0,0,0,0,0,0,1,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,0,0,1,1.0,1,1,RISK_REC_0317
+Rainy,Highway,Evening,1.0,50.0,3.0,0.0,Dry,Motorcycle,65.0,63.0,Artificial Light,318,0,0,0,0,0,0,0,0,0,0,0,0,0,1,val,18,-1.0,-1.8369701e-16,1,1,0,1,2.0,1,0,RISK_REC_0318
+Clear,Highway,Afternoon,0.0,60.0,1.0,0.0,Icy,Car,56.0,55.0,Daylight,319,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,14,-0.5,-0.8660254,0,0,1,0,1.0,1,0,RISK_REC_0319
+Foggy,Highway,Evening,0.0,60.0,3.0,1.0,Dry,Car,53.0,53.0,Daylight,320,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,1,0.0,1,0,RISK_REC_0320
+Rainy,Highway,Night,0.0,100.0,5.0,0.0,Icy,Car,21.0,19.0,Artificial Light,321,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,1,1,2.0,1,0,RISK_REC_0321
+Clear,City Road,Afternoon,2.0,60.0,1.0,0.0,Dry,Motorcycle,60.0,52.0,Artificial Light,322,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,0,0,1,8.0,1,0,RISK_REC_0322
+Clear,Highway,Afternoon,2.0,100.0,2.0,0.0,Dry,Car,42.0,41.0,Artificial Light,323,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,1,1.0,1,0,RISK_REC_0323
+Stormy,Rural Road,Evening,0.0,80.0,5.0,0.0,Wet,Car,60.0,40.0,Artificial Light,325,0,0,1,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,1,1,20.0,0,1,RISK_REC_0325
+Snowy,City Road,Morning,1.0,100.0,1.0,1.0,Icy,Car,36.0,34.0,Daylight,326,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,0,2.0,1,0,RISK_REC_0326
+Snowy,Mountain Road,Evening,2.0,80.0,2.0,1.0,Dry,Car,23.0,22.0,Daylight,327,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,0,0,1.0,1,0,RISK_REC_0327
+Clear,Highway,Unknown,2.0,60.0,5.0,0.0,Dry,Car,61.0,52.0,No Light,328,0,0,0,0,0,1,0,0,0,0,0,0,0,1,train,12,1.2246469e-16,-1.0,0,0,0,1,9.0,1,1,RISK_REC_0328
+Clear,Highway,Afternoon,0.0,50.0,3.0,0.0,Unknown,Car,50.0,45.0,Artificial Light,329,0,0,0,0,0,0,0,0,0,0,1,0,0,0,train,14,-0.5,-0.8660254,0,0,0,1,5.0,1,1,RISK_REC_0329
+Clear,Highway,Afternoon,2.0,60.0,3.0,0.0,Dry,Car,39.0,33.0,Daylight,330,0,0,0,0,0,0,0,0,1,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,0,6.0,1,1,RISK_REC_0330
+Clear,City Road,Afternoon,1.0,30.0,1.0,1.0,Wet,Car,36.0,31.0,Artificial Light,331,0,0,0,0,0,0,1,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,1,5.0,1,1,RISK_REC_0331
+Stormy,Highway,Afternoon,1.0,60.0,4.0,0.0,Dry,Car,68.0,59.0,Artificial Light,332,0,0,0,0,0,0,0,1,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,0,1,9.0,1,1,RISK_REC_0332
+Clear,City Road,Morning,1.0,60.0,5.0,0.0,Wet,Truck,59.0,53.0,Daylight,333,0,0,0,0,0,0,0,1,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,0,1,0,6.0,1,1,RISK_REC_0333
+Snowy,Highway,Afternoon,1.0,30.0,3.0,0.0,Icy,Car,58.0,55.0,Artificial Light,334,0,0,0,0,0,0,0,0,1,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,3.0,1,1,RISK_REC_0334
+Snowy,Highway,Morning,2.0,50.0,3.0,1.0,Icy,Car,29.0,29.0,Artificial Light,335,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,1,1,1,0.0,1,0,RISK_REC_0335
+Clear,Highway,Night,1.0,60.0,5.0,0.0,Dry,Bus,20.0,15.0,Artificial Light,336,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,23,-0.25881904,0.9659258,0,0,0,1,5.0,1,0,RISK_REC_0336
+Clear,Highway,Afternoon,1.0,50.0,5.0,1.0,Dry,Car,27.0,24.0,Artificial Light,337,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,0,0,1,3.0,1,0,RISK_REC_0337
+Snowy,Highway,Morning,2.0,50.0,5.0,1.0,Dry,Car,31.0,29.0,Artificial Light,338,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,2.0,1,0,RISK_REC_0338
+Rainy,City Road,Evening,1.0,100.0,4.0,0.0,Icy,Bus,43.0,39.0,Daylight,339,0,1,1,0,0,0,0,0,0,0,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,1,1,0,4.0,1,2,RISK_REC_0339
+Rainy,Highway,Unknown,2.0,80.0,3.0,0.0,Unknown,Car,43.0,28.0,Daylight,340,0,1,0,0,0,1,0,0,0,0,1,0,0,0,test,12,1.2246469e-16,-1.0,0,1,0,0,15.0,0,3,RISK_REC_0340
+Clear,Mountain Road,Morning,0.0,60.0,3.0,0.0,Dry,Car,33.0,29.0,Daylight,341,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,0,0,4.0,1,0,RISK_REC_0341
+Clear,Highway,Evening,2.0,50.0,4.0,0.0,Dry,Motorcycle,27.0,18.0,No Light,342,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,1,9.0,1,0,RISK_REC_0342
+Clear,Highway,Afternoon,0.0,60.0,4.0,0.0,Wet,Car,25.0,20.0,Unknown,343,0,0,0,0,0,0,0,0,0,0,0,0,1,0,val,14,-0.5,-0.8660254,0,0,1,0,5.0,1,1,RISK_REC_0343
+Clear,City Road,Evening,1.0,50.0,2.0,0.0,Dry,Car,68.0,62.0,Artificial Light,344,0,0,0,0,0,0,1,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,1,6.0,1,1,RISK_REC_0344
+Rainy,City Road,Afternoon,1.0,100.0,3.0,0.0,Wet,Car,54.0,50.0,Artificial Light,345,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,4.0,1,0,RISK_REC_0345
+Snowy,City Road,Evening,2.0,60.0,3.0,0.0,Wet,Truck,38.0,34.0,Artificial Light,347,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,4.0,1,0,RISK_REC_0347
+Clear,Highway,Evening,1.0,60.0,2.0,0.0,Wet,Car,32.0,27.0,Artificial Light,348,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,1,1,5.0,1,0,RISK_REC_0348
+Clear,Mountain Road,Afternoon,1.0,30.0,5.0,1.0,Wet,Car,38.0,36.0,Artificial Light,349,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,1,1,2.0,1,0,RISK_REC_0349
+Clear,City Road,Afternoon,0.0,60.0,1.0,0.0,Under Construction,Motorcycle,43.0,40.0,Artificial Light,350,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,1,1,3.0,1,0,RISK_REC_0350
+Clear,City Road,Evening,0.0,50.0,1.0,1.0,Wet,Truck,57.0,53.0,Daylight,351,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,1,0,4.0,1,0,RISK_REC_0351
+Clear,City Road,Unknown,2.0,60.0,1.0,0.0,Wet,Car,53.0,49.0,Daylight,352,0,0,0,0,0,1,0,0,0,0,0,0,0,0,train,12,1.2246469e-16,-1.0,0,0,1,0,4.0,1,1,RISK_REC_0352
+Clear,Highway,Morning,1.0,60.0,3.0,0.0,Under Construction,Truck,43.0,36.0,No Light,353,0,1,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,1,7.0,1,1,RISK_REC_0353
+Stormy,City Road,Evening,1.0,189.0,13.0,0.0,Icy,Car,68.0,60.0,Artificial Light,355,1,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,8.0,1,0,RISK_REC_0355
+Snowy,City Road,Afternoon,2.0,60.0,3.0,0.0,Unknown,Car,22.0,15.0,Artificial Light,356,0,0,0,0,0,0,0,1,0,0,1,0,0,1,train,14,-0.5,-0.8660254,0,1,0,1,7.0,1,2,RISK_REC_0356
+Foggy,Highway,Afternoon,1.0,80.0,2.0,0.0,Icy,Car,30.0,25.0,Artificial Light,357,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,5.0,1,0,RISK_REC_0357
+Snowy,Highway,Evening,1.0,30.0,5.0,0.0,Dry,Car,52.0,45.0,Daylight,358,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,0,0,7.0,1,0,RISK_REC_0358
+Clear,Highway,Afternoon,2.0,30.0,4.0,0.0,Wet,Truck,47.0,45.0,Daylight,359,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,0,2.0,1,0,RISK_REC_0359
+Clear,Highway,Evening,1.0,50.0,4.0,1.0,Dry,Car,29.0,25.0,Artificial Light,360,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,1,4.0,1,0,RISK_REC_0360
+Rainy,Highway,Morning,2.0,80.0,2.0,0.0,Dry,Car,43.0,35.0,Artificial Light,361,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,1,0,1,8.0,1,0,RISK_REC_0361
+Unknown,Highway,Afternoon,0.0,50.0,2.0,0.0,Dry,Car,51.0,51.0,Artificial Light,362,0,0,0,1,0,0,0,0,0,0,0,0,0,1,test,14,-0.5,-0.8660254,0,0,0,1,0.0,1,1,RISK_REC_0362
+Foggy,Highway,Afternoon,1.0,50.0,2.0,0.0,Wet,Motorcycle,19.0,19.0,Daylight,363,0,0,0,0,0,0,0,0,0,1,0,0,0,1,train,14,-0.5,-0.8660254,0,1,1,1,0.0,1,1,RISK_REC_0363
+Clear,Rural Road,Morning,0.0,60.0,2.0,0.0,Unknown,Car,68.0,61.0,No Light,364,0,0,0,0,0,0,0,0,0,0,1,0,0,0,train,8,0.8660254,-0.5,1,0,0,1,7.0,1,1,RISK_REC_0364
+Rainy,Highway,Night,0.0,50.0,3.0,0.0,Dry,Car,69.0,40.0,Unknown,365,0,0,1,0,0,0,0,0,0,0,0,0,1,0,train,23,-0.25881904,0.9659258,0,1,0,0,29.0,0,2,RISK_REC_0365
+Clear,Highway,Afternoon,1.0,50.0,5.0,0.0,Icy,Car,23.0,17.0,Artificial Light,367,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,1,1,6.0,1,0,RISK_REC_0367
+Snowy,City Road,Afternoon,1.0,60.0,1.0,0.0,Dry,Motorcycle,48.0,45.0,No Light,368,0,0,0,0,0,0,0,0,0,0,0,0,0,1,val,14,-0.5,-0.8660254,0,1,0,1,3.0,1,0,RISK_REC_0368
+Clear,City Road,Afternoon,2.0,60.0,4.0,0.0,Unknown,Unknown,32.0,24.0,Artificial Light,369,0,0,0,0,0,0,0,0,0,0,1,1,0,1,val,14,-0.5,-0.8660254,0,0,0,1,8.0,1,2,RISK_REC_0369
+Rainy,Highway,Morning,1.0,60.0,3.0,0.0,Dry,Car,44.0,39.0,Daylight,370,0,0,0,0,0,0,0,1,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,0,5.0,1,1,RISK_REC_0370
+Rainy,City Road,Afternoon,2.0,50.0,4.0,0.0,Dry,Unknown,20.0,15.0,Artificial Light,371,0,0,0,0,0,0,0,0,0,0,0,1,0,0,train,14,-0.5,-0.8660254,0,1,0,1,5.0,1,1,RISK_REC_0371
+Snowy,Rural Road,Afternoon,2.0,100.0,4.0,0.0,Dry,Car,40.0,36.0,Daylight,372,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,0,0,4.0,1,0,RISK_REC_0372
+Stormy,Highway,Afternoon,0.0,60.0,4.0,0.0,Under Construction,Motorcycle,46.0,44.0,Artificial Light,373,0,0,0,0,0,0,0,1,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,2.0,1,1,RISK_REC_0373
+Clear,Unknown,Evening,1.0,30.0,5.0,1.0,Icy,Motorcycle,62.0,61.0,Daylight,375,0,0,0,0,1,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,1,0,1.0,1,1,RISK_REC_0375
+Foggy,Rural Road,Afternoon,2.0,60.0,5.0,0.0,Dry,Car,28.0,24.0,Artificial Light,376,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,4.0,1,0,RISK_REC_0376
+Clear,Unknown,Afternoon,0.0,100.0,1.0,0.0,Under Construction,Car,24.0,18.0,Unknown,377,0,0,0,0,1,0,0,0,0,0,0,0,1,0,train,14,-0.5,-0.8660254,0,0,1,0,6.0,1,2,RISK_REC_0377
+Rainy,Rural Road,Morning,2.0,60.0,2.0,1.0,Icy,Car,18.0,18.0,Daylight,378,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,0,0.0,1,0,RISK_REC_0378
+Foggy,Highway,Afternoon,1.0,100.0,4.0,0.0,Icy,Car,43.0,37.0,Daylight,379,0,0,0,0,0,0,1,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,6.0,1,1,RISK_REC_0379
+Rainy,Highway,Afternoon,1.0,100.0,2.0,0.0,Dry,Bus,26.0,18.0,Daylight,380,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,0,8.0,1,0,RISK_REC_0380
+Foggy,Highway,Afternoon,0.0,50.0,3.0,0.0,Wet,Car,66.0,65.0,Daylight,381,0,0,0,0,0,0,0,0,1,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,1.0,1,1,RISK_REC_0381
+Rainy,City Road,Afternoon,0.0,60.0,3.0,0.0,Icy,Car,34.0,27.0,Artificial Light,382,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,7.0,1,0,RISK_REC_0382
+Clear,Rural Road,Morning,1.0,80.0,4.0,0.0,Dry,Bus,39.0,35.0,Artificial Light,383,0,0,0,0,0,0,0,0,0,1,0,0,0,1,train,8,0.8660254,-0.5,1,0,0,1,4.0,1,1,RISK_REC_0383
+Clear,City Road,Evening,1.0,80.0,5.0,0.0,Icy,Car,43.0,41.0,Daylight,384,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,1,0,2.0,1,0,RISK_REC_0384
+Rainy,Highway,Morning,0.0,30.0,3.0,0.0,Dry,Car,27.0,26.0,Daylight,385,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,1,0,0,1.0,1,0,RISK_REC_0385
+Foggy,Highway,Morning,1.0,80.0,3.0,0.0,Icy,Motorcycle,42.0,36.0,Unknown,386,0,0,0,0,0,0,0,0,0,0,0,0,1,1,train,8,0.8660254,-0.5,1,1,1,1,6.0,1,1,RISK_REC_0386
+Clear,Rural Road,Afternoon,1.0,50.0,4.0,0.0,Dry,Car,49.0,40.0,Daylight,387,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,0,9.0,1,0,RISK_REC_0387
+Clear,City Road,Unknown,2.0,50.0,1.0,0.0,Unknown,Unknown,56.0,52.0,Artificial Light,388,0,0,0,0,0,1,0,0,0,0,1,1,0,0,train,12,1.2246469e-16,-1.0,0,0,0,1,4.0,1,3,RISK_REC_0388
+Unknown,Highway,Morning,2.0,60.0,4.0,0.0,Wet,Car,30.0,28.0,Artificial Light,389,0,0,0,1,0,0,0,1,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,0,1,1,2.0,1,2,RISK_REC_0389
+Snowy,Highway,Evening,1.0,100.0,3.0,0.0,Wet,Car,54.0,53.0,Artificial Light,390,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,1.0,1,0,RISK_REC_0390
+Clear,Highway,Night,0.0,120.0,5.0,0.0,Icy,Car,67.0,63.0,Daylight,391,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,23,-0.25881904,0.9659258,0,0,1,0,4.0,1,0,RISK_REC_0391
+Clear,Rural Road,Evening,1.0,30.0,3.0,0.0,Wet,Car,41.0,35.0,Artificial Light,392,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,1,1,6.0,1,0,RISK_REC_0392
+Unknown,Highway,Morning,0.0,80.0,1.0,1.0,Wet,Car,55.0,49.0,Artificial Light,393,0,0,0,1,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,1,6.0,1,1,RISK_REC_0393
+Rainy,Highway,Afternoon,2.0,60.0,5.0,0.0,Dry,Unknown,34.0,32.0,Artificial Light,394,0,0,0,0,0,0,0,0,0,0,0,1,0,0,train,14,-0.5,-0.8660254,0,1,0,1,2.0,1,1,RISK_REC_0394
+Rainy,Highway,Night,1.0,60.0,4.0,1.0,Unknown,Truck,31.0,24.0,Daylight,395,0,0,0,0,0,0,0,0,0,0,1,0,0,0,train,23,-0.25881904,0.9659258,0,1,0,0,7.0,1,1,RISK_REC_0395
+Rainy,Highway,Night,2.0,100.0,4.0,0.0,Wet,Car,22.0,21.0,Artificial Light,396,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,1,1,1.0,1,0,RISK_REC_0396
+Clear,City Road,Morning,1.0,60.0,2.0,0.0,Dry,Car,64.0,59.0,Unknown,397,0,0,0,0,0,0,0,0,0,0,0,0,1,0,train,8,0.8660254,-0.5,1,0,0,0,5.0,1,1,RISK_REC_0397
+Clear,Highway,Morning,0.0,60.0,5.0,0.0,Wet,Car,45.0,41.0,Artificial Light,398,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,1,4.0,1,0,RISK_REC_0398
+Clear,Mountain Road,Afternoon,2.0,120.0,2.0,0.0,Icy,Unknown,50.0,45.0,Daylight,399,0,0,0,0,0,0,0,0,0,1,0,1,0,0,train,14,-0.5,-0.8660254,0,0,1,0,5.0,1,2,RISK_REC_0399
+Rainy,Highway,Unknown,1.0,50.0,2.0,0.0,Dry,Car,29.0,25.0,Artificial Light,400,0,0,1,0,0,1,0,0,0,0,0,0,0,1,val,12,1.2246469e-16,-1.0,0,1,0,1,4.0,1,2,RISK_REC_0400
+Snowy,Rural Road,Evening,1.0,80.0,2.0,0.0,Wet,Car,27.0,18.0,Daylight,401,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,1,0,9.0,1,0,RISK_REC_0401
+Clear,Highway,Evening,1.0,60.0,5.0,1.0,Dry,Car,26.0,17.0,Daylight,402,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,0,9.0,1,0,RISK_REC_0402
+Clear,Highway,Evening,2.0,30.0,1.0,1.0,Icy,Car,68.0,67.0,Artificial Light,403,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,1,1,1.0,1,0,RISK_REC_0403
+Foggy,Unknown,Afternoon,0.0,60.0,3.0,0.0,Icy,Car,43.0,37.0,Artificial Light,404,0,0,0,0,1,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,6.0,1,1,RISK_REC_0404
+Foggy,City Road,Evening,0.0,100.0,1.0,0.0,Dry,Car,35.0,26.0,Artificial Light,405,0,0,0,0,0,0,0,0,0,0,0,0,0,1,test,18,-1.0,-1.8369701e-16,1,1,0,1,9.0,1,0,RISK_REC_0405
+Foggy,Highway,Morning,0.0,60.0,2.0,0.0,Dry,Truck,46.0,40.0,Daylight,406,0,0,1,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,6.0,1,1,RISK_REC_0406
+Snowy,Highway,Evening,1.0,100.0,5.0,0.0,Under Construction,Car,47.0,40.0,Daylight,407,0,0,1,0,0,0,0,0,0,0,0,0,0,0,val,18,-1.0,-1.8369701e-16,1,1,1,0,7.0,1,1,RISK_REC_0407
+Rainy,Highway,Night,2.0,30.0,5.0,0.0,Icy,Car,56.0,55.0,Daylight,408,0,0,0,0,0,0,0,0,0,0,0,0,0,1,val,23,-0.25881904,0.9659258,0,1,1,0,1.0,1,0,RISK_REC_0408
+Snowy,City Road,Evening,1.0,50.0,2.0,0.0,Wet,Car,67.0,65.0,Artificial Light,409,0,0,0,0,0,0,0,0,0,0,0,0,0,1,val,18,-1.0,-1.8369701e-16,1,1,1,1,2.0,1,0,RISK_REC_0409
+Rainy,Mountain Road,Evening,2.0,100.0,3.0,0.0,Icy,Truck,59.0,57.0,Artificial Light,411,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,18,-1.0,-1.8369701e-16,1,1,1,1,2.0,1,0,RISK_REC_0411
+Clear,Highway,Afternoon,1.0,30.0,1.0,0.0,Wet,Car,25.0,24.0,Unknown,412,0,0,0,0,0,0,1,0,0,0,0,0,1,0,train,14,-0.5,-0.8660254,0,0,1,0,1.0,1,2,RISK_REC_0412
+Snowy,Rural Road,Evening,0.0,100.0,5.0,0.0,Dry,Car,28.0,21.0,Artificial Light,413,0,0,0,0,0,0,0,0,0,1,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,0,1,7.0,1,1,RISK_REC_0413
+Clear,Highway,Afternoon,0.0,60.0,4.0,0.0,Under Construction,Car,24.0,19.0,Artificial Light,414,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,1,5.0,1,0,RISK_REC_0414
+Clear,Highway,Afternoon,0.0,100.0,5.0,0.0,Dry,Car,43.0,41.0,Daylight,415,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,0,2.0,1,0,RISK_REC_0415
+Stormy,City Road,Morning,1.0,60.0,1.0,1.0,Under Construction,Motorcycle,52.0,50.0,Artificial Light,416,0,0,0,0,0,0,0,1,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,2.0,1,1,RISK_REC_0416
+Foggy,Highway,Afternoon,1.0,60.0,1.0,0.0,Under Construction,Car,63.0,62.0,Artificial Light,417,0,0,0,0,0,0,0,0,0,1,0,0,0,0,test,14,-0.5,-0.8660254,0,1,1,1,1.0,1,1,RISK_REC_0417
+Clear,Highway,Evening,1.0,80.0,2.0,0.0,Under Construction,Car,24.0,21.0,No Light,418,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,1,1,3.0,1,0,RISK_REC_0418
+Clear,Unknown,Morning,1.0,100.0,4.0,0.0,Icy,Car,40.0,35.0,Artificial Light,419,0,0,0,0,1,0,1,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,0,1,1,5.0,1,2,RISK_REC_0419
+Clear,Highway,Morning,2.0,100.0,3.0,0.0,Dry,Car,40.0,33.0,Unknown,420,0,0,0,0,0,0,0,0,1,0,0,0,1,0,val,8,0.8660254,-0.5,1,0,0,0,7.0,1,2,RISK_REC_0420
+Foggy,Highway,Morning,0.0,80.0,4.0,0.0,Dry,Car,56.0,51.0,No Light,421,0,0,0,0,0,0,0,0,0,0,0,0,0,1,test,8,0.8660254,-0.5,1,1,0,1,5.0,1,0,RISK_REC_0421
+Clear,City Road,Afternoon,1.0,60.0,1.0,0.0,Unknown,Car,49.0,47.0,No Light,422,0,0,0,0,0,0,1,0,0,0,1,0,0,0,test,14,-0.5,-0.8660254,0,0,0,1,2.0,1,2,RISK_REC_0422
+Rainy,Rural Road,Afternoon,2.0,60.0,4.0,0.0,Dry,Car,46.0,40.0,Daylight,423,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,0,6.0,1,0,RISK_REC_0423
+Stormy,Highway,Night,1.0,100.0,3.0,0.0,Icy,Car,29.0,21.0,Daylight,424,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,23,-0.25881904,0.9659258,0,1,1,1,8.0,1,0,RISK_REC_0424
+Clear,Highway,Morning,0.0,60.0,4.0,0.0,Icy,Unknown,62.0,58.0,Artificial Light,425,0,1,0,0,0,0,0,0,0,0,0,1,0,1,train,8,0.8660254,-0.5,1,0,1,1,4.0,1,2,RISK_REC_0425
+Rainy,Rural Road,Afternoon,1.0,60.0,4.0,0.0,Dry,Car,52.0,44.0,Artificial Light,426,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,14,-0.5,-0.8660254,0,1,0,1,8.0,1,0,RISK_REC_0426
+Clear,Mountain Road,Evening,0.0,60.0,4.0,0.0,Dry,Car,69.0,60.0,Daylight,427,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,0,0,0,9.0,1,0,RISK_REC_0427
+Rainy,Highway,Afternoon,1.0,60.0,2.0,0.0,Dry,Unknown,41.0,41.0,Unknown,428,0,0,0,0,0,0,0,0,0,0,0,1,1,0,train,14,-0.5,-0.8660254,0,1,0,0,0.0,1,2,RISK_REC_0428
+Stormy,Mountain Road,Evening,2.0,50.0,3.0,0.0,Dry,Bus,58.0,51.0,No Light,429,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,1,7.0,1,0,RISK_REC_0429
+Clear,Highway,Morning,2.0,120.0,3.0,0.0,Wet,Car,43.0,40.0,Daylight,430,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,0,3.0,1,0,RISK_REC_0430
+Clear,Highway,Night,1.0,100.0,5.0,1.0,Unknown,Car,67.0,64.0,Daylight,432,0,0,0,0,0,0,1,0,0,0,1,0,0,1,train,23,-0.25881904,0.9659258,0,0,0,0,3.0,1,2,RISK_REC_0432
+Clear,Highway,Afternoon,1.0,100.0,2.0,0.0,Dry,Car,20.0,15.0,Artificial Light,434,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,1,5.0,1,0,RISK_REC_0434
+Rainy,Highway,Afternoon,2.0,60.0,5.0,0.0,Unknown,Car,24.0,24.0,Artificial Light,435,0,0,0,0,0,0,0,0,0,0,1,0,0,1,train,14,-0.5,-0.8660254,0,1,0,1,0.0,1,1,RISK_REC_0435
+Clear,Rural Road,Night,0.0,60.0,5.0,0.0,Wet,Truck,46.0,45.0,Artificial Light,436,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,0,1,1,1.0,1,0,RISK_REC_0436
+Clear,Highway,Night,2.0,60.0,4.0,0.0,Dry,Car,55.0,51.0,Artificial Light,437,0,0,0,0,0,0,0,0,0,0,0,0,0,1,val,23,-0.25881904,0.9659258,0,0,0,1,4.0,1,0,RISK_REC_0437
+Foggy,Rural Road,Night,0.0,50.0,1.0,0.0,Dry,Car,65.0,63.0,Daylight,438,0,0,0,0,0,0,0,0,0,1,0,0,0,1,train,23,-0.25881904,0.9659258,0,1,0,1,2.0,1,1,RISK_REC_0438
+Clear,Highway,Evening,1.0,50.0,3.0,0.0,Dry,Car,44.0,40.0,Daylight,439,0,0,0,0,0,0,0,0,1,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,0,0,4.0,1,1,RISK_REC_0439
+Rainy,Unknown,Morning,2.0,50.0,4.0,0.0,Dry,Truck,22.0,18.0,Daylight,441,0,0,0,0,1,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,0,4.0,1,1,RISK_REC_0441
+Clear,City Road,Evening,1.0,80.0,4.0,0.0,Dry,Car,58.0,57.0,Daylight,442,0,0,0,0,0,0,1,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,0,0,1.0,1,1,RISK_REC_0442
+Foggy,Unknown,Evening,2.0,100.0,4.0,0.0,Dry,Car,27.0,18.0,Artificial Light,443,0,0,0,0,1,0,0,0,0,0,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,1,0,1,9.0,1,1,RISK_REC_0443
+Foggy,Highway,Evening,0.0,50.0,3.0,0.0,Dry,Car,64.0,62.0,Artificial Light,444,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,1,0,1,2.0,1,0,RISK_REC_0444
+Snowy,City Road,Night,2.0,80.0,1.0,0.0,Dry,Car,57.0,54.0,Unknown,445,0,0,0,0,0,0,0,0,0,0,0,0,1,0,train,23,-0.25881904,0.9659258,0,1,0,0,3.0,1,1,RISK_REC_0445
+Clear,City Road,Morning,0.0,50.0,5.0,0.0,Dry,Truck,68.0,61.0,Daylight,447,0,0,0,0,0,0,0,0,0,0,0,0,0,1,test,8,0.8660254,-0.5,1,0,0,0,7.0,1,0,RISK_REC_0447
+Clear,Highway,Evening,2.0,80.0,4.0,0.0,Under Construction,Car,58.0,54.0,Artificial Light,448,0,1,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,1,1,4.0,1,1,RISK_REC_0448
+Clear,Highway,Evening,0.0,60.0,3.0,0.0,Dry,Car,29.0,25.0,No Light,449,0,0,1,0,0,0,0,0,0,0,0,0,0,1,val,18,-1.0,-1.8369701e-16,1,0,0,1,4.0,1,1,RISK_REC_0449
+Clear,Highway,Afternoon,2.0,100.0,4.0,0.0,Dry,Car,39.0,34.0,Artificial Light,450,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,0,1,5.0,1,0,RISK_REC_0450
+Rainy,Highway,Night,1.0,100.0,5.0,0.0,Wet,Motorcycle,47.0,39.0,Unknown,451,0,0,0,0,0,0,0,0,0,0,0,0,1,0,test,23,-0.25881904,0.9659258,0,1,1,0,8.0,1,1,RISK_REC_0451
+Snowy,City Road,Morning,1.0,100.0,2.0,0.0,Dry,Car,43.0,18.0,Unknown,452,0,1,0,0,0,0,0,0,0,0,0,0,1,0,train,8,0.8660254,-0.5,1,1,0,0,25.0,0,2,RISK_REC_0452
+Stormy,Highway,Morning,0.0,60.0,1.0,0.0,Dry,Car,21.0,19.0,Artificial Light,453,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,2.0,1,0,RISK_REC_0453
+Clear,Rural Road,Evening,1.0,80.0,5.0,0.0,Under Construction,Car,59.0,54.0,Artificial Light,454,0,0,0,0,0,0,1,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,1,1,5.0,1,1,RISK_REC_0454
+Stormy,Highway,Morning,2.0,60.0,4.0,0.0,Wet,Car,31.0,29.0,Artificial Light,455,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,2.0,1,0,RISK_REC_0455
+Rainy,Mountain Road,Evening,1.0,60.0,3.0,1.0,Dry,Car,30.0,25.0,Artificial Light,456,0,0,0,0,0,0,0,0,1,0,0,0,0,1,test,18,-1.0,-1.8369701e-16,1,1,0,1,5.0,1,1,RISK_REC_0456
+Rainy,Highway,Unknown,0.0,80.0,2.0,1.0,Dry,Truck,23.0,19.0,Daylight,457,0,0,0,0,0,1,0,0,0,0,0,0,0,0,train,12,1.2246469e-16,-1.0,0,1,0,0,4.0,1,1,RISK_REC_0457
+Foggy,Mountain Road,Morning,2.0,193.0,11.0,0.0,Icy,Truck,28.0,23.0,Artificial Light,458,1,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,1,1,1,5.0,1,0,RISK_REC_0458
+Clear,City Road,Evening,1.0,60.0,5.0,0.0,Dry,Bus,36.0,33.0,No Light,459,0,0,0,0,0,0,0,0,0,0,0,0,0,1,test,18,-1.0,-1.8369701e-16,1,0,0,1,3.0,1,0,RISK_REC_0459
+Rainy,Highway,Evening,0.0,100.0,1.0,0.0,Wet,Car,67.0,64.0,Daylight,460,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,1,1,0,3.0,1,0,RISK_REC_0460
+Rainy,City Road,Evening,2.0,80.0,2.0,0.0,Icy,Bus,55.0,54.0,No Light,461,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,1,1,1.0,1,0,RISK_REC_0461
+Rainy,Highway,Morning,0.0,100.0,2.0,0.0,Dry,Car,41.0,36.0,Unknown,463,0,0,0,0,0,0,0,0,0,0,0,0,1,0,test,8,0.8660254,-0.5,1,1,0,0,5.0,1,1,RISK_REC_0463
+Clear,City Road,Evening,2.0,60.0,1.0,0.0,Dry,Car,69.0,64.0,Daylight,464,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,0,5.0,1,0,RISK_REC_0464
+Foggy,Highway,Afternoon,0.0,80.0,2.0,0.0,Wet,Car,40.0,36.0,Daylight,465,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,4.0,1,0,RISK_REC_0465
+Rainy,Highway,Afternoon,1.0,60.0,3.0,0.0,Dry,Car,47.0,43.0,Artificial Light,466,0,1,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,1,0,1,4.0,1,1,RISK_REC_0466
+Rainy,Rural Road,Evening,2.0,50.0,3.0,0.0,Icy,Car,23.0,15.0,Artificial Light,467,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,1,1,8.0,1,0,RISK_REC_0467
+Rainy,City Road,Night,1.0,50.0,4.0,0.0,Dry,Car,32.0,23.0,Artificial Light,469,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,23,-0.25881904,0.9659258,0,1,0,1,9.0,1,0,RISK_REC_0469
+Snowy,Highway,Morning,2.0,100.0,2.0,0.0,Wet,Car,46.0,44.0,Daylight,470,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,0,2.0,1,0,RISK_REC_0470
+Clear,Highway,Night,1.0,120.0,5.0,0.0,Wet,Car,71.0,67.0,Daylight,471,0,1,0,0,0,0,0,0,0,0,0,0,0,0,test,23,-0.25881904,0.9659258,0,0,1,0,4.0,1,1,RISK_REC_0471
+Stormy,Highway,Evening,2.0,120.0,2.0,1.0,Icy,Car,40.0,40.0,Artificial Light,472,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,0.0,1,0,RISK_REC_0472
+Clear,Highway,Afternoon,0.0,50.0,3.0,0.0,Dry,Motorcycle,41.0,37.0,Artificial Light,473,0,0,1,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,1,4.0,1,1,RISK_REC_0473
+Foggy,Unknown,Afternoon,1.0,50.0,4.0,0.0,Dry,Truck,19.0,12.0,Daylight,474,0,0,0,0,1,0,0,0,0,0,0,0,0,1,test,14,-0.5,-0.8660254,0,1,0,1,7.0,1,1,RISK_REC_0474
+Clear,Highway,Evening,0.0,50.0,5.0,0.0,Icy,Car,65.0,57.0,Artificial Light,475,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,1,1,8.0,1,0,RISK_REC_0475
+Snowy,Highway,Morning,1.0,100.0,1.0,0.0,Dry,Car,68.0,60.0,Daylight,476,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,0,8.0,1,0,RISK_REC_0476
+Stormy,Highway,Morning,2.0,80.0,3.0,0.0,Wet,Car,40.0,37.0,Artificial Light,477,0,0,0,0,0,0,0,0,1,0,0,0,0,0,val,8,0.8660254,-0.5,1,1,1,1,3.0,1,1,RISK_REC_0477
+Foggy,Rural Road,Evening,2.0,100.0,3.0,0.0,Unknown,Motorcycle,24.0,24.0,Daylight,479,0,0,0,0,0,0,0,0,0,0,1,0,0,0,test,18,-1.0,-1.8369701e-16,1,1,0,1,0.0,1,1,RISK_REC_0479
+Rainy,Highway,Night,1.0,100.0,3.0,0.0,Wet,Truck,67.0,64.0,Daylight,480,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,1,0,3.0,1,0,RISK_REC_0480
+Rainy,Highway,Afternoon,2.0,80.0,3.0,0.0,Icy,Car,30.0,28.0,Artificial Light,481,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,14,-0.5,-0.8660254,0,1,1,1,2.0,1,0,RISK_REC_0481
+Foggy,City Road,Morning,1.0,50.0,4.0,0.0,Icy,Car,36.0,34.0,Daylight,482,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,1,1,1,2.0,1,0,RISK_REC_0482
+Rainy,City Road,Night,1.0,80.0,4.0,0.0,Dry,Car,60.0,51.0,Daylight,483,0,0,0,0,0,0,1,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,0,0,9.0,1,1,RISK_REC_0483
+Clear,Highway,Afternoon,1.0,80.0,4.0,1.0,Under Construction,Truck,40.0,35.0,Daylight,484,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,0,1,0,5.0,1,0,RISK_REC_0484
+Rainy,City Road,Afternoon,2.0,50.0,5.0,0.0,Under Construction,Motorcycle,23.0,19.0,Daylight,486,0,0,1,0,0,0,0,0,0,1,0,0,0,0,test,14,-0.5,-0.8660254,0,1,1,0,4.0,1,2,RISK_REC_0486
+Clear,Highway,Afternoon,1.0,60.0,5.0,0.0,Dry,Car,30.0,26.0,Daylight,488,0,0,1,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,0,4.0,1,1,RISK_REC_0488
+Clear,Rural Road,Morning,2.0,60.0,4.0,0.0,Icy,Car,49.0,45.0,Artificial Light,489,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,1,4.0,1,0,RISK_REC_0489
+Snowy,Highway,Afternoon,2.0,80.0,2.0,1.0,Icy,Truck,44.0,40.0,No Light,490,0,1,0,0,0,0,0,0,0,0,0,0,0,1,val,14,-0.5,-0.8660254,0,1,1,1,4.0,1,1,RISK_REC_0490
+Clear,Mountain Road,Evening,0.0,60.0,3.0,0.0,Icy,Car,30.0,25.0,Artificial Light,492,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,0,1,1,5.0,1,0,RISK_REC_0492
+Snowy,Highway,Evening,2.0,50.0,3.0,0.0,Dry,Car,25.0,22.0,Artificial Light,493,0,0,0,0,0,0,0,0,1,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,1,3.0,1,1,RISK_REC_0493
+Stormy,Highway,Night,0.0,50.0,2.0,0.0,Dry,Car,67.0,61.0,Daylight,494,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,23,-0.25881904,0.9659258,0,1,0,1,6.0,1,0,RISK_REC_0494
+Foggy,Highway,Afternoon,0.0,100.0,4.0,0.0,Dry,Truck,28.0,25.0,Artificial Light,495,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,0,1,3.0,1,0,RISK_REC_0495
+Clear,City Road,Morning,1.0,120.0,1.0,0.0,Dry,Car,59.0,54.0,Daylight,496,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,0,0,5.0,1,0,RISK_REC_0496
+Rainy,Highway,Afternoon,0.0,60.0,3.0,0.0,Under Construction,Car,54.0,49.0,Daylight,497,0,0,0,0,0,0,0,1,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,0,5.0,1,1,RISK_REC_0497
+Rainy,Highway,Unknown,0.0,100.0,1.0,0.0,Icy,Car,71.0,67.0,Artificial Light,498,0,1,0,0,0,1,0,0,0,0,0,0,0,0,train,12,1.2246469e-16,-1.0,0,1,1,1,4.0,1,2,RISK_REC_0498
+Clear,Rural Road,Morning,1.0,80.0,4.0,0.0,Icy,Car,60.0,51.0,Artificial Light,499,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,1,9.0,1,0,RISK_REC_0499
+Rainy,Highway,Morning,1.0,30.0,3.0,0.0,Dry,Car,44.0,39.0,Artificial Light,500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,1,0,1,5.0,1,0,RISK_REC_0500
+Foggy,Highway,Afternoon,1.0,30.0,5.0,0.0,Under Construction,Car,61.0,61.0,Daylight,501,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,1,1,0.0,1,0,RISK_REC_0501
+Rainy,City Road,Afternoon,1.0,60.0,5.0,0.0,Dry,Car,30.0,27.0,Artificial Light,502,0,0,0,0,0,0,0,1,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,0,1,3.0,1,1,RISK_REC_0502
+Clear,Highway,Night,1.0,80.0,3.0,1.0,Dry,Car,33.0,25.0,Daylight,503,0,0,0,0,0,0,0,0,1,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,0,0,0,8.0,1,1,RISK_REC_0503
+Rainy,Highway,Evening,0.0,60.0,3.0,0.0,Icy,Car,18.0,9.0,Artificial Light,504,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,9.0,1,0,RISK_REC_0504
+Snowy,Rural Road,Night,2.0,80.0,3.0,1.0,Dry,Car,51.0,44.0,Artificial Light,505,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,0,1,7.0,1,0,RISK_REC_0505
+Clear,Highway,Afternoon,1.0,50.0,4.0,0.0,Dry,Motorcycle,58.0,55.0,Daylight,506,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,0,3.0,1,0,RISK_REC_0506
+Clear,Highway,Afternoon,2.0,100.0,1.0,1.0,Icy,Car,49.0,45.0,Daylight,507,0,1,0,0,0,0,0,0,0,0,0,0,0,0,val,14,-0.5,-0.8660254,0,0,1,0,4.0,1,1,RISK_REC_0507
+Clear,Rural Road,Evening,1.0,80.0,5.0,0.0,Wet,Unknown,36.0,28.0,Daylight,508,0,0,0,0,0,0,0,0,0,0,0,1,0,0,test,18,-1.0,-1.8369701e-16,1,0,1,0,8.0,1,1,RISK_REC_0508
+Clear,Rural Road,Evening,0.0,60.0,5.0,0.0,Dry,Truck,52.0,46.0,Daylight,509,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,0,0,6.0,1,0,RISK_REC_0509
+Snowy,City Road,Evening,0.0,50.0,1.0,0.0,Wet,Car,69.0,61.0,Daylight,510,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,0,8.0,1,0,RISK_REC_0510
+Rainy,Highway,Evening,0.0,30.0,3.0,0.0,Dry,Car,35.0,34.0,No Light,511,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,1,1.0,1,0,RISK_REC_0511
+Snowy,City Road,Night,2.0,60.0,2.0,1.0,Dry,Car,20.0,14.0,Daylight,512,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,23,-0.25881904,0.9659258,0,1,0,0,6.0,1,0,RISK_REC_0512
+Rainy,Rural Road,Evening,2.0,50.0,4.0,0.0,Dry,Bus,61.0,60.0,Daylight,513,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,1,0,0,1.0,1,0,RISK_REC_0513
+Rainy,Highway,Afternoon,1.0,50.0,5.0,0.0,Icy,Truck,39.0,39.0,Artificial Light,514,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,0.0,1,0,RISK_REC_0514
+Snowy,City Road,Unknown,1.0,60.0,2.0,0.0,Dry,Car,43.0,37.0,Daylight,515,0,0,0,0,0,1,0,0,0,0,0,0,0,1,test,12,1.2246469e-16,-1.0,0,1,0,0,6.0,1,1,RISK_REC_0515
+Rainy,Highway,Evening,1.0,100.0,4.0,1.0,Wet,Car,44.0,40.0,Artificial Light,516,0,1,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,4.0,1,1,RISK_REC_0516
+Clear,City Road,Morning,2.0,60.0,1.0,0.0,Dry,Unknown,46.0,40.0,Artificial Light,517,0,0,0,0,0,0,0,0,0,0,0,1,0,0,train,8,0.8660254,-0.5,1,0,0,1,6.0,1,1,RISK_REC_0517
+Snowy,Highway,Night,2.0,80.0,4.0,0.0,Icy,Car,68.0,66.0,Daylight,518,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,1,0,2.0,1,0,RISK_REC_0518
+Clear,Highway,Morning,0.0,60.0,1.0,0.0,Dry,Car,66.0,57.0,Artificial Light,520,0,0,0,0,0,0,0,0,0,1,0,0,0,0,train,8,0.8660254,-0.5,1,0,0,1,9.0,1,1,RISK_REC_0520
+Rainy,Mountain Road,Morning,2.0,100.0,1.0,0.0,Dry,Car,61.0,55.0,Artificial Light,521,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,1,0,1,6.0,1,0,RISK_REC_0521
+Clear,Rural Road,Evening,2.0,50.0,2.0,0.0,Dry,Car,58.0,50.0,Artificial Light,522,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,1,8.0,1,0,RISK_REC_0522
+Clear,Rural Road,Afternoon,2.0,60.0,4.0,1.0,Under Construction,Car,29.0,25.0,Artificial Light,523,0,0,1,0,0,0,0,0,0,0,0,0,0,1,val,14,-0.5,-0.8660254,0,0,1,1,4.0,1,1,RISK_REC_0523
+Clear,Highway,Afternoon,1.0,100.0,5.0,1.0,Under Construction,Car,42.0,41.0,No Light,524,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,1,1,1.0,1,0,RISK_REC_0524
+Clear,Highway,Night,2.0,50.0,3.0,0.0,Icy,Car,43.0,37.0,Daylight,525,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,0,1,0,6.0,1,0,RISK_REC_0525
+Clear,City Road,Night,1.0,189.0,14.0,0.0,Unknown,Car,33.0,31.0,Daylight,526,1,0,0,0,0,0,0,0,0,0,1,0,0,1,train,23,-0.25881904,0.9659258,0,0,0,0,2.0,1,1,RISK_REC_0526
+Foggy,City Road,Evening,2.0,30.0,2.0,0.0,Wet,Car,63.0,62.0,Daylight,527,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,18,-1.0,-1.8369701e-16,1,1,1,1,1.0,1,0,RISK_REC_0527
+Rainy,Unknown,Evening,1.0,50.0,2.0,0.0,Dry,Truck,49.0,47.0,Artificial Light,529,0,0,0,0,1,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,0,1,2.0,1,1,RISK_REC_0529
+Clear,City Road,Afternoon,1.0,30.0,3.0,0.0,Wet,Motorcycle,26.0,22.0,Daylight,530,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,0,4.0,1,0,RISK_REC_0530
+Foggy,Highway,Afternoon,0.0,60.0,5.0,1.0,Dry,Car,57.0,56.0,Daylight,531,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,0,1,1.0,1,0,RISK_REC_0531
+Clear,Highway,Evening,0.0,100.0,2.0,0.0,Dry,Motorcycle,34.0,30.0,Artificial Light,532,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,1,4.0,1,0,RISK_REC_0532
+Clear,Rural Road,Evening,2.0,60.0,5.0,0.0,Icy,Car,23.0,19.0,No Light,533,0,0,1,0,0,0,0,0,0,0,0,0,0,1,val,18,-1.0,-1.8369701e-16,1,0,1,1,4.0,1,1,RISK_REC_0533
+Clear,City Road,Night,1.0,50.0,5.0,0.0,Dry,Motorcycle,33.0,31.0,Daylight,534,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,0,0,0,2.0,1,0,RISK_REC_0534
+Rainy,Rural Road,Morning,0.0,80.0,4.0,1.0,Under Construction,Car,52.0,52.0,Artificial Light,535,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,0.0,1,0,RISK_REC_0535
+Rainy,City Road,Evening,0.0,100.0,3.0,1.0,Icy,Car,67.0,64.0,Artificial Light,536,0,0,0,0,0,0,0,0,1,0,0,0,0,0,val,18,-1.0,-1.8369701e-16,1,1,1,1,3.0,1,1,RISK_REC_0536
+Foggy,Highway,Night,0.0,60.0,5.0,0.0,Dry,Car,69.0,40.0,Daylight,537,0,0,1,0,0,0,0,0,0,1,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,0,1,29.0,0,2,RISK_REC_0537
+Clear,City Road,Morning,1.0,60.0,3.0,0.0,Dry,Truck,23.0,14.0,Daylight,538,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,8,0.8660254,-0.5,1,0,0,0,9.0,1,0,RISK_REC_0538
+Clear,City Road,Night,0.0,60.0,4.0,0.0,Dry,Motorcycle,63.0,62.0,Daylight,539,0,0,0,0,0,0,0,1,0,0,0,0,0,0,val,23,-0.25881904,0.9659258,0,0,0,0,1.0,1,1,RISK_REC_0539
+Rainy,City Road,Morning,1.0,80.0,2.0,0.0,Icy,Car,55.0,50.0,No Light,540,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,5.0,1,0,RISK_REC_0540
+Clear,Rural Road,Evening,1.0,100.0,1.0,0.0,Icy,Car,62.0,55.0,Artificial Light,541,0,0,0,0,0,0,0,0,0,0,0,0,0,1,val,18,-1.0,-1.8369701e-16,1,0,1,1,7.0,1,0,RISK_REC_0541
+Snowy,Rural Road,Evening,1.0,80.0,3.0,0.0,Wet,Car,27.0,18.0,Daylight,542,0,0,0,0,0,0,0,0,1,0,0,0,0,1,val,18,-1.0,-1.8369701e-16,1,1,1,0,9.0,1,1,RISK_REC_0542
+Clear,Highway,Afternoon,2.0,80.0,2.0,1.0,Dry,Car,44.0,41.0,Unknown,543,0,0,0,0,0,0,0,0,0,0,0,0,1,0,train,14,-0.5,-0.8660254,0,0,0,0,3.0,1,1,RISK_REC_0543
+Clear,Highway,Morning,1.0,50.0,4.0,0.0,Dry,Motorcycle,32.0,27.0,Daylight,544,0,0,0,0,0,0,1,0,0,0,0,0,0,1,test,8,0.8660254,-0.5,1,0,0,0,5.0,1,1,RISK_REC_0544
+Snowy,Highway,Afternoon,1.0,60.0,4.0,0.0,Dry,Truck,48.0,44.0,No Light,545,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,0,1,4.0,1,0,RISK_REC_0545
+Foggy,Unknown,Morning,0.0,30.0,3.0,0.0,Icy,Car,21.0,19.0,No Light,546,0,0,0,0,1,0,0,0,0,0,0,0,0,1,val,8,0.8660254,-0.5,1,1,1,1,2.0,1,1,RISK_REC_0546
+Snowy,Highway,Afternoon,0.0,60.0,1.0,0.0,Under Construction,Car,22.0,17.0,Artificial Light,547,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,5.0,1,0,RISK_REC_0547
+Rainy,Rural Road,Afternoon,1.0,60.0,3.0,0.0,Dry,Car,20.0,13.0,Daylight,548,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,0,0,7.0,1,0,RISK_REC_0548
+Clear,Unknown,Morning,1.0,120.0,3.0,1.0,Under Construction,Car,60.0,53.0,Daylight,549,0,0,0,0,1,0,0,0,1,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,0,7.0,1,2,RISK_REC_0549
+Clear,Highway,Unknown,1.0,60.0,3.0,0.0,Under Construction,Truck,41.0,36.0,No Light,550,0,0,0,0,0,1,0,0,0,0,0,0,0,0,train,12,1.2246469e-16,-1.0,0,0,1,1,5.0,1,1,RISK_REC_0550
+Clear,City Road,Afternoon,1.0,100.0,3.0,0.0,Under Construction,Car,38.0,38.0,Daylight,551,0,0,0,0,0,0,0,0,0,0,0,0,0,1,val,14,-0.5,-0.8660254,0,0,1,0,0.0,1,0,RISK_REC_0551
+Stormy,Highway,Afternoon,1.0,60.0,3.0,0.0,Dry,Unknown,42.0,34.0,Artificial Light,552,0,0,0,0,0,0,0,0,0,0,0,1,0,0,train,14,-0.5,-0.8660254,0,1,0,1,8.0,1,1,RISK_REC_0552
+Rainy,City Road,Night,0.0,30.0,1.0,1.0,Dry,Motorcycle,67.0,63.0,Artificial Light,553,0,1,0,0,0,0,0,0,0,0,0,0,0,1,train,23,-0.25881904,0.9659258,0,1,0,1,4.0,1,1,RISK_REC_0553
+Snowy,Highway,Morning,2.0,60.0,1.0,0.0,Dry,Car,53.0,52.0,Daylight,554,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,0,1.0,1,0,RISK_REC_0554
+Foggy,Highway,Night,1.0,30.0,4.0,0.0,Under Construction,Car,58.0,56.0,Daylight,555,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,1,1,2.0,1,0,RISK_REC_0555
+Clear,Highway,Morning,0.0,100.0,4.0,0.0,Dry,Motorcycle,24.0,20.0,Artificial Light,556,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,0,0,1,4.0,1,0,RISK_REC_0556
+Stormy,Rural Road,Afternoon,0.0,60.0,1.0,1.0,Dry,Car,41.0,41.0,Daylight,557,0,0,0,0,0,0,0,1,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,0,1,0.0,1,1,RISK_REC_0557
+Snowy,Unknown,Night,0.0,100.0,2.0,0.0,Dry,Car,40.0,40.0,Daylight,558,0,0,0,0,1,0,0,0,0,0,0,0,0,0,val,23,-0.25881904,0.9659258,0,1,0,0,0.0,1,1,RISK_REC_0558
+Foggy,City Road,Evening,1.0,185.0,13.0,0.0,Dry,Car,68.0,40.0,Artificial Light,559,1,0,1,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,1,28.0,0,1,RISK_REC_0559
+Rainy,Highway,Afternoon,0.0,60.0,1.0,0.0,Under Construction,Unknown,34.0,30.0,Daylight,560,0,0,0,0,0,0,0,0,0,1,0,1,0,0,val,14,-0.5,-0.8660254,0,1,1,0,4.0,1,2,RISK_REC_0560
+Rainy,City Road,Unknown,1.0,50.0,3.0,0.0,Icy,Car,35.0,26.0,Artificial Light,561,0,0,0,0,0,1,0,0,1,0,0,0,0,0,train,12,1.2246469e-16,-1.0,0,1,1,1,9.0,1,2,RISK_REC_0561
+Rainy,Unknown,Morning,0.0,60.0,4.0,1.0,Dry,Car,48.0,48.0,Artificial Light,562,0,0,0,0,1,0,0,1,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,0.0,1,2,RISK_REC_0562
+Rainy,Highway,Morning,0.0,80.0,1.0,0.0,Dry,Car,22.0,22.0,Artificial Light,563,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,1,0,1,0.0,1,0,RISK_REC_0563
+Unknown,City Road,Afternoon,0.0,50.0,5.0,0.0,Wet,Car,29.0,27.0,Daylight,564,0,0,0,1,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,0,2.0,1,1,RISK_REC_0564
+Clear,Highway,Morning,2.0,100.0,2.0,1.0,Wet,Car,43.0,17.0,Artificial Light,565,0,1,0,0,0,0,0,0,0,0,0,0,0,0,test,8,0.8660254,-0.5,1,0,1,1,26.0,0,1,RISK_REC_0565
+Stormy,Highway,Morning,0.0,60.0,3.0,0.0,Dry,Car,54.0,53.0,Daylight,566,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,1,0,1,1.0,1,0,RISK_REC_0566
+Clear,Highway,Night,1.0,50.0,3.0,0.0,Dry,Car,46.0,44.0,Artificial Light,567,0,0,0,0,0,0,0,0,0,0,0,0,0,1,test,23,-0.25881904,0.9659258,0,0,0,1,2.0,1,0,RISK_REC_0567
+Clear,Highway,Morning,2.0,30.0,2.0,0.0,Dry,Car,32.0,26.0,No Light,568,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,0,1,6.0,1,0,RISK_REC_0568
+Clear,Highway,Morning,2.0,80.0,2.0,0.0,Dry,Truck,40.0,37.0,Artificial Light,569,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,0,0,1,3.0,1,0,RISK_REC_0569
+Stormy,Rural Road,Unknown,0.0,199.0,11.0,0.0,Dry,Car,47.0,47.0,Artificial Light,570,1,0,0,0,0,1,0,0,0,0,0,0,0,1,test,12,1.2246469e-16,-1.0,0,1,0,1,0.0,1,1,RISK_REC_0570
+Clear,Unknown,Evening,1.0,60.0,5.0,0.0,Wet,Car,34.0,33.0,Artificial Light,571,0,0,0,0,1,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,1,1,1.0,1,1,RISK_REC_0571
+Rainy,City Road,Afternoon,2.0,60.0,1.0,0.0,Dry,Car,32.0,30.0,Daylight,572,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,0,0,2.0,1,0,RISK_REC_0572
+Foggy,Highway,Afternoon,0.0,50.0,3.0,0.0,Dry,Bus,43.0,39.0,Daylight,573,0,0,0,0,0,0,0,0,1,0,0,0,0,0,val,14,-0.5,-0.8660254,0,1,0,1,4.0,1,1,RISK_REC_0573
+Foggy,Highway,Evening,1.0,50.0,1.0,0.0,Dry,Car,46.0,39.0,Daylight,574,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,18,-1.0,-1.8369701e-16,1,1,0,1,7.0,1,0,RISK_REC_0574
+Rainy,Highway,Morning,2.0,80.0,1.0,0.0,Wet,Motorcycle,42.0,38.0,Daylight,575,0,0,1,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,0,4.0,1,1,RISK_REC_0575
+Snowy,Rural Road,Afternoon,1.0,50.0,3.0,0.0,Dry,Car,67.0,62.0,Artificial Light,576,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,1,0,1,5.0,1,0,RISK_REC_0576
+Clear,City Road,Morning,0.0,60.0,5.0,0.0,Wet,Motorcycle,53.0,48.0,Artificial Light,577,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,0,1,1,5.0,1,0,RISK_REC_0577
+Foggy,Highway,Morning,2.0,50.0,4.0,1.0,Wet,Car,53.0,50.0,Artificial Light,578,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,3.0,1,0,RISK_REC_0578
+Rainy,Mountain Road,Morning,2.0,50.0,1.0,0.0,Dry,Motorcycle,61.0,54.0,Artificial Light,579,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,7.0,1,0,RISK_REC_0579
+Rainy,Rural Road,Unknown,0.0,192.0,10.0,1.0,Dry,Motorcycle,60.0,53.0,Artificial Light,580,1,0,0,0,0,1,0,0,0,0,0,0,0,0,val,12,1.2246469e-16,-1.0,0,1,0,1,7.0,1,1,RISK_REC_0580
+Foggy,Rural Road,Afternoon,1.0,30.0,4.0,1.0,Unknown,Car,29.0,26.0,Artificial Light,581,0,0,0,0,0,0,0,0,0,0,1,0,0,0,val,14,-0.5,-0.8660254,0,1,0,1,3.0,1,1,RISK_REC_0581
+Rainy,City Road,Evening,2.0,80.0,4.0,0.0,Icy,Car,22.0,19.0,Artificial Light,582,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,1,1,3.0,1,0,RISK_REC_0582
+Clear,City Road,Afternoon,0.0,120.0,1.0,0.0,Dry,Car,46.0,40.0,Artificial Light,584,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,0,1,6.0,1,0,RISK_REC_0584
+Clear,Rural Road,Afternoon,1.0,50.0,5.0,0.0,Dry,Car,58.0,58.0,Artificial Light,585,0,0,0,0,0,0,1,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,0,1,0.0,1,1,RISK_REC_0585
+Rainy,Highway,Morning,0.0,100.0,4.0,0.0,Dry,Car,39.0,35.0,Unknown,586,0,0,0,0,0,0,0,0,0,0,0,0,1,0,train,8,0.8660254,-0.5,1,1,0,0,4.0,1,1,RISK_REC_0586
+Clear,City Road,Evening,0.0,60.0,4.0,0.0,Dry,Car,58.0,49.0,No Light,587,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,1,9.0,1,0,RISK_REC_0587
+Rainy,Unknown,Morning,0.0,30.0,3.0,0.0,Icy,Car,59.0,56.0,No Light,588,0,0,0,0,1,0,0,0,1,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,3.0,1,2,RISK_REC_0588
+Rainy,City Road,Night,0.0,60.0,2.0,0.0,Dry,Car,35.0,34.0,Artificial Light,589,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,23,-0.25881904,0.9659258,0,1,0,1,1.0,1,0,RISK_REC_0589
+Foggy,Unknown,Morning,0.0,100.0,3.0,0.0,Icy,Car,46.0,43.0,Artificial Light,590,0,0,0,0,1,0,0,0,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,1,1,1,3.0,1,1,RISK_REC_0590
+Clear,Highway,Night,1.0,80.0,3.0,1.0,Dry,Car,32.0,24.0,Artificial Light,592,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,0,0,1,8.0,1,0,RISK_REC_0592
+Clear,City Road,Morning,0.0,80.0,2.0,0.0,Dry,Car,19.0,14.0,Artificial Light,593,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,0,1,5.0,1,0,RISK_REC_0593
+Clear,Highway,Morning,1.0,100.0,5.0,0.0,Under Construction,Motorcycle,19.0,13.0,Daylight,594,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,0,1,0,6.0,1,0,RISK_REC_0594
+Rainy,City Road,Afternoon,1.0,60.0,3.0,0.0,Wet,Car,21.0,17.0,Artificial Light,595,0,0,0,0,0,0,0,0,0,1,0,0,0,1,test,14,-0.5,-0.8660254,0,1,1,1,4.0,1,1,RISK_REC_0595
+Snowy,City Road,Afternoon,1.0,50.0,2.0,0.0,Dry,Car,34.0,27.0,Artificial Light,596,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,14,-0.5,-0.8660254,0,1,0,1,7.0,1,0,RISK_REC_0596
+Clear,Highway,Evening,2.0,80.0,3.0,0.0,Dry,Truck,48.0,40.0,Daylight,597,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,18,-1.0,-1.8369701e-16,1,0,0,0,8.0,1,0,RISK_REC_0597
+Unknown,Highway,Evening,1.0,30.0,5.0,0.0,Dry,Car,59.0,59.0,Daylight,598,0,0,0,1,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,0,0.0,1,1,RISK_REC_0598
+Rainy,Rural Road,Afternoon,2.0,100.0,2.0,0.0,Icy,Car,63.0,59.0,Artificial Light,599,0,1,0,0,0,0,0,0,0,1,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,4.0,1,2,RISK_REC_0599
+Stormy,Unknown,Evening,2.0,30.0,3.0,0.0,Icy,Car,46.0,46.0,No Light,600,0,0,0,0,1,0,0,0,0,0,0,0,0,1,val,18,-1.0,-1.8369701e-16,1,1,1,1,0.0,1,1,RISK_REC_0600
+Rainy,Rural Road,Afternoon,1.0,50.0,3.0,0.0,Wet,Car,49.0,46.0,Artificial Light,601,0,0,0,0,0,0,0,0,1,0,0,0,0,0,val,14,-0.5,-0.8660254,0,1,1,1,3.0,1,1,RISK_REC_0601
+Rainy,Highway,Morning,0.0,60.0,4.0,0.0,Wet,Car,48.0,41.0,Artificial Light,602,0,0,0,0,0,0,0,1,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,7.0,1,1,RISK_REC_0602
+Rainy,Highway,Evening,2.0,80.0,2.0,0.0,Dry,Unknown,52.0,46.0,Daylight,603,0,0,0,0,0,0,0,0,0,0,0,1,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,0,6.0,1,1,RISK_REC_0603
+Rainy,City Road,Evening,1.0,213.0,14.0,0.0,Dry,Car,59.0,58.0,No Light,604,1,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,1,1.0,1,0,RISK_REC_0604
+Clear,City Road,Afternoon,1.0,100.0,1.0,0.0,Under Construction,Truck,49.0,40.0,Artificial Light,605,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,1,9.0,1,0,RISK_REC_0605
+Clear,Rural Road,Afternoon,2.0,60.0,3.0,0.0,Icy,Bus,48.0,40.0,Daylight,606,0,0,1,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,1,0,8.0,1,1,RISK_REC_0606
+Rainy,Highway,Afternoon,1.0,30.0,3.0,0.0,Dry,Motorcycle,40.0,32.0,Daylight,607,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,0,8.0,1,0,RISK_REC_0607
+Unknown,City Road,Morning,1.0,50.0,1.0,0.0,Under Construction,Motorcycle,59.0,50.0,Daylight,608,0,0,0,1,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,0,9.0,1,1,RISK_REC_0608
+Foggy,City Road,Evening,0.0,50.0,3.0,0.0,Under Construction,Motorcycle,61.0,61.0,Daylight,609,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,1,1,0.0,1,0,RISK_REC_0609
+Unknown,City Road,Morning,1.0,60.0,2.0,0.0,Dry,Car,33.0,31.0,Artificial Light,610,0,0,0,1,0,0,0,0,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,0,0,1,2.0,1,1,RISK_REC_0610
+Rainy,City Road,Afternoon,1.0,30.0,3.0,0.0,Dry,Car,58.0,54.0,No Light,612,0,1,0,0,0,0,1,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,4.0,1,2,RISK_REC_0612
+Clear,Rural Road,Morning,1.0,50.0,5.0,0.0,Icy,Truck,50.0,41.0,No Light,613,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,0,1,1,9.0,1,0,RISK_REC_0613
+Clear,Highway,Afternoon,1.0,30.0,5.0,0.0,Dry,Car,63.0,55.0,Artificial Light,614,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,0,1,8.0,1,0,RISK_REC_0614
+Snowy,Highway,Morning,1.0,100.0,3.0,0.0,Under Construction,Car,64.0,57.0,Artificial Light,615,0,0,0,0,0,0,1,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,1,1,1,7.0,1,1,RISK_REC_0615
+Rainy,Rural Road,Night,0.0,30.0,3.0,1.0,Dry,Car,51.0,42.0,No Light,616,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,0,1,9.0,1,0,RISK_REC_0616
+Clear,City Road,Morning,1.0,100.0,4.0,0.0,Icy,Unknown,53.0,48.0,Artificial Light,618,0,0,0,0,0,0,0,0,0,1,0,1,0,0,train,8,0.8660254,-0.5,1,0,1,1,5.0,1,2,RISK_REC_0618
+Clear,City Road,Afternoon,2.0,50.0,2.0,0.0,Wet,Car,34.0,30.0,Daylight,619,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,1,0,4.0,1,0,RISK_REC_0619
+Clear,Rural Road,Afternoon,0.0,80.0,1.0,0.0,Unknown,Car,64.0,61.0,Daylight,620,0,0,0,0,0,0,0,0,0,0,1,0,0,0,train,14,-0.5,-0.8660254,0,0,0,0,3.0,1,1,RISK_REC_0620
+Unknown,Highway,Evening,1.0,50.0,2.0,0.0,Under Construction,Truck,61.0,52.0,Daylight,621,0,0,0,1,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,1,0,9.0,1,1,RISK_REC_0621
+Clear,Rural Road,Afternoon,2.0,120.0,5.0,0.0,Wet,Car,19.0,17.0,Daylight,622,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,0,2.0,1,0,RISK_REC_0622
+Foggy,Mountain Road,Morning,2.0,60.0,4.0,0.0,Dry,Motorcycle,45.0,40.0,No Light,623,0,0,0,0,0,0,0,1,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,5.0,1,1,RISK_REC_0623
+Unknown,Highway,Morning,2.0,100.0,5.0,0.0,Wet,Unknown,27.0,24.0,Artificial Light,624,0,0,0,1,0,0,0,0,0,0,0,1,0,0,val,8,0.8660254,-0.5,1,0,1,1,3.0,1,2,RISK_REC_0624
+Rainy,Highway,Afternoon,2.0,30.0,1.0,0.0,Icy,Car,39.0,30.0,Artificial Light,625,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,9.0,1,0,RISK_REC_0625
+Clear,Mountain Road,Night,0.0,50.0,1.0,0.0,Icy,Motorcycle,40.0,39.0,Artificial Light,626,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,0,1,1,1.0,1,0,RISK_REC_0626
+Rainy,Highway,Evening,2.0,60.0,2.0,0.0,Dry,Car,18.0,18.0,Daylight,627,0,0,0,0,0,0,0,1,0,0,0,0,0,0,val,18,-1.0,-1.8369701e-16,1,1,0,0,0.0,1,1,RISK_REC_0627
+Rainy,Highway,Night,2.0,50.0,5.0,0.0,Under Construction,Car,67.0,62.0,Daylight,628,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,23,-0.25881904,0.9659258,0,1,1,0,5.0,1,0,RISK_REC_0628
+Rainy,Rural Road,Evening,0.0,80.0,3.0,1.0,Dry,Truck,47.0,40.0,Daylight,630,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,0,7.0,1,0,RISK_REC_0630
+Clear,Rural Road,Afternoon,0.0,30.0,4.0,0.0,Dry,Car,54.0,53.0,Daylight,631,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,0,1.0,1,0,RISK_REC_0631
+Unknown,Highway,Afternoon,1.0,30.0,3.0,0.0,Dry,Motorcycle,47.0,46.0,Artificial Light,632,0,0,0,1,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,0,0,1,1.0,1,1,RISK_REC_0632
+Foggy,City Road,Morning,2.0,60.0,4.0,0.0,Dry,Car,36.0,32.0,Artificial Light,633,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,4.0,1,0,RISK_REC_0633
+Clear,Highway,Morning,0.0,100.0,5.0,0.0,Wet,Motorcycle,41.0,32.0,Artificial Light,634,0,0,0,0,0,0,0,0,0,0,0,0,0,1,test,8,0.8660254,-0.5,1,0,1,1,9.0,1,0,RISK_REC_0634
+Rainy,Highway,Evening,2.0,30.0,3.0,0.0,Dry,Unknown,64.0,63.0,Daylight,635,0,0,0,0,0,0,0,0,0,0,0,1,0,0,val,18,-1.0,-1.8369701e-16,1,1,0,0,1.0,1,1,RISK_REC_0635
+Rainy,Mountain Road,Morning,0.0,50.0,4.0,0.0,Under Construction,Car,41.0,33.0,Daylight,636,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,0,8.0,1,0,RISK_REC_0636
+Foggy,City Road,Evening,0.0,60.0,2.0,1.0,Icy,Car,29.0,28.0,Daylight,637,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,1.0,1,0,RISK_REC_0637
+Snowy,City Road,Evening,2.0,100.0,5.0,0.0,Icy,Truck,60.0,57.0,Artificial Light,638,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,3.0,1,0,RISK_REC_0638
+Clear,City Road,Evening,2.0,60.0,2.0,0.0,Dry,Car,51.0,44.0,Artificial Light,639,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,1,7.0,1,0,RISK_REC_0639
+Foggy,Rural Road,Night,1.0,120.0,2.0,0.0,Icy,Bus,68.0,67.0,Artificial Light,641,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,1,1,1.0,1,0,RISK_REC_0641
+Foggy,Highway,Morning,1.0,80.0,3.0,0.0,Dry,Car,21.0,13.0,Daylight,642,0,0,0,0,0,0,0,0,1,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,8.0,1,1,RISK_REC_0642
+Rainy,Highway,Morning,1.0,80.0,1.0,0.0,Dry,Car,26.0,24.0,No Light,643,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,2.0,1,0,RISK_REC_0643
+Stormy,City Road,Afternoon,2.0,100.0,4.0,0.0,Icy,Car,68.0,65.0,No Light,644,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,3.0,1,0,RISK_REC_0644
+Rainy,Highway,Afternoon,1.0,120.0,1.0,0.0,Dry,Car,27.0,26.0,Daylight,645,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,0,1.0,1,0,RISK_REC_0645
+Snowy,City Road,Evening,1.0,80.0,5.0,0.0,Dry,Unknown,30.0,22.0,Daylight,646,0,0,0,0,0,0,0,0,0,0,0,1,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,0,8.0,1,1,RISK_REC_0646
+Rainy,Highway,Afternoon,0.0,80.0,4.0,0.0,Wet,Car,66.0,61.0,Artificial Light,647,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,5.0,1,0,RISK_REC_0647
+Unknown,City Road,Unknown,2.0,50.0,1.0,1.0,Dry,Unknown,59.0,55.0,Daylight,648,0,1,0,1,0,1,0,0,0,0,0,1,0,1,val,12,1.2246469e-16,-1.0,0,0,0,0,4.0,1,4,RISK_REC_0648
+Clear,Rural Road,Night,0.0,60.0,2.0,0.0,Dry,Car,38.0,34.0,Artificial Light,649,0,0,0,0,0,0,0,0,0,0,0,0,0,1,val,23,-0.25881904,0.9659258,0,0,0,1,4.0,1,0,RISK_REC_0649
+Rainy,Highway,Afternoon,1.0,120.0,3.0,0.0,Wet,Bus,64.0,61.0,Artificial Light,650,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,3.0,1,0,RISK_REC_0650
+Rainy,Highway,Evening,0.0,60.0,3.0,0.0,Dry,Car,26.0,25.0,Artificial Light,651,0,0,0,0,0,0,0,0,1,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,0,1,1.0,1,1,RISK_REC_0651
+Clear,Mountain Road,Evening,1.0,50.0,3.0,0.0,Dry,Car,48.0,45.0,Artificial Light,652,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,18,-1.0,-1.8369701e-16,1,0,0,1,3.0,1,0,RISK_REC_0652
+Clear,Unknown,Afternoon,2.0,60.0,2.0,0.0,Unknown,Car,37.0,30.0,Daylight,653,0,0,0,0,1,0,0,0,0,0,1,0,0,0,train,14,-0.5,-0.8660254,0,0,0,0,7.0,1,2,RISK_REC_0653
+Foggy,Rural Road,Afternoon,1.0,80.0,1.0,0.0,Dry,Car,52.0,52.0,Artificial Light,654,0,0,0,0,0,0,0,0,0,1,0,0,0,1,train,14,-0.5,-0.8660254,0,1,0,1,0.0,1,1,RISK_REC_0654
+Clear,Highway,Morning,0.0,60.0,1.0,0.0,Dry,Car,48.0,39.0,Daylight,655,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,0,0,0,9.0,1,0,RISK_REC_0655
+Clear,Rural Road,Night,1.0,50.0,2.0,1.0,Dry,Motorcycle,42.0,35.0,Artificial Light,656,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,23,-0.25881904,0.9659258,0,0,0,1,7.0,1,0,RISK_REC_0656
+Snowy,Rural Road,Evening,2.0,30.0,4.0,0.0,Dry,Truck,45.0,45.0,Daylight,657,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,0,0.0,1,0,RISK_REC_0657
+Rainy,Highway,Evening,0.0,80.0,4.0,0.0,Dry,Car,28.0,20.0,Artificial Light,658,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,0,1,8.0,1,0,RISK_REC_0658
+Foggy,Mountain Road,Afternoon,1.0,60.0,4.0,0.0,Under Construction,Car,46.0,42.0,Artificial Light,659,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,4.0,1,0,RISK_REC_0659
+Rainy,Highway,Night,2.0,100.0,1.0,0.0,Dry,Car,43.0,38.0,Daylight,660,0,1,0,0,0,0,0,0,0,1,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,0,0,5.0,1,2,RISK_REC_0660
+Clear,Highway,Evening,0.0,50.0,4.0,0.0,Icy,Car,37.0,31.0,Artificial Light,661,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,1,1,6.0,1,0,RISK_REC_0661
+Foggy,City Road,Afternoon,0.0,50.0,2.0,0.0,Icy,Car,58.0,49.0,Artificial Light,662,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,1,1,9.0,1,0,RISK_REC_0662
+Foggy,Highway,Morning,2.0,60.0,5.0,0.0,Wet,Car,51.0,47.0,Artificial Light,663,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,4.0,1,0,RISK_REC_0663
+Clear,Rural Road,Evening,1.0,100.0,1.0,1.0,Dry,Truck,54.0,46.0,Artificial Light,664,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,18,-1.0,-1.8369701e-16,1,0,0,1,8.0,1,0,RISK_REC_0664
+Rainy,Highway,Morning,2.0,60.0,3.0,0.0,Dry,Car,48.0,48.0,Artificial Light,665,0,0,0,0,0,0,0,0,0,0,0,0,0,1,val,8,0.8660254,-0.5,1,1,0,1,0.0,1,0,RISK_REC_0665
+Foggy,Unknown,Afternoon,1.0,80.0,2.0,0.0,Dry,Car,27.0,25.0,Daylight,666,0,0,0,0,1,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,1,0,1,2.0,1,1,RISK_REC_0666
+Clear,City Road,Morning,2.0,198.0,11.0,0.0,Under Construction,Car,62.0,60.0,Artificial Light,667,1,0,0,0,0,0,0,0,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,0,1,1,2.0,1,0,RISK_REC_0667
+Clear,City Road,Morning,0.0,60.0,2.0,0.0,Under Construction,Car,64.0,58.0,No Light,668,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,1,6.0,1,0,RISK_REC_0668
+Clear,Rural Road,Afternoon,0.0,100.0,4.0,1.0,Under Construction,Car,21.0,17.0,Artificial Light,669,0,0,1,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,1,4.0,1,1,RISK_REC_0669
+Clear,City Road,Morning,1.0,192.0,10.0,0.0,Dry,Car,19.0,18.0,Artificial Light,670,1,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,0,0,1,1.0,1,0,RISK_REC_0670
+Foggy,City Road,Evening,2.0,60.0,4.0,0.0,Icy,Car,31.0,30.0,Daylight,672,0,0,0,0,0,0,0,0,0,0,0,0,0,1,test,18,-1.0,-1.8369701e-16,1,1,1,1,1.0,1,0,RISK_REC_0672
+Snowy,Rural Road,Afternoon,2.0,30.0,5.0,1.0,Dry,Car,56.0,50.0,Artificial Light,673,0,0,0,0,0,0,0,0,0,0,0,0,0,1,test,14,-0.5,-0.8660254,0,1,0,1,6.0,1,0,RISK_REC_0673
+Foggy,Rural Road,Morning,1.0,60.0,5.0,0.0,Icy,Truck,32.0,31.0,No Light,674,0,0,0,0,0,0,1,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,1.0,1,1,RISK_REC_0674
+Clear,Highway,Afternoon,0.0,80.0,5.0,0.0,Dry,Car,22.0,14.0,Daylight,675,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,0,0,0,8.0,1,0,RISK_REC_0675
+Snowy,Highway,Afternoon,2.0,80.0,1.0,0.0,Dry,Car,54.0,54.0,Artificial Light,676,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,0.0,1,0,RISK_REC_0676
+Unknown,City Road,Night,1.0,50.0,2.0,0.0,Icy,Car,38.0,38.0,Unknown,677,0,0,0,1,0,0,1,0,0,0,0,0,1,0,test,23,-0.25881904,0.9659258,0,0,1,0,0.0,1,3,RISK_REC_0677
+Unknown,Rural Road,Morning,2.0,50.0,2.0,0.0,Icy,Car,24.0,24.0,Daylight,678,0,0,0,1,0,0,0,0,0,1,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,0,0.0,1,2,RISK_REC_0678
+Snowy,City Road,Evening,0.0,60.0,5.0,0.0,Dry,Car,23.0,19.0,Unknown,679,0,0,0,0,0,0,0,0,0,0,0,0,1,1,train,18,-1.0,-1.8369701e-16,1,1,0,0,4.0,1,1,RISK_REC_0679
+Clear,Highway,Night,2.0,30.0,2.0,1.0,Dry,Car,60.0,55.0,Artificial Light,680,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,23,-0.25881904,0.9659258,0,0,0,1,5.0,1,0,RISK_REC_0680
+Snowy,Highway,Afternoon,2.0,50.0,4.0,0.0,Wet,Car,44.0,35.0,Daylight,681,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,0,9.0,1,0,RISK_REC_0681
+Foggy,City Road,Afternoon,1.0,80.0,5.0,0.0,Wet,Car,37.0,34.0,Daylight,682,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,14,-0.5,-0.8660254,0,1,1,1,3.0,1,0,RISK_REC_0682
+Foggy,Mountain Road,Night,1.0,60.0,1.0,0.0,Under Construction,Car,58.0,58.0,Daylight,683,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,23,-0.25881904,0.9659258,0,1,1,1,0.0,1,0,RISK_REC_0683
+Foggy,Highway,Morning,1.0,50.0,3.0,0.0,Wet,Car,57.0,53.0,No Light,684,0,0,0,0,0,0,0,0,0,1,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,4.0,1,1,RISK_REC_0684
+Stormy,Highway,Evening,0.0,60.0,1.0,0.0,Dry,Car,23.0,20.0,Artificial Light,685,0,0,0,0,0,0,0,1,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,0,1,3.0,1,1,RISK_REC_0685
+Rainy,City Road,Afternoon,1.0,50.0,3.0,0.0,Dry,Unknown,46.0,42.0,Daylight,686,0,1,0,0,0,0,0,0,0,0,0,1,0,0,train,14,-0.5,-0.8660254,0,1,0,0,4.0,1,2,RISK_REC_0686
+Rainy,Highway,Night,1.0,80.0,4.0,0.0,Dry,Car,69.0,66.0,Unknown,687,0,0,0,0,0,0,1,0,0,0,0,0,1,0,train,23,-0.25881904,0.9659258,0,1,0,0,3.0,1,2,RISK_REC_0687
+Rainy,Mountain Road,Afternoon,2.0,30.0,5.0,0.0,Dry,Car,27.0,25.0,Artificial Light,689,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,2.0,1,0,RISK_REC_0689
+Clear,City Road,Afternoon,1.0,30.0,1.0,0.0,Wet,Car,65.0,61.0,Artificial Light,690,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,1,4.0,1,0,RISK_REC_0690
+Rainy,Highway,Morning,1.0,30.0,3.0,0.0,Dry,Motorcycle,69.0,64.0,Daylight,691,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,0,5.0,1,0,RISK_REC_0691
+Clear,Unknown,Evening,2.0,50.0,3.0,0.0,Dry,Car,54.0,47.0,No Light,692,0,0,0,0,1,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,1,7.0,1,1,RISK_REC_0692
+Snowy,City Road,Afternoon,0.0,60.0,4.0,0.0,Icy,Car,52.0,51.0,Daylight,693,0,0,0,0,0,0,0,1,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,1,1,0,1.0,1,1,RISK_REC_0693
+Snowy,Highway,Morning,1.0,80.0,4.0,1.0,Dry,Car,33.0,27.0,Daylight,694,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,0,6.0,1,0,RISK_REC_0694
+Clear,Highway,Evening,1.0,80.0,3.0,0.0,Wet,Motorcycle,48.0,42.0,Daylight,695,0,0,0,0,0,0,0,0,1,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,1,0,6.0,1,1,RISK_REC_0695
+Clear,Highway,Morning,2.0,60.0,5.0,0.0,Wet,Motorcycle,42.0,39.0,Daylight,696,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,0,1,0,3.0,1,0,RISK_REC_0696
+Rainy,City Road,Evening,1.0,80.0,3.0,0.0,Icy,Truck,27.0,20.0,Daylight,697,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,1,0,7.0,1,0,RISK_REC_0697
+Foggy,City Road,Afternoon,2.0,50.0,2.0,0.0,Wet,Truck,55.0,47.0,Daylight,698,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,8.0,1,0,RISK_REC_0698
+Clear,City Road,Evening,0.0,100.0,3.0,1.0,Dry,Truck,47.0,40.0,Daylight,699,0,0,0,0,0,0,0,0,1,0,0,0,0,1,test,18,-1.0,-1.8369701e-16,1,0,0,0,7.0,1,1,RISK_REC_0699
+Clear,Highway,Evening,1.0,60.0,4.0,0.0,Icy,Car,39.0,35.0,Daylight,700,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,1,0,4.0,1,0,RISK_REC_0700
+Rainy,Mountain Road,Morning,1.0,60.0,3.0,0.0,Dry,Car,59.0,51.0,Artificial Light,701,0,0,0,0,0,0,0,0,1,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,8.0,1,1,RISK_REC_0701
+Rainy,Highway,Evening,0.0,120.0,2.0,0.0,Dry,Truck,43.0,33.0,Artificial Light,702,0,1,0,0,0,0,0,0,0,0,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,1,0,1,10.0,1,1,RISK_REC_0702
+Foggy,City Road,Evening,0.0,80.0,3.0,0.0,Under Construction,Motorcycle,22.0,18.0,Daylight,703,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,4.0,1,0,RISK_REC_0703
+Clear,Highway,Unknown,1.0,206.0,11.0,0.0,Icy,Car,39.0,35.0,Unknown,704,1,0,0,0,0,1,0,0,0,0,0,0,1,0,val,12,1.2246469e-16,-1.0,0,0,1,0,4.0,1,2,RISK_REC_0704
+Clear,City Road,Afternoon,0.0,60.0,3.0,0.0,Dry,Truck,22.0,13.0,Daylight,705,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,0,0,9.0,1,0,RISK_REC_0705
+Unknown,Rural Road,Evening,2.0,60.0,3.0,0.0,Dry,Car,20.0,16.0,Artificial Light,706,0,0,1,1,0,0,0,1,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,1,4.0,1,3,RISK_REC_0706
+Unknown,Highway,Unknown,1.0,50.0,4.0,0.0,Dry,Car,52.0,48.0,Daylight,707,0,0,0,1,0,1,0,0,0,0,0,0,0,0,train,12,1.2246469e-16,-1.0,0,0,0,0,4.0,1,2,RISK_REC_0707
+Clear,Highway,Afternoon,1.0,80.0,5.0,0.0,Dry,Car,38.0,35.0,Daylight,708,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,0,3.0,1,0,RISK_REC_0708
+Rainy,Highway,Morning,1.0,50.0,3.0,1.0,Under Construction,Motorcycle,27.0,22.0,Daylight,709,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,0,5.0,1,0,RISK_REC_0709
+Clear,Highway,Night,2.0,60.0,1.0,0.0,Wet,Car,45.0,42.0,Daylight,710,0,0,0,0,0,0,0,0,0,1,0,0,0,0,train,23,-0.25881904,0.9659258,0,0,1,0,3.0,1,1,RISK_REC_0710
+Rainy,Highway,Night,2.0,80.0,3.0,0.0,Dry,Car,41.0,33.0,Artificial Light,711,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,0,1,8.0,1,0,RISK_REC_0711
+Clear,City Road,Afternoon,2.0,60.0,2.0,0.0,Icy,Car,53.0,51.0,Artificial Light,712,0,0,0,0,0,0,0,1,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,1,2.0,1,1,RISK_REC_0712
+Rainy,Mountain Road,Evening,0.0,212.0,10.0,0.0,Wet,Truck,27.0,27.0,Artificial Light,714,1,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,0.0,1,0,RISK_REC_0714
+Clear,Highway,Evening,2.0,60.0,2.0,0.0,Unknown,Car,59.0,57.0,Daylight,715,0,0,0,0,0,0,0,1,0,0,1,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,0,0,2.0,1,2,RISK_REC_0715
+Rainy,Highway,Night,1.0,30.0,5.0,0.0,Icy,Car,55.0,54.0,Daylight,716,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,23,-0.25881904,0.9659258,0,1,1,0,1.0,1,0,RISK_REC_0716
+Snowy,Highway,Morning,2.0,100.0,2.0,0.0,Wet,Car,26.0,17.0,Daylight,717,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,0,9.0,1,0,RISK_REC_0717
+Rainy,Highway,Afternoon,2.0,60.0,1.0,0.0,Icy,Car,57.0,55.0,Artificial Light,718,0,0,0,0,0,0,0,0,0,1,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,2.0,1,1,RISK_REC_0718
+Clear,City Road,Afternoon,0.0,60.0,5.0,0.0,Dry,Car,36.0,32.0,Artificial Light,719,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,1,4.0,1,0,RISK_REC_0719
+Foggy,Highway,Night,1.0,60.0,1.0,0.0,Icy,Unknown,60.0,52.0,No Light,720,0,0,0,0,0,0,0,0,0,0,0,1,0,1,train,23,-0.25881904,0.9659258,0,1,1,1,8.0,1,1,RISK_REC_0720
+Snowy,Highway,Afternoon,2.0,30.0,1.0,0.0,Dry,Truck,39.0,37.0,Artificial Light,721,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,0,1,2.0,1,0,RISK_REC_0721
+Foggy,City Road,Night,1.0,80.0,4.0,0.0,Dry,Car,24.0,22.0,Daylight,722,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,23,-0.25881904,0.9659258,0,1,0,1,2.0,1,0,RISK_REC_0722
+Clear,Mountain Road,Evening,1.0,30.0,5.0,0.0,Icy,Car,19.0,15.0,Artificial Light,723,0,0,1,0,0,0,0,0,0,0,0,0,0,0,val,18,-1.0,-1.8369701e-16,1,0,1,1,4.0,1,1,RISK_REC_0723
+Rainy,City Road,Morning,0.0,80.0,5.0,0.0,Dry,Car,69.0,65.0,Daylight,724,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,0,4.0,1,0,RISK_REC_0724
+Rainy,Highway,Night,1.0,30.0,4.0,1.0,Icy,Car,54.0,51.0,No Light,725,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,1,1,3.0,1,0,RISK_REC_0725
+Rainy,City Road,Morning,2.0,50.0,4.0,0.0,Dry,Car,58.0,58.0,Daylight,726,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,1,0,0,0.0,1,0,RISK_REC_0726
+Stormy,City Road,Evening,1.0,100.0,4.0,0.0,Under Construction,Car,66.0,65.0,Artificial Light,728,0,0,0,0,0,0,0,0,0,1,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,1.0,1,1,RISK_REC_0728
+Clear,Highway,Afternoon,2.0,181.0,10.0,0.0,Under Construction,Car,62.0,54.0,Unknown,729,1,0,0,0,0,0,0,0,0,0,0,0,1,0,val,14,-0.5,-0.8660254,0,0,1,0,8.0,1,1,RISK_REC_0729
+Foggy,City Road,Night,1.0,60.0,1.0,0.0,Dry,Truck,32.0,26.0,Artificial Light,730,0,0,0,0,0,0,0,0,0,0,0,0,0,1,test,23,-0.25881904,0.9659258,0,1,0,1,6.0,1,0,RISK_REC_0730
+Stormy,Rural Road,Afternoon,2.0,30.0,2.0,0.0,Icy,Motorcycle,47.0,43.0,Daylight,731,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,4.0,1,0,RISK_REC_0731
+Rainy,Rural Road,Evening,1.0,60.0,2.0,0.0,Dry,Car,20.0,18.0,Daylight,732,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,0,2.0,1,0,RISK_REC_0732
+Clear,City Road,Evening,0.0,50.0,1.0,0.0,Unknown,Car,32.0,31.0,Artificial Light,733,0,0,0,0,0,0,0,0,0,1,1,0,0,1,test,18,-1.0,-1.8369701e-16,1,0,0,1,1.0,1,2,RISK_REC_0733
+Rainy,Highway,Unknown,1.0,60.0,4.0,0.0,Dry,Car,51.0,44.0,Unknown,735,0,0,0,0,0,1,0,1,0,0,0,0,1,0,val,12,1.2246469e-16,-1.0,0,1,0,0,7.0,1,3,RISK_REC_0735
+Clear,Highway,Night,1.0,80.0,3.0,0.0,Icy,Car,46.0,39.0,Daylight,736,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,0,1,0,7.0,1,0,RISK_REC_0736
+Clear,Rural Road,Afternoon,1.0,50.0,3.0,1.0,Icy,Car,43.0,30.0,Daylight,737,0,1,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,0,13.0,1,1,RISK_REC_0737
+Rainy,Unknown,Night,1.0,80.0,4.0,0.0,Dry,Unknown,64.0,56.0,Daylight,738,0,0,0,0,1,0,0,0,0,0,0,1,0,1,train,23,-0.25881904,0.9659258,0,1,0,0,8.0,1,2,RISK_REC_0738
+Clear,Highway,Afternoon,1.0,60.0,4.0,0.0,Wet,Car,33.0,24.0,Artificial Light,739,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,0,1,1,9.0,1,0,RISK_REC_0739
+Clear,City Road,Morning,2.0,80.0,5.0,0.0,Dry,Car,33.0,30.0,Artificial Light,740,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,0,1,3.0,1,0,RISK_REC_0740
+Clear,City Road,Evening,0.0,60.0,5.0,0.0,Dry,Truck,66.0,62.0,Daylight,741,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,0,0,0,4.0,1,0,RISK_REC_0741
+Rainy,Unknown,Evening,1.0,60.0,4.0,0.0,Dry,Car,66.0,62.0,Artificial Light,742,0,1,0,0,1,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,1,4.0,1,2,RISK_REC_0742
+Clear,Highway,Afternoon,1.0,60.0,2.0,1.0,Icy,Motorcycle,58.0,54.0,Artificial Light,743,0,1,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,0,1,1,4.0,1,1,RISK_REC_0743
+Snowy,Highway,Afternoon,1.0,60.0,5.0,0.0,Icy,Car,24.0,23.0,No Light,744,0,0,0,0,0,0,0,1,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,1.0,1,1,RISK_REC_0744
+Foggy,Highway,Evening,1.0,60.0,1.0,1.0,Dry,Car,29.0,22.0,Artificial Light,745,0,0,0,0,0,0,1,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,1,7.0,1,1,RISK_REC_0745
+Foggy,Rural Road,Afternoon,0.0,100.0,3.0,0.0,Dry,Car,58.0,54.0,Artificial Light,746,0,1,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,4.0,1,1,RISK_REC_0746
+Rainy,Highway,Evening,2.0,60.0,5.0,1.0,Icy,Motorcycle,67.0,61.0,Artificial Light,747,0,0,0,0,0,0,0,1,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,1,1,6.0,1,1,RISK_REC_0747
+Rainy,Highway,Evening,1.0,50.0,3.0,1.0,Icy,Car,61.0,60.0,Daylight,748,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,0,1.0,1,0,RISK_REC_0748
+Clear,Highway,Unknown,2.0,60.0,1.0,1.0,Dry,Car,36.0,27.0,Artificial Light,749,0,0,0,0,0,1,0,0,0,0,0,0,0,0,test,12,1.2246469e-16,-1.0,0,0,0,1,9.0,1,1,RISK_REC_0749
+Clear,Highway,Evening,1.0,80.0,3.0,0.0,Unknown,Car,57.0,53.0,Daylight,751,0,1,0,0,0,0,0,0,1,0,1,0,0,1,test,18,-1.0,-1.8369701e-16,1,0,0,0,4.0,1,3,RISK_REC_0751
+Rainy,City Road,Afternoon,0.0,60.0,2.0,0.0,Icy,Car,65.0,62.0,Artificial Light,752,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,1,1,1,3.0,1,0,RISK_REC_0752
+Rainy,Highway,Evening,1.0,50.0,1.0,0.0,Dry,Truck,19.0,10.0,Artificial Light,753,0,0,0,0,0,0,0,0,0,0,0,0,0,1,val,18,-1.0,-1.8369701e-16,1,1,0,1,9.0,1,0,RISK_REC_0753
+Foggy,City Road,Morning,2.0,60.0,3.0,0.0,Wet,Car,46.0,41.0,Daylight,754,0,0,0,0,0,0,0,0,1,0,0,0,0,0,test,8,0.8660254,-0.5,1,1,1,1,5.0,1,1,RISK_REC_0754
+Clear,Highway,Evening,1.0,60.0,3.0,0.0,Dry,Motorcycle,67.0,67.0,Artificial Light,755,0,0,0,0,0,0,0,1,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,1,0.0,1,1,RISK_REC_0755
+Clear,City Road,Evening,0.0,30.0,1.0,0.0,Wet,Car,33.0,25.0,Daylight,756,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,18,-1.0,-1.8369701e-16,1,0,1,0,8.0,1,0,RISK_REC_0756
+Rainy,City Road,Evening,2.0,50.0,1.0,0.0,Dry,Car,53.0,44.0,Daylight,757,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,0,9.0,1,0,RISK_REC_0757
+Rainy,Rural Road,Morning,1.0,50.0,5.0,0.0,Wet,Car,50.0,42.0,Artificial Light,758,0,0,0,0,0,0,1,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,1,1,8.0,1,1,RISK_REC_0758
+Unknown,City Road,Morning,2.0,50.0,2.0,0.0,Wet,Truck,43.0,23.0,Daylight,759,0,1,0,1,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,0,20.0,0,2,RISK_REC_0759
+Snowy,Highway,Morning,2.0,60.0,2.0,0.0,Dry,Motorcycle,26.0,24.0,Artificial Light,760,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,2.0,1,0,RISK_REC_0760
+Clear,Highway,Afternoon,2.0,100.0,4.0,0.0,Dry,Motorcycle,56.0,52.0,Artificial Light,761,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,1,4.0,1,0,RISK_REC_0761
+Clear,Highway,Morning,1.0,50.0,5.0,1.0,Dry,Truck,51.0,47.0,Artificial Light,762,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,8,0.8660254,-0.5,1,0,0,1,4.0,1,0,RISK_REC_0762
+Rainy,Highway,Night,2.0,50.0,3.0,0.0,Wet,Car,43.0,34.0,Artificial Light,764,0,0,0,0,0,0,0,0,1,0,0,0,0,1,train,23,-0.25881904,0.9659258,0,1,1,1,9.0,1,1,RISK_REC_0764
+Foggy,City Road,Evening,2.0,50.0,3.0,0.0,Unknown,Car,19.0,13.0,Artificial Light,765,0,0,0,0,0,0,0,0,0,0,1,0,0,0,test,18,-1.0,-1.8369701e-16,1,1,0,1,6.0,1,1,RISK_REC_0765
+Stormy,Highway,Afternoon,0.0,60.0,5.0,1.0,Unknown,Truck,18.0,10.0,Artificial Light,766,0,0,0,0,0,0,0,0,0,0,1,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,8.0,1,1,RISK_REC_0766
+Snowy,Highway,Afternoon,1.0,100.0,2.0,0.0,Icy,Car,34.0,27.0,Daylight,767,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,1,0,7.0,1,0,RISK_REC_0767
+Clear,Highway,Evening,1.0,80.0,3.0,0.0,Dry,Bus,34.0,26.0,Artificial Light,768,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,0,0,1,8.0,1,0,RISK_REC_0768
+Snowy,Highway,Afternoon,0.0,60.0,2.0,0.0,Dry,Car,48.0,40.0,Artificial Light,769,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,1,0,1,8.0,1,0,RISK_REC_0769
+Stormy,Highway,Night,1.0,60.0,4.0,0.0,Dry,Car,30.0,24.0,Artificial Light,771,0,0,0,0,0,0,1,1,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,0,1,6.0,1,2,RISK_REC_0771
+Snowy,Highway,Afternoon,1.0,50.0,4.0,0.0,Wet,Car,49.0,44.0,Artificial Light,772,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,14,-0.5,-0.8660254,0,1,1,1,5.0,1,0,RISK_REC_0772
+Foggy,Rural Road,Afternoon,0.0,100.0,3.0,0.0,Dry,Car,66.0,62.0,Daylight,776,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,4.0,1,0,RISK_REC_0776
+Clear,City Road,Afternoon,2.0,60.0,2.0,0.0,Dry,Bus,35.0,27.0,Unknown,778,0,0,0,0,0,0,0,0,0,0,0,0,1,1,train,14,-0.5,-0.8660254,0,0,0,0,8.0,1,1,RISK_REC_0778
+Rainy,Rural Road,Afternoon,2.0,50.0,1.0,0.0,Wet,Car,50.0,46.0,Artificial Light,779,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,4.0,1,0,RISK_REC_0779
+Clear,Highway,Afternoon,1.0,60.0,3.0,0.0,Dry,Car,22.0,13.0,Artificial Light,780,0,0,0,0,0,0,0,0,1,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,1,9.0,1,1,RISK_REC_0780
+Stormy,City Road,Afternoon,0.0,60.0,1.0,0.0,Under Construction,Motorcycle,44.0,38.0,No Light,781,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,1,1,6.0,1,0,RISK_REC_0781
+Clear,Rural Road,Afternoon,0.0,80.0,5.0,0.0,Icy,Car,43.0,39.0,No Light,782,0,1,1,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,0,1,1,4.0,1,2,RISK_REC_0782
+Rainy,City Road,Evening,0.0,60.0,3.0,0.0,Dry,Motorcycle,51.0,49.0,Daylight,783,0,0,0,0,0,0,0,1,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,0,0,2.0,1,1,RISK_REC_0783
+Clear,Highway,Unknown,1.0,50.0,2.0,0.0,Under Construction,Car,65.0,62.0,Artificial Light,784,0,0,0,0,0,1,0,0,0,0,0,0,0,0,train,12,1.2246469e-16,-1.0,0,0,1,1,3.0,1,1,RISK_REC_0784
+Clear,Highway,Afternoon,0.0,80.0,1.0,0.0,Dry,Car,50.0,50.0,Unknown,785,0,0,0,0,0,0,0,0,0,0,0,0,1,1,val,14,-0.5,-0.8660254,0,0,0,0,0.0,1,1,RISK_REC_0785
+Snowy,Unknown,Unknown,0.0,80.0,2.0,0.0,Under Construction,Car,35.0,29.0,Daylight,786,0,0,0,0,1,1,0,0,0,0,0,0,0,1,val,12,1.2246469e-16,-1.0,0,1,1,0,6.0,1,2,RISK_REC_0786
+Clear,City Road,Evening,0.0,60.0,2.0,0.0,Wet,Car,23.0,17.0,Daylight,787,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,1,0,6.0,1,0,RISK_REC_0787
+Rainy,City Road,Morning,1.0,120.0,3.0,1.0,Icy,Unknown,54.0,49.0,No Light,789,0,0,0,0,0,0,0,0,0,0,0,1,0,1,train,8,0.8660254,-0.5,1,1,1,1,5.0,1,1,RISK_REC_0789
+Rainy,Highway,Afternoon,0.0,80.0,5.0,0.0,Dry,Truck,39.0,38.0,Artificial Light,790,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,1.0,1,0,RISK_REC_0790
+Clear,Highway,Morning,1.0,100.0,5.0,0.0,Wet,Truck,69.0,61.0,Daylight,791,0,0,0,0,0,0,1,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,0,1,0,8.0,1,1,RISK_REC_0791
+Rainy,City Road,Evening,1.0,100.0,2.0,0.0,Unknown,Unknown,67.0,67.0,Artificial Light,792,0,0,0,0,0,0,0,0,0,0,1,1,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,1,0.0,1,2,RISK_REC_0792
+Clear,City Road,Evening,1.0,120.0,3.0,0.0,Unknown,Car,25.0,17.0,Artificial Light,793,0,0,0,0,0,0,1,0,0,0,1,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,1,8.0,1,2,RISK_REC_0793
+Clear,City Road,Evening,2.0,60.0,4.0,0.0,Unknown,Car,66.0,60.0,Artificial Light,794,0,0,0,0,0,0,0,0,0,0,1,0,0,0,test,18,-1.0,-1.8369701e-16,1,0,0,1,6.0,1,1,RISK_REC_0794
+Clear,City Road,Afternoon,1.0,60.0,3.0,0.0,Under Construction,Car,67.0,65.0,Artificial Light,795,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,1,2.0,1,0,RISK_REC_0795
+Rainy,Highway,Night,1.0,100.0,1.0,0.0,Under Construction,Car,53.0,53.0,Artificial Light,796,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,23,-0.25881904,0.9659258,0,1,1,1,0.0,1,0,RISK_REC_0796
+Clear,Rural Road,Afternoon,2.0,80.0,3.0,0.0,Unknown,Car,36.0,31.0,Daylight,797,0,0,0,0,0,0,0,0,0,0,1,0,0,1,test,14,-0.5,-0.8660254,0,0,0,0,5.0,1,1,RISK_REC_0797
+Clear,City Road,Night,1.0,50.0,5.0,0.0,Dry,Car,25.0,17.0,Daylight,798,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,23,-0.25881904,0.9659258,0,0,0,0,8.0,1,0,RISK_REC_0798
+Rainy,Rural Road,Afternoon,1.0,100.0,1.0,0.0,Dry,Truck,43.0,16.0,Daylight,799,0,1,0,0,0,0,0,0,0,0,0,0,0,1,test,14,-0.5,-0.8660254,0,1,0,0,27.0,0,1,RISK_REC_0799
+Stormy,Highway,Night,1.0,50.0,4.0,1.0,Under Construction,Motorcycle,68.0,64.0,Artificial Light,800,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,1,1,4.0,1,0,RISK_REC_0800
+Clear,Highway,Afternoon,2.0,80.0,2.0,0.0,Unknown,Bus,24.0,22.0,Daylight,801,0,0,0,0,0,0,0,0,0,0,1,0,0,0,train,14,-0.5,-0.8660254,0,0,0,0,2.0,1,1,RISK_REC_0801
+Rainy,Highway,Morning,0.0,30.0,1.0,0.0,Dry,Car,69.0,62.0,Artificial Light,802,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,7.0,1,0,RISK_REC_0802
+Clear,City Road,Afternoon,1.0,60.0,2.0,0.0,Under Construction,Car,57.0,55.0,Artificial Light,803,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,1,2.0,1,0,RISK_REC_0803
+Rainy,Highway,Night,2.0,80.0,3.0,0.0,Unknown,Car,53.0,51.0,Artificial Light,804,0,0,0,0,0,0,0,0,0,0,1,0,0,0,val,23,-0.25881904,0.9659258,0,1,0,1,2.0,1,1,RISK_REC_0804
+Foggy,Rural Road,Evening,0.0,50.0,1.0,0.0,Dry,Car,23.0,17.0,Daylight,805,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,0,1,6.0,1,0,RISK_REC_0805
+Rainy,City Road,Afternoon,1.0,80.0,1.0,0.0,Wet,Car,43.0,42.0,Artificial Light,806,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,14,-0.5,-0.8660254,0,1,1,1,1.0,1,0,RISK_REC_0806
+Snowy,Rural Road,Night,1.0,80.0,4.0,0.0,Under Construction,Car,48.0,39.0,Artificial Light,807,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,1,1,1,9.0,1,0,RISK_REC_0807
+Clear,Highway,Unknown,0.0,50.0,4.0,0.0,Wet,Car,58.0,56.0,Daylight,808,0,0,0,0,0,1,0,0,0,0,0,0,0,0,test,12,1.2246469e-16,-1.0,0,0,1,0,2.0,1,1,RISK_REC_0808
+Stormy,City Road,Afternoon,1.0,100.0,2.0,0.0,Wet,Car,68.0,62.0,Daylight,809,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,6.0,1,0,RISK_REC_0809
+Clear,City Road,Afternoon,0.0,100.0,5.0,0.0,Icy,Car,33.0,31.0,Artificial Light,810,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,0,1,1,2.0,1,0,RISK_REC_0810
+Clear,Highway,Afternoon,2.0,80.0,4.0,0.0,Under Construction,Truck,31.0,27.0,Artificial Light,811,0,0,0,0,0,0,0,0,0,0,0,0,0,0,val,14,-0.5,-0.8660254,0,0,1,1,4.0,1,0,RISK_REC_0811
+Foggy,Highway,Afternoon,1.0,120.0,2.0,1.0,Dry,Bus,46.0,40.0,Daylight,812,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,1,6.0,1,0,RISK_REC_0812
+Snowy,City Road,Evening,2.0,60.0,5.0,0.0,Dry,Bus,19.0,17.0,Unknown,813,0,0,0,0,0,0,0,1,0,0,0,0,1,0,test,18,-1.0,-1.8369701e-16,1,1,0,0,2.0,1,2,RISK_REC_0813
+Unknown,Unknown,Morning,0.0,60.0,1.0,1.0,Icy,Truck,28.0,20.0,Unknown,814,0,0,0,1,1,0,0,0,0,0,0,0,1,0,train,8,0.8660254,-0.5,1,0,1,0,8.0,1,3,RISK_REC_0814
+Rainy,City Road,Unknown,0.0,80.0,4.0,0.0,Icy,Car,33.0,30.0,Daylight,816,0,0,0,0,0,1,0,0,0,0,0,0,0,1,train,12,1.2246469e-16,-1.0,0,1,1,0,3.0,1,1,RISK_REC_0816
+Rainy,Highway,Night,1.0,60.0,5.0,0.0,Dry,Car,27.0,22.0,Artificial Light,817,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,23,-0.25881904,0.9659258,0,1,0,1,5.0,1,0,RISK_REC_0817
+Unknown,Unknown,Evening,1.0,60.0,2.0,0.0,Dry,Car,32.0,26.0,No Light,818,0,0,0,1,1,0,1,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,0,0,1,6.0,1,3,RISK_REC_0818
+Foggy,Highway,Evening,1.0,60.0,3.0,0.0,Icy,Car,61.0,56.0,Artificial Light,819,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,18,-1.0,-1.8369701e-16,1,1,1,1,5.0,1,0,RISK_REC_0819
+Foggy,City Road,Afternoon,0.0,100.0,2.0,0.0,Under Construction,Car,37.0,37.0,Artificial Light,820,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,1,1,0.0,1,0,RISK_REC_0820
+Stormy,City Road,Unknown,0.0,80.0,1.0,0.0,Icy,Car,57.0,48.0,Artificial Light,821,0,0,0,0,0,1,0,0,0,0,0,0,0,1,val,12,1.2246469e-16,-1.0,0,1,1,1,9.0,1,1,RISK_REC_0821
+Rainy,Highway,Afternoon,1.0,80.0,1.0,0.0,Dry,Truck,24.0,23.0,No Light,822,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,1,0,1,1.0,1,0,RISK_REC_0822
+Clear,City Road,Afternoon,1.0,50.0,5.0,0.0,Dry,Unknown,25.0,18.0,Daylight,823,0,0,0,0,0,0,0,0,0,0,0,1,0,0,train,14,-0.5,-0.8660254,0,0,0,0,7.0,1,1,RISK_REC_0823
+Clear,Highway,Afternoon,1.0,100.0,2.0,1.0,Wet,Car,56.0,51.0,Artificial Light,824,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,1,1,5.0,1,0,RISK_REC_0824
+Clear,City Road,Afternoon,2.0,100.0,3.0,0.0,Dry,Car,21.0,12.0,Artificial Light,825,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,1,9.0,1,0,RISK_REC_0825
+Rainy,Highway,Afternoon,2.0,100.0,2.0,0.0,Wet,Car,64.0,60.0,Daylight,826,0,1,0,0,0,0,0,0,0,0,0,0,0,0,val,14,-0.5,-0.8660254,0,1,1,0,4.0,1,1,RISK_REC_0826
+Clear,Highway,Evening,0.0,178.0,3.0,0.0,Wet,Car,36.0,35.0,Unknown,827,1,0,0,0,0,0,0,0,1,0,0,0,1,0,train,18,-1.0,-1.8369701e-16,1,0,1,0,1.0,1,2,RISK_REC_0827
+Clear,City Road,Afternoon,2.0,50.0,3.0,0.0,Dry,Car,20.0,19.0,Daylight,828,0,0,0,0,0,0,0,0,1,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,0,1.0,1,1,RISK_REC_0828
+Foggy,City Road,Morning,1.0,80.0,3.0,0.0,Dry,Car,21.0,16.0,Artificial Light,829,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,8,0.8660254,-0.5,1,1,0,1,5.0,1,0,RISK_REC_0829
+Clear,Highway,Morning,1.0,100.0,2.0,0.0,Wet,Car,56.0,48.0,Artificial Light,830,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,8,0.8660254,-0.5,1,0,1,1,8.0,1,0,RISK_REC_0830
+Snowy,Highway,Morning,0.0,30.0,2.0,1.0,Under Construction,Unknown,43.0,39.0,Artificial Light,831,0,1,0,0,0,0,0,0,0,0,0,1,0,0,train,8,0.8660254,-0.5,1,1,1,1,4.0,1,2,RISK_REC_0831
+Snowy,City Road,Evening,1.0,50.0,3.0,0.0,Wet,Car,18.0,12.0,Artificial Light,832,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,18,-1.0,-1.8369701e-16,1,1,1,1,6.0,1,0,RISK_REC_0832
+Rainy,Rural Road,Afternoon,0.0,60.0,4.0,0.0,Dry,Car,53.0,45.0,Daylight,833,0,0,0,0,0,0,0,1,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,1,0,0,8.0,1,1,RISK_REC_0833
+Clear,Highway,Night,2.0,30.0,4.0,0.0,Dry,Car,23.0,15.0,Daylight,835,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,23,-0.25881904,0.9659258,0,0,0,0,8.0,1,0,RISK_REC_0835
+Rainy,Rural Road,Evening,2.0,60.0,4.0,0.0,Dry,Motorcycle,52.0,46.0,Daylight,836,0,0,0,0,0,0,0,0,0,0,0,0,0,1,train,18,-1.0,-1.8369701e-16,1,1,0,0,6.0,1,0,RISK_REC_0836
+Foggy,Highway,Afternoon,2.0,60.0,3.0,0.0,Dry,Car,25.0,19.0,Artificial Light,838,0,0,0,0,0,0,0,0,0,0,0,0,0,0,test,14,-0.5,-0.8660254,0,1,0,1,6.0,1,0,RISK_REC_0838
+Clear,Highway,Afternoon,1.0,60.0,4.0,0.0,Dry,Motorcycle,29.0,21.0,Artificial Light,839,0,0,0,0,0,0,0,0,0,0,0,0,0,0,train,14,-0.5,-0.8660254,0,0,0,1,8.0,1,0,RISK_REC_0839

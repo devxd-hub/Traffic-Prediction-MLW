@@ -1,0 +1,508 @@
+{
+  "dataset_id": "metr_la",
+  "source_dataset": "METR-LA",
+  "xgboost_version": "3.4.1",
+  "num_sensors": 207,
+  "feature_names": [
+    "traffic_speed",
+    "speed_lag_1",
+    "speed_lag_2",
+    "speed_lag_3",
+    "speed_lag_6",
+    "speed_lag_11",
+    "speed_rolling_mean",
+    "speed_rolling_std",
+    "speed_change",
+    "hour_sin",
+    "hour_cos",
+    "day_sin",
+    "day_cos",
+    "is_weekend",
+    "is_rush_hour",
+    "origin_is_zero",
+    "sensor_index"
+  ],
+  "horizons": {
+    "15min": {
+      "horizon_minutes": 15,
+      "horizon_steps": 3,
+      "val": {
+        "mae": 2.8964,
+        "rmse": 5.3492,
+        "mape_pct": 7.7533,
+        "smape_pct": 6.4936,
+        "evaluated_count": 659381,
+        "masked_count": 50008
+      },
+      "test": {
+        "mae": 3.1476,
+        "rmse": 5.6926,
+        "mape_pct": 8.5187,
+        "smape_pct": 7.1663,
+        "evaluated_count": 1246634,
+        "masked_count": 172351
+      },
+      "sensor_wise_test": {
+        "evaluated_sensors": 207,
+        "mae_min": 1.2786,
+        "mae_median": 2.8481,
+        "mae_mean": 3.1564,
+        "mae_p90": 4.6472,
+        "mae_max": 5.8984,
+        "best_5_sensors": [
+          {
+            "sensor_id": "767495",
+            "mae": 1.2786,
+            "samples": 6013
+          },
+          {
+            "sensor_id": "767455",
+            "mae": 1.4455,
+            "samples": 6181
+          },
+          {
+            "sensor_id": "718076",
+            "mae": 1.4492,
+            "samples": 5783
+          },
+          {
+            "sensor_id": "717595",
+            "mae": 1.4889,
+            "samples": 6159
+          },
+          {
+            "sensor_id": "767585",
+            "mae": 1.503,
+            "samples": 6057
+          }
+        ],
+        "worst_5_sensors": [
+          {
+            "sensor_id": "717462",
+            "mae": 5.5632,
+            "samples": 6183
+          },
+          {
+            "sensor_id": "718496",
+            "mae": 5.5967,
+            "samples": 6185
+          },
+          {
+            "sensor_id": "716960",
+            "mae": 5.6707,
+            "samples": 5907
+          },
+          {
+            "sensor_id": "718045",
+            "mae": 5.8434,
+            "samples": 5871
+          },
+          {
+            "sensor_id": "773939",
+            "mae": 5.8984,
+            "samples": 6179
+          }
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "traffic_speed",
+          "importance": 0.46152
+        },
+        {
+          "feature": "speed_lag_1",
+          "importance": 0.407653
+        },
+        {
+          "feature": "speed_rolling_mean",
+          "importance": 0.028305
+        },
+        {
+          "feature": "speed_change",
+          "importance": 0.023517
+        },
+        {
+          "feature": "origin_is_zero",
+          "importance": 0.013656
+        },
+        {
+          "feature": "speed_lag_2",
+          "importance": 0.012046
+        },
+        {
+          "feature": "hour_cos",
+          "importance": 0.009809
+        },
+        {
+          "feature": "speed_lag_3",
+          "importance": 0.008585
+        },
+        {
+          "feature": "is_weekend",
+          "importance": 0.005784
+        },
+        {
+          "feature": "hour_sin",
+          "importance": 0.005081
+        },
+        {
+          "feature": "day_sin",
+          "importance": 0.004909
+        },
+        {
+          "feature": "speed_rolling_std",
+          "importance": 0.003708
+        },
+        {
+          "feature": "is_rush_hour",
+          "importance": 0.003478
+        },
+        {
+          "feature": "sensor_index",
+          "importance": 0.003241
+        },
+        {
+          "feature": "speed_lag_11",
+          "importance": 0.003165
+        },
+        {
+          "feature": "speed_lag_6",
+          "importance": 0.003154
+        },
+        {
+          "feature": "day_cos",
+          "importance": 0.00239
+        }
+      ]
+    },
+    "30min": {
+      "horizon_minutes": 30,
+      "horizon_steps": 6,
+      "val": {
+        "mae": 3.4967,
+        "rmse": 6.4526,
+        "mape_pct": 9.9861,
+        "smape_pct": 7.8049,
+        "evaluated_count": 658768,
+        "masked_count": 50621
+      },
+      "test": {
+        "mae": 3.8307,
+        "rmse": 6.8765,
+        "mape_pct": 11.0105,
+        "smape_pct": 8.6742,
+        "evaluated_count": 1246016,
+        "masked_count": 172969
+      },
+      "sensor_wise_test": {
+        "evaluated_sensors": 207,
+        "mae_min": 1.378,
+        "mae_median": 3.5767,
+        "mae_mean": 3.8427,
+        "mae_p90": 5.6805,
+        "mae_max": 7.9999,
+        "best_5_sensors": [
+          {
+            "sensor_id": "767495",
+            "mae": 1.378,
+            "samples": 6010
+          },
+          {
+            "sensor_id": "767455",
+            "mae": 1.529,
+            "samples": 6178
+          },
+          {
+            "sensor_id": "718076",
+            "mae": 1.6019,
+            "samples": 5780
+          },
+          {
+            "sensor_id": "717595",
+            "mae": 1.6103,
+            "samples": 6156
+          },
+          {
+            "sensor_id": "767585",
+            "mae": 1.6743,
+            "samples": 6054
+          }
+        ],
+        "worst_5_sensors": [
+          {
+            "sensor_id": "717466",
+            "mae": 7.3773,
+            "samples": 6179
+          },
+          {
+            "sensor_id": "717461",
+            "mae": 7.3871,
+            "samples": 5503
+          },
+          {
+            "sensor_id": "718045",
+            "mae": 7.394,
+            "samples": 5868
+          },
+          {
+            "sensor_id": "717462",
+            "mae": 7.9295,
+            "samples": 6180
+          },
+          {
+            "sensor_id": "773939",
+            "mae": 7.9999,
+            "samples": 6176
+          }
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "traffic_speed",
+          "importance": 0.43117
+        },
+        {
+          "feature": "speed_lag_1",
+          "importance": 0.380885
+        },
+        {
+          "feature": "speed_rolling_mean",
+          "importance": 0.025614
+        },
+        {
+          "feature": "speed_change",
+          "importance": 0.023671
+        },
+        {
+          "feature": "speed_lag_2",
+          "importance": 0.020187
+        },
+        {
+          "feature": "hour_cos",
+          "importance": 0.018193
+        },
+        {
+          "feature": "origin_is_zero",
+          "importance": 0.016381
+        },
+        {
+          "feature": "speed_lag_3",
+          "importance": 0.013803
+        },
+        {
+          "feature": "is_weekend",
+          "importance": 0.011769
+        },
+        {
+          "feature": "hour_sin",
+          "importance": 0.010465
+        },
+        {
+          "feature": "day_sin",
+          "importance": 0.010224
+        },
+        {
+          "feature": "is_rush_hour",
+          "importance": 0.007575
+        },
+        {
+          "feature": "speed_lag_6",
+          "importance": 0.007086
+        },
+        {
+          "feature": "sensor_index",
+          "importance": 0.006891
+        },
+        {
+          "feature": "speed_rolling_std",
+          "importance": 0.006874
+        },
+        {
+          "feature": "speed_lag_11",
+          "importance": 0.004773
+        },
+        {
+          "feature": "day_cos",
+          "importance": 0.004439
+        }
+      ]
+    },
+    "60min": {
+      "horizon_minutes": 60,
+      "horizon_steps": 12,
+      "val": {
+        "mae": 4.2562,
+        "rmse": 7.5277,
+        "mape_pct": 12.6492,
+        "smape_pct": 9.3447,
+        "evaluated_count": 657549,
+        "masked_count": 51840
+      },
+      "test": {
+        "mae": 4.6733,
+        "rmse": 8.0641,
+        "mape_pct": 14.0217,
+        "smape_pct": 10.4269,
+        "evaluated_count": 1244780,
+        "masked_count": 174205
+      },
+      "sensor_wise_test": {
+        "evaluated_sensors": 207,
+        "mae_min": 1.654,
+        "mae_median": 4.4243,
+        "mae_mean": 4.6887,
+        "mae_p90": 7.0015,
+        "mae_max": 10.7017,
+        "best_5_sensors": [
+          {
+            "sensor_id": "767495",
+            "mae": 1.654,
+            "samples": 6004
+          },
+          {
+            "sensor_id": "767455",
+            "mae": 1.7585,
+            "samples": 6172
+          },
+          {
+            "sensor_id": "718076",
+            "mae": 1.8694,
+            "samples": 5774
+          },
+          {
+            "sensor_id": "717595",
+            "mae": 1.8899,
+            "samples": 6150
+          },
+          {
+            "sensor_id": "767585",
+            "mae": 1.9404,
+            "samples": 6048
+          }
+        ],
+        "worst_5_sensors": [
+          {
+            "sensor_id": "717461",
+            "mae": 9.8362,
+            "samples": 5497
+          },
+          {
+            "sensor_id": "717472",
+            "mae": 9.8695,
+            "samples": 5925
+          },
+          {
+            "sensor_id": "717468",
+            "mae": 9.8991,
+            "samples": 6174
+          },
+          {
+            "sensor_id": "773939",
+            "mae": 10.1437,
+            "samples": 6170
+          },
+          {
+            "sensor_id": "717462",
+            "mae": 10.7017,
+            "samples": 6174
+          }
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "traffic_speed",
+          "importance": 0.369698
+        },
+        {
+          "feature": "speed_lag_1",
+          "importance": 0.340388
+        },
+        {
+          "feature": "speed_lag_2",
+          "importance": 0.04195
+        },
+        {
+          "feature": "hour_cos",
+          "importance": 0.039056
+        },
+        {
+          "feature": "hour_sin",
+          "importance": 0.023779
+        },
+        {
+          "feature": "is_weekend",
+          "importance": 0.022075
+        },
+        {
+          "feature": "speed_lag_3",
+          "importance": 0.021693
+        },
+        {
+          "feature": "speed_rolling_mean",
+          "importance": 0.020573
+        },
+        {
+          "feature": "speed_change",
+          "importance": 0.02008
+        },
+        {
+          "feature": "day_sin",
+          "importance": 0.019424
+        },
+        {
+          "feature": "is_rush_hour",
+          "importance": 0.018151
+        },
+        {
+          "feature": "sensor_index",
+          "importance": 0.014361
+        },
+        {
+          "feature": "speed_rolling_std",
+          "importance": 0.011991
+        },
+        {
+          "feature": "speed_lag_6",
+          "importance": 0.011245
+        },
+        {
+          "feature": "origin_is_zero",
+          "importance": 0.009704
+        },
+        {
+          "feature": "day_cos",
+          "importance": 0.008239
+        },
+        {
+          "feature": "speed_lag_11",
+          "importance": 0.007593
+        }
+      ]
+    }
+  },
+  "training_runs": {
+    "15min": {
+      "train_samples_used": 2000000,
+      "val_samples_used": 659381,
+      "best_iteration": null,
+      "n_estimators_configured": 300
+    },
+    "30min": {
+      "train_samples_used": 2000000,
+      "val_samples_used": 658768,
+      "best_iteration": null,
+      "n_estimators_configured": 300
+    },
+    "60min": {
+      "train_samples_used": 2000000,
+      "val_samples_used": 657549,
+      "best_iteration": null,
+      "n_estimators_configured": 300
+    }
+  },
+  "model_paths": {
+    "15min": "E:\\PROJECTS\\ROADGUARD-1\\models\\traffic\\xgboost\\metr_la\\xgb_horizon_15min.ubj",
+    "30min": "E:\\PROJECTS\\ROADGUARD-1\\models\\traffic\\xgboost\\metr_la\\xgb_horizon_30min.ubj",
+    "60min": "E:\\PROJECTS\\ROADGUARD-1\\models\\traffic\\xgboost\\metr_la\\xgb_horizon_60min.ubj"
+  }
+}

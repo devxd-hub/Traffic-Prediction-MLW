@@ -1,0 +1,81 @@
+"""ROADGUARD Traffic Anomaly Detection Package (A29–A32)."""
+
+from .evaluation import (
+    audit_anomaly_labels,
+    compute_train_quantile_thresholds,
+    evaluate_unlabeled_stability_and_sensors,
+    run_a31_anomaly_evaluation,
+    run_synthetic_perturbation_benchmark,
+)
+from .events import (
+    ANOMALY_SCHEMA_VERSION,
+    AnomalyEvent,
+    AnomalyEventService,
+    AnomalyEventValidationError,
+    VALID_DETECTION_STATUSES,
+    build_anomaly_event,
+    classify_detection_status,
+    normalize_utc_timestamp,
+)
+from .features import (
+    ANOMALY_FEATURE_NAMES,
+    AnomalyBaselineStats,
+    apply_disruption_persistence,
+    build_anomaly_feature_slice,
+    fit_anomaly_baseline_stats,
+)
+from .models import (
+    AnomalyModelConfig,
+    DEFAULT_ANOMALY_MODELS_DIR,
+    load_anomaly_model_bundle,
+    score_observations_with_model,
+    train_and_evaluate_anomaly_for_dataset,
+)
+from .schemas import (
+    AUTOMATED_DETECTOR_ALLOWED_CATEGORIES,
+    AnomalyDetectionScopeConfig,
+    AnomalyOutputContract,
+    DEFAULT_ANOMALY_DOCS_DIR,
+    DEFAULT_ANOMALY_REPORTS_DIR,
+    EventCategory,
+    MONITORED_VARIABLES,
+    ObservationStatus,
+    UNAVAILABLE_TRAFFIC_VARIABLES,
+    ZERO_OUTAGE_POLICY_NOTE,
+)
+
+__all__ = [
+    "ANOMALY_FEATURE_NAMES",
+    "ANOMALY_SCHEMA_VERSION",
+    "AUTOMATED_DETECTOR_ALLOWED_CATEGORIES",
+    "AnomalyBaselineStats",
+    "AnomalyDetectionScopeConfig",
+    "AnomalyEvent",
+    "AnomalyEventService",
+    "AnomalyEventValidationError",
+    "AnomalyModelConfig",
+    "AnomalyOutputContract",
+    "DEFAULT_ANOMALY_DOCS_DIR",
+    "DEFAULT_ANOMALY_MODELS_DIR",
+    "DEFAULT_ANOMALY_REPORTS_DIR",
+    "EventCategory",
+    "MONITORED_VARIABLES",
+    "ObservationStatus",
+    "UNAVAILABLE_TRAFFIC_VARIABLES",
+    "VALID_DETECTION_STATUSES",
+    "ZERO_OUTAGE_POLICY_NOTE",
+    "apply_disruption_persistence",
+    "audit_anomaly_labels",
+    "build_anomaly_event",
+    "build_anomaly_feature_slice",
+    "classify_detection_status",
+    "compute_train_quantile_thresholds",
+    "evaluate_unlabeled_stability_and_sensors",
+    "fit_anomaly_baseline_stats",
+    "load_anomaly_model_bundle",
+    "normalize_utc_timestamp",
+    "run_a31_anomaly_evaluation",
+    "run_synthetic_perturbation_benchmark",
+    "score_observations_with_model",
+    "train_and_evaluate_anomaly_for_dataset",
+]

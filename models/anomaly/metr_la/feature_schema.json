@@ -1,0 +1,12 @@
+[
+  "traffic_speed_z",
+  "clean_speed_change_z",
+  "local_rolling_zscore_z",
+  "conditional_hour_zscore_z",
+  "rolling_std_z",
+  "prev_speed_change_z",
+  "hour_sin",
+  "hour_cos",
+  "is_weekend",
+  "is_rush_hour"
+]

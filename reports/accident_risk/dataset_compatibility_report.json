@@ -1,0 +1,31 @@
+{
+  "generated_at_utc": "2026-12-07T15:26:01.925038+00:00",
+  "primary_supervised_source": "dataset_traffic_accident_prediction1.csv",
+  "fusion_decisions": [
+    {
+      "source": "METR-LA & PEMS-BAY (traffic_harmonized.parquet)",
+      "present_on_disk": true,
+      "compatible_for_fusion": false,
+      "reason": "Traffic sensor speed timeseries (Los Angeles 2012, SF Bay Area 2017) have zero accident labels and 0/532 GPS coordinates; tabular accident dataset lacks dates and regions."
+    },
+    {
+      "source": "A14-A16 OSMnx Road Network Graph",
+      "present_on_disk": false,
+      "compatible_for_fusion": false,
+      "reason": "Constructed road graph artifacts do not exist on disk and tabular accident records have zero GPS coordinates or road segment IDs; random assignment is prohibited."
+    },
+    {
+      "source": "Indian 50-City Road Safety Tables (2023-2024)",
+      "present_on_disk": true,
+      "compatible_for_fusion": false,
+      "preserved_separately_as": "indian_city_annual_risk_profile.parquet",
+      "reason": "Annual city-level crash/fatality totals contain no negative (non-crash) events, no weather/time-of-day observations, and cannot be row-joined to context scenarios."
+    },
+    {
+      "source": "Indian State & National Macro Tables (2014-2024)",
+      "present_on_disk": true,
+      "compatible_for_fusion": false,
+      "reason": "Annual state/national macro totals unsuitable for record-level supervised prediction."
+    }
+  ]
+}

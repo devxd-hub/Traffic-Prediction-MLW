@@ -1,0 +1,199 @@
+{
+  "schema_version": "A37.1.0",
+  "run": {
+    "run_id": "7701a615-1a8e-45aa-a748-1bb4185e53f2",
+    "experiment_id": "f33516c4-c422-40e0-8559-9f8a5926fbf6",
+    "experiment_name": "roadguard/anomaly_detection/models",
+    "run_name": "a30-pems_bay-autoencoder",
+    "task_id": "A30",
+    "model_name": "autoencoder",
+    "model_version": "A30.1.0-autoencoder",
+    "status": "FINISHED",
+    "start_time_utc": "2026-12-07T16:00:11.350668+00:00",
+    "end_time_utc": "2026-12-07T16:00:11.350668+00:00",
+    "tags": {
+      "dataset_id": "pems_bay",
+      "selected_primary_a31": "false"
+    }
+  },
+  "parameters": {
+    "algorithm": "autoencoder",
+    "random_seed": 42,
+    "hyperparameters": {
+      "architecture": [
+        10,
+        16,
+        4,
+        16,
+        10
+      ],
+      "epochs_run": 8,
+      "final_val_loss": 0.179546,
+      "train_samples_used": 150000
+    },
+    "threshold_config": {
+      "score_definition": "Mean squared reconstruction error across 10 standardized features",
+      "threshold_method": "Train reconstruction MSE quantile 0.99",
+      "threshold_value": 1.12544
+    }
+  },
+  "metrics": {
+    "train_time_sec": 2.7851,
+    "infer_time_sec": 1.4825,
+    "threshold_p99": 1.12544,
+    "val_flag_rate_pct": 1.333,
+    "test_flag_rate_pct": 1.26,
+    "abrupt_drop_flag_rate_pct": 12.989,
+    "expected_rush_flag_rate_pct": 1.552
+  },
+  "datasets": [
+    {
+      "dataset_name": "pems_bay",
+      "dataset_source": "PEMS-BAY",
+      "target_variable": "unsupervised_anomaly_score",
+      "dataset_version": "A17_harmonized_splits",
+      "dataset_fingerprint": "scaler_sha256:556d55a193403ec2a83f4ab07d3e6ccd0cce824146bd3a923e2565eb1324705f",
+      "dimensions": {
+        "num_sensors": 325,
+        "total_timestamps": 52116,
+        "sampling_interval_minutes": 5,
+        "train_archive_exists": true
+      },
+      "feature_schema": [
+        "traffic_speed_z",
+        "clean_speed_change_z",
+        "local_rolling_zscore_z",
+        "conditional_hour_zscore_z",
+        "rolling_std_z",
+        "prev_speed_change_z",
+        "hour_sin",
+        "hour_cos",
+        "is_weekend",
+        "is_rush_hour"
+      ],
+      "split_info": {
+        "train": {
+          "rows": 36481,
+          "start": "2017-01-01 00:00:00",
+          "end": "2017-05-07 17:00:00"
+        },
+        "val": {
+          "rows": 5211,
+          "start": "2017-05-07 17:05:00",
+          "end": "2017-05-25 19:15:00"
+        },
+        "test": {
+          "rows": 10424,
+          "start": "2017-05-25 19:20:00",
+          "end": "2017-06-30 23:55:00"
+        }
+      },
+      "missing_fields": []
+    }
+  ],
+  "evaluation_metadata": {
+    "evaluation_dataset": "pems_bay",
+    "evaluation_period": {
+      "rows": 10424,
+      "start": "2017-05-25 19:20:00",
+      "end": "2017-06-30 23:55:00"
+    },
+    "test_valid_samples": 3387583,
+    "ground_truth_labels_available": false
+  },
+  "artifacts": [
+    {
+      "artifact_name": "model.keras",
+      "artifact_type": "model",
+      "artifact_path": "models/anomaly/pems_bay/autoencoder/model.keras",
+      "exists_on_disk": true,
+      "size_bytes": 38762,
+      "sha256_checksum": "2f95b3ee3c19cc45e047e813c8225014c985c919a40643581ae37bb686558d57",
+      "note": null
+    },
+    {
+      "artifact_name": "baseline_stats.npz",
+      "artifact_type": "preprocessing",
+      "artifact_path": "models/anomaly/pems_bay/baseline_stats.npz",
+      "exists_on_disk": true,
+      "size_bytes": 38430,
+      "sha256_checksum": "90f2cef09ee5108c718e9aa40179b422ac840914bc15084cfba563954b9905b4",
+      "note": null
+    },
+    {
+      "artifact_name": "feature_schema.json",
+      "artifact_type": "preprocessing",
+      "artifact_path": "models/anomaly/pems_bay/feature_schema.json",
+      "exists_on_disk": true,
+      "size_bytes": 225,
+      "sha256_checksum": "6b4cced8baac1ae50c1a293144eda0d725271d421d727f44bd75e3280daf2241",
+      "note": null
+    },
+    {
+      "artifact_name": "anomaly_models_comparison.json",
+      "artifact_type": "report",
+      "artifact_path": "reports/anomaly/anomaly_models_comparison.json",
+      "exists_on_disk": true,
+      "size_bytes": 21459,
+      "sha256_checksum": "c1c365f624ffb5b93c94344097fed34ca51124d383a154a6cf0de87ee0a23210",
+      "note": null
+    },
+    {
+      "artifact_name": "anomaly_models_comparison.csv",
+      "artifact_type": "report",
+      "artifact_path": "reports/anomaly/anomaly_models_comparison.csv",
+      "exists_on_disk": true,
+      "size_bytes": 923,
+      "sha256_checksum": "a843225658eaddb925c59a4198905704444694116e78d9f7f72a892eb2c9ba07",
+      "note": null
+    },
+    {
+      "artifact_name": "anomaly_models_comparison.md",
+      "artifact_type": "report",
+      "artifact_path": "reports/anomaly/anomaly_models_comparison.md",
+      "exists_on_disk": true,
+      "size_bytes": 1280,
+      "sha256_checksum": "4ac4ae5f000caf277edaa297720d544fd7918b475c9f0e475cd6f3951f1d5a74",
+      "note": null
+    },
+    {
+      "artifact_name": "anomaly_scores_metr_la.png",
+      "artifact_type": "report",
+      "artifact_path": "reports/anomaly/plots/anomaly_scores_metr_la.png",
+      "exists_on_disk": true,
+      "size_bytes": 86525,
+      "sha256_checksum": "e8b373d096af50569b40e8deeb8f431a59dab6c997f671766aae3382670a3ae0",
+      "note": null
+    },
+    {
+      "artifact_name": "anomaly_scores_pems_bay.png",
+      "artifact_type": "report",
+      "artifact_path": "reports/anomaly/plots/anomaly_scores_pems_bay.png",
+      "exists_on_disk": true,
+      "size_bytes": 90910,
+      "sha256_checksum": "06568f3c0465fa95a95e8918dc925d934ed9482ac49b53122e1bdfc5b86748c1",
+      "note": null
+    }
+  ],
+  "environment_info": {
+    "python_version": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "package_versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.4.1",
+      "tensorflow": "2.20.0",
+      "shap": "0.52.0",
+      "joblib": "1.5.2",
+      "networkx": "3.6.1"
+    }
+  },
+  "reproducibility_status": "REPRODUCIBLE_HEURISTIC_UNLABELED",
+  "missing_metadata": [
+    "no_labeled_incident_ground_truth_on_metr_la_pems_bay"
+  ],
+  "notes": []
+}

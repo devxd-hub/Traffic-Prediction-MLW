@@ -1,0 +1,1659 @@
+{
+  "generated_at_utc": "2026-12-07T16:08:41.886162+00:00",
+  "label_audit": {
+    "labelled_evaluation_possible": false,
+    "datasets_checked": [
+      "metr_la",
+      "pems_bay"
+    ],
+    "ground_truth_incident_labels_present": false,
+    "unsupported_supervised_metrics": [
+      "real_world_precision",
+      "real_world_recall",
+      "real_world_f1",
+      "real_world_confusion_matrix",
+      "real_world_detection_delay_vs_crash"
+    ],
+    "reason": "METR-LA (2012 Los Angeles) and PEMS-BAY (2017 Bay Area) contain traffic_speed telemetry and 0.0 detector outages only, with zero incident/accident/closure ground truth. All tabular accident datasets lack aligned timestamps and sensor coordinates."
+  },
+  "selection_decision": {
+    "selected_model": "isolation_forest",
+    "secondary_model": "autoencoder",
+    "statistical_companion": "conditional_z_baseline",
+    "excluded_for_serving": "local_outlier_factor",
+    "reasoning": "isolation_forest achieves the lowest benign free-flow false-positive candidate rate, strongest abrupt-drop & sustained disruption sensitivity in synthetic benchmarks, zero false alarms on 0.0 mph loop-detector outages, stable early/late test flag rates (~1.1-1.2%), and lightweight CPU deployment without TensorFlow dependencies."
+  },
+  "comparison_table": [
+    {
+      "Dataset": "METR-LA",
+      "Model": "conditional_z_baseline",
+      "Evaluated_Test_Obs": 1247252,
+      "Test_Flag_Pct": 1.2979,
+      "Early_vs_Late_Pct": "1.3534 / 1.2369",
+      "Rush_vs_OffPeak_Pct": "1.5865 / 1.1518",
+      "Sensor_Median_to_Max_Pct": "0.662 / 8.507",
+      "Benign_FreeFlow_FP_Pct": 0.0,
+      "Slowdown_or_Drop_Explain_Pct": 100.0
+    },
+    {
+      "Dataset": "METR-LA",
+      "Model": "isolation_forest",
+      "Evaluated_Test_Obs": 1247252,
+      "Test_Flag_Pct": 1.1558,
+      "Early_vs_Late_Pct": "1.0708 / 1.2492",
+      "Rush_vs_OffPeak_Pct": "1.4706 / 0.9965",
+      "Sensor_Median_to_Max_Pct": "0.695 / 8.068",
+      "Benign_FreeFlow_FP_Pct": 0.0,
+      "Slowdown_or_Drop_Explain_Pct": 96.72
+    },
+    {
+      "Dataset": "METR-LA",
+      "Model": "autoencoder",
+      "Evaluated_Test_Obs": 1247252,
+      "Test_Flag_Pct": 1.0402,
+      "Early_vs_Late_Pct": "0.9488 / 1.1407",
+      "Rush_vs_OffPeak_Pct": "1.6089 / 0.7523",
+      "Sensor_Median_to_Max_Pct": "0.697 / 12.708",
+      "Benign_FreeFlow_FP_Pct": 7.43,
+      "Slowdown_or_Drop_Explain_Pct": 71.54
+    },
+    {
+      "Dataset": "PEMS-BAY",
+      "Model": "conditional_z_baseline",
+      "Evaluated_Test_Obs": 3387583,
+      "Test_Flag_Pct": 1.376,
+      "Early_vs_Late_Pct": "1.1475 / 1.6045",
+      "Rush_vs_OffPeak_Pct": "1.8826 / 1.1238",
+      "Sensor_Median_to_Max_Pct": "0.787 / 17.642",
+      "Benign_FreeFlow_FP_Pct": 0.0,
+      "Slowdown_or_Drop_Explain_Pct": 98.65
+    },
+    {
+      "Dataset": "PEMS-BAY",
+      "Model": "isolation_forest",
+      "Evaluated_Test_Obs": 3387583,
+      "Test_Flag_Pct": 1.1806,
+      "Early_vs_Late_Pct": "1.1014 / 1.2598",
+      "Rush_vs_OffPeak_Pct": "1.8447 / 0.85",
+      "Sensor_Median_to_Max_Pct": "0.796 / 8.855",
+      "Benign_FreeFlow_FP_Pct": 0.01,
+      "Slowdown_or_Drop_Explain_Pct": 85.64
+    },
+    {
+      "Dataset": "PEMS-BAY",
+      "Model": "autoencoder",
+      "Evaluated_Test_Obs": 3387583,
+      "Test_Flag_Pct": 1.2596,
+      "Early_vs_Late_Pct": "1.1578 / 1.3615",
+      "Rush_vs_OffPeak_Pct": "2.0766 / 0.853",
+      "Sensor_Median_to_Max_Pct": "0.71 / 12.059",
+      "Benign_FreeFlow_FP_Pct": 6.75,
+      "Slowdown_or_Drop_Explain_Pct": 62.18
+    }
+  ],
+  "datasets": {
+    "metr_la": {
+      "source_dataset": "METR-LA",
+      "real_unlabeled": {
+        "conditional_z_baseline": {
+          "model_id": "conditional_z_baseline",
+          "selected_threshold": 4.890053,
+          "test_score_quantiles": {
+            "p50": 0.1469,
+            "p90": 1.2689,
+            "p99": 5.6384,
+            "max": 22.2939
+          },
+          "temporal_stability": {
+            "overall": {
+              "valid_obs": 1247252,
+              "flagged": 16188,
+              "flag_rate_pct": 1.2979
+            },
+            "early_test_half": {
+              "valid_obs": 652949,
+              "flagged": 8837,
+              "flag_rate_pct": 1.3534
+            },
+            "late_test_half": {
+              "valid_obs": 594303,
+              "flagged": 7351,
+              "flag_rate_pct": 1.2369
+            },
+            "weekday": {
+              "valid_obs": 992894,
+              "flagged": 13233,
+              "flag_rate_pct": 1.3328
+            },
+            "weekend": {
+              "valid_obs": 254358,
+              "flagged": 2955,
+              "flag_rate_pct": 1.1617
+            },
+            "rush_hour": {
+              "valid_obs": 419223,
+              "flagged": 6651,
+              "flag_rate_pct": 1.5865
+            },
+            "off_peak": {
+              "valid_obs": 828029,
+              "flagged": 9537,
+              "flag_rate_pct": 1.1518
+            },
+            "persistent_disruptions_total": 8529
+          },
+          "threshold_sensitivity": [
+            {
+              "quantile_level": "p98.5",
+              "threshold": 3.870135,
+              "flag_rate_pct": 1.9089,
+              "flagged_obs": 23809,
+              "persistent_disruptions": 12322
+            },
+            {
+              "quantile_level": "p99",
+              "threshold": 4.890053,
+              "flag_rate_pct": 1.2979,
+              "flagged_obs": 16188,
+              "persistent_disruptions": 8529
+            },
+            {
+              "quantile_level": "p99.5",
+              "threshold": 6.882878,
+              "flag_rate_pct": 0.6728,
+              "flagged_obs": 8392,
+              "persistent_disruptions": 4589
+            },
+            {
+              "quantile_level": "p99.9",
+              "threshold": 12.264819,
+              "flag_rate_pct": 0.1169,
+              "flagged_obs": 1458,
+              "persistent_disruptions": 648
+            }
+          ],
+          "sensor_distribution": {
+            "evaluated_sensors": 207,
+            "flag_rate_pct_summary": {
+              "min": 0.016,
+              "p10": 0.097,
+              "median": 0.662,
+              "mean": 1.298,
+              "p90": 3.207,
+              "max": 8.507
+            },
+            "top_5_highest_alert_sensors": [
+              {
+                "sensor_id": "769373",
+                "valid_obs": 6183,
+                "outage_pct": 9.8,
+                "speed_std_mph": 18.9,
+                "flagged_obs": 526,
+                "flag_rate_pct": 8.507
+              },
+              {
+                "sensor_id": "717472",
+                "valid_obs": 5937,
+                "outage_pct": 13.39,
+                "speed_std_mph": 22.96,
+                "flagged_obs": 499,
+                "flag_rate_pct": 8.405
+              },
+              {
+                "sensor_id": "717481",
+                "valid_obs": 5380,
+                "outage_pct": 21.52,
+                "speed_std_mph": 12.93,
+                "flagged_obs": 397,
+                "flag_rate_pct": 7.379
+              },
+              {
+                "sensor_id": "717466",
+                "valid_obs": 6185,
+                "outage_pct": 9.77,
+                "speed_std_mph": 21.82,
+                "flagged_obs": 456,
+                "flag_rate_pct": 7.373
+              },
+              {
+                "sensor_id": "718379",
+                "valid_obs": 5910,
+                "outage_pct": 13.79,
+                "speed_std_mph": 14.3,
+                "flagged_obs": 385,
+                "flag_rate_pct": 6.514
+              }
+            ],
+            "lowest_5_alert_sensors": [
+              {
+                "sensor_id": "769806",
+                "valid_obs": 6183,
+                "outage_pct": 9.8,
+                "speed_std_mph": 4.44,
+                "flagged_obs": 3,
+                "flag_rate_pct": 0.049
+              },
+              {
+                "sensor_id": "765604",
+                "valid_obs": 6107,
+                "outage_pct": 10.91,
+                "speed_std_mph": 4.95,
+                "flagged_obs": 2,
+                "flag_rate_pct": 0.033
+              },
+              {
+                "sensor_id": "769831",
+                "valid_obs": 6080,
+                "outage_pct": 11.31,
+                "speed_std_mph": 5.41,
+                "flagged_obs": 2,
+                "flag_rate_pct": 0.033
+              },
+              {
+                "sensor_id": "767470",
+                "valid_obs": 6062,
+                "outage_pct": 11.57,
+                "speed_std_mph": 2.63,
+                "flagged_obs": 1,
+                "flag_rate_pct": 0.016
+              },
+              {
+                "sensor_id": "717587",
+                "valid_obs": 6189,
+                "outage_pct": 9.72,
+                "speed_std_mph": 2.89,
+                "flagged_obs": 1,
+                "flag_rate_pct": 0.016
+              }
+            ]
+          },
+          "false_positive_breakdown": {
+            "total_flagged": 16188,
+            "abrupt_drop_le_neg8mph": {
+              "count": 5253,
+              "pct_of_flagged": 32.45
+            },
+            "significant_slowdown_lt35mph_or_2sigma": {
+              "count": 10935,
+              "pct_of_flagged": 67.55
+            },
+            "high_local_volatility_rstd_ge8": {
+              "count": 0,
+              "pct_of_flagged": 0.0
+            },
+            "benign_steady_free_flow_fp_candidate": {
+              "count": 0,
+              "pct_of_flagged": 0.0
+            },
+            "other_boundary_volatility": {
+              "count": 0,
+              "pct_of_flagged": 0.0
+            }
+          },
+          "top_representative_detections": [
+            {
+              "timestamp": "2012-06-23 00:10:00",
+              "sensor_id": "769372",
+              "observed_speed_mph": 8.0,
+              "clean_speed_change_mph": -57.5,
+              "conditional_hour_z": -40.58,
+              "anomaly_score": 22.2939
+            },
+            {
+              "timestamp": "2012-06-27 06:45:00",
+              "sensor_id": "717462",
+              "observed_speed_mph": 10.75,
+              "clean_speed_change_mph": -55.58,
+              "conditional_hour_z": -38.54,
+              "anomaly_score": 21.5256
+            },
+            {
+              "timestamp": "2012-06-08 23:05:00",
+              "sensor_id": "772597",
+              "observed_speed_mph": 10.62,
+              "clean_speed_change_mph": -53.71,
+              "conditional_hour_z": -30.72,
+              "anomaly_score": 21.1488
+            },
+            {
+              "timestamp": "2012-06-22 17:05:00",
+              "sensor_id": "717576",
+              "observed_speed_mph": 10.25,
+              "clean_speed_change_mph": -54.5,
+              "conditional_hour_z": -15.1,
+              "anomaly_score": 21.0123
+            },
+            {
+              "timestamp": "2012-06-16 10:35:00",
+              "sensor_id": "717472",
+              "observed_speed_mph": 13.75,
+              "clean_speed_change_mph": -50.47,
+              "conditional_hour_z": -36.75,
+              "anomaly_score": 20.2647
+            }
+          ]
+        },
+        "isolation_forest": {
+          "model_id": "isolation_forest",
+          "selected_threshold": 0.620345,
+          "test_score_quantiles": {
+            "p50": 0.4369,
+            "p90": 0.5328,
+            "p99": 0.6251,
+            "max": 0.7566
+          },
+          "temporal_stability": {
+            "overall": {
+              "valid_obs": 1247252,
+              "flagged": 14416,
+              "flag_rate_pct": 1.1558
+            },
+            "early_test_half": {
+              "valid_obs": 652949,
+              "flagged": 6992,
+              "flag_rate_pct": 1.0708
+            },
+            "late_test_half": {
+              "valid_obs": 594303,
+              "flagged": 7424,
+              "flag_rate_pct": 1.2492
+            },
+            "weekday": {
+              "valid_obs": 992894,
+              "flagged": 9431,
+              "flag_rate_pct": 0.9498
+            },
+            "weekend": {
+              "valid_obs": 254358,
+              "flagged": 4985,
+              "flag_rate_pct": 1.9598
+            },
+            "rush_hour": {
+              "valid_obs": 419223,
+              "flagged": 6165,
+              "flag_rate_pct": 1.4706
+            },
+            "off_peak": {
+              "valid_obs": 828029,
+              "flagged": 8251,
+              "flag_rate_pct": 0.9965
+            },
+            "persistent_disruptions_total": 4571
+          },
+          "threshold_sensitivity": [
+            {
+              "quantile_level": "p98.5",
+              "threshold": 0.605496,
+              "flag_rate_pct": 1.7925,
+              "flagged_obs": 22357,
+              "persistent_disruptions": 8142
+            },
+            {
+              "quantile_level": "p99",
+              "threshold": 0.620345,
+              "flag_rate_pct": 1.1558,
+              "flagged_obs": 14416,
+              "persistent_disruptions": 4571
+            },
+            {
+              "quantile_level": "p99.5",
+              "threshold": 0.644371,
+              "flag_rate_pct": 0.5284,
+              "flagged_obs": 6590,
+              "persistent_disruptions": 1623
+            },
+            {
+              "quantile_level": "p99.9",
+              "threshold": 0.690041,
+              "flag_rate_pct": 0.0835,
+              "flagged_obs": 1041,
+              "persistent_disruptions": 73
+            }
+          ],
+          "sensor_distribution": {
+            "evaluated_sensors": 207,
+            "flag_rate_pct_summary": {
+              "min": 0.016,
+              "p10": 0.125,
+              "median": 0.695,
+              "mean": 1.158,
+              "p90": 2.621,
+              "max": 8.068
+            },
+            "top_5_highest_alert_sensors": [
+              {
+                "sensor_id": "717472",
+                "valid_obs": 5937,
+                "outage_pct": 13.39,
+                "speed_std_mph": 22.96,
+                "flagged_obs": 479,
+                "flag_rate_pct": 8.068
+              },
+              {
+                "sensor_id": "769373",
+                "valid_obs": 6183,
+                "outage_pct": 9.8,
+                "speed_std_mph": 18.9,
+                "flagged_obs": 471,
+                "flag_rate_pct": 7.618
+              },
+              {
+                "sensor_id": "717468",
+                "valid_obs": 6186,
+                "outage_pct": 9.76,
+                "speed_std_mph": 22.96,
+                "flagged_obs": 376,
+                "flag_rate_pct": 6.078
+              },
+              {
+                "sensor_id": "717481",
+                "valid_obs": 5380,
+                "outage_pct": 21.52,
+                "speed_std_mph": 12.93,
+                "flagged_obs": 318,
+                "flag_rate_pct": 5.911
+              },
+              {
+                "sensor_id": "717466",
+                "valid_obs": 6185,
+                "outage_pct": 9.77,
+                "speed_std_mph": 21.82,
+                "flagged_obs": 329,
+                "flag_rate_pct": 5.319
+              }
+            ],
+            "lowest_5_alert_sensors": [
+              {
+                "sensor_id": "772168",
+                "valid_obs": 6188,
+                "outage_pct": 9.73,
+                "speed_std_mph": 8.66,
+                "flagged_obs": 4,
+                "flag_rate_pct": 0.065
+              },
+              {
+                "sensor_id": "769953",
+                "valid_obs": 6080,
+                "outage_pct": 11.31,
+                "speed_std_mph": 5.41,
+                "flagged_obs": 3,
+                "flag_rate_pct": 0.049
+              },
+              {
+                "sensor_id": "769847",
+                "valid_obs": 5863,
+                "outage_pct": 14.47,
+                "speed_std_mph": 5.91,
+                "flagged_obs": 2,
+                "flag_rate_pct": 0.034
+              },
+              {
+                "sensor_id": "769831",
+                "valid_obs": 6080,
+                "outage_pct": 11.31,
+                "speed_std_mph": 5.41,
+                "flagged_obs": 2,
+                "flag_rate_pct": 0.033
+              },
+              {
+                "sensor_id": "769819",
+                "valid_obs": 6080,
+                "outage_pct": 11.31,
+                "speed_std_mph": 5.5,
+                "flagged_obs": 1,
+                "flag_rate_pct": 0.016
+              }
+            ]
+          },
+          "false_positive_breakdown": {
+            "total_flagged": 14416,
+            "abrupt_drop_le_neg8mph": {
+              "count": 6058,
+              "pct_of_flagged": 42.02
+            },
+            "significant_slowdown_lt35mph_or_2sigma": {
+              "count": 7885,
+              "pct_of_flagged": 54.7
+            },
+            "high_local_volatility_rstd_ge8": {
+              "count": 369,
+              "pct_of_flagged": 2.56
+            },
+            "benign_steady_free_flow_fp_candidate": {
+              "count": 0,
+              "pct_of_flagged": 0.0
+            },
+            "other_boundary_volatility": {
+              "count": 104,
+              "pct_of_flagged": 0.72
+            }
+          },
+          "top_representative_detections": [
+            {
+              "timestamp": "2012-06-17 20:00:00",
+              "sensor_id": "717489",
+              "observed_speed_mph": 14.25,
+              "clean_speed_change_mph": -22.19,
+              "conditional_hour_z": -28.04,
+              "anomaly_score": 0.7566
+            },
+            {
+              "timestamp": "2012-06-17 21:05:00",
+              "sensor_id": "716939",
+              "observed_speed_mph": 3.0,
+              "clean_speed_change_mph": -33.87,
+              "conditional_hour_z": -34.25,
+              "anomaly_score": 0.7556
+            },
+            {
+              "timestamp": "2012-06-24 01:40:00",
+              "sensor_id": "716339",
+              "observed_speed_mph": 8.0,
+              "clean_speed_change_mph": -37.33,
+              "conditional_hour_z": -38.44,
+              "anomaly_score": 0.7554
+            },
+            {
+              "timestamp": "2012-06-17 20:00:00",
+              "sensor_id": "717488",
+              "observed_speed_mph": 10.0,
+              "clean_speed_change_mph": -45.67,
+              "conditional_hour_z": -37.19,
+              "anomaly_score": 0.7552
+            },
+            {
+              "timestamp": "2012-06-17 19:50:00",
+              "sensor_id": "717495",
+              "observed_speed_mph": 6.62,
+              "clean_speed_change_mph": -46.5,
+              "conditional_hour_z": -41.33,
+              "anomaly_score": 0.7539
+            }
+          ]
+        },
+        "autoencoder": {
+          "model_id": "autoencoder",
+          "selected_threshold": 0.76736,
+          "test_score_quantiles": {
+            "p50": 0.1196,
+            "p90": 0.2652,
+            "p99": 0.7832,
+            "max": 35.806
+          },
+          "temporal_stability": {
+            "overall": {
+              "valid_obs": 1247252,
+              "flagged": 12974,
+              "flag_rate_pct": 1.0402
+            },
+            "early_test_half": {
+              "valid_obs": 652949,
+              "flagged": 6195,
+              "flag_rate_pct": 0.9488
+            },
+            "late_test_half": {
+              "valid_obs": 594303,
+              "flagged": 6779,
+              "flag_rate_pct": 1.1407
+            },
+            "weekday": {
+              "valid_obs": 992894,
+              "flagged": 10370,
+              "flag_rate_pct": 1.0444
+            },
+            "weekend": {
+              "valid_obs": 254358,
+              "flagged": 2604,
+              "flag_rate_pct": 1.0238
+            },
+            "rush_hour": {
+              "valid_obs": 419223,
+              "flagged": 6745,
+              "flag_rate_pct": 1.6089
+            },
+            "off_peak": {
+              "valid_obs": 828029,
+              "flagged": 6229,
+              "flag_rate_pct": 0.7523
+            },
+            "persistent_disruptions_total": 2558
+          },
+          "threshold_sensitivity": [
+            {
+              "quantile_level": "p98.5",
+              "threshold": 0.626707,
+              "flag_rate_pct": 1.5412,
+              "flagged_obs": 19223,
+              "persistent_disruptions": 3910
+            },
+            {
+              "quantile_level": "p99",
+              "threshold": 0.76736,
+              "flag_rate_pct": 1.0402,
+              "flagged_obs": 12974,
+              "persistent_disruptions": 2558
+            },
+            {
+              "quantile_level": "p99.5",
+              "threshold": 1.07628,
+              "flag_rate_pct": 0.5627,
+              "flagged_obs": 7018,
+              "persistent_disruptions": 1506
+            },
+            {
+              "quantile_level": "p99.9",
+              "threshold": 2.341502,
+              "flag_rate_pct": 0.141,
+              "flagged_obs": 1759,
+              "persistent_disruptions": 612
+            }
+          ],
+          "sensor_distribution": {
+            "evaluated_sensors": 207,
+            "flag_rate_pct_summary": {
+              "min": 0.0,
+              "p10": 0.149,
+              "median": 0.697,
+              "mean": 1.039,
+              "p90": 2.463,
+              "max": 12.708
+            },
+            "top_5_highest_alert_sensors": [
+              {
+                "sensor_id": "773012",
+                "valid_obs": 6177,
+                "outage_pct": 9.89,
+                "speed_std_mph": 12.1,
+                "flagged_obs": 785,
+                "flag_rate_pct": 12.708
+              },
+              {
+                "sensor_id": "716339",
+                "valid_obs": 6181,
+                "outage_pct": 9.83,
+                "speed_std_mph": 23.21,
+                "flagged_obs": 382,
+                "flag_rate_pct": 6.18
+              },
+              {
+                "sensor_id": "717462",
+                "valid_obs": 6186,
+                "outage_pct": 9.76,
+                "speed_std_mph": 24.99,
+                "flagged_obs": 256,
+                "flag_rate_pct": 4.138
+              },
+              {
+                "sensor_id": "767350",
+                "valid_obs": 6189,
+                "outage_pct": 9.72,
+                "speed_std_mph": 15.92,
+                "flagged_obs": 242,
+                "flag_rate_pct": 3.91
+              },
+              {
+                "sensor_id": "717468",
+                "valid_obs": 6186,
+                "outage_pct": 9.76,
+                "speed_std_mph": 22.96,
+                "flagged_obs": 230,
+                "flag_rate_pct": 3.718
+              }
+            ],
+            "lowest_5_alert_sensors": [
+              {
+                "sensor_id": "767572",
+                "valid_obs": 6185,
+                "outage_pct": 9.77,
+                "speed_std_mph": 2.57,
+                "flagged_obs": 2,
+                "flag_rate_pct": 0.032
+              },
+              {
+                "sensor_id": "769953",
+                "valid_obs": 6080,
+                "outage_pct": 11.31,
+                "speed_std_mph": 5.41,
+                "flagged_obs": 1,
+                "flag_rate_pct": 0.016
+              },
+              {
+                "sensor_id": "769819",
+                "valid_obs": 6080,
+                "outage_pct": 11.31,
+                "speed_std_mph": 5.5,
+                "flagged_obs": 1,
+                "flag_rate_pct": 0.016
+              },
+              {
+                "sensor_id": "764106",
+                "valid_obs": 6189,
+                "outage_pct": 9.72,
+                "speed_std_mph": 4.54,
+                "flagged_obs": 1,
+                "flag_rate_pct": 0.016
+              },
+              {
+                "sensor_id": "769831",
+                "valid_obs": 6080,
+                "outage_pct": 11.31,
+                "speed_std_mph": 5.41,
+                "flagged_obs": 0,
+                "flag_rate_pct": 0.0
+              }
+            ]
+          },
+          "false_positive_breakdown": {
+            "total_flagged": 12974,
+            "abrupt_drop_le_neg8mph": {
+              "count": 5361,
+              "pct_of_flagged": 41.32
+            },
+            "significant_slowdown_lt35mph_or_2sigma": {
+              "count": 3921,
+              "pct_of_flagged": 30.22
+            },
+            "high_local_volatility_rstd_ge8": {
+              "count": 1722,
+              "pct_of_flagged": 13.27
+            },
+            "benign_steady_free_flow_fp_candidate": {
+              "count": 964,
+              "pct_of_flagged": 7.43
+            },
+            "other_boundary_volatility": {
+              "count": 1006,
+              "pct_of_flagged": 7.75
+            }
+          },
+          "top_representative_detections": [
+            {
+              "timestamp": "2012-06-09 22:50:00",
+              "sensor_id": "774067",
+              "observed_speed_mph": 45.89,
+              "clean_speed_change_mph": 0.0,
+              "conditional_hour_z": -5.12,
+              "anomaly_score": 35.806
+            },
+            {
+              "timestamp": "2012-06-05 10:35:00",
+              "sensor_id": "773012",
+              "observed_speed_mph": 44.5,
+              "clean_speed_change_mph": 0.0,
+              "conditional_hour_z": -0.08,
+              "anomaly_score": 28.2383
+            },
+            {
+              "timestamp": "2012-06-15 17:40:00",
+              "sensor_id": "763995",
+              "observed_speed_mph": 56.75,
+              "clean_speed_change_mph": 45.31,
+              "conditional_hour_z": 21.53,
+              "anomaly_score": 26.7594
+            },
+            {
+              "timestamp": "2012-06-07 08:50:00",
+              "sensor_id": "773012",
+              "observed_speed_mph": 36.0,
+              "clean_speed_change_mph": 0.0,
+              "conditional_hour_z": 17.53,
+              "anomaly_score": 21.8741
+            },
+            {
+              "timestamp": "2012-06-15 23:15:00",
+              "sensor_id": "716339",
+              "observed_speed_mph": 57.12,
+              "clean_speed_change_mph": 38.57,
+              "conditional_hour_z": -5.17,
+              "anomaly_score": 18.0652
+            }
+          ]
+        }
+      },
+      "synthetic_benchmark": {
+        "note": "CONTROLLED SYNTHETIC EXPERIMENT ON TEST WINDOW \u2014 NOT REAL-WORLD ACCURACY.",
+        "window_range": "2012-06-04 17:15:00 to 2012-06-04 19:40:00",
+        "scenarios": {
+          "unperturbed_control": "Steady >58 mph real trajectory without injection",
+          "abrupt_drop_25mph": "Injected -25 mph single-step shock at t=60",
+          "sustained_disruption_ramp": "Injected -24 mph sustained slowdown across 6 steps (30 min)",
+          "outage_0mph_negative_control": "Injected 0.0 mph detector dropout across 3 steps"
+        },
+        "models": {
+          "conditional_z_baseline": {
+            "threshold": 4.8901,
+            "control_mean_score": 0.574,
+            "control_false_alarms_5steps": 0,
+            "abrupt_drop_25mph_score": 10.0787,
+            "abrupt_drop_detected": true,
+            "abrupt_vs_control_ratio": 17.56,
+            "sustained_ramp_flag_count_of_6": 6,
+            "sustained_disruption_triggered": true,
+            "disruption_detection_delay_steps": 3,
+            "outage_0mph_false_alarms": 0
+          },
+          "isolation_forest": {
+            "threshold": 0.6203,
+            "control_mean_score": 0.473,
+            "control_false_alarms_5steps": 0,
+            "abrupt_drop_25mph_score": 0.6662,
+            "abrupt_drop_detected": true,
+            "abrupt_vs_control_ratio": 1.41,
+            "sustained_ramp_flag_count_of_6": 2,
+            "sustained_disruption_triggered": false,
+            "disruption_detection_delay_steps": null,
+            "outage_0mph_false_alarms": 0
+          },
+          "autoencoder": {
+            "threshold": 0.7674,
+            "control_mean_score": 0.596,
+            "control_false_alarms_5steps": 0,
+            "abrupt_drop_25mph_score": 0.6031,
+            "abrupt_drop_detected": false,
+            "abrupt_vs_control_ratio": 1.01,
+            "sustained_ramp_flag_count_of_6": 2,
+            "sustained_disruption_triggered": false,
+            "disruption_detection_delay_steps": null,
+            "outage_0mph_false_alarms": 0
+          },
+          "local_outlier_factor": {
+            "threshold": 1.6322,
+            "control_mean_score": 1.6871,
+            "control_false_alarms_5steps": 3,
+            "abrupt_drop_25mph_score": 1.7421,
+            "abrupt_drop_detected": true,
+            "abrupt_vs_control_ratio": 1.03,
+            "sustained_ramp_flag_count_of_6": 1,
+            "sustained_disruption_triggered": false,
+            "disruption_detection_delay_steps": null,
+            "outage_0mph_false_alarms": 0
+          }
+        }
+      }
+    },
+    "pems_bay": {
+      "source_dataset": "PEMS-BAY",
+      "real_unlabeled": {
+        "conditional_z_baseline": {
+          "model_id": "conditional_z_baseline",
+          "selected_threshold": 4.119145,
+          "test_score_quantiles": {
+            "p50": 0.2499,
+            "p90": 1.3353,
+            "p99": 4.9446,
+            "max": 28.8363
+          },
+          "temporal_stability": {
+            "overall": {
+              "valid_obs": 3387583,
+              "flagged": 46613,
+              "flag_rate_pct": 1.376
+            },
+            "early_test_half": {
+              "valid_obs": 1693900,
+              "flagged": 19438,
+              "flag_rate_pct": 1.1475
+            },
+            "late_test_half": {
+              "valid_obs": 1693683,
+              "flagged": 27175,
+              "flag_rate_pct": 1.6045
+            },
+            "weekday": {
+              "valid_obs": 2451583,
+              "flagged": 38843,
+              "flag_rate_pct": 1.5844
+            },
+            "weekend": {
+              "valid_obs": 936000,
+              "flagged": 7770,
+              "flag_rate_pct": 0.8301
+            },
+            "rush_hour": {
+              "valid_obs": 1125800,
+              "flagged": 21194,
+              "flag_rate_pct": 1.8826
+            },
+            "off_peak": {
+              "valid_obs": 2261783,
+              "flagged": 25419,
+              "flag_rate_pct": 1.1238
+            },
+            "persistent_disruptions_total": 25064
+          },
+          "threshold_sensitivity": [
+            {
+              "quantile_level": "p98.5",
+              "threshold": 3.408701,
+              "flag_rate_pct": 1.9494,
+              "flagged_obs": 66039,
+              "persistent_disruptions": 34025
+            },
+            {
+              "quantile_level": "p99",
+              "threshold": 4.119145,
+              "flag_rate_pct": 1.376,
+              "flagged_obs": 46613,
+              "persistent_disruptions": 25064
+            },
+            {
+              "quantile_level": "p99.5",
+              "threshold": 5.684052,
+              "flag_rate_pct": 0.777,
+              "flagged_obs": 26322,
+              "persistent_disruptions": 15874
+            },
+            {
+              "quantile_level": "p99.9",
+              "threshold": 10.664793,
+              "flag_rate_pct": 0.2321,
+              "flagged_obs": 7861,
+              "persistent_disruptions": 5723
+            }
+          ],
+          "sensor_distribution": {
+            "evaluated_sensors": 325,
+            "flag_rate_pct_summary": {
+              "min": 0.0,
+              "p10": 0.23,
+              "median": 0.787,
+              "mean": 1.376,
+              "p90": 2.559,
+              "max": 17.642
+            },
+            "top_5_highest_alert_sensors": [
+              {
+                "sensor_id": "400073",
+                "valid_obs": 10424,
+                "outage_pct": 0.0,
+                "speed_std_mph": 15.26,
+                "flagged_obs": 1839,
+                "flag_rate_pct": 17.642
+              },
+              {
+                "sensor_id": "400832",
+                "valid_obs": 10423,
+                "outage_pct": 0.01,
+                "speed_std_mph": 11.67,
+                "flagged_obs": 1500,
+                "flag_rate_pct": 14.391
+              },
+              {
+                "sensor_id": "401403",
+                "valid_obs": 10424,
+                "outage_pct": 0.0,
+                "speed_std_mph": 12.74,
+                "flagged_obs": 1483,
+                "flag_rate_pct": 14.227
+              },
+              {
+                "sensor_id": "400278",
+                "valid_obs": 10423,
+                "outage_pct": 0.01,
+                "speed_std_mph": 11.97,
+                "flagged_obs": 1336,
+                "flag_rate_pct": 12.818
+              },
+              {
+                "sensor_id": "400274",
+                "valid_obs": 10423,
+                "outage_pct": 0.01,
+                "speed_std_mph": 12.44,
+                "flagged_obs": 1321,
+                "flag_rate_pct": 12.674
+              }
+            ],
+            "lowest_5_alert_sensors": [
+              {
+                "sensor_id": "400649",
+                "valid_obs": 10423,
+                "outage_pct": 0.01,
+                "speed_std_mph": 1.88,
+                "flagged_obs": 0,
+                "flag_rate_pct": 0.0
+              },
+              {
+                "sensor_id": "400842",
+                "valid_obs": 10423,
+                "outage_pct": 0.01,
+                "speed_std_mph": 1.02,
+                "flagged_obs": 0,
+                "flag_rate_pct": 0.0
+              },
+              {
+                "sensor_id": "401391",
+                "valid_obs": 10424,
+                "outage_pct": 0.0,
+                "speed_std_mph": 1.02,
+                "flagged_obs": 0,
+                "flag_rate_pct": 0.0
+              },
+              {
+                "sensor_id": "401908",
+                "valid_obs": 10424,
+                "outage_pct": 0.0,
+                "speed_std_mph": 1.46,
+                "flagged_obs": 0,
+                "flag_rate_pct": 0.0
+              },
+              {
+                "sensor_id": "407325",
+                "valid_obs": 10423,
+                "outage_pct": 0.01,
+                "speed_std_mph": 4.06,
+                "flagged_obs": 0,
+                "flag_rate_pct": 0.0
+              }
+            ]
+          },
+          "false_positive_breakdown": {
+            "total_flagged": 46613,
+            "abrupt_drop_le_neg8mph": {
+              "count": 13377,
+              "pct_of_flagged": 28.7
+            },
+            "significant_slowdown_lt35mph_or_2sigma": {
+              "count": 32608,
+              "pct_of_flagged": 69.95
+            },
+            "high_local_volatility_rstd_ge8": {
+              "count": 0,
+              "pct_of_flagged": 0.0
+            },
+            "benign_steady_free_flow_fp_candidate": {
+              "count": 0,
+              "pct_of_flagged": 0.0
+            },
+            "other_boundary_volatility": {
+              "count": 628,
+              "pct_of_flagged": 1.35
+            }
+          },
+          "top_representative_detections": [
+            {
+              "timestamp": "2017-06-18 11:45:00",
+              "sensor_id": "400065",
+              "observed_speed_mph": 5.0,
+              "clean_speed_change_mph": -62.4,
+              "conditional_hour_z": -41.0,
+              "anomaly_score": 28.8363
+            },
+            {
+              "timestamp": "2017-06-25 00:00:00",
+              "sensor_id": "400457",
+              "observed_speed_mph": 14.6,
+              "clean_speed_change_mph": -53.3,
+              "conditional_hour_z": -35.33,
+              "anomaly_score": 26.4731
+            },
+            {
+              "timestamp": "2017-06-03 16:40:00",
+              "sensor_id": "400274",
+              "observed_speed_mph": 3.8,
+              "clean_speed_change_mph": -0.4,
+              "conditional_hour_z": -42.6,
+              "anomaly_score": 25.5142
+            },
+            {
+              "timestamp": "2017-06-03 16:45:00",
+              "sensor_id": "400274",
+              "observed_speed_mph": 3.8,
+              "clean_speed_change_mph": -0.0,
+              "conditional_hour_z": -42.6,
+              "anomaly_score": 25.5142
+            },
+            {
+              "timestamp": "2017-05-28 11:25:00",
+              "sensor_id": "400278",
+              "observed_speed_mph": 10.2,
+              "clean_speed_change_mph": -55.0,
+              "conditional_hour_z": -37.13,
+              "anomaly_score": 25.4166
+            }
+          ]
+        },
+        "isolation_forest": {
+          "model_id": "isolation_forest",
+          "selected_threshold": 0.634456,
+          "test_score_quantiles": {
+            "p50": 0.4356,
+            "p90": 0.52,
+            "p99": 0.6408,
+            "max": 0.7774
+          },
+          "temporal_stability": {
+            "overall": {
+              "valid_obs": 3387583,
+              "flagged": 39994,
+              "flag_rate_pct": 1.1806
+            },
+            "early_test_half": {
+              "valid_obs": 1693900,
+              "flagged": 18657,
+              "flag_rate_pct": 1.1014
+            },
+            "late_test_half": {
+              "valid_obs": 1693683,
+              "flagged": 21337,
+              "flag_rate_pct": 1.2598
+            },
+            "weekday": {
+              "valid_obs": 2451583,
+              "flagged": 34442,
+              "flag_rate_pct": 1.4049
+            },
+            "weekend": {
+              "valid_obs": 936000,
+              "flagged": 5552,
+              "flag_rate_pct": 0.5932
+            },
+            "rush_hour": {
+              "valid_obs": 1125800,
+              "flagged": 20768,
+              "flag_rate_pct": 1.8447
+            },
+            "off_peak": {
+              "valid_obs": 2261783,
+              "flagged": 19226,
+              "flag_rate_pct": 0.85
+            },
+            "persistent_disruptions_total": 18172
+          },
+          "threshold_sensitivity": [
+            {
+              "quantile_level": "p98.5",
+              "threshold": 0.619449,
+              "flag_rate_pct": 1.7052,
+              "flagged_obs": 57764,
+              "persistent_disruptions": 28393
+            },
+            {
+              "quantile_level": "p99",
+              "threshold": 0.634456,
+              "flag_rate_pct": 1.1806,
+              "flagged_obs": 39994,
+              "persistent_disruptions": 18172
+            },
+            {
+              "quantile_level": "p99.5",
+              "threshold": 0.658144,
+              "flag_rate_pct": 0.5992,
+              "flagged_obs": 20297,
+              "persistent_disruptions": 8290
+            },
+            {
+              "quantile_level": "p99.9",
+              "threshold": 0.698803,
+              "flag_rate_pct": 0.1328,
+              "flagged_obs": 4499,
+              "persistent_disruptions": 1380
+            }
+          ],
+          "sensor_distribution": {
+            "evaluated_sensors": 325,
+            "flag_rate_pct_summary": {
+              "min": 0.0,
+              "p10": 0.106,
+              "median": 0.796,
+              "mean": 1.181,
+              "p90": 2.759,
+              "max": 8.855
+            },
+            "top_5_highest_alert_sensors": [
+              {
+                "sensor_id": "400073",
+                "valid_obs": 10424,
+                "outage_pct": 0.0,
+                "speed_std_mph": 15.26,
+                "flagged_obs": 923,
+                "flag_rate_pct": 8.855
+              },
+              {
+                "sensor_id": "401351",
+                "valid_obs": 10423,
+                "outage_pct": 0.01,
+                "speed_std_mph": 7.91,
+                "flagged_obs": 699,
+                "flag_rate_pct": 6.706
+              },
+              {
+                "sensor_id": "401403",
+                "valid_obs": 10424,
+                "outage_pct": 0.0,
+                "speed_std_mph": 12.74,
+                "flagged_obs": 642,
+                "flag_rate_pct": 6.159
+              },
+              {
+                "sensor_id": "407185",
+                "valid_obs": 10423,
+                "outage_pct": 0.01,
+                "speed_std_mph": 13.35,
+                "flagged_obs": 623,
+                "flag_rate_pct": 5.977
+              },
+              {
+                "sensor_id": "400274",
+                "valid_obs": 10423,
+                "outage_pct": 0.01,
+                "speed_std_mph": 12.44,
+                "flagged_obs": 622,
+                "flag_rate_pct": 5.968
+              }
+            ],
+            "lowest_5_alert_sensors": [
+              {
+                "sensor_id": "400842",
+                "valid_obs": 10423,
+                "outage_pct": 0.01,
+                "speed_std_mph": 1.02,
+                "flagged_obs": 0,
+                "flag_rate_pct": 0.0
+              },
+              {
+                "sensor_id": "401391",
+                "valid_obs": 10424,
+                "outage_pct": 0.0,
+                "speed_std_mph": 1.02,
+                "flagged_obs": 0,
+                "flag_rate_pct": 0.0
+              },
+              {
+                "sensor_id": "401908",
+                "valid_obs": 10424,
+                "outage_pct": 0.0,
+                "speed_std_mph": 1.46,
+                "flagged_obs": 0,
+                "flag_rate_pct": 0.0
+              },
+              {
+                "sensor_id": "404452",
+                "valid_obs": 10423,
+                "outage_pct": 0.01,
+                "speed_std_mph": 2.93,
+                "flagged_obs": 0,
+                "flag_rate_pct": 0.0
+              },
+              {
+                "sensor_id": "407325",
+                "valid_obs": 10423,
+                "outage_pct": 0.01,
+                "speed_std_mph": 4.06,
+                "flagged_obs": 0,
+                "flag_rate_pct": 0.0
+              }
+            ]
+          },
+          "false_positive_breakdown": {
+            "total_flagged": 39994,
+            "abrupt_drop_le_neg8mph": {
+              "count": 7488,
+              "pct_of_flagged": 18.72
+            },
+            "significant_slowdown_lt35mph_or_2sigma": {
+              "count": 26764,
+              "pct_of_flagged": 66.92
+            },
+            "high_local_volatility_rstd_ge8": {
+              "count": 3128,
+              "pct_of_flagged": 7.82
+            },
+            "benign_steady_free_flow_fp_candidate": {
+              "count": 2,
+              "pct_of_flagged": 0.01
+            },
+            "other_boundary_volatility": {
+              "count": 2612,
+              "pct_of_flagged": 6.53
+            }
+          },
+          "top_representative_detections": [
+            {
+              "timestamp": "2017-06-04 21:30:00",
+              "sensor_id": "401957",
+              "observed_speed_mph": 13.0,
+              "clean_speed_change_mph": -12.3,
+              "conditional_hour_z": -35.87,
+              "anomaly_score": 0.7774
+            },
+            {
+              "timestamp": "2017-06-04 22:20:00",
+              "sensor_id": "400280",
+              "observed_speed_mph": 11.2,
+              "clean_speed_change_mph": -7.7,
+              "conditional_hour_z": -37.87,
+              "anomaly_score": 0.7768
+            },
+            {
+              "timestamp": "2017-06-04 21:50:00",
+              "sensor_id": "400280",
+              "observed_speed_mph": 8.9,
+              "clean_speed_change_mph": -9.5,
+              "conditional_hour_z": -39.4,
+              "anomaly_score": 0.7752
+            },
+            {
+              "timestamp": "2017-06-04 22:05:00",
+              "sensor_id": "401957",
+              "observed_speed_mph": 13.6,
+              "clean_speed_change_mph": -12.0,
+              "conditional_hour_z": -35.53,
+              "anomaly_score": 0.7746
+            },
+            {
+              "timestamp": "2017-06-07 01:40:00",
+              "sensor_id": "407185",
+              "observed_speed_mph": 17.1,
+              "clean_speed_change_mph": -29.8,
+              "conditional_hour_z": -34.47,
+              "anomaly_score": 0.7717
+            }
+          ]
+        },
+        "autoencoder": {
+          "model_id": "autoencoder",
+          "selected_threshold": 1.12544,
+          "test_score_quantiles": {
+            "p50": 0.108,
+            "p90": 0.3385,
+            "p99": 1.2539,
+            "max": 68.6016
+          },
+          "temporal_stability": {
+            "overall": {
+              "valid_obs": 3387583,
+              "flagged": 42671,
+              "flag_rate_pct": 1.2596
+            },
+            "early_test_half": {
+              "valid_obs": 1693900,
+              "flagged": 19612,
+              "flag_rate_pct": 1.1578
+            },
+            "late_test_half": {
+              "valid_obs": 1693683,
+              "flagged": 23059,
+              "flag_rate_pct": 1.3615
+            },
+            "weekday": {
+              "valid_obs": 2451583,
+              "flagged": 37611,
+              "flag_rate_pct": 1.5342
+            },
+            "weekend": {
+              "valid_obs": 936000,
+              "flagged": 5060,
+              "flag_rate_pct": 0.5406
+            },
+            "rush_hour": {
+              "valid_obs": 1125800,
+              "flagged": 23378,
+              "flag_rate_pct": 2.0766
+            },
+            "off_peak": {
+              "valid_obs": 2261783,
+              "flagged": 19293,
+              "flag_rate_pct": 0.853
+            },
+            "persistent_disruptions_total": 19800
+          },
+          "threshold_sensitivity": [
+            {
+              "quantile_level": "p98.5",
+              "threshold": 0.947717,
+              "flag_rate_pct": 1.7955,
+              "flagged_obs": 60823,
+              "persistent_disruptions": 30039
+            },
+            {
+              "quantile_level": "p99",
+              "threshold": 1.12544,
+              "flag_rate_pct": 1.2596,
+              "flagged_obs": 42671,
+              "persistent_disruptions": 19800
+            },
+            {
+              "quantile_level": "p99.5",
+              "threshold": 1.498374,
+              "flag_rate_pct": 0.6773,
+              "flagged_obs": 22945,
+              "persistent_disruptions": 9867
+            },
+            {
+              "quantile_level": "p99.9",
+              "threshold": 2.982545,
+              "flag_rate_pct": 0.1663,
+              "flagged_obs": 5635,
+              "persistent_disruptions": 2441
+            }
+          ],
+          "sensor_distribution": {
+            "evaluated_sensors": 325,
+            "flag_rate_pct_summary": {
+              "min": 0.0,
+              "p10": 0.134,
+              "median": 0.71,
+              "mean": 1.26,
+              "p90": 2.928,
+              "max": 12.059
+            },
+            "top_5_highest_alert_sensors": [
+              {
+                "sensor_id": "400073",
+                "valid_obs": 10424,
+                "outage_pct": 0.0,
+                "speed_std_mph": 15.26,
+                "flagged_obs": 1257,
+                "flag_rate_pct": 12.059
+              },
+              {
+                "sensor_id": "401655",
+                "valid_obs": 10424,
+                "outage_pct": 0.0,
+                "speed_std_mph": 10.99,
+                "flagged_obs": 1120,
+                "flag_rate_pct": 10.744
+              },
+              {
+                "sensor_id": "401403",
+                "valid_obs": 10424,
+                "outage_pct": 0.0,
+                "speed_std_mph": 12.74,
+                "flagged_obs": 1033,
+                "flag_rate_pct": 9.91
+              },
+              {
+                "sensor_id": "401351",
+                "valid_obs": 10423,
+                "outage_pct": 0.01,
+                "speed_std_mph": 7.91,
+                "flagged_obs": 1025,
+                "flag_rate_pct": 9.834
+              },
+              {
+                "sensor_id": "400069",
+                "valid_obs": 10424,
+                "outage_pct": 0.0,
+                "speed_std_mph": 18.4,
+                "flagged_obs": 750,
+                "flag_rate_pct": 7.195
+              }
+            ],
+            "lowest_5_alert_sensors": [
+              {
+                "sensor_id": "400240",
+                "valid_obs": 10424,
+                "outage_pct": 0.0,
+                "speed_std_mph": 2.81,
+                "flagged_obs": 0,
+                "flag_rate_pct": 0.0
+              },
+              {
+                "sensor_id": "400804",
+                "valid_obs": 10424,
+                "outage_pct": 0.0,
+                "speed_std_mph": 2.92,
+                "flagged_obs": 0,
+                "flag_rate_pct": 0.0
+              },
+              {
+                "sensor_id": "401210",
+                "valid_obs": 10424,
+                "outage_pct": 0.0,
+                "speed_std_mph": 5.41,
+                "flagged_obs": 0,
+                "flag_rate_pct": 0.0
+              },
+              {
+                "sensor_id": "401391",
+                "valid_obs": 10424,
+                "outage_pct": 0.0,
+                "speed_std_mph": 1.02,
+                "flagged_obs": 0,
+                "flag_rate_pct": 0.0
+              },
+              {
+                "sensor_id": "401908",
+                "valid_obs": 10424,
+                "outage_pct": 0.0,
+                "speed_std_mph": 1.46,
+                "flagged_obs": 0,
+                "flag_rate_pct": 0.0
+              }
+            ]
+          },
+          "false_positive_breakdown": {
+            "total_flagged": 42671,
+            "abrupt_drop_le_neg8mph": {
+              "count": 5865,
+              "pct_of_flagged": 13.74
+            },
+            "significant_slowdown_lt35mph_or_2sigma": {
+              "count": 20670,
+              "pct_of_flagged": 48.44
+            },
+            "high_local_volatility_rstd_ge8": {
+              "count": 9609,
+              "pct_of_flagged": 22.52
+            },
+            "benign_steady_free_flow_fp_candidate": {
+              "count": 2882,
+              "pct_of_flagged": 6.75
+            },
+            "other_boundary_volatility": {
+              "count": 3645,
+              "pct_of_flagged": 8.54
+            }
+          },
+          "top_representative_detections": [
+            {
+              "timestamp": "2017-05-28 11:25:00",
+              "sensor_id": "400278",
+              "observed_speed_mph": 10.2,
+              "clean_speed_change_mph": -55.0,
+              "conditional_hour_z": -37.13,
+              "anomaly_score": 68.6016
+            },
+            {
+              "timestamp": "2017-06-25 11:40:00",
+              "sensor_id": "400073",
+              "observed_speed_mph": 12.1,
+              "clean_speed_change_mph": -48.5,
+              "conditional_hour_z": -35.6,
+              "anomaly_score": 59.4276
+            },
+            {
+              "timestamp": "2017-06-18 11:25:00",
+              "sensor_id": "400073",
+              "observed_speed_mph": 65.7,
+              "clean_speed_change_mph": 61.9,
+              "conditional_hour_z": 0.13,
+              "anomaly_score": 57.9591
+            },
+            {
+              "timestamp": "2017-06-20 08:10:00",
+              "sensor_id": "401403",
+              "observed_speed_mph": 14.7,
+              "clean_speed_change_mph": -51.2,
+              "conditional_hour_z": -33.87,
+              "anomaly_score": 54.3969
+            },
+            {
+              "timestamp": "2017-06-18 11:45:00",
+              "sensor_id": "400065",
+              "observed_speed_mph": 5.0,
+              "clean_speed_change_mph": -62.4,
+              "conditional_hour_z": -41.0,
+              "anomaly_score": 45.0106
+            }
+          ]
+        }
+      },
+      "synthetic_benchmark": {
+        "note": "CONTROLLED SYNTHETIC EXPERIMENT ON TEST WINDOW \u2014 NOT REAL-WORLD ACCURACY.",
+        "window_range": "2017-05-26 07:50:00 to 2017-05-26 10:15:00",
+        "scenarios": {
+          "unperturbed_control": "Steady >58 mph real trajectory without injection",
+          "abrupt_drop_25mph": "Injected -25 mph single-step shock at t=60",
+          "sustained_disruption_ramp": "Injected -24 mph sustained slowdown across 6 steps (30 min)",
+          "outage_0mph_negative_control": "Injected 0.0 mph detector dropout across 3 steps"
+        },
+        "models": {
+          "conditional_z_baseline": {
+            "threshold": 4.1191,
+            "control_mean_score": 1.0334,
+            "control_false_alarms_5steps": 0,
+            "abrupt_drop_25mph_score": 12.6407,
+            "abrupt_drop_detected": true,
+            "abrupt_vs_control_ratio": 12.23,
+            "sustained_ramp_flag_count_of_6": 3,
+            "sustained_disruption_triggered": false,
+            "disruption_detection_delay_steps": null,
+            "outage_0mph_false_alarms": 0
+          },
+          "isolation_forest": {
+            "threshold": 0.6345,
+            "control_mean_score": 0.4621,
+            "control_false_alarms_5steps": 0,
+            "abrupt_drop_25mph_score": 0.6564,
+            "abrupt_drop_detected": true,
+            "abrupt_vs_control_ratio": 1.42,
+            "sustained_ramp_flag_count_of_6": 2,
+            "sustained_disruption_triggered": false,
+            "disruption_detection_delay_steps": null,
+            "outage_0mph_false_alarms": 0
+          },
+          "autoencoder": {
+            "threshold": 1.1254,
+            "control_mean_score": 0.1198,
+            "control_false_alarms_5steps": 0,
+            "abrupt_drop_25mph_score": 1.2104,
+            "abrupt_drop_detected": true,
+            "abrupt_vs_control_ratio": 10.1,
+            "sustained_ramp_flag_count_of_6": 5,
+            "sustained_disruption_triggered": true,
+            "disruption_detection_delay_steps": 4,
+            "outage_0mph_false_alarms": 0
+          },
+          "local_outlier_factor": {
+            "threshold": 1.6442,
+            "control_mean_score": 1.1848,
+            "control_false_alarms_5steps": 0,
+            "abrupt_drop_25mph_score": 3.2727,
+            "abrupt_drop_detected": true,
+            "abrupt_vs_control_ratio": 2.76,
+            "sustained_ramp_flag_count_of_6": 2,
+            "sustained_disruption_triggered": false,
+            "disruption_detection_delay_steps": null,
+            "outage_0mph_false_alarms": 0
+          }
+        }
+      }
+    }
+  },
+  "plots": {
+    "temporal_stability": "E:\\PROJECTS\\ROADGUARD-1\\reports\\anomaly\\evaluation\\plots\\temporal_stability_flag_rates.png",
+    "false_positive_breakdown": "E:\\PROJECTS\\ROADGUARD-1\\reports\\anomaly\\evaluation\\plots\\false_positive_cause_breakdown.png",
+    "synthetic_benchmark": "E:\\PROJECTS\\ROADGUARD-1\\reports\\anomaly\\evaluation\\plots\\synthetic_perturbation_scores.png"
+  }
+}

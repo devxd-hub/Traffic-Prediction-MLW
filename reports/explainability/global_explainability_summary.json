@@ -1,0 +1,3962 @@
+{
+  "schema_version": "A33.1.0",
+  "model_support_matrix": {
+    "schema_version": "A33.1.0",
+    "supported_models": {
+      "traffic_xgboost": {
+        "task_domain": "traffic_forecasting",
+        "model_name": "XGBoost",
+        "explainer_method": "shap.TreeExplainer",
+        "output_space": "predicted_speed_mph",
+        "status": "supported_selected_primary",
+        "notes": "Exact tree SHAP over 17 engineered features per dataset (metr_la, pems_bay) and horizon (15, 30, 60 min)."
+      },
+      "accident_risk_logistic_regression": {
+        "task_domain": "accident_risk",
+        "model_name": "LogisticRegression",
+        "explainer_method": "shap.LinearExplainer",
+        "output_space": "log_odds_relative_risk",
+        "status": "supported_selected_primary",
+        "notes": "Exact linear SHAP on standardized 59-feature schema; uncalibrated relative risk propensity (not calibrated crash probability)."
+      },
+      "accident_risk_random_forest": {
+        "task_domain": "accident_risk",
+        "model_name": "RandomForestClassifier",
+        "explainer_method": "shap.TreeExplainer",
+        "output_space": "predicted_class1_score",
+        "status": "supported_baseline_comparator",
+        "notes": "Tree SHAP class-1 probability decomposition over 59 standardized baseline features."
+      },
+      "accident_risk_xgboost": {
+        "task_domain": "accident_risk",
+        "model_name": "XGBClassifier",
+        "explainer_method": "shap.TreeExplainer",
+        "output_space": "log_odds_margin",
+        "status": "supported_baseline_comparator",
+        "notes": "Exact tree SHAP in margin space over 59 baseline features."
+      },
+      "anomaly_isolation_forest": {
+        "task_domain": "anomaly_detection",
+        "model_name": "IsolationForest",
+        "explainer_method": "shap.TreeExplainer",
+        "output_space": "mean_isolation_path_depth",
+        "status": "supported_selected_primary",
+        "notes": "Exact tree-path SHAP over 10 anomaly features; negative values indicate shorter isolation paths (stronger anomaly push). Unsupervised heuristic only (zero incident labels)."
+      }
+    },
+    "excluded_or_blocked_models": {
+      "traffic_graph_wavenet": {
+        "task_domain": "traffic_forecasting",
+        "reason": "BLOCKED in A21: model never trained and zero model artifacts exist."
+      },
+      "traffic_lstm": {
+        "task_domain": "traffic_forecasting",
+        "reason": "Excluded by design in A33: sequential Keras LSTM takes 3D (12, 11) tensors and was not selected in A22; SHAP Gradient/Kernel attribution over recurrent tensors is noisy and TensorFlow-coupled."
+      },
+      "anomaly_autoencoder": {
+        "task_domain": "anomaly_detection",
+        "reason": "Excluded by design in A33: symmetric MSE reconstruction score lacks clean additive Shapley framing and requires TensorFlow KERAS_HOME isolation; IsolationForest was selected in A31."
+      },
+      "anomaly_local_outlier_factor": {
+        "task_domain": "anomaly_detection",
+        "reason": "Excluded by design in A33: non-parametric k-NN density detector was rejected in A31 due to O(N_ref * N_eval) latency, making KernelSHAP prohibitively slow for serving."
+      }
+    }
+  },
+  "traffic_forecasting": {
+    "metr_la": {
+      "15min": {
+        "explanation_id": "b314d358-0878-473e-be9d-802ff09751ec",
+        "schema_version": "A33.1.0",
+        "explanation_scope": "global",
+        "task_domain": "traffic_forecasting",
+        "dataset_id": "metr_la",
+        "model_key": "traffic_xgboost",
+        "model_name": "XGBoost",
+        "model_version": "xgboost-3.4.1-metr_la-15min",
+        "explainer_method": "shap.TreeExplainer",
+        "output_space": "predicted_speed_mph",
+        "output_unit": "mph",
+        "background_split": "train",
+        "sample_count": 400,
+        "feature_schema": [
+          "traffic_speed",
+          "speed_lag_1",
+          "speed_lag_2",
+          "speed_lag_3",
+          "speed_lag_6",
+          "speed_lag_11",
+          "speed_rolling_mean",
+          "speed_rolling_std",
+          "speed_change",
+          "hour_sin",
+          "hour_cos",
+          "day_sin",
+          "day_cos",
+          "is_weekend",
+          "is_rush_hour",
+          "origin_is_zero",
+          "sensor_index"
+        ],
+        "ranked_features": [
+          {
+            "feature_name": "traffic_speed",
+            "mean_abs_shap": 5.175913,
+            "mean_signed_shap": -0.47401,
+            "std_abs_shap": 5.568066,
+            "rank": 1
+          },
+          {
+            "feature_name": "speed_lag_1",
+            "mean_abs_shap": 2.028479,
+            "mean_signed_shap": -0.119061,
+            "std_abs_shap": 2.065741,
+            "rank": 2
+          },
+          {
+            "feature_name": "speed_rolling_mean",
+            "mean_abs_shap": 0.730213,
+            "mean_signed_shap": -0.196429,
+            "std_abs_shap": 0.497005,
+            "rank": 3
+          },
+          {
+            "feature_name": "hour_cos",
+            "mean_abs_shap": 0.687074,
+            "mean_signed_shap": -0.026777,
+            "std_abs_shap": 0.517457,
+            "rank": 4
+          },
+          {
+            "feature_name": "speed_lag_2",
+            "mean_abs_shap": 0.39604,
+            "mean_signed_shap": 0.062706,
+            "std_abs_shap": 0.270138,
+            "rank": 5
+          },
+          {
+            "feature_name": "speed_lag_3",
+            "mean_abs_shap": 0.3477,
+            "mean_signed_shap": 0.003695,
+            "std_abs_shap": 0.283694,
+            "rank": 6
+          },
+          {
+            "feature_name": "sensor_index",
+            "mean_abs_shap": 0.336725,
+            "mean_signed_shap": 0.036746,
+            "std_abs_shap": 0.387029,
+            "rank": 7
+          },
+          {
+            "feature_name": "speed_rolling_std",
+            "mean_abs_shap": 0.224481,
+            "mean_signed_shap": 0.05224,
+            "std_abs_shap": 0.357512,
+            "rank": 8
+          },
+          {
+            "feature_name": "speed_change",
+            "mean_abs_shap": 0.18408,
+            "mean_signed_shap": -0.004234,
+            "std_abs_shap": 0.418889,
+            "rank": 9
+          },
+          {
+            "feature_name": "day_sin",
+            "mean_abs_shap": 0.179615,
+            "mean_signed_shap": -0.031588,
+            "std_abs_shap": 0.186555,
+            "rank": 10
+          },
+          {
+            "feature_name": "hour_sin",
+            "mean_abs_shap": 0.178738,
+            "mean_signed_shap": -0.065884,
+            "std_abs_shap": 0.301593,
+            "rank": 11
+          },
+          {
+            "feature_name": "speed_lag_6",
+            "mean_abs_shap": 0.167973,
+            "mean_signed_shap": 0.018689,
+            "std_abs_shap": 0.15213,
+            "rank": 12
+          },
+          {
+            "feature_name": "speed_lag_11",
+            "mean_abs_shap": 0.089331,
+            "mean_signed_shap": -0.00892,
+            "std_abs_shap": 0.160355,
+            "rank": 13
+          },
+          {
+            "feature_name": "day_cos",
+            "mean_abs_shap": 0.07944,
+            "mean_signed_shap": 0.023011,
+            "std_abs_shap": 0.087091,
+            "rank": 14
+          },
+          {
+            "feature_name": "is_rush_hour",
+            "mean_abs_shap": 0.02454,
+            "mean_signed_shap": -0.010405,
+            "std_abs_shap": 0.029274,
+            "rank": 15
+          },
+          {
+            "feature_name": "is_weekend",
+            "mean_abs_shap": 0.020617,
+            "mean_signed_shap": 0.001009,
+            "std_abs_shap": 0.026633,
+            "rank": 16
+          },
+          {
+            "feature_name": "origin_is_zero",
+            "mean_abs_shap": 0.002767,
+            "mean_signed_shap": -0.001403,
+            "std_abs_shap": 0.008937,
+            "rank": 17
+          }
+        ],
+        "non_causal_disclaimer": "Model feature attributions explain statistical sensitivity of the trained model's numerical output relative to its training background; they do not establish real-world causality or confirm incident root causes.",
+        "notes": [
+          "Horizon: 15 min. Continuous speed/rolling inputs scaled with train-only Z-scores.",
+          "Computed strictly on training split samples (zero val/test data leakage)."
+        ],
+        "generated_at_utc": "2026-12-07T16:30:13.071919+00:00"
+      },
+      "30min": {
+        "explanation_id": "11a460c2-e975-471f-9a1c-7ea9b123f164",
+        "schema_version": "A33.1.0",
+        "explanation_scope": "global",
+        "task_domain": "traffic_forecasting",
+        "dataset_id": "metr_la",
+        "model_key": "traffic_xgboost",
+        "model_name": "XGBoost",
+        "model_version": "xgboost-3.4.1-metr_la-30min",
+        "explainer_method": "shap.TreeExplainer",
+        "output_space": "predicted_speed_mph",
+        "output_unit": "mph",
+        "background_split": "train",
+        "sample_count": 400,
+        "feature_schema": [
+          "traffic_speed",
+          "speed_lag_1",
+          "speed_lag_2",
+          "speed_lag_3",
+          "speed_lag_6",
+          "speed_lag_11",
+          "speed_rolling_mean",
+          "speed_rolling_std",
+          "speed_change",
+          "hour_sin",
+          "hour_cos",
+          "day_sin",
+          "day_cos",
+          "is_weekend",
+          "is_rush_hour",
+          "origin_is_zero",
+          "sensor_index"
+        ],
+        "ranked_features": [
+          {
+            "feature_name": "traffic_speed",
+            "mean_abs_shap": 4.518919,
+            "mean_signed_shap": -0.421215,
+            "std_abs_shap": 4.789127,
+            "rank": 1
+          },
+          {
+            "feature_name": "speed_lag_1",
+            "mean_abs_shap": 1.820969,
+            "mean_signed_shap": -0.05323,
+            "std_abs_shap": 1.750012,
+            "rank": 2
+          },
+          {
+            "feature_name": "hour_cos",
+            "mean_abs_shap": 1.080247,
+            "mean_signed_shap": -0.07408,
+            "std_abs_shap": 0.749556,
+            "rank": 3
+          },
+          {
+            "feature_name": "speed_rolling_mean",
+            "mean_abs_shap": 0.633209,
+            "mean_signed_shap": -0.234639,
+            "std_abs_shap": 0.468577,
+            "rank": 4
+          },
+          {
+            "feature_name": "sensor_index",
+            "mean_abs_shap": 0.628483,
+            "mean_signed_shap": 0.055069,
+            "std_abs_shap": 0.652954,
+            "rank": 5
+          },
+          {
+            "feature_name": "speed_lag_2",
+            "mean_abs_shap": 0.467032,
+            "mean_signed_shap": 0.03046,
+            "std_abs_shap": 0.322104,
+            "rank": 6
+          },
+          {
+            "feature_name": "speed_lag_3",
+            "mean_abs_shap": 0.436625,
+            "mean_signed_shap": -0.010822,
+            "std_abs_shap": 0.361775,
+            "rank": 7
+          },
+          {
+            "feature_name": "hour_sin",
+            "mean_abs_shap": 0.364131,
+            "mean_signed_shap": -0.122311,
+            "std_abs_shap": 0.560914,
+            "rank": 8
+          },
+          {
+            "feature_name": "speed_lag_6",
+            "mean_abs_shap": 0.334901,
+            "mean_signed_shap": -0.005937,
+            "std_abs_shap": 0.344625,
+            "rank": 9
+          },
+          {
+            "feature_name": "day_sin",
+            "mean_abs_shap": 0.320905,
+            "mean_signed_shap": -0.058664,
+            "std_abs_shap": 0.334696,
+            "rank": 10
+          },
+          {
+            "feature_name": "speed_rolling_std",
+            "mean_abs_shap": 0.293153,
+            "mean_signed_shap": 0.059483,
+            "std_abs_shap": 0.398949,
+            "rank": 11
+          },
+          {
+            "feature_name": "speed_change",
+            "mean_abs_shap": 0.172562,
+            "mean_signed_shap": -0.014311,
+            "std_abs_shap": 0.334216,
+            "rank": 12
+          },
+          {
+            "feature_name": "day_cos",
+            "mean_abs_shap": 0.136531,
+            "mean_signed_shap": 0.042192,
+            "std_abs_shap": 0.153255,
+            "rank": 13
+          },
+          {
+            "feature_name": "speed_lag_11",
+            "mean_abs_shap": 0.127414,
+            "mean_signed_shap": 0.020753,
+            "std_abs_shap": 0.216237,
+            "rank": 14
+          },
+          {
+            "feature_name": "is_weekend",
+            "mean_abs_shap": 0.03812,
+            "mean_signed_shap": 0.000394,
+            "std_abs_shap": 0.035402,
+            "rank": 15
+          },
+          {
+            "feature_name": "is_rush_hour",
+            "mean_abs_shap": 0.034121,
+            "mean_signed_shap": -0.005276,
+            "std_abs_shap": 0.043758,
+            "rank": 16
+          },
+          {
+            "feature_name": "origin_is_zero",
+            "mean_abs_shap": 0.00198,
+            "mean_signed_shap": -0.001581,
+            "std_abs_shap": 0.006103,
+            "rank": 17
+          }
+        ],
+        "non_causal_disclaimer": "Model feature attributions explain statistical sensitivity of the trained model's numerical output relative to its training background; they do not establish real-world causality or confirm incident root causes.",
+        "notes": [
+          "Horizon: 30 min. Continuous speed/rolling inputs scaled with train-only Z-scores.",
+          "Computed strictly on training split samples (zero val/test data leakage)."
+        ],
+        "generated_at_utc": "2026-12-07T16:30:14.107763+00:00"
+      },
+      "60min": {
+        "explanation_id": "5dd6f9c1-5875-4f6a-a0bb-cce10f9ec672",
+        "schema_version": "A33.1.0",
+        "explanation_scope": "global",
+        "task_domain": "traffic_forecasting",
+        "dataset_id": "metr_la",
+        "model_key": "traffic_xgboost",
+        "model_name": "XGBoost",
+        "model_version": "xgboost-3.4.1-metr_la-60min",
+        "explainer_method": "shap.TreeExplainer",
+        "output_space": "predicted_speed_mph",
+        "output_unit": "mph",
+        "background_split": "train",
+        "sample_count": 400,
+        "feature_schema": [
+          "traffic_speed",
+          "speed_lag_1",
+          "speed_lag_2",
+          "speed_lag_3",
+          "speed_lag_6",
+          "speed_lag_11",
+          "speed_rolling_mean",
+          "speed_rolling_std",
+          "speed_change",
+          "hour_sin",
+          "hour_cos",
+          "day_sin",
+          "day_cos",
+          "is_weekend",
+          "is_rush_hour",
+          "origin_is_zero",
+          "sensor_index"
+        ],
+        "ranked_features": [
+          {
+            "feature_name": "traffic_speed",
+            "mean_abs_shap": 3.67407,
+            "mean_signed_shap": -0.3061,
+            "std_abs_shap": 3.668941,
+            "rank": 1
+          },
+          {
+            "feature_name": "hour_cos",
+            "mean_abs_shap": 1.564271,
+            "mean_signed_shap": -0.159266,
+            "std_abs_shap": 0.976911,
+            "rank": 2
+          },
+          {
+            "feature_name": "speed_lag_1",
+            "mean_abs_shap": 1.516654,
+            "mean_signed_shap": -0.011124,
+            "std_abs_shap": 1.317528,
+            "rank": 3
+          },
+          {
+            "feature_name": "sensor_index",
+            "mean_abs_shap": 1.101476,
+            "mean_signed_shap": 0.054795,
+            "std_abs_shap": 1.176932,
+            "rank": 4
+          },
+          {
+            "feature_name": "hour_sin",
+            "mean_abs_shap": 0.847399,
+            "mean_signed_shap": -0.317681,
+            "std_abs_shap": 1.12191,
+            "rank": 5
+          },
+          {
+            "feature_name": "speed_lag_2",
+            "mean_abs_shap": 0.586267,
+            "mean_signed_shap": 0.008356,
+            "std_abs_shap": 0.47417,
+            "rank": 6
+          },
+          {
+            "feature_name": "day_sin",
+            "mean_abs_shap": 0.552259,
+            "mean_signed_shap": -0.124164,
+            "std_abs_shap": 0.552589,
+            "rank": 7
+          },
+          {
+            "feature_name": "speed_lag_3",
+            "mean_abs_shap": 0.468234,
+            "mean_signed_shap": -0.056751,
+            "std_abs_shap": 0.415346,
+            "rank": 8
+          },
+          {
+            "feature_name": "speed_rolling_mean",
+            "mean_abs_shap": 0.416536,
+            "mean_signed_shap": -0.153522,
+            "std_abs_shap": 0.311535,
+            "rank": 9
+          },
+          {
+            "feature_name": "speed_rolling_std",
+            "mean_abs_shap": 0.374193,
+            "mean_signed_shap": 0.033849,
+            "std_abs_shap": 0.456891,
+            "rank": 10
+          },
+          {
+            "feature_name": "speed_lag_6",
+            "mean_abs_shap": 0.295645,
+            "mean_signed_shap": -0.012621,
+            "std_abs_shap": 0.322819,
+            "rank": 11
+          },
+          {
+            "feature_name": "day_cos",
+            "mean_abs_shap": 0.246557,
+            "mean_signed_shap": 0.065337,
+            "std_abs_shap": 0.28007,
+            "rank": 12
+          },
+          {
+            "feature_name": "speed_lag_11",
+            "mean_abs_shap": 0.14679,
+            "mean_signed_shap": 0.037289,
+            "std_abs_shap": 0.182304,
+            "rank": 13
+          },
+          {
+            "feature_name": "speed_change",
+            "mean_abs_shap": 0.12958,
+            "mean_signed_shap": -0.015502,
+            "std_abs_shap": 0.204921,
+            "rank": 14
+          },
+          {
+            "feature_name": "is_rush_hour",
+            "mean_abs_shap": 0.074045,
+            "mean_signed_shap": -0.012513,
+            "std_abs_shap": 0.09435,
+            "rank": 15
+          },
+          {
+            "feature_name": "is_weekend",
+            "mean_abs_shap": 0.060158,
+            "mean_signed_shap": -0.012352,
+            "std_abs_shap": 0.060687,
+            "rank": 16
+          },
+          {
+            "feature_name": "origin_is_zero",
+            "mean_abs_shap": 0.000363,
+            "mean_signed_shap": 0.000228,
+            "std_abs_shap": 0.001438,
+            "rank": 17
+          }
+        ],
+        "non_causal_disclaimer": "Model feature attributions explain statistical sensitivity of the trained model's numerical output relative to its training background; they do not establish real-world causality or confirm incident root causes.",
+        "notes": [
+          "Horizon: 60 min. Continuous speed/rolling inputs scaled with train-only Z-scores.",
+          "Computed strictly on training split samples (zero val/test data leakage)."
+        ],
+        "generated_at_utc": "2026-12-07T16:30:15.189237+00:00"
+      }
+    },
+    "pems_bay": {
+      "15min": {
+        "explanation_id": "e245d19d-26c5-4bf3-a63c-9445ee44083a",
+        "schema_version": "A33.1.0",
+        "explanation_scope": "global",
+        "task_domain": "traffic_forecasting",
+        "dataset_id": "pems_bay",
+        "model_key": "traffic_xgboost",
+        "model_name": "XGBoost",
+        "model_version": "xgboost-3.4.1-pems_bay-15min",
+        "explainer_method": "shap.TreeExplainer",
+        "output_space": "predicted_speed_mph",
+        "output_unit": "mph",
+        "background_split": "train",
+        "sample_count": 400,
+        "feature_schema": [
+          "traffic_speed",
+          "speed_lag_1",
+          "speed_lag_2",
+          "speed_lag_3",
+          "speed_lag_6",
+          "speed_lag_11",
+          "speed_rolling_mean",
+          "speed_rolling_std",
+          "speed_change",
+          "hour_sin",
+          "hour_cos",
+          "day_sin",
+          "day_cos",
+          "is_weekend",
+          "is_rush_hour",
+          "origin_is_zero",
+          "sensor_index"
+        ],
+        "ranked_features": [
+          {
+            "feature_name": "traffic_speed",
+            "mean_abs_shap": 3.042446,
+            "mean_signed_shap": 0.237896,
+            "std_abs_shap": 3.60011,
+            "rank": 1
+          },
+          {
+            "feature_name": "speed_lag_1",
+            "mean_abs_shap": 1.136864,
+            "mean_signed_shap": 0.181323,
+            "std_abs_shap": 1.219847,
+            "rank": 2
+          },
+          {
+            "feature_name": "hour_cos",
+            "mean_abs_shap": 0.390327,
+            "mean_signed_shap": 0.178078,
+            "std_abs_shap": 0.403197,
+            "rank": 3
+          },
+          {
+            "feature_name": "speed_change",
+            "mean_abs_shap": 0.219549,
+            "mean_signed_shap": 0.032387,
+            "std_abs_shap": 0.586576,
+            "rank": 4
+          },
+          {
+            "feature_name": "speed_lag_2",
+            "mean_abs_shap": 0.213561,
+            "mean_signed_shap": 0.056317,
+            "std_abs_shap": 0.198466,
+            "rank": 5
+          },
+          {
+            "feature_name": "speed_lag_3",
+            "mean_abs_shap": 0.203269,
+            "mean_signed_shap": 0.056587,
+            "std_abs_shap": 0.141421,
+            "rank": 6
+          },
+          {
+            "feature_name": "speed_rolling_mean",
+            "mean_abs_shap": 0.201407,
+            "mean_signed_shap": -0.066842,
+            "std_abs_shap": 0.216712,
+            "rank": 7
+          },
+          {
+            "feature_name": "speed_lag_6",
+            "mean_abs_shap": 0.135525,
+            "mean_signed_shap": -0.029642,
+            "std_abs_shap": 0.195942,
+            "rank": 8
+          },
+          {
+            "feature_name": "hour_sin",
+            "mean_abs_shap": 0.134035,
+            "mean_signed_shap": 0.051599,
+            "std_abs_shap": 0.149052,
+            "rank": 9
+          },
+          {
+            "feature_name": "day_sin",
+            "mean_abs_shap": 0.099061,
+            "mean_signed_shap": 0.041701,
+            "std_abs_shap": 0.112434,
+            "rank": 10
+          },
+          {
+            "feature_name": "sensor_index",
+            "mean_abs_shap": 0.063733,
+            "mean_signed_shap": 0.008497,
+            "std_abs_shap": 0.092044,
+            "rank": 11
+          },
+          {
+            "feature_name": "speed_rolling_std",
+            "mean_abs_shap": 0.043055,
+            "mean_signed_shap": -0.012231,
+            "std_abs_shap": 0.053221,
+            "rank": 12
+          },
+          {
+            "feature_name": "speed_lag_11",
+            "mean_abs_shap": 0.040164,
+            "mean_signed_shap": 0.00446,
+            "std_abs_shap": 0.091933,
+            "rank": 13
+          },
+          {
+            "feature_name": "is_rush_hour",
+            "mean_abs_shap": 0.029985,
+            "mean_signed_shap": -0.005074,
+            "std_abs_shap": 0.033575,
+            "rank": 14
+          },
+          {
+            "feature_name": "day_cos",
+            "mean_abs_shap": 0.011013,
+            "mean_signed_shap": -0.000411,
+            "std_abs_shap": 0.025924,
+            "rank": 15
+          },
+          {
+            "feature_name": "is_weekend",
+            "mean_abs_shap": 0.009796,
+            "mean_signed_shap": 0.003357,
+            "std_abs_shap": 0.014471,
+            "rank": 16
+          },
+          {
+            "feature_name": "origin_is_zero",
+            "mean_abs_shap": 0.0,
+            "mean_signed_shap": 0.0,
+            "std_abs_shap": 0.0,
+            "rank": 17
+          }
+        ],
+        "non_causal_disclaimer": "Model feature attributions explain statistical sensitivity of the trained model's numerical output relative to its training background; they do not establish real-world causality or confirm incident root causes.",
+        "notes": [
+          "Horizon: 15 min. Continuous speed/rolling inputs scaled with train-only Z-scores.",
+          "Computed strictly on training split samples (zero val/test data leakage)."
+        ],
+        "generated_at_utc": "2026-12-07T16:30:17.594708+00:00"
+      },
+      "30min": {
+        "explanation_id": "befecf43-0752-4126-a01d-540ddc3840fe",
+        "schema_version": "A33.1.0",
+        "explanation_scope": "global",
+        "task_domain": "traffic_forecasting",
+        "dataset_id": "pems_bay",
+        "model_key": "traffic_xgboost",
+        "model_name": "XGBoost",
+        "model_version": "xgboost-3.4.1-pems_bay-30min",
+        "explainer_method": "shap.TreeExplainer",
+        "output_space": "predicted_speed_mph",
+        "output_unit": "mph",
+        "background_split": "train",
+        "sample_count": 400,
+        "feature_schema": [
+          "traffic_speed",
+          "speed_lag_1",
+          "speed_lag_2",
+          "speed_lag_3",
+          "speed_lag_6",
+          "speed_lag_11",
+          "speed_rolling_mean",
+          "speed_rolling_std",
+          "speed_change",
+          "hour_sin",
+          "hour_cos",
+          "day_sin",
+          "day_cos",
+          "is_weekend",
+          "is_rush_hour",
+          "origin_is_zero",
+          "sensor_index"
+        ],
+        "ranked_features": [
+          {
+            "feature_name": "traffic_speed",
+            "mean_abs_shap": 2.811152,
+            "mean_signed_shap": 0.174593,
+            "std_abs_shap": 3.152824,
+            "rank": 1
+          },
+          {
+            "feature_name": "speed_lag_1",
+            "mean_abs_shap": 1.045195,
+            "mean_signed_shap": 0.262807,
+            "std_abs_shap": 0.970398,
+            "rank": 2
+          },
+          {
+            "feature_name": "hour_cos",
+            "mean_abs_shap": 0.660805,
+            "mean_signed_shap": 0.296438,
+            "std_abs_shap": 0.646512,
+            "rank": 3
+          },
+          {
+            "feature_name": "hour_sin",
+            "mean_abs_shap": 0.294513,
+            "mean_signed_shap": 0.08098,
+            "std_abs_shap": 0.311658,
+            "rank": 4
+          },
+          {
+            "feature_name": "speed_lag_2",
+            "mean_abs_shap": 0.269653,
+            "mean_signed_shap": -0.032391,
+            "std_abs_shap": 0.321689,
+            "rank": 5
+          },
+          {
+            "feature_name": "speed_rolling_mean",
+            "mean_abs_shap": 0.26647,
+            "mean_signed_shap": -0.146989,
+            "std_abs_shap": 0.551493,
+            "rank": 6
+          },
+          {
+            "feature_name": "speed_lag_3",
+            "mean_abs_shap": 0.216127,
+            "mean_signed_shap": 0.014819,
+            "std_abs_shap": 0.157318,
+            "rank": 7
+          },
+          {
+            "feature_name": "speed_lag_6",
+            "mean_abs_shap": 0.206854,
+            "mean_signed_shap": 0.057069,
+            "std_abs_shap": 0.292698,
+            "rank": 8
+          },
+          {
+            "feature_name": "day_sin",
+            "mean_abs_shap": 0.188631,
+            "mean_signed_shap": 0.067092,
+            "std_abs_shap": 0.219653,
+            "rank": 9
+          },
+          {
+            "feature_name": "speed_change",
+            "mean_abs_shap": 0.176863,
+            "mean_signed_shap": 0.009154,
+            "std_abs_shap": 0.456847,
+            "rank": 10
+          },
+          {
+            "feature_name": "sensor_index",
+            "mean_abs_shap": 0.130246,
+            "mean_signed_shap": 0.009809,
+            "std_abs_shap": 0.186183,
+            "rank": 11
+          },
+          {
+            "feature_name": "speed_rolling_std",
+            "mean_abs_shap": 0.083099,
+            "mean_signed_shap": -0.025375,
+            "std_abs_shap": 0.09926,
+            "rank": 12
+          },
+          {
+            "feature_name": "speed_lag_11",
+            "mean_abs_shap": 0.070605,
+            "mean_signed_shap": -0.008383,
+            "std_abs_shap": 0.11224,
+            "rank": 13
+          },
+          {
+            "feature_name": "is_rush_hour",
+            "mean_abs_shap": 0.060046,
+            "mean_signed_shap": -0.009134,
+            "std_abs_shap": 0.086054,
+            "rank": 14
+          },
+          {
+            "feature_name": "is_weekend",
+            "mean_abs_shap": 0.021307,
+            "mean_signed_shap": 0.008121,
+            "std_abs_shap": 0.024038,
+            "rank": 15
+          },
+          {
+            "feature_name": "day_cos",
+            "mean_abs_shap": 0.021253,
+            "mean_signed_shap": -0.0,
+            "std_abs_shap": 0.029954,
+            "rank": 16
+          },
+          {
+            "feature_name": "origin_is_zero",
+            "mean_abs_shap": 0.0,
+            "mean_signed_shap": 0.0,
+            "std_abs_shap": 0.0,
+            "rank": 17
+          }
+        ],
+        "non_causal_disclaimer": "Model feature attributions explain statistical sensitivity of the trained model's numerical output relative to its training background; they do not establish real-world causality or confirm incident root causes.",
+        "notes": [
+          "Horizon: 30 min. Continuous speed/rolling inputs scaled with train-only Z-scores.",
+          "Computed strictly on training split samples (zero val/test data leakage)."
+        ],
+        "generated_at_utc": "2026-12-07T16:30:20.195280+00:00"
+      },
+      "60min": {
+        "explanation_id": "a3ee029f-17e8-4c03-b5cb-d1e75e22e0d0",
+        "schema_version": "A33.1.0",
+        "explanation_scope": "global",
+        "task_domain": "traffic_forecasting",
+        "dataset_id": "pems_bay",
+        "model_key": "traffic_xgboost",
+        "model_name": "XGBoost",
+        "model_version": "xgboost-3.4.1-pems_bay-60min",
+        "explainer_method": "shap.TreeExplainer",
+        "output_space": "predicted_speed_mph",
+        "output_unit": "mph",
+        "background_split": "train",
+        "sample_count": 400,
+        "feature_schema": [
+          "traffic_speed",
+          "speed_lag_1",
+          "speed_lag_2",
+          "speed_lag_3",
+          "speed_lag_6",
+          "speed_lag_11",
+          "speed_rolling_mean",
+          "speed_rolling_std",
+          "speed_change",
+          "hour_sin",
+          "hour_cos",
+          "day_sin",
+          "day_cos",
+          "is_weekend",
+          "is_rush_hour",
+          "origin_is_zero",
+          "sensor_index"
+        ],
+        "ranked_features": [
+          {
+            "feature_name": "traffic_speed",
+            "mean_abs_shap": 2.608983,
+            "mean_signed_shap": 0.11834,
+            "std_abs_shap": 2.633106,
+            "rank": 1
+          },
+          {
+            "feature_name": "speed_lag_1",
+            "mean_abs_shap": 1.005809,
+            "mean_signed_shap": 0.161714,
+            "std_abs_shap": 0.889796,
+            "rank": 2
+          },
+          {
+            "feature_name": "hour_cos",
+            "mean_abs_shap": 0.989899,
+            "mean_signed_shap": 0.433534,
+            "std_abs_shap": 0.98941,
+            "rank": 3
+          },
+          {
+            "feature_name": "hour_sin",
+            "mean_abs_shap": 0.705743,
+            "mean_signed_shap": 0.118651,
+            "std_abs_shap": 0.674032,
+            "rank": 4
+          },
+          {
+            "feature_name": "day_sin",
+            "mean_abs_shap": 0.363117,
+            "mean_signed_shap": 0.143047,
+            "std_abs_shap": 0.434234,
+            "rank": 5
+          },
+          {
+            "feature_name": "sensor_index",
+            "mean_abs_shap": 0.267184,
+            "mean_signed_shap": 0.021338,
+            "std_abs_shap": 0.337612,
+            "rank": 6
+          },
+          {
+            "feature_name": "speed_rolling_mean",
+            "mean_abs_shap": 0.242031,
+            "mean_signed_shap": -0.106826,
+            "std_abs_shap": 0.318401,
+            "rank": 7
+          },
+          {
+            "feature_name": "speed_lag_3",
+            "mean_abs_shap": 0.195325,
+            "mean_signed_shap": -0.014446,
+            "std_abs_shap": 0.167976,
+            "rank": 8
+          },
+          {
+            "feature_name": "speed_lag_2",
+            "mean_abs_shap": 0.176172,
+            "mean_signed_shap": 0.005567,
+            "std_abs_shap": 0.151759,
+            "rank": 9
+          },
+          {
+            "feature_name": "speed_lag_6",
+            "mean_abs_shap": 0.144296,
+            "mean_signed_shap": -0.026771,
+            "std_abs_shap": 0.187571,
+            "rank": 10
+          },
+          {
+            "feature_name": "speed_change",
+            "mean_abs_shap": 0.135328,
+            "mean_signed_shap": -0.009535,
+            "std_abs_shap": 0.246741,
+            "rank": 11
+          },
+          {
+            "feature_name": "speed_rolling_std",
+            "mean_abs_shap": 0.128824,
+            "mean_signed_shap": -0.013965,
+            "std_abs_shap": 0.142018,
+            "rank": 12
+          },
+          {
+            "feature_name": "speed_lag_11",
+            "mean_abs_shap": 0.094791,
+            "mean_signed_shap": 0.025154,
+            "std_abs_shap": 0.135127,
+            "rank": 13
+          },
+          {
+            "feature_name": "is_rush_hour",
+            "mean_abs_shap": 0.077836,
+            "mean_signed_shap": -0.013141,
+            "std_abs_shap": 0.10614,
+            "rank": 14
+          },
+          {
+            "feature_name": "is_weekend",
+            "mean_abs_shap": 0.054751,
+            "mean_signed_shap": 0.031617,
+            "std_abs_shap": 0.079795,
+            "rank": 15
+          },
+          {
+            "feature_name": "day_cos",
+            "mean_abs_shap": 0.030005,
+            "mean_signed_shap": -0.001519,
+            "std_abs_shap": 0.039336,
+            "rank": 16
+          },
+          {
+            "feature_name": "origin_is_zero",
+            "mean_abs_shap": 0.0,
+            "mean_signed_shap": 0.0,
+            "std_abs_shap": 0.0,
+            "rank": 17
+          }
+        ],
+        "non_causal_disclaimer": "Model feature attributions explain statistical sensitivity of the trained model's numerical output relative to its training background; they do not establish real-world causality or confirm incident root causes.",
+        "notes": [
+          "Horizon: 60 min. Continuous speed/rolling inputs scaled with train-only Z-scores.",
+          "Computed strictly on training split samples (zero val/test data leakage)."
+        ],
+        "generated_at_utc": "2026-12-07T16:30:22.906091+00:00"
+      }
+    },
+    "local_example": {
+      "prediction": {
+        "prediction_id": "ba226ca7-99e8-40fe-b089-c4df09be936e",
+        "dataset_id": "metr_la",
+        "sensor_id": "773869",
+        "road_id": null,
+        "prediction_timestamp": "2026-12-07T16:30:29.116100+00:00",
+        "forecast_timestamp": "2012-05-23T10:15:00",
+        "forecast_horizon_minutes": 15,
+        "predicted_value": 63.6264,
+        "target_name": "traffic_speed",
+        "target_unit": "mph",
+        "model_name": "XGBoost",
+        "model_version": "xgboost-3.4.1-metr_la-15min",
+        "input_timestamp": "2012-05-23T10:00:00",
+        "prediction_status": "OK"
+      },
+      "local_explanation": {
+        "explanation_id": "32bb3e59-84fa-4b8b-8b7a-819f43f97c0b",
+        "schema_version": "A33.1.0",
+        "explanation_scope": "local",
+        "prediction_id": "ba226ca7-99e8-40fe-b089-c4df09be936e",
+        "task_domain": "traffic_forecasting",
+        "dataset_id": "metr_la",
+        "entity_identifier": "773869",
+        "timestamp": "2012-05-23T10:00:00",
+        "model_key": "traffic_xgboost",
+        "model_name": "XGBoost",
+        "model_version": "xgboost-3.4.1-metr_la-15min",
+        "explainer_method": "shap.TreeExplainer",
+        "output_space": "predicted_speed_mph",
+        "output_unit": "mph",
+        "base_value": 58.58057,
+        "shap_sum": 5.045813,
+        "explained_output_value": 63.626383,
+        "additivity_error": 1.001e-05,
+        "predicted_value": 63.6264,
+        "prediction_summary": {
+          "sensor_id": "773869",
+          "road_id": null,
+          "forecast_horizon_minutes": 15,
+          "forecast_timestamp": "2012-05-23T10:15:00",
+          "predicted_speed_mph": 63.6264
+        },
+        "feature_schema": [
+          "traffic_speed",
+          "speed_lag_1",
+          "speed_lag_2",
+          "speed_lag_3",
+          "speed_lag_6",
+          "speed_lag_11",
+          "speed_rolling_mean",
+          "speed_rolling_std",
+          "speed_change",
+          "hour_sin",
+          "hour_cos",
+          "day_sin",
+          "day_cos",
+          "is_weekend",
+          "is_rush_hour",
+          "origin_is_zero",
+          "sensor_index"
+        ],
+        "top_positive_contributors": [
+          {
+            "feature_name": "traffic_speed",
+            "feature_value": 0.370359,
+            "shap_value": 2.926073,
+            "abs_shap_value": 2.926073,
+            "direction": "increases_predicted_speed_mph",
+            "rank": 1
+          },
+          {
+            "feature_name": "speed_lag_1",
+            "feature_value": 0.324862,
+            "shap_value": 1.011608,
+            "abs_shap_value": 1.011608,
+            "direction": "increases_predicted_speed_mph",
+            "rank": 2
+          },
+          {
+            "feature_name": "hour_sin",
+            "feature_value": 0.5,
+            "shap_value": 0.415371,
+            "abs_shap_value": 0.415371,
+            "direction": "increases_predicted_speed_mph",
+            "rank": 3
+          },
+          {
+            "feature_name": "sensor_index",
+            "feature_value": 0.0,
+            "shap_value": 0.319569,
+            "abs_shap_value": 0.319569,
+            "direction": "increases_predicted_speed_mph",
+            "rank": 4
+          },
+          {
+            "feature_name": "hour_cos",
+            "feature_value": -0.866025,
+            "shap_value": 0.198404,
+            "abs_shap_value": 0.198404,
+            "direction": "increases_predicted_speed_mph",
+            "rank": 5
+          }
+        ],
+        "top_negative_contributors": [
+          {
+            "feature_name": "speed_rolling_std",
+            "feature_value": -0.502304,
+            "shap_value": -0.124501,
+            "abs_shap_value": 0.124501,
+            "direction": "decreases_predicted_speed_mph",
+            "rank": 7
+          },
+          {
+            "feature_name": "speed_rolling_mean",
+            "feature_value": 0.501911,
+            "shap_value": -0.054413,
+            "abs_shap_value": 0.054413,
+            "direction": "decreases_predicted_speed_mph",
+            "rank": 10
+          },
+          {
+            "feature_name": "speed_lag_11",
+            "feature_value": 0.621646,
+            "shap_value": -0.043098,
+            "abs_shap_value": 0.043098,
+            "direction": "decreases_predicted_speed_mph",
+            "rank": 11
+          },
+          {
+            "feature_name": "is_weekend",
+            "feature_value": 0.0,
+            "shap_value": -0.017678,
+            "abs_shap_value": 0.017678,
+            "direction": "decreases_predicted_speed_mph",
+            "rank": 14
+          },
+          {
+            "feature_name": "day_cos",
+            "feature_value": -0.222521,
+            "shap_value": -0.004854,
+            "abs_shap_value": 0.004854,
+            "direction": "decreases_predicted_speed_mph",
+            "rank": 16
+          }
+        ],
+        "all_contributions": [
+          {
+            "feature_name": "traffic_speed",
+            "feature_value": 0.370359,
+            "shap_value": 2.926073,
+            "abs_shap_value": 2.926073,
+            "direction": "increases_predicted_speed_mph",
+            "rank": 1
+          },
+          {
+            "feature_name": "speed_lag_1",
+            "feature_value": 0.324862,
+            "shap_value": 1.011608,
+            "abs_shap_value": 1.011608,
+            "direction": "increases_predicted_speed_mph",
+            "rank": 2
+          },
+          {
+            "feature_name": "hour_sin",
+            "feature_value": 0.5,
+            "shap_value": 0.415371,
+            "abs_shap_value": 0.415371,
+            "direction": "increases_predicted_speed_mph",
+            "rank": 3
+          },
+          {
+            "feature_name": "sensor_index",
+            "feature_value": 0.0,
+            "shap_value": 0.319569,
+            "abs_shap_value": 0.319569,
+            "direction": "increases_predicted_speed_mph",
+            "rank": 4
+          },
+          {
+            "feature_name": "hour_cos",
+            "feature_value": -0.866025,
+            "shap_value": 0.198404,
+            "abs_shap_value": 0.198404,
+            "direction": "increases_predicted_speed_mph",
+            "rank": 5
+          },
+          {
+            "feature_name": "speed_lag_2",
+            "feature_value": 0.402846,
+            "shap_value": 0.193621,
+            "abs_shap_value": 0.193621,
+            "direction": "increases_predicted_speed_mph",
+            "rank": 6
+          },
+          {
+            "feature_name": "speed_rolling_std",
+            "feature_value": -0.502304,
+            "shap_value": -0.124501,
+            "abs_shap_value": 0.124501,
+            "direction": "decreases_predicted_speed_mph",
+            "rank": 7
+          },
+          {
+            "feature_name": "speed_lag_3",
+            "feature_value": 0.43968,
+            "shap_value": 0.095934,
+            "abs_shap_value": 0.095934,
+            "direction": "increases_predicted_speed_mph",
+            "rank": 8
+          },
+          {
+            "feature_name": "speed_lag_6",
+            "feature_value": 0.480839,
+            "shap_value": 0.057649,
+            "abs_shap_value": 0.057649,
+            "direction": "increases_predicted_speed_mph",
+            "rank": 9
+          },
+          {
+            "feature_name": "speed_rolling_mean",
+            "feature_value": 0.501911,
+            "shap_value": -0.054413,
+            "abs_shap_value": 0.054413,
+            "direction": "decreases_predicted_speed_mph",
+            "rank": 10
+          },
+          {
+            "feature_name": "speed_lag_11",
+            "feature_value": 0.621646,
+            "shap_value": -0.043098,
+            "abs_shap_value": 0.043098,
+            "direction": "decreases_predicted_speed_mph",
+            "rank": 11
+          },
+          {
+            "feature_name": "day_sin",
+            "feature_value": 0.974928,
+            "shap_value": 0.036635,
+            "abs_shap_value": 0.036635,
+            "direction": "increases_predicted_speed_mph",
+            "rank": 12
+          },
+          {
+            "feature_name": "speed_change",
+            "feature_value": 0.087935,
+            "shap_value": 0.02204,
+            "abs_shap_value": 0.02204,
+            "direction": "increases_predicted_speed_mph",
+            "rank": 13
+          },
+          {
+            "feature_name": "is_weekend",
+            "feature_value": 0.0,
+            "shap_value": -0.017678,
+            "abs_shap_value": 0.017678,
+            "direction": "decreases_predicted_speed_mph",
+            "rank": 14
+          },
+          {
+            "feature_name": "is_rush_hour",
+            "feature_value": 1.0,
+            "shap_value": 0.014437,
+            "abs_shap_value": 0.014437,
+            "direction": "increases_predicted_speed_mph",
+            "rank": 15
+          },
+          {
+            "feature_name": "day_cos",
+            "feature_value": -0.222521,
+            "shap_value": -0.004854,
+            "abs_shap_value": 0.004854,
+            "direction": "decreases_predicted_speed_mph",
+            "rank": 16
+          },
+          {
+            "feature_name": "origin_is_zero",
+            "feature_value": 0.0,
+            "shap_value": -0.000984,
+            "abs_shap_value": 0.000984,
+            "direction": "decreases_predicted_speed_mph",
+            "rank": 17
+          }
+        ],
+        "non_causal_disclaimer": "Model feature attributions explain statistical sensitivity of the trained model's numerical output relative to its training background; they do not establish real-world causality or confirm incident root causes.",
+        "warnings": [],
+        "generated_at_utc": "2026-12-07T16:30:29.122292+00:00"
+      }
+    }
+  },
+  "accident_risk": {
+    "logistic_regression": {
+      "explanation_id": "7dce8ba8-b7d5-4070-aff8-b2410e8d0841",
+      "schema_version": "A33.1.0",
+      "explanation_scope": "global",
+      "task_domain": "accident_risk",
+      "dataset_id": "accident_prediction_india_kaggle",
+      "model_key": "accident_risk_logistic_regression",
+      "model_name": "logistic_regression",
+      "model_version": "A26.1.0-logreg",
+      "explainer_method": "shap.LinearExplainer",
+      "output_space": "log_odds",
+      "output_unit": "log_odds",
+      "background_split": "train",
+      "sample_count": 400,
+      "feature_schema": [
+        "Traffic_Density",
+        "Speed_Limit",
+        "Number_of_Vehicles",
+        "Driver_Alcohol",
+        "Driver_Age",
+        "Driver_Experience",
+        "flag_speed_outlier",
+        "Driver_Age_was_missing",
+        "Driver_Experience_was_missing",
+        "Weather_was_missing",
+        "Road_Type_was_missing",
+        "Time_of_Day_was_missing",
+        "Traffic_Density_was_missing",
+        "Speed_Limit_was_missing",
+        "Number_of_Vehicles_was_missing",
+        "Driver_Alcohol_was_missing",
+        "Road_Condition_was_missing",
+        "Vehicle_Type_was_missing",
+        "Road_Light_Condition_was_missing",
+        "time_of_day_approx_hour",
+        "time_of_day_sin",
+        "time_of_day_cos",
+        "is_rush_hour_estimate",
+        "is_adverse_weather",
+        "is_adverse_road_condition",
+        "is_low_visibility",
+        "driver_age_minus_experience",
+        "driver_license_margin_flag",
+        "missing_feature_count",
+        "Weather_Clear",
+        "Weather_Foggy",
+        "Weather_Rainy",
+        "Weather_Snowy",
+        "Weather_Stormy",
+        "Weather_Unknown",
+        "Road_Type_City Road",
+        "Road_Type_Highway",
+        "Road_Type_Mountain Road",
+        "Road_Type_Rural Road",
+        "Road_Type_Unknown",
+        "Time_of_Day_Afternoon",
+        "Time_of_Day_Evening",
+        "Time_of_Day_Morning",
+        "Time_of_Day_Night",
+        "Time_of_Day_Unknown",
+        "Road_Condition_Dry",
+        "Road_Condition_Icy",
+        "Road_Condition_Under Construction",
+        "Road_Condition_Unknown",
+        "Road_Condition_Wet",
+        "Vehicle_Type_Bus",
+        "Vehicle_Type_Car",
+        "Vehicle_Type_Motorcycle",
+        "Vehicle_Type_Truck",
+        "Vehicle_Type_Unknown",
+        "Road_Light_Condition_Artificial Light",
+        "Road_Light_Condition_Daylight",
+        "Road_Light_Condition_No Light",
+        "Road_Light_Condition_Unknown"
+      ],
+      "ranked_features": [
+        {
+          "feature_name": "is_low_visibility",
+          "mean_abs_shap": 0.171146,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.063946,
+          "rank": 1
+        },
+        {
+          "feature_name": "Road_Light_Condition_Daylight",
+          "mean_abs_shap": 0.136097,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.036646,
+          "rank": 2
+        },
+        {
+          "feature_name": "Number_of_Vehicles",
+          "mean_abs_shap": 0.117498,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.12058,
+          "rank": 3
+        },
+        {
+          "feature_name": "is_adverse_road_condition",
+          "mean_abs_shap": 0.103653,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.011471,
+          "rank": 4
+        },
+        {
+          "feature_name": "Weather_Clear",
+          "mean_abs_shap": 0.095164,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.021975,
+          "rank": 5
+        },
+        {
+          "feature_name": "Speed_Limit",
+          "mean_abs_shap": 0.071879,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.067476,
+          "rank": 6
+        },
+        {
+          "feature_name": "Road_Condition_Wet",
+          "mean_abs_shap": 0.067994,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.059734,
+          "rank": 7
+        },
+        {
+          "feature_name": "Weather_Rainy",
+          "mean_abs_shap": 0.06228,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.030087,
+          "rank": 8
+        },
+        {
+          "feature_name": "Vehicle_Type_Car",
+          "mean_abs_shap": 0.060518,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.028008,
+          "rank": 9
+        },
+        {
+          "feature_name": "Driver_Age_was_missing",
+          "mean_abs_shap": 0.057312,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.139521,
+          "rank": 10
+        },
+        {
+          "feature_name": "Driver_Alcohol_was_missing",
+          "mean_abs_shap": 0.055082,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.1293,
+          "rank": 11
+        },
+        {
+          "feature_name": "Road_Light_Condition_No Light",
+          "mean_abs_shap": 0.054405,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.075146,
+          "rank": 12
+        },
+        {
+          "feature_name": "is_adverse_weather",
+          "mean_abs_shap": 0.052882,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.006933,
+          "rank": 13
+        },
+        {
+          "feature_name": "Road_Condition_Icy",
+          "mean_abs_shap": 0.052196,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.045245,
+          "rank": 14
+        },
+        {
+          "feature_name": "Weather_Snowy",
+          "mean_abs_shap": 0.050698,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.06879,
+          "rank": 15
+        },
+        {
+          "feature_name": "Road_Condition_Dry",
+          "mean_abs_shap": 0.048063,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.000721,
+          "rank": 16
+        },
+        {
+          "feature_name": "Number_of_Vehicles_was_missing",
+          "mean_abs_shap": 0.046204,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.10141,
+          "rank": 17
+        },
+        {
+          "feature_name": "Traffic_Density_was_missing",
+          "mean_abs_shap": 0.045637,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.078674,
+          "rank": 18
+        },
+        {
+          "feature_name": "Driver_Alcohol",
+          "mean_abs_shap": 0.043588,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.039876,
+          "rank": 19
+        },
+        {
+          "feature_name": "missing_feature_count",
+          "mean_abs_shap": 0.042906,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.02184,
+          "rank": 20
+        },
+        {
+          "feature_name": "Speed_Limit_was_missing",
+          "mean_abs_shap": 0.042611,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.077015,
+          "rank": 21
+        },
+        {
+          "feature_name": "driver_age_minus_experience",
+          "mean_abs_shap": 0.041732,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.048911,
+          "rank": 22
+        },
+        {
+          "feature_name": "Traffic_Density",
+          "mean_abs_shap": 0.033121,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.028807,
+          "rank": 23
+        },
+        {
+          "feature_name": "Weather_Foggy",
+          "mean_abs_shap": 0.033045,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.036906,
+          "rank": 24
+        },
+        {
+          "feature_name": "time_of_day_sin",
+          "mean_abs_shap": 0.028596,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.019524,
+          "rank": 25
+        },
+        {
+          "feature_name": "Road_Type_Highway",
+          "mean_abs_shap": 0.027971,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.000699,
+          "rank": 26
+        },
+        {
+          "feature_name": "Road_Condition_Under Construction",
+          "mean_abs_shap": 0.027917,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.036587,
+          "rank": 27
+        },
+        {
+          "feature_name": "Road_Light_Condition_Artificial Light",
+          "mean_abs_shap": 0.026901,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.000404,
+          "rank": 28
+        },
+        {
+          "feature_name": "Driver_Age",
+          "mean_abs_shap": 0.024666,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.014826,
+          "rank": 29
+        },
+        {
+          "feature_name": "Driver_Experience_was_missing",
+          "mean_abs_shap": 0.021199,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.043769,
+          "rank": 30
+        },
+        {
+          "feature_name": "time_of_day_approx_hour",
+          "mean_abs_shap": 0.017462,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.012716,
+          "rank": 31
+        },
+        {
+          "feature_name": "Vehicle_Type_Bus",
+          "mean_abs_shap": 0.015445,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.044626,
+          "rank": 32
+        },
+        {
+          "feature_name": "Road_Type_was_missing",
+          "mean_abs_shap": 0.014032,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.032938,
+          "rank": 33
+        },
+        {
+          "feature_name": "Road_Type_Unknown",
+          "mean_abs_shap": 0.014032,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.032938,
+          "rank": 34
+        },
+        {
+          "feature_name": "Vehicle_Type_was_missing",
+          "mean_abs_shap": 0.013449,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.026985,
+          "rank": 35
+        },
+        {
+          "feature_name": "Vehicle_Type_Unknown",
+          "mean_abs_shap": 0.013449,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.026985,
+          "rank": 36
+        },
+        {
+          "feature_name": "Road_Type_City Road",
+          "mean_abs_shap": 0.012915,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.006599,
+          "rank": 37
+        },
+        {
+          "feature_name": "Time_of_Day_Evening",
+          "mean_abs_shap": 0.012231,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.007545,
+          "rank": 38
+        },
+        {
+          "feature_name": "Road_Condition_was_missing",
+          "mean_abs_shap": 0.010959,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.023314,
+          "rank": 39
+        },
+        {
+          "feature_name": "Road_Condition_Unknown",
+          "mean_abs_shap": 0.010959,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.023314,
+          "rank": 40
+        },
+        {
+          "feature_name": "Road_Type_Mountain Road",
+          "mean_abs_shap": 0.010515,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.023848,
+          "rank": 41
+        },
+        {
+          "feature_name": "driver_license_margin_flag",
+          "mean_abs_shap": 0.010497,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.033798,
+          "rank": 42
+        },
+        {
+          "feature_name": "Vehicle_Type_Motorcycle",
+          "mean_abs_shap": 0.010488,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.013072,
+          "rank": 43
+        },
+        {
+          "feature_name": "Weather_Stormy",
+          "mean_abs_shap": 0.010134,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.019263,
+          "rank": 44
+        },
+        {
+          "feature_name": "Driver_Experience",
+          "mean_abs_shap": 0.009933,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.006229,
+          "rank": 45
+        },
+        {
+          "feature_name": "Time_of_Day_Morning",
+          "mean_abs_shap": 0.00978,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.005497,
+          "rank": 46
+        },
+        {
+          "feature_name": "Road_Type_Rural Road",
+          "mean_abs_shap": 0.009761,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.010581,
+          "rank": 47
+        },
+        {
+          "feature_name": "time_of_day_cos",
+          "mean_abs_shap": 0.009604,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.006537,
+          "rank": 48
+        },
+        {
+          "feature_name": "Vehicle_Type_Truck",
+          "mean_abs_shap": 0.009499,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.012665,
+          "rank": 49
+        },
+        {
+          "feature_name": "Weather_was_missing",
+          "mean_abs_shap": 0.007735,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.016455,
+          "rank": 50
+        },
+        {
+          "feature_name": "Weather_Unknown",
+          "mean_abs_shap": 0.007735,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.016455,
+          "rank": 51
+        },
+        {
+          "feature_name": "flag_speed_outlier",
+          "mean_abs_shap": 0.005553,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.016044,
+          "rank": 52
+        },
+        {
+          "feature_name": "is_rush_hour_estimate",
+          "mean_abs_shap": 0.004015,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 6e-05,
+          "rank": 53
+        },
+        {
+          "feature_name": "Time_of_Day_Night",
+          "mean_abs_shap": 0.003961,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.004051,
+          "rank": 54
+        },
+        {
+          "feature_name": "Road_Light_Condition_was_missing",
+          "mean_abs_shap": 0.001785,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.004047,
+          "rank": 55
+        },
+        {
+          "feature_name": "Road_Light_Condition_Unknown",
+          "mean_abs_shap": 0.001785,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.004047,
+          "rank": 56
+        },
+        {
+          "feature_name": "Time_of_Day_Afternoon",
+          "mean_abs_shap": 0.001355,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.000482,
+          "rank": 57
+        },
+        {
+          "feature_name": "Time_of_Day_was_missing",
+          "mean_abs_shap": 0.001173,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.003092,
+          "rank": 58
+        },
+        {
+          "feature_name": "Time_of_Day_Unknown",
+          "mean_abs_shap": 0.001173,
+          "mean_signed_shap": -0.0,
+          "std_abs_shap": 0.003092,
+          "rank": 59
+        }
+      ],
+      "non_causal_disclaimer": "Model feature attributions explain statistical sensitivity of the trained model's numerical output relative to its training background; they do not establish real-world causality or confirm incident root causes.",
+      "notes": [
+        "Calibration status: NOT_CALIBRATED (NOT_APPLIED_INSUFFICIENT_VALIDATION_DATA). Scores represent relative scenario risk propensity, not calibrated crash probability.",
+        "Computed strictly on datasets/processed/accident_risk/splits/train.parquet (59 model-ready standardized features)."
+      ],
+      "generated_at_utc": "2026-12-07T16:30:29.465110+00:00"
+    },
+    "random_forest": {
+      "explanation_id": "302a445f-288d-4e91-a2cc-d88c98117f02",
+      "schema_version": "A33.1.0",
+      "explanation_scope": "global",
+      "task_domain": "accident_risk",
+      "dataset_id": "accident_prediction_india_kaggle",
+      "model_key": "accident_risk_random_forest",
+      "model_name": "random_forest",
+      "model_version": "A26.1.0-rf",
+      "explainer_method": "shap.TreeExplainer",
+      "output_space": "class_1_score",
+      "output_unit": "class_1_score",
+      "background_split": "train",
+      "sample_count": 400,
+      "feature_schema": [
+        "Traffic_Density",
+        "Speed_Limit",
+        "Number_of_Vehicles",
+        "Driver_Alcohol",
+        "Driver_Age",
+        "Driver_Experience",
+        "flag_speed_outlier",
+        "Driver_Age_was_missing",
+        "Driver_Experience_was_missing",
+        "Weather_was_missing",
+        "Road_Type_was_missing",
+        "Time_of_Day_was_missing",
+        "Traffic_Density_was_missing",
+        "Speed_Limit_was_missing",
+        "Number_of_Vehicles_was_missing",
+        "Driver_Alcohol_was_missing",
+        "Road_Condition_was_missing",
+        "Vehicle_Type_was_missing",
+        "Road_Light_Condition_was_missing",
+        "time_of_day_approx_hour",
+        "time_of_day_sin",
+        "time_of_day_cos",
+        "is_rush_hour_estimate",
+        "is_adverse_weather",
+        "is_adverse_road_condition",
+        "is_low_visibility",
+        "driver_age_minus_experience",
+        "driver_license_margin_flag",
+        "missing_feature_count",
+        "Weather_Clear",
+        "Weather_Foggy",
+        "Weather_Rainy",
+        "Weather_Snowy",
+        "Weather_Stormy",
+        "Weather_Unknown",
+        "Road_Type_City Road",
+        "Road_Type_Highway",
+        "Road_Type_Mountain Road",
+        "Road_Type_Rural Road",
+        "Road_Type_Unknown",
+        "Time_of_Day_Afternoon",
+        "Time_of_Day_Evening",
+        "Time_of_Day_Morning",
+        "Time_of_Day_Night",
+        "Time_of_Day_Unknown",
+        "Road_Condition_Dry",
+        "Road_Condition_Icy",
+        "Road_Condition_Under Construction",
+        "Road_Condition_Unknown",
+        "Road_Condition_Wet",
+        "Vehicle_Type_Bus",
+        "Vehicle_Type_Car",
+        "Vehicle_Type_Motorcycle",
+        "Vehicle_Type_Truck",
+        "Vehicle_Type_Unknown",
+        "Road_Light_Condition_Artificial Light",
+        "Road_Light_Condition_Daylight",
+        "Road_Light_Condition_No Light",
+        "Road_Light_Condition_Unknown"
+      ],
+      "ranked_features": [
+        {
+          "feature_name": "is_adverse_road_condition",
+          "mean_abs_shap": 0.013037,
+          "mean_signed_shap": -0.000246,
+          "std_abs_shap": 0.004057,
+          "rank": 1
+        },
+        {
+          "feature_name": "Driver_Age",
+          "mean_abs_shap": 0.011199,
+          "mean_signed_shap": -0.005458,
+          "std_abs_shap": 0.013879,
+          "rank": 2
+        },
+        {
+          "feature_name": "Driver_Experience",
+          "mean_abs_shap": 0.009686,
+          "mean_signed_shap": -0.00372,
+          "std_abs_shap": 0.01326,
+          "rank": 3
+        },
+        {
+          "feature_name": "Number_of_Vehicles",
+          "mean_abs_shap": 0.009587,
+          "mean_signed_shap": -0.002143,
+          "std_abs_shap": 0.005281,
+          "rank": 4
+        },
+        {
+          "feature_name": "driver_age_minus_experience",
+          "mean_abs_shap": 0.008624,
+          "mean_signed_shap": -0.002305,
+          "std_abs_shap": 0.00563,
+          "rank": 5
+        },
+        {
+          "feature_name": "Weather_Rainy",
+          "mean_abs_shap": 0.008218,
+          "mean_signed_shap": -0.000701,
+          "std_abs_shap": 0.005647,
+          "rank": 6
+        },
+        {
+          "feature_name": "Weather_Clear",
+          "mean_abs_shap": 0.007884,
+          "mean_signed_shap": -0.001108,
+          "std_abs_shap": 0.003214,
+          "rank": 7
+        },
+        {
+          "feature_name": "Road_Condition_Wet",
+          "mean_abs_shap": 0.007021,
+          "mean_signed_shap": -0.000574,
+          "std_abs_shap": 0.007308,
+          "rank": 8
+        },
+        {
+          "feature_name": "is_adverse_weather",
+          "mean_abs_shap": 0.006422,
+          "mean_signed_shap": -0.000565,
+          "std_abs_shap": 0.002578,
+          "rank": 9
+        },
+        {
+          "feature_name": "Road_Condition_Dry",
+          "mean_abs_shap": 0.006349,
+          "mean_signed_shap": -0.001075,
+          "std_abs_shap": 0.003057,
+          "rank": 10
+        },
+        {
+          "feature_name": "Road_Condition_Under Construction",
+          "mean_abs_shap": 0.005329,
+          "mean_signed_shap": -0.000401,
+          "std_abs_shap": 0.007931,
+          "rank": 11
+        },
+        {
+          "feature_name": "missing_feature_count",
+          "mean_abs_shap": 0.004975,
+          "mean_signed_shap": -0.000995,
+          "std_abs_shap": 0.003567,
+          "rank": 12
+        },
+        {
+          "feature_name": "Traffic_Density",
+          "mean_abs_shap": 0.003968,
+          "mean_signed_shap": -0.000869,
+          "std_abs_shap": 0.00253,
+          "rank": 13
+        },
+        {
+          "feature_name": "time_of_day_approx_hour",
+          "mean_abs_shap": 0.003659,
+          "mean_signed_shap": -0.000821,
+          "std_abs_shap": 0.003373,
+          "rank": 14
+        },
+        {
+          "feature_name": "time_of_day_sin",
+          "mean_abs_shap": 0.003403,
+          "mean_signed_shap": -0.001172,
+          "std_abs_shap": 0.003148,
+          "rank": 15
+        },
+        {
+          "feature_name": "Road_Type_Highway",
+          "mean_abs_shap": 0.002949,
+          "mean_signed_shap": -0.000595,
+          "std_abs_shap": 0.001802,
+          "rank": 16
+        },
+        {
+          "feature_name": "Number_of_Vehicles_was_missing",
+          "mean_abs_shap": 0.002798,
+          "mean_signed_shap": -0.000217,
+          "std_abs_shap": 0.006863,
+          "rank": 17
+        },
+        {
+          "feature_name": "Speed_Limit",
+          "mean_abs_shap": 0.002591,
+          "mean_signed_shap": -0.001609,
+          "std_abs_shap": 0.002624,
+          "rank": 18
+        },
+        {
+          "feature_name": "Road_Light_Condition_Artificial Light",
+          "mean_abs_shap": 0.002589,
+          "mean_signed_shap": -0.000377,
+          "std_abs_shap": 0.001611,
+          "rank": 19
+        },
+        {
+          "feature_name": "Driver_Age_was_missing",
+          "mean_abs_shap": 0.002487,
+          "mean_signed_shap": -0.000145,
+          "std_abs_shap": 0.006513,
+          "rank": 20
+        },
+        {
+          "feature_name": "Driver_Alcohol_was_missing",
+          "mean_abs_shap": 0.002322,
+          "mean_signed_shap": -0.000619,
+          "std_abs_shap": 0.003963,
+          "rank": 21
+        },
+        {
+          "feature_name": "Road_Light_Condition_No Light",
+          "mean_abs_shap": 0.002304,
+          "mean_signed_shap": -0.000118,
+          "std_abs_shap": 0.003523,
+          "rank": 22
+        },
+        {
+          "feature_name": "is_rush_hour_estimate",
+          "mean_abs_shap": 0.002221,
+          "mean_signed_shap": -0.000318,
+          "std_abs_shap": 0.001422,
+          "rank": 23
+        },
+        {
+          "feature_name": "is_low_visibility",
+          "mean_abs_shap": 0.002056,
+          "mean_signed_shap": -0.000338,
+          "std_abs_shap": 0.001618,
+          "rank": 24
+        },
+        {
+          "feature_name": "Vehicle_Type_Car",
+          "mean_abs_shap": 0.001884,
+          "mean_signed_shap": -0.000617,
+          "std_abs_shap": 0.001401,
+          "rank": 25
+        },
+        {
+          "feature_name": "Road_Type_Rural Road",
+          "mean_abs_shap": 0.001858,
+          "mean_signed_shap": -0.00054,
+          "std_abs_shap": 0.001921,
+          "rank": 26
+        },
+        {
+          "feature_name": "time_of_day_cos",
+          "mean_abs_shap": 0.001826,
+          "mean_signed_shap": -0.000671,
+          "std_abs_shap": 0.001516,
+          "rank": 27
+        },
+        {
+          "feature_name": "Road_Condition_Icy",
+          "mean_abs_shap": 0.0017,
+          "mean_signed_shap": -0.000588,
+          "std_abs_shap": 0.001684,
+          "rank": 28
+        },
+        {
+          "feature_name": "Speed_Limit_was_missing",
+          "mean_abs_shap": 0.001508,
+          "mean_signed_shap": -0.00019,
+          "std_abs_shap": 0.002445,
+          "rank": 29
+        },
+        {
+          "feature_name": "Time_of_Day_Evening",
+          "mean_abs_shap": 0.001479,
+          "mean_signed_shap": -0.000349,
+          "std_abs_shap": 0.001099,
+          "rank": 30
+        },
+        {
+          "feature_name": "Vehicle_Type_Bus",
+          "mean_abs_shap": 0.001447,
+          "mean_signed_shap": -0.000371,
+          "std_abs_shap": 0.003088,
+          "rank": 31
+        },
+        {
+          "feature_name": "Road_Light_Condition_Unknown",
+          "mean_abs_shap": 0.00143,
+          "mean_signed_shap": -2.7e-05,
+          "std_abs_shap": 0.003386,
+          "rank": 32
+        },
+        {
+          "feature_name": "Weather_Foggy",
+          "mean_abs_shap": 0.001407,
+          "mean_signed_shap": -0.000517,
+          "std_abs_shap": 0.002626,
+          "rank": 33
+        },
+        {
+          "feature_name": "Driver_Alcohol",
+          "mean_abs_shap": 0.001297,
+          "mean_signed_shap": -0.000369,
+          "std_abs_shap": 0.001668,
+          "rank": 34
+        },
+        {
+          "feature_name": "Weather_Snowy",
+          "mean_abs_shap": 0.001251,
+          "mean_signed_shap": -0.000428,
+          "std_abs_shap": 0.00154,
+          "rank": 35
+        },
+        {
+          "feature_name": "Road_Type_City Road",
+          "mean_abs_shap": 0.001212,
+          "mean_signed_shap": -0.000579,
+          "std_abs_shap": 0.001471,
+          "rank": 36
+        },
+        {
+          "feature_name": "Time_of_Day_Morning",
+          "mean_abs_shap": 0.001207,
+          "mean_signed_shap": -0.000321,
+          "std_abs_shap": 0.00133,
+          "rank": 37
+        },
+        {
+          "feature_name": "Weather_Unknown",
+          "mean_abs_shap": 0.001173,
+          "mean_signed_shap": -0.000137,
+          "std_abs_shap": 0.002915,
+          "rank": 38
+        },
+        {
+          "feature_name": "Vehicle_Type_Truck",
+          "mean_abs_shap": 0.001165,
+          "mean_signed_shap": -0.00063,
+          "std_abs_shap": 0.001756,
+          "rank": 39
+        },
+        {
+          "feature_name": "Time_of_Day_Afternoon",
+          "mean_abs_shap": 0.001151,
+          "mean_signed_shap": -0.000215,
+          "std_abs_shap": 0.001059,
+          "rank": 40
+        },
+        {
+          "feature_name": "Road_Type_Unknown",
+          "mean_abs_shap": 0.001098,
+          "mean_signed_shap": -0.000194,
+          "std_abs_shap": 0.002126,
+          "rank": 41
+        },
+        {
+          "feature_name": "Traffic_Density_was_missing",
+          "mean_abs_shap": 0.001067,
+          "mean_signed_shap": -0.000184,
+          "std_abs_shap": 0.001712,
+          "rank": 42
+        },
+        {
+          "feature_name": "Vehicle_Type_Unknown",
+          "mean_abs_shap": 0.000949,
+          "mean_signed_shap": -9.6e-05,
+          "std_abs_shap": 0.002214,
+          "rank": 43
+        },
+        {
+          "feature_name": "Road_Condition_Unknown",
+          "mean_abs_shap": 0.000948,
+          "mean_signed_shap": -0.000261,
+          "std_abs_shap": 0.001511,
+          "rank": 44
+        },
+        {
+          "feature_name": "Road_Light_Condition_was_missing",
+          "mean_abs_shap": 0.000947,
+          "mean_signed_shap": -6e-05,
+          "std_abs_shap": 0.00237,
+          "rank": 45
+        },
+        {
+          "feature_name": "Road_Light_Condition_Daylight",
+          "mean_abs_shap": 0.00094,
+          "mean_signed_shap": -0.000358,
+          "std_abs_shap": 0.000801,
+          "rank": 46
+        },
+        {
+          "feature_name": "Road_Condition_was_missing",
+          "mean_abs_shap": 0.000906,
+          "mean_signed_shap": -0.000156,
+          "std_abs_shap": 0.001656,
+          "rank": 47
+        },
+        {
+          "feature_name": "Weather_was_missing",
+          "mean_abs_shap": 0.000879,
+          "mean_signed_shap": -9.7e-05,
+          "std_abs_shap": 0.002202,
+          "rank": 48
+        },
+        {
+          "feature_name": "Vehicle_Type_was_missing",
+          "mean_abs_shap": 0.000811,
+          "mean_signed_shap": -6.5e-05,
+          "std_abs_shap": 0.001851,
+          "rank": 49
+        },
+        {
+          "feature_name": "Road_Type_was_missing",
+          "mean_abs_shap": 0.00081,
+          "mean_signed_shap": -0.000248,
+          "std_abs_shap": 0.001366,
+          "rank": 50
+        },
+        {
+          "feature_name": "Vehicle_Type_Motorcycle",
+          "mean_abs_shap": 0.000632,
+          "mean_signed_shap": -0.000246,
+          "std_abs_shap": 0.000856,
+          "rank": 51
+        },
+        {
+          "feature_name": "Time_of_Day_Night",
+          "mean_abs_shap": 0.000613,
+          "mean_signed_shap": -0.00031,
+          "std_abs_shap": 0.000758,
+          "rank": 52
+        },
+        {
+          "feature_name": "Road_Type_Mountain Road",
+          "mean_abs_shap": 0.000492,
+          "mean_signed_shap": -0.000122,
+          "std_abs_shap": 0.00151,
+          "rank": 53
+        },
+        {
+          "feature_name": "Driver_Experience_was_missing",
+          "mean_abs_shap": 0.000412,
+          "mean_signed_shap": -0.000247,
+          "std_abs_shap": 0.001421,
+          "rank": 54
+        },
+        {
+          "feature_name": "driver_license_margin_flag",
+          "mean_abs_shap": 0.000373,
+          "mean_signed_shap": -5.6e-05,
+          "std_abs_shap": 0.001019,
+          "rank": 55
+        },
+        {
+          "feature_name": "flag_speed_outlier",
+          "mean_abs_shap": 0.000294,
+          "mean_signed_shap": -6.2e-05,
+          "std_abs_shap": 0.000693,
+          "rank": 56
+        },
+        {
+          "feature_name": "Weather_Stormy",
+          "mean_abs_shap": 0.000245,
+          "mean_signed_shap": -0.000104,
+          "std_abs_shap": 0.000731,
+          "rank": 57
+        },
+        {
+          "feature_name": "Time_of_Day_was_missing",
+          "mean_abs_shap": 0.000168,
+          "mean_signed_shap": -7e-06,
+          "std_abs_shap": 0.000481,
+          "rank": 58
+        },
+        {
+          "feature_name": "Time_of_Day_Unknown",
+          "mean_abs_shap": 9.3e-05,
+          "mean_signed_shap": -4.6e-05,
+          "std_abs_shap": 0.000216,
+          "rank": 59
+        }
+      ],
+      "non_causal_disclaimer": "Model feature attributions explain statistical sensitivity of the trained model's numerical output relative to its training background; they do not establish real-world causality or confirm incident root causes.",
+      "notes": [
+        "Calibration status: NOT_CALIBRATED (NOT_APPLIED_INSUFFICIENT_VALIDATION_DATA). Scores represent relative scenario risk propensity, not calibrated crash probability.",
+        "Computed strictly on datasets/processed/accident_risk/splits/train.parquet (59 model-ready standardized features)."
+      ],
+      "generated_at_utc": "2026-12-07T16:30:29.703413+00:00"
+    },
+    "xgboost": {
+      "explanation_id": "2953d99f-e2d9-486c-9dca-ae0e0e292d23",
+      "schema_version": "A33.1.0",
+      "explanation_scope": "global",
+      "task_domain": "accident_risk",
+      "dataset_id": "accident_prediction_india_kaggle",
+      "model_key": "accident_risk_xgboost",
+      "model_name": "xgboost",
+      "model_version": "A26.1.0-xgb",
+      "explainer_method": "shap.TreeExplainer",
+      "output_space": "log_odds",
+      "output_unit": "log_odds",
+      "background_split": "train",
+      "sample_count": 400,
+      "feature_schema": [
+        "Traffic_Density",
+        "Speed_Limit",
+        "Number_of_Vehicles",
+        "Driver_Alcohol",
+        "Driver_Age",
+        "Driver_Experience",
+        "flag_speed_outlier",
+        "Driver_Age_was_missing",
+        "Driver_Experience_was_missing",
+        "Weather_was_missing",
+        "Road_Type_was_missing",
+        "Time_of_Day_was_missing",
+        "Traffic_Density_was_missing",
+        "Speed_Limit_was_missing",
+        "Number_of_Vehicles_was_missing",
+        "Driver_Alcohol_was_missing",
+        "Road_Condition_was_missing",
+        "Vehicle_Type_was_missing",
+        "Road_Light_Condition_was_missing",
+        "time_of_day_approx_hour",
+        "time_of_day_sin",
+        "time_of_day_cos",
+        "is_rush_hour_estimate",
+        "is_adverse_weather",
+        "is_adverse_road_condition",
+        "is_low_visibility",
+        "driver_age_minus_experience",
+        "driver_license_margin_flag",
+        "missing_feature_count",
+        "Weather_Clear",
+        "Weather_Foggy",
+        "Weather_Rainy",
+        "Weather_Snowy",
+        "Weather_Stormy",
+        "Weather_Unknown",
+        "Road_Type_City Road",
+        "Road_Type_Highway",
+        "Road_Type_Mountain Road",
+        "Road_Type_Rural Road",
+        "Road_Type_Unknown",
+        "Time_of_Day_Afternoon",
+        "Time_of_Day_Evening",
+        "Time_of_Day_Morning",
+        "Time_of_Day_Night",
+        "Time_of_Day_Unknown",
+        "Road_Condition_Dry",
+        "Road_Condition_Icy",
+        "Road_Condition_Under Construction",
+        "Road_Condition_Unknown",
+        "Road_Condition_Wet",
+        "Vehicle_Type_Bus",
+        "Vehicle_Type_Car",
+        "Vehicle_Type_Motorcycle",
+        "Vehicle_Type_Truck",
+        "Vehicle_Type_Unknown",
+        "Road_Light_Condition_Artificial Light",
+        "Road_Light_Condition_Daylight",
+        "Road_Light_Condition_No Light",
+        "Road_Light_Condition_Unknown"
+      ],
+      "ranked_features": [
+        {
+          "feature_name": "Driver_Age",
+          "mean_abs_shap": 0.189506,
+          "mean_signed_shap": -0.039314,
+          "std_abs_shap": 0.151292,
+          "rank": 1
+        },
+        {
+          "feature_name": "Driver_Experience",
+          "mean_abs_shap": 0.126699,
+          "mean_signed_shap": -0.040649,
+          "std_abs_shap": 0.138532,
+          "rank": 2
+        },
+        {
+          "feature_name": "Number_of_Vehicles",
+          "mean_abs_shap": 0.11158,
+          "mean_signed_shap": -0.011544,
+          "std_abs_shap": 0.069063,
+          "rank": 3
+        },
+        {
+          "feature_name": "driver_age_minus_experience",
+          "mean_abs_shap": 0.085623,
+          "mean_signed_shap": -0.009042,
+          "std_abs_shap": 0.045987,
+          "rank": 4
+        },
+        {
+          "feature_name": "is_adverse_road_condition",
+          "mean_abs_shap": 0.068588,
+          "mean_signed_shap": -0.002144,
+          "std_abs_shap": 0.028265,
+          "rank": 5
+        },
+        {
+          "feature_name": "Weather_Rainy",
+          "mean_abs_shap": 0.067193,
+          "mean_signed_shap": -0.003721,
+          "std_abs_shap": 0.046453,
+          "rank": 6
+        },
+        {
+          "feature_name": "missing_feature_count",
+          "mean_abs_shap": 0.052428,
+          "mean_signed_shap": -0.002951,
+          "std_abs_shap": 0.025511,
+          "rank": 7
+        },
+        {
+          "feature_name": "Road_Condition_Wet",
+          "mean_abs_shap": 0.05051,
+          "mean_signed_shap": -0.004219,
+          "std_abs_shap": 0.054827,
+          "rank": 8
+        },
+        {
+          "feature_name": "Weather_Clear",
+          "mean_abs_shap": 0.046353,
+          "mean_signed_shap": -0.002659,
+          "std_abs_shap": 0.019001,
+          "rank": 9
+        },
+        {
+          "feature_name": "time_of_day_approx_hour",
+          "mean_abs_shap": 0.035509,
+          "mean_signed_shap": -0.006029,
+          "std_abs_shap": 0.020912,
+          "rank": 10
+        },
+        {
+          "feature_name": "Driver_Age_was_missing",
+          "mean_abs_shap": 0.030206,
+          "mean_signed_shap": -0.004089,
+          "std_abs_shap": 0.085139,
+          "rank": 11
+        },
+        {
+          "feature_name": "Road_Light_Condition_Artificial Light",
+          "mean_abs_shap": 0.029525,
+          "mean_signed_shap": -0.001423,
+          "std_abs_shap": 0.012512,
+          "rank": 12
+        },
+        {
+          "feature_name": "Road_Type_Highway",
+          "mean_abs_shap": 0.02562,
+          "mean_signed_shap": -0.003723,
+          "std_abs_shap": 0.015482,
+          "rank": 13
+        },
+        {
+          "feature_name": "Speed_Limit",
+          "mean_abs_shap": 0.023542,
+          "mean_signed_shap": -0.00326,
+          "std_abs_shap": 0.022859,
+          "rank": 14
+        },
+        {
+          "feature_name": "Road_Condition_Under Construction",
+          "mean_abs_shap": 0.022407,
+          "mean_signed_shap": -0.002825,
+          "std_abs_shap": 0.037434,
+          "rank": 15
+        },
+        {
+          "feature_name": "Road_Condition_Dry",
+          "mean_abs_shap": 0.021238,
+          "mean_signed_shap": -0.000568,
+          "std_abs_shap": 0.010031,
+          "rank": 16
+        },
+        {
+          "feature_name": "Traffic_Density",
+          "mean_abs_shap": 0.020538,
+          "mean_signed_shap": -0.004256,
+          "std_abs_shap": 0.018805,
+          "rank": 17
+        },
+        {
+          "feature_name": "Driver_Alcohol_was_missing",
+          "mean_abs_shap": 0.020355,
+          "mean_signed_shap": -0.003497,
+          "std_abs_shap": 0.041172,
+          "rank": 18
+        },
+        {
+          "feature_name": "Road_Type_Rural Road",
+          "mean_abs_shap": 0.014127,
+          "mean_signed_shap": -0.00426,
+          "std_abs_shap": 0.015109,
+          "rank": 19
+        },
+        {
+          "feature_name": "Number_of_Vehicles_was_missing",
+          "mean_abs_shap": 0.01381,
+          "mean_signed_shap": -0.001928,
+          "std_abs_shap": 0.036128,
+          "rank": 20
+        },
+        {
+          "feature_name": "time_of_day_sin",
+          "mean_abs_shap": 0.012856,
+          "mean_signed_shap": -0.002063,
+          "std_abs_shap": 0.01059,
+          "rank": 21
+        },
+        {
+          "feature_name": "Weather_Foggy",
+          "mean_abs_shap": 0.011873,
+          "mean_signed_shap": -0.00337,
+          "std_abs_shap": 0.020856,
+          "rank": 22
+        },
+        {
+          "feature_name": "Road_Type_City Road",
+          "mean_abs_shap": 0.011803,
+          "mean_signed_shap": -0.001251,
+          "std_abs_shap": 0.011272,
+          "rank": 23
+        },
+        {
+          "feature_name": "Vehicle_Type_Car",
+          "mean_abs_shap": 0.011109,
+          "mean_signed_shap": -0.00261,
+          "std_abs_shap": 0.009943,
+          "rank": 24
+        },
+        {
+          "feature_name": "Road_Light_Condition_was_missing",
+          "mean_abs_shap": 0.010992,
+          "mean_signed_shap": -0.001343,
+          "std_abs_shap": 0.02859,
+          "rank": 25
+        },
+        {
+          "feature_name": "Driver_Alcohol",
+          "mean_abs_shap": 0.010899,
+          "mean_signed_shap": -0.002276,
+          "std_abs_shap": 0.011961,
+          "rank": 26
+        },
+        {
+          "feature_name": "Road_Light_Condition_Daylight",
+          "mean_abs_shap": 0.010293,
+          "mean_signed_shap": -0.001085,
+          "std_abs_shap": 0.005606,
+          "rank": 27
+        },
+        {
+          "feature_name": "Speed_Limit_was_missing",
+          "mean_abs_shap": 0.009931,
+          "mean_signed_shap": 3e-05,
+          "std_abs_shap": 0.019322,
+          "rank": 28
+        },
+        {
+          "feature_name": "Traffic_Density_was_missing",
+          "mean_abs_shap": 0.008434,
+          "mean_signed_shap": 0.000325,
+          "std_abs_shap": 0.018251,
+          "rank": 29
+        },
+        {
+          "feature_name": "Road_Condition_was_missing",
+          "mean_abs_shap": 0.008343,
+          "mean_signed_shap": -0.00173,
+          "std_abs_shap": 0.016348,
+          "rank": 30
+        },
+        {
+          "feature_name": "Road_Condition_Icy",
+          "mean_abs_shap": 0.007829,
+          "mean_signed_shap": -0.002466,
+          "std_abs_shap": 0.010854,
+          "rank": 31
+        },
+        {
+          "feature_name": "Time_of_Day_Afternoon",
+          "mean_abs_shap": 0.007343,
+          "mean_signed_shap": -0.000866,
+          "std_abs_shap": 0.009693,
+          "rank": 32
+        },
+        {
+          "feature_name": "Vehicle_Type_was_missing",
+          "mean_abs_shap": 0.00708,
+          "mean_signed_shap": -0.001897,
+          "std_abs_shap": 0.020765,
+          "rank": 33
+        },
+        {
+          "feature_name": "Road_Light_Condition_No Light",
+          "mean_abs_shap": 0.006813,
+          "mean_signed_shap": -0.000641,
+          "std_abs_shap": 0.014428,
+          "rank": 34
+        },
+        {
+          "feature_name": "time_of_day_cos",
+          "mean_abs_shap": 0.006472,
+          "mean_signed_shap": -0.001117,
+          "std_abs_shap": 0.004738,
+          "rank": 35
+        },
+        {
+          "feature_name": "Vehicle_Type_Bus",
+          "mean_abs_shap": 0.006422,
+          "mean_signed_shap": -0.000982,
+          "std_abs_shap": 0.017001,
+          "rank": 36
+        },
+        {
+          "feature_name": "is_rush_hour_estimate",
+          "mean_abs_shap": 0.006242,
+          "mean_signed_shap": -0.000877,
+          "std_abs_shap": 0.004517,
+          "rank": 37
+        },
+        {
+          "feature_name": "is_low_visibility",
+          "mean_abs_shap": 0.005912,
+          "mean_signed_shap": -0.002179,
+          "std_abs_shap": 0.005611,
+          "rank": 38
+        },
+        {
+          "feature_name": "is_adverse_weather",
+          "mean_abs_shap": 0.005376,
+          "mean_signed_shap": -0.001171,
+          "std_abs_shap": 0.005101,
+          "rank": 39
+        },
+        {
+          "feature_name": "Weather_Snowy",
+          "mean_abs_shap": 0.004063,
+          "mean_signed_shap": -0.000518,
+          "std_abs_shap": 0.006485,
+          "rank": 40
+        },
+        {
+          "feature_name": "Vehicle_Type_Unknown",
+          "mean_abs_shap": 0.003297,
+          "mean_signed_shap": -0.000347,
+          "std_abs_shap": 0.007862,
+          "rank": 41
+        },
+        {
+          "feature_name": "Road_Type_Mountain Road",
+          "mean_abs_shap": 0.002695,
+          "mean_signed_shap": -0.000669,
+          "std_abs_shap": 0.007505,
+          "rank": 42
+        },
+        {
+          "feature_name": "Driver_Experience_was_missing",
+          "mean_abs_shap": 0.002228,
+          "mean_signed_shap": -0.000568,
+          "std_abs_shap": 0.006843,
+          "rank": 43
+        },
+        {
+          "feature_name": "Weather_was_missing",
+          "mean_abs_shap": 0.002126,
+          "mean_signed_shap": -0.000332,
+          "std_abs_shap": 0.004768,
+          "rank": 44
+        },
+        {
+          "feature_name": "Road_Type_was_missing",
+          "mean_abs_shap": 0.001537,
+          "mean_signed_shap": -0.000384,
+          "std_abs_shap": 0.003562,
+          "rank": 45
+        },
+        {
+          "feature_name": "Vehicle_Type_Motorcycle",
+          "mean_abs_shap": 0.001034,
+          "mean_signed_shap": -0.000218,
+          "std_abs_shap": 0.002182,
+          "rank": 46
+        },
+        {
+          "feature_name": "Weather_Unknown",
+          "mean_abs_shap": 0.00071,
+          "mean_signed_shap": -0.000385,
+          "std_abs_shap": 0.002103,
+          "rank": 47
+        },
+        {
+          "feature_name": "flag_speed_outlier",
+          "mean_abs_shap": 0.0,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.0,
+          "rank": 48
+        },
+        {
+          "feature_name": "Time_of_Day_was_missing",
+          "mean_abs_shap": 0.0,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.0,
+          "rank": 49
+        },
+        {
+          "feature_name": "driver_license_margin_flag",
+          "mean_abs_shap": 0.0,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.0,
+          "rank": 50
+        },
+        {
+          "feature_name": "Weather_Stormy",
+          "mean_abs_shap": 0.0,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.0,
+          "rank": 51
+        },
+        {
+          "feature_name": "Road_Type_Unknown",
+          "mean_abs_shap": 0.0,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.0,
+          "rank": 52
+        },
+        {
+          "feature_name": "Time_of_Day_Evening",
+          "mean_abs_shap": 0.0,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.0,
+          "rank": 53
+        },
+        {
+          "feature_name": "Time_of_Day_Morning",
+          "mean_abs_shap": 0.0,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.0,
+          "rank": 54
+        },
+        {
+          "feature_name": "Time_of_Day_Night",
+          "mean_abs_shap": 0.0,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.0,
+          "rank": 55
+        },
+        {
+          "feature_name": "Time_of_Day_Unknown",
+          "mean_abs_shap": 0.0,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.0,
+          "rank": 56
+        },
+        {
+          "feature_name": "Road_Condition_Unknown",
+          "mean_abs_shap": 0.0,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.0,
+          "rank": 57
+        },
+        {
+          "feature_name": "Vehicle_Type_Truck",
+          "mean_abs_shap": 0.0,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.0,
+          "rank": 58
+        },
+        {
+          "feature_name": "Road_Light_Condition_Unknown",
+          "mean_abs_shap": 0.0,
+          "mean_signed_shap": 0.0,
+          "std_abs_shap": 0.0,
+          "rank": 59
+        }
+      ],
+      "non_causal_disclaimer": "Model feature attributions explain statistical sensitivity of the trained model's numerical output relative to its training background; they do not establish real-world causality or confirm incident root causes.",
+      "notes": [
+        "Calibration status: NOT_CALIBRATED (baseline_comparator). Scores represent relative scenario risk propensity, not calibrated crash probability.",
+        "Computed strictly on datasets/processed/accident_risk/splits/train.parquet (59 model-ready standardized features)."
+      ],
+      "generated_at_utc": "2026-12-07T16:30:29.740529+00:00"
+    },
+    "local_example": {
+      "prediction": {
+        "prediction_id": "17234519-25bc-4595-9f9a-3af4b5447852",
+        "target_definition": "accident_risk_label (relative scenario risk score inside training distribution; NOT calibrated real-world probability)",
+        "road_or_geographical_identifier": null,
+        "prediction_timestamp": "2026-12-07T16:30:30.616963+00:00",
+        "prediction_horizon": "condition_based_scenario_snapshot",
+        "predicted_class": 0,
+        "relative_risk_score": 0.363775,
+        "risk_category": "low_relative_risk",
+        "decision_threshold": 0.4,
+        "model_name": "logistic_regression",
+        "model_version": "A26.1.0-logreg",
+        "calibration_status": "NOT_CALIBRATED (NOT_APPLIED_INSUFFICIENT_VALIDATION_DATA)",
+        "warnings": [
+          "Uncalibrated relative scenario score (not calibrated accident probability; no road_id/GPS context)."
+        ]
+      },
+      "local_explanation": {
+        "explanation_id": "fe74a3a1-fa07-4a7a-88b4-787469b17e61",
+        "schema_version": "A33.1.0",
+        "explanation_scope": "local",
+        "prediction_id": "17234519-25bc-4595-9f9a-3af4b5447852",
+        "task_domain": "accident_risk",
+        "dataset_id": "accident_prediction_india_kaggle",
+        "entity_identifier": "scenario_snapshot_no_road_id",
+        "timestamp": "2026-12-07T16:30:30.616963+00:00",
+        "model_key": "accident_risk_logistic_regression",
+        "model_name": "logistic_regression",
+        "model_version": "A26.1.0-logreg",
+        "explainer_method": "shap.LinearExplainer",
+        "output_space": "log_odds",
+        "output_unit": "log_odds",
+        "base_value": -0.050451,
+        "shap_sum": -0.508568,
+        "explained_output_value": -0.559019,
+        "additivity_error": 0.0,
+        "predicted_value": 0.363775,
+        "prediction_summary": {
+          "predicted_class": 0,
+          "relative_risk_score": 0.363775,
+          "risk_category": "low_relative_risk",
+          "decision_threshold": 0.4,
+          "calibration_status": "NOT_CALIBRATED (NOT_APPLIED_INSUFFICIENT_VALIDATION_DATA)"
+        },
+        "feature_schema": [
+          "Traffic_Density",
+          "Speed_Limit",
+          "Number_of_Vehicles",
+          "Driver_Alcohol",
+          "Driver_Age",
+          "Driver_Experience",
+          "flag_speed_outlier",
+          "Driver_Age_was_missing",
+          "Driver_Experience_was_missing",
+          "Weather_was_missing",
+          "Road_Type_was_missing",
+          "Time_of_Day_was_missing",
+          "Traffic_Density_was_missing",
+          "Speed_Limit_was_missing",
+          "Number_of_Vehicles_was_missing",
+          "Driver_Alcohol_was_missing",
+          "Road_Condition_was_missing",
+          "Vehicle_Type_was_missing",
+          "Road_Light_Condition_was_missing",
+          "time_of_day_approx_hour",
+          "time_of_day_sin",
+          "time_of_day_cos",
+          "is_rush_hour_estimate",
+          "is_adverse_weather",
+          "is_adverse_road_condition",
+          "is_low_visibility",
+          "driver_age_minus_experience",
+          "driver_license_margin_flag",
+          "missing_feature_count",
+          "Weather_Clear",
+          "Weather_Foggy",
+          "Weather_Rainy",
+          "Weather_Snowy",
+          "Weather_Stormy",
+          "Weather_Unknown",
+          "Road_Type_City Road",
+          "Road_Type_Highway",
+          "Road_Type_Mountain Road",
+          "Road_Type_Rural Road",
+          "Road_Type_Unknown",
+          "Time_of_Day_Afternoon",
+          "Time_of_Day_Evening",
+          "Time_of_Day_Morning",
+          "Time_of_Day_Night",
+          "Time_of_Day_Unknown",
+          "Road_Condition_Dry",
+          "Road_Condition_Icy",
+          "Road_Condition_Under Construction",
+          "Road_Condition_Unknown",
+          "Road_Condition_Wet",
+          "Vehicle_Type_Bus",
+          "Vehicle_Type_Car",
+          "Vehicle_Type_Motorcycle",
+          "Vehicle_Type_Truck",
+          "Vehicle_Type_Unknown",
+          "Road_Light_Condition_Artificial Light",
+          "Road_Light_Condition_Daylight",
+          "Road_Light_Condition_No Light",
+          "Road_Light_Condition_Unknown"
+        ],
+        "top_positive_contributors": [
+          {
+            "feature_name": "driver_age_minus_experience",
+            "feature_value": 4.077464,
+            "shap_value": 0.248004,
+            "abs_shap_value": 0.248004,
+            "direction": "increases_relative_risk",
+            "rank": 2
+          },
+          {
+            "feature_name": "driver_license_margin_flag",
+            "feature_value": 0.0,
+            "shap_value": 0.233266,
+            "abs_shap_value": 0.233266,
+            "direction": "increases_relative_risk",
+            "rank": 3
+          },
+          {
+            "feature_name": "Driver_Alcohol",
+            "feature_value": 2.304419,
+            "shap_value": 0.134115,
+            "abs_shap_value": 0.134115,
+            "direction": "increases_relative_risk",
+            "rank": 5
+          },
+          {
+            "feature_name": "is_low_visibility",
+            "feature_value": 1.0,
+            "shap_value": 0.126775,
+            "abs_shap_value": 0.126775,
+            "direction": "increases_relative_risk",
+            "rank": 7
+          },
+          {
+            "feature_name": "Number_of_Vehicles",
+            "feature_value": 0.399736,
+            "shap_value": 0.063331,
+            "abs_shap_value": 0.063331,
+            "direction": "increases_relative_risk",
+            "rank": 12
+          }
+        ],
+        "top_negative_contributors": [
+          {
+            "feature_name": "Road_Light_Condition_No Light",
+            "feature_value": 1.0,
+            "shap_value": -0.286342,
+            "abs_shap_value": 0.286342,
+            "direction": "decreases_relative_risk",
+            "rank": 1
+          },
+          {
+            "feature_name": "Road_Condition_Wet",
+            "feature_value": 1.0,
+            "shap_value": -0.199983,
+            "abs_shap_value": 0.199983,
+            "direction": "decreases_relative_risk",
+            "rank": 4
+          },
+          {
+            "feature_name": "Weather_Foggy",
+            "feature_value": 1.0,
+            "shap_value": -0.129589,
+            "abs_shap_value": 0.129589,
+            "direction": "decreases_relative_risk",
+            "rank": 6
+          },
+          {
+            "feature_name": "is_adverse_road_condition",
+            "feature_value": 1.0,
+            "shap_value": -0.116464,
+            "abs_shap_value": 0.116464,
+            "direction": "decreases_relative_risk",
+            "rank": 8
+          },
+          {
+            "feature_name": "Road_Light_Condition_Daylight",
+            "feature_value": 0.0,
+            "shap_value": -0.108014,
+            "abs_shap_value": 0.108014,
+            "direction": "decreases_relative_risk",
+            "rank": 9
+          }
+        ],
+        "all_contributions": [
+          {
+            "feature_name": "Road_Light_Condition_No Light",
+            "feature_value": 1.0,
+            "shap_value": -0.286342,
+            "abs_shap_value": 0.286342,
+            "direction": "decreases_relative_risk",
+            "rank": 1
+          },
+          {
+            "feature_name": "driver_age_minus_experience",
+            "feature_value": 4.077464,
+            "shap_value": 0.248004,
+            "abs_shap_value": 0.248004,
+            "direction": "increases_relative_risk",
+            "rank": 2
+          },
+          {
+            "feature_name": "driver_license_margin_flag",
+            "feature_value": 0.0,
+            "shap_value": 0.233266,
+            "abs_shap_value": 0.233266,
+            "direction": "increases_relative_risk",
+            "rank": 3
+          },
+          {
+            "feature_name": "Road_Condition_Wet",
+            "feature_value": 1.0,
+            "shap_value": -0.199983,
+            "abs_shap_value": 0.199983,
+            "direction": "decreases_relative_risk",
+            "rank": 4
+          },
+          {
+            "feature_name": "Driver_Alcohol",
+            "feature_value": 2.304419,
+            "shap_value": 0.134115,
+            "abs_shap_value": 0.134115,
+            "direction": "increases_relative_risk",
+            "rank": 5
+          },
+          {
+            "feature_name": "Weather_Foggy",
+            "feature_value": 1.0,
+            "shap_value": -0.129589,
+            "abs_shap_value": 0.129589,
+            "direction": "decreases_relative_risk",
+            "rank": 6
+          },
+          {
+            "feature_name": "is_low_visibility",
+            "feature_value": 1.0,
+            "shap_value": 0.126775,
+            "abs_shap_value": 0.126775,
+            "direction": "increases_relative_risk",
+            "rank": 7
+          },
+          {
+            "feature_name": "is_adverse_road_condition",
+            "feature_value": 1.0,
+            "shap_value": -0.116464,
+            "abs_shap_value": 0.116464,
+            "direction": "decreases_relative_risk",
+            "rank": 8
+          },
+          {
+            "feature_name": "Road_Light_Condition_Daylight",
+            "feature_value": 0.0,
+            "shap_value": -0.108014,
+            "abs_shap_value": 0.108014,
+            "direction": "decreases_relative_risk",
+            "rank": 9
+          },
+          {
+            "feature_name": "Speed_Limit",
+            "feature_value": 0.993294,
+            "shap_value": -0.101528,
+            "abs_shap_value": 0.101528,
+            "direction": "decreases_relative_risk",
+            "rank": 10
+          },
+          {
+            "feature_name": "Weather_Clear",
+            "feature_value": 0.0,
+            "shap_value": -0.077685,
+            "abs_shap_value": 0.077685,
+            "direction": "decreases_relative_risk",
+            "rank": 11
+          },
+          {
+            "feature_name": "Number_of_Vehicles",
+            "feature_value": 0.399736,
+            "shap_value": 0.063331,
+            "abs_shap_value": 0.063331,
+            "direction": "increases_relative_risk",
+            "rank": 12
+          },
+          {
+            "feature_name": "Traffic_Density",
+            "feature_value": 1.300664,
+            "shap_value": -0.058108,
+            "abs_shap_value": 0.058108,
+            "direction": "decreases_relative_risk",
+            "rank": 13
+          },
+          {
+            "feature_name": "Road_Condition_Dry",
+            "feature_value": 0.0,
+            "shap_value": -0.048795,
+            "abs_shap_value": 0.048795,
+            "direction": "decreases_relative_risk",
+            "rank": 14
+          },
+          {
+            "feature_name": "is_adverse_weather",
+            "feature_value": 1.0,
+            "shap_value": -0.046798,
+            "abs_shap_value": 0.046798,
+            "direction": "decreases_relative_risk",
+            "rank": 15
+          },
+          {
+            "feature_name": "Weather_Rainy",
+            "feature_value": 0.0,
+            "shap_value": 0.0434,
+            "abs_shap_value": 0.0434,
+            "direction": "increases_relative_risk",
+            "rank": 16
+          },
+          {
+            "feature_name": "Vehicle_Type_Car",
+            "feature_value": 1.0,
+            "shap_value": -0.042618,
+            "abs_shap_value": 0.042618,
+            "direction": "decreases_relative_risk",
+            "rank": 17
+          },
+          {
+            "feature_name": "Driver_Age",
+            "feature_value": -1.318636,
+            "shap_value": -0.038854,
+            "abs_shap_value": 0.038854,
+            "direction": "decreases_relative_risk",
+            "rank": 18
+          },
+          {
+            "feature_name": "missing_feature_count",
+            "feature_value": -0.808308,
+            "shap_value": 0.038829,
+            "abs_shap_value": 0.038829,
+            "direction": "increases_relative_risk",
+            "rank": 19
+          },
+          {
+            "feature_name": "time_of_day_approx_hour",
+            "feature_value": 1.747759,
+            "shap_value": 0.036685,
+            "abs_shap_value": 0.036685,
+            "direction": "increases_relative_risk",
+            "rank": 20
+          },
+          {
+            "feature_name": "Road_Condition_Icy",
+            "feature_value": 0.0,
+            "shap_value": -0.031538,
+            "abs_shap_value": 0.031538,
+            "direction": "decreases_relative_risk",
+            "rank": 21
+          },
+          {
+            "feature_name": "Driver_Age_was_missing",
+            "feature_value": 0.0,
+            "shap_value": 0.029772,
+            "abs_shap_value": 0.029772,
+            "direction": "increases_relative_risk",
+            "rank": 22
+          },
+          {
+            "feature_name": "Driver_Experience",
+            "feature_value": -2.434089,
+            "shap_value": -0.028803,
+            "abs_shap_value": 0.028803,
+            "direction": "decreases_relative_risk",
+            "rank": 23
+          },
+          {
+            "feature_name": "Driver_Alcohol_was_missing",
+            "feature_value": 0.0,
+            "shap_value": -0.028688,
+            "abs_shap_value": 0.028688,
+            "direction": "decreases_relative_risk",
+            "rank": 24
+          },
+          {
+            "feature_name": "Weather_Snowy",
+            "feature_value": 0.0,
+            "shap_value": -0.028087,
+            "abs_shap_value": 0.028087,
+            "direction": "decreases_relative_risk",
+            "rank": 25
+          },
+          {
+            "feature_name": "Road_Type_Highway",
+            "feature_value": 1.0,
+            "shap_value": -0.027288,
+            "abs_shap_value": 0.027288,
+            "direction": "decreases_relative_risk",
+            "rank": 26
+          },
+          {
+            "feature_name": "Road_Light_Condition_Artificial Light",
+            "feature_value": 0.0,
+            "shap_value": -0.026504,
+            "abs_shap_value": 0.026504,
+            "direction": "decreases_relative_risk",
+            "rank": 27
+          },
+          {
+            "feature_name": "Traffic_Density_was_missing",
+            "feature_value": 0.0,
+            "shap_value": -0.02447,
+            "abs_shap_value": 0.02447,
+            "direction": "decreases_relative_risk",
+            "rank": 28
+          },
+          {
+            "feature_name": "Number_of_Vehicles_was_missing",
+            "feature_value": 0.0,
+            "shap_value": 0.02419,
+            "abs_shap_value": 0.02419,
+            "direction": "increases_relative_risk",
+            "rank": 29
+          },
+          {
+            "feature_name": "time_of_day_cos",
+            "feature_value": 0.965926,
+            "shap_value": -0.023981,
+            "abs_shap_value": 0.023981,
+            "direction": "decreases_relative_risk",
+            "rank": 30
+          },
+          {
+            "feature_name": "Speed_Limit_was_missing",
+            "feature_value": 0.0,
+            "shap_value": -0.022726,
+            "abs_shap_value": 0.022726,
+            "direction": "decreases_relative_risk",
+            "rank": 31
+          },
+          {
+            "feature_name": "Road_Condition_Under Construction",
+            "feature_value": 0.0,
+            "shap_value": 0.015553,
+            "abs_shap_value": 0.015553,
+            "direction": "increases_relative_risk",
+            "rank": 32
+          },
+          {
+            "feature_name": "Time_of_Day_Night",
+            "feature_value": 1.0,
+            "shap_value": -0.013899,
+            "abs_shap_value": 0.013899,
+            "direction": "decreases_relative_risk",
+            "rank": 33
+          },
+          {
+            "feature_name": "Driver_Experience_was_missing",
+            "feature_value": 0.0,
+            "shap_value": 0.011157,
+            "abs_shap_value": 0.011157,
+            "direction": "increases_relative_risk",
+            "rank": 34
+          },
+          {
+            "feature_name": "Road_Type_City Road",
+            "feature_value": 0.0,
+            "shap_value": 0.008876,
+            "abs_shap_value": 0.008876,
+            "direction": "increases_relative_risk",
+            "rank": 35
+          },
+          {
+            "feature_name": "Time_of_Day_Evening",
+            "feature_value": 0.0,
+            "shap_value": -0.008021,
+            "abs_shap_value": 0.008021,
+            "direction": "decreases_relative_risk",
+            "rank": 36
+          },
+          {
+            "feature_name": "Vehicle_Type_Bus",
+            "feature_value": 0.0,
+            "shap_value": -0.007941,
+            "abs_shap_value": 0.007941,
+            "direction": "decreases_relative_risk",
+            "rank": 37
+          },
+          {
+            "feature_name": "Road_Type_was_missing",
+            "feature_value": 0.0,
+            "shap_value": -0.007308,
+            "abs_shap_value": 0.007308,
+            "direction": "decreases_relative_risk",
+            "rank": 38
+          },
+          {
+            "feature_name": "Road_Type_Unknown",
+            "feature_value": 0.0,
+            "shap_value": -0.007308,
+            "abs_shap_value": 0.007308,
+            "direction": "decreases_relative_risk",
+            "rank": 39
+          },
+          {
+            "feature_name": "Vehicle_Type_was_missing",
+            "feature_value": 0.0,
+            "shap_value": 0.007097,
+            "abs_shap_value": 0.007097,
+            "direction": "increases_relative_risk",
+            "rank": 40
+          },
+          {
+            "feature_name": "Vehicle_Type_Unknown",
+            "feature_value": 0.0,
+            "shap_value": 0.007097,
+            "abs_shap_value": 0.007097,
+            "direction": "increases_relative_risk",
+            "rank": 41
+          },
+          {
+            "feature_name": "Time_of_Day_Morning",
+            "feature_value": 0.0,
+            "shap_value": 0.006564,
+            "abs_shap_value": 0.006564,
+            "direction": "increases_relative_risk",
+            "rank": 42
+          },
+          {
+            "feature_name": "Vehicle_Type_Motorcycle",
+            "feature_value": 0.0,
+            "shap_value": -0.005892,
+            "abs_shap_value": 0.005892,
+            "direction": "decreases_relative_risk",
+            "rank": 43
+          },
+          {
+            "feature_name": "Road_Condition_was_missing",
+            "feature_value": 0.0,
+            "shap_value": -0.005753,
+            "abs_shap_value": 0.005753,
+            "direction": "decreases_relative_risk",
+            "rank": 44
+          },
+          {
+            "feature_name": "Road_Condition_Unknown",
+            "feature_value": 0.0,
+            "shap_value": -0.005753,
+            "abs_shap_value": 0.005753,
+            "direction": "decreases_relative_risk",
+            "rank": 45
+          },
+          {
+            "feature_name": "Road_Type_Rural Road",
+            "feature_value": 0.0,
+            "shap_value": -0.005626,
+            "abs_shap_value": 0.005626,
+            "direction": "decreases_relative_risk",
+            "rank": 46
+          },
+          {
+            "feature_name": "Road_Type_Mountain Road",
+            "feature_value": 0.0,
+            "shap_value": 0.005491,
+            "abs_shap_value": 0.005491,
+            "direction": "increases_relative_risk",
+            "rank": 47
+          },
+          {
+            "feature_name": "Weather_Stormy",
+            "feature_value": 0.0,
+            "shap_value": 0.005376,
+            "abs_shap_value": 0.005376,
+            "direction": "increases_relative_risk",
+            "rank": 48
+          },
+          {
+            "feature_name": "Vehicle_Type_Truck",
+            "feature_value": 0.0,
+            "shap_value": 0.005277,
+            "abs_shap_value": 0.005277,
+            "direction": "increases_relative_risk",
+            "rank": 49
+          },
+          {
+            "feature_name": "Weather_was_missing",
+            "feature_value": 0.0,
+            "shap_value": 0.00406,
+            "abs_shap_value": 0.00406,
+            "direction": "increases_relative_risk",
+            "rank": 50
+          },
+          {
+            "feature_name": "Weather_Unknown",
+            "feature_value": 0.0,
+            "shap_value": 0.00406,
+            "abs_shap_value": 0.00406,
+            "direction": "increases_relative_risk",
+            "rank": 51
+          },
+          {
+            "feature_name": "is_rush_hour_estimate",
+            "feature_value": 0.0,
+            "shap_value": -0.003956,
+            "abs_shap_value": 0.003956,
+            "direction": "decreases_relative_risk",
+            "rank": 52
+          },
+          {
+            "feature_name": "flag_speed_outlier",
+            "feature_value": 0.0,
+            "shap_value": -0.002855,
+            "abs_shap_value": 0.002855,
+            "direction": "decreases_relative_risk",
+            "rank": 53
+          },
+          {
+            "feature_name": "time_of_day_sin",
+            "feature_value": -0.258819,
+            "shap_value": 0.001964,
+            "abs_shap_value": 0.001964,
+            "direction": "increases_relative_risk",
+            "rank": 54
+          },
+          {
+            "feature_name": "Time_of_Day_Afternoon",
+            "feature_value": 0.0,
+            "shap_value": 0.001015,
+            "abs_shap_value": 0.001015,
+            "direction": "increases_relative_risk",
+            "rank": 55
+          },
+          {
+            "feature_name": "Road_Light_Condition_was_missing",
+            "feature_value": 0.0,
+            "shap_value": 0.000932,
+            "abs_shap_value": 0.000932,
+            "direction": "increases_relative_risk",
+            "rank": 56
+          },
+          {
+            "feature_name": "Road_Light_Condition_Unknown",
+            "feature_value": 0.0,
+            "shap_value": 0.000932,
+            "abs_shap_value": 0.000932,
+            "direction": "increases_relative_risk",
+            "rank": 57
+          },
+          {
+            "feature_name": "Time_of_Day_was_missing",
+            "feature_value": 0.0,
+            "shap_value": -0.000606,
+            "abs_shap_value": 0.000606,
+            "direction": "decreases_relative_risk",
+            "rank": 58
+          },
+          {
+            "feature_name": "Time_of_Day_Unknown",
+            "feature_value": 0.0,
+            "shap_value": -0.000606,
+            "abs_shap_value": 0.000606,
+            "direction": "decreases_relative_risk",
+            "rank": 59
+          }
+        ],
+        "non_causal_disclaimer": "Model feature attributions explain statistical sensitivity of the trained model's numerical output relative to its training background; they do not establish real-world causality or confirm incident root causes.",
+        "warnings": [
+          "Uncalibrated relative scenario score (not calibrated accident probability; no road_id/GPS context)."
+        ],
+        "generated_at_utc": "2026-12-07T16:30:30.617609+00:00"
+      }
+    }
+  },
+  "anomaly_detection": {
+    "metr_la": {
+      "explanation_id": "6483e49a-2f13-4ced-b2fe-9cfe0ac6b6c3",
+      "schema_version": "A33.1.0",
+      "explanation_scope": "global",
+      "task_domain": "anomaly_detection",
+      "dataset_id": "metr_la",
+      "model_key": "anomaly_isolation_forest",
+      "model_name": "IsolationForest",
+      "model_version": "A30.1.0-isolation_forest",
+      "explainer_method": "shap.TreeExplainer",
+      "output_space": "mean_isolation_path_depth",
+      "output_unit": "tree_depth_edges",
+      "background_split": "train",
+      "sample_count": 400,
+      "feature_schema": [
+        "traffic_speed_z",
+        "clean_speed_change_z",
+        "local_rolling_zscore_z",
+        "conditional_hour_zscore_z",
+        "rolling_std_z",
+        "prev_speed_change_z",
+        "hour_sin",
+        "hour_cos",
+        "is_weekend",
+        "is_rush_hour"
+      ],
+      "ranked_features": [
+        {
+          "feature_name": "is_weekend",
+          "mean_abs_shap": 0.493093,
+          "mean_signed_shap": -0.023873,
+          "std_abs_shap": 0.249826,
+          "rank": 1
+        },
+        {
+          "feature_name": "rolling_std_z",
+          "mean_abs_shap": 0.429452,
+          "mean_signed_shap": -0.157679,
+          "std_abs_shap": 0.6563,
+          "rank": 2
+        },
+        {
+          "feature_name": "is_rush_hour",
+          "mean_abs_shap": 0.349712,
+          "mean_signed_shap": -0.012546,
+          "std_abs_shap": 0.148355,
+          "rank": 3
+        },
+        {
+          "feature_name": "prev_speed_change_z",
+          "mean_abs_shap": 0.310697,
+          "mean_signed_shap": -0.06679,
+          "std_abs_shap": 0.324682,
+          "rank": 4
+        },
+        {
+          "feature_name": "clean_speed_change_z",
+          "mean_abs_shap": 0.291756,
+          "mean_signed_shap": -0.031081,
+          "std_abs_shap": 0.310824,
+          "rank": 5
+        },
+        {
+          "feature_name": "traffic_speed_z",
+          "mean_abs_shap": 0.275294,
+          "mean_signed_shap": 0.002071,
+          "std_abs_shap": 0.31672,
+          "rank": 6
+        },
+        {
+          "feature_name": "local_rolling_zscore_z",
+          "mean_abs_shap": 0.221466,
+          "mean_signed_shap": 0.021205,
+          "std_abs_shap": 0.194635,
+          "rank": 7
+        },
+        {
+          "feature_name": "conditional_hour_zscore_z",
+          "mean_abs_shap": 0.183595,
+          "mean_signed_shap": 0.021739,
+          "std_abs_shap": 0.203655,
+          "rank": 8
+        },
+        {
+          "feature_name": "hour_sin",
+          "mean_abs_shap": 0.171726,
+          "mean_signed_shap": -0.060903,
+          "std_abs_shap": 0.089828,
+          "rank": 9
+        },
+        {
+          "feature_name": "hour_cos",
+          "mean_abs_shap": 0.15653,
+          "mean_signed_shap": -0.037523,
+          "std_abs_shap": 0.088985,
+          "rank": 10
+        }
+      ],
+      "non_causal_disclaimer": "Model feature attributions explain statistical sensitivity of the trained model's numerical output relative to its training background; they do not establish real-world causality or confirm incident root causes.",
+      "notes": [
+        "Negative SHAP values shorten isolation path depth (pushing toward anomaly); positive SHAP values deepen paths (more normal).",
+        "Unsupervised traffic-deviation heuristic only: zero labeled crash or incident ground truth exists on METR-LA/PEMS-BAY."
+      ],
+      "generated_at_utc": "2026-12-07T16:30:32.495298+00:00"
+    },
+    "pems_bay": {
+      "explanation_id": "92db07c7-b4bf-4c18-88d6-6632877e3119",
+      "schema_version": "A33.1.0",
+      "explanation_scope": "global",
+      "task_domain": "anomaly_detection",
+      "dataset_id": "pems_bay",
+      "model_key": "anomaly_isolation_forest",
+      "model_name": "IsolationForest",
+      "model_version": "A30.1.0-isolation_forest",
+      "explainer_method": "shap.TreeExplainer",
+      "output_space": "mean_isolation_path_depth",
+      "output_unit": "tree_depth_edges",
+      "background_split": "train",
+      "sample_count": 400,
+      "feature_schema": [
+        "traffic_speed_z",
+        "clean_speed_change_z",
+        "local_rolling_zscore_z",
+        "conditional_hour_zscore_z",
+        "rolling_std_z",
+        "prev_speed_change_z",
+        "hour_sin",
+        "hour_cos",
+        "is_weekend",
+        "is_rush_hour"
+      ],
+      "ranked_features": [
+        {
+          "feature_name": "is_weekend",
+          "mean_abs_shap": 0.497379,
+          "mean_signed_shap": -0.056831,
+          "std_abs_shap": 0.238192,
+          "rank": 1
+        },
+        {
+          "feature_name": "rolling_std_z",
+          "mean_abs_shap": 0.380384,
+          "mean_signed_shap": -0.087737,
+          "std_abs_shap": 0.600296,
+          "rank": 2
+        },
+        {
+          "feature_name": "is_rush_hour",
+          "mean_abs_shap": 0.363941,
+          "mean_signed_shap": 0.003054,
+          "std_abs_shap": 0.143047,
+          "rank": 3
+        },
+        {
+          "feature_name": "conditional_hour_zscore_z",
+          "mean_abs_shap": 0.30238,
+          "mean_signed_shap": -0.068422,
+          "std_abs_shap": 0.435601,
+          "rank": 4
+        },
+        {
+          "feature_name": "clean_speed_change_z",
+          "mean_abs_shap": 0.229357,
+          "mean_signed_shap": 0.001637,
+          "std_abs_shap": 0.239976,
+          "rank": 5
+        },
+        {
+          "feature_name": "traffic_speed_z",
+          "mean_abs_shap": 0.225951,
+          "mean_signed_shap": -0.021238,
+          "std_abs_shap": 0.275409,
+          "rank": 6
+        },
+        {
+          "feature_name": "local_rolling_zscore_z",
+          "mean_abs_shap": 0.224451,
+          "mean_signed_shap": 0.023889,
+          "std_abs_shap": 0.205214,
+          "rank": 7
+        },
+        {
+          "feature_name": "prev_speed_change_z",
+          "mean_abs_shap": 0.223035,
+          "mean_signed_shap": -0.009639,
+          "std_abs_shap": 0.267869,
+          "rank": 8
+        },
+        {
+          "feature_name": "hour_sin",
+          "mean_abs_shap": 0.179106,
+          "mean_signed_shap": -0.025041,
+          "std_abs_shap": 0.13434,
+          "rank": 9
+        },
+        {
+          "feature_name": "hour_cos",
+          "mean_abs_shap": 0.169742,
+          "mean_signed_shap": -0.062745,
+          "std_abs_shap": 0.175539,
+          "rank": 10
+        }
+      ],
+      "non_causal_disclaimer": "Model feature attributions explain statistical sensitivity of the trained model's numerical output relative to its training background; they do not establish real-world causality or confirm incident root causes.",
+      "notes": [
+        "Negative SHAP values shorten isolation path depth (pushing toward anomaly); positive SHAP values deepen paths (more normal).",
+        "Unsupervised traffic-deviation heuristic only: zero labeled crash or incident ground truth exists on METR-LA/PEMS-BAY."
+      ],
+      "generated_at_utc": "2026-12-07T16:30:36.086353+00:00"
+    },
+    "local_example": {
+      "event": {
+        "event_id": "bcfd178f-5af9-44b5-84d8-5c80ca5473aa",
+        "schema_version": "A32.1.0",
+        "dataset_id": "metr_la",
+        "road_segment_id": null,
+        "sensor_id": "717461",
+        "timestamp": "2012-05-24T00:00:00+00:00",
+        "emitted_at_utc": "2026-12-07T16:30:41.044584+00:00",
+        "anomaly_score": 0.728385,
+        "detection_status": "POSSIBLE_TRAFFIC_DISRUPTION",
+        "event_category": "TRAFFIC_DISRUPTION",
+        "traffic_observation": {
+          "traffic_speed_mph": 5.5,
+          "speed_unit": "mph",
+          "expected_baseline_speed_mph": null,
+          "clean_speed_change_mph": null,
+          "is_sensor_outage": false
+        },
+        "model_name": "isolation_forest",
+        "model_version": "A30.1.0-isolation_forest",
+        "detection_threshold": 0.620345,
+        "feature_summary": {
+          "traffic_speed_z": -4.139807,
+          "clean_speed_change_z": -5.423627,
+          "local_rolling_zscore_z": -3.734154,
+          "conditional_hour_zscore_z": -12.695076,
+          "rolling_std_z": 1.304466,
+          "prev_speed_change_z": -6.525332,
+          "hour_sin": 0.0,
+          "hour_cos": 1.0,
+          "is_weekend": 0.0,
+          "is_rush_hour": 0.0
+        },
+        "event_metadata": {
+          "consecutive_anomalous_steps": 3,
+          "persistence_required_steps": 3,
+          "threshold_method": "Train score quantile 0.99",
+          "score_interpretation": "Negated sklearn IsolationForest.score_samples (higher = shorter tree path = more anomalous)",
+          "detection_confidence": null,
+          "confidence_note": "No labeled incident ground truth exists on METR-LA/PEMS-BAY."
+        },
+        "warnings": [
+          "anomaly_score is an uncalibrated unsupervised deviation score (NOT accident probability).",
+          "road_segment_id unavailable (0/532 sensors geocoded); retained verified sensor_id only.",
+          "Isolation Forest scores may decay on flat depressed-speed plateaus after initial shock onset."
+        ]
+      },
+      "local_explanation": {
+        "explanation_id": "4828fd69-e749-4b4a-a650-cd93de94344a",
+        "schema_version": "A33.1.0",
+        "explanation_scope": "local",
+        "prediction_id": "bcfd178f-5af9-44b5-84d8-5c80ca5473aa",
+        "task_domain": "anomaly_detection",
+        "dataset_id": "metr_la",
+        "entity_identifier": "717461",
+        "timestamp": "2012-05-24T00:00:00+00:00",
+        "model_key": "anomaly_isolation_forest",
+        "model_name": "isolation_forest",
+        "model_version": "A30.1.0-isolation_forest",
+        "explainer_method": "shap.TreeExplainer",
+        "output_space": "mean_isolation_path_depth",
+        "output_unit": "tree_depth_edges",
+        "base_value": 11.952576,
+        "shap_sum": -7.268398,
+        "explained_output_value": 4.684179,
+        "additivity_error": 0.0,
+        "predicted_value": 0.728385,
+        "prediction_summary": {
+          "event_id": "bcfd178f-5af9-44b5-84d8-5c80ca5473aa",
+          "sensor_id": "717461",
+          "road_segment_id": null,
+          "detection_status": "POSSIBLE_TRAFFIC_DISRUPTION",
+          "anomaly_score": 0.728385,
+          "detection_threshold": 0.620345,
+          "depth_sign_note": "Negative SHAP shortens isolation depth (stronger anomaly contribution)."
+        },
+        "feature_schema": [
+          "traffic_speed_z",
+          "clean_speed_change_z",
+          "local_rolling_zscore_z",
+          "conditional_hour_zscore_z",
+          "rolling_std_z",
+          "prev_speed_change_z",
+          "hour_sin",
+          "hour_cos",
+          "is_weekend",
+          "is_rush_hour"
+        ],
+        "top_positive_contributors": [
+          {
+            "feature_name": "is_weekend",
+            "feature_value": 0.0,
+            "shap_value": 0.167577,
+            "abs_shap_value": 0.167577,
+            "direction": "toward_normal_deeper_path",
+            "rank": 8
+          },
+          {
+            "feature_name": "is_rush_hour",
+            "feature_value": 0.0,
+            "shap_value": 0.09306,
+            "abs_shap_value": 0.09306,
+            "direction": "toward_normal_deeper_path",
+            "rank": 9
+          },
+          {
+            "feature_name": "hour_sin",
+            "feature_value": 0.0,
+            "shap_value": 0.05007,
+            "abs_shap_value": 0.05007,
+            "direction": "toward_normal_deeper_path",
+            "rank": 10
+          }
+        ],
+        "top_negative_contributors": [
+          {
+            "feature_name": "conditional_hour_zscore_z",
+            "feature_value": -12.695076,
+            "shap_value": -1.761483,
+            "abs_shap_value": 1.761483,
+            "direction": "toward_anomaly_shorter_depth",
+            "rank": 1
+          },
+          {
+            "feature_name": "traffic_speed_z",
+            "feature_value": -4.139807,
+            "shap_value": -1.609237,
+            "abs_shap_value": 1.609237,
+            "direction": "toward_anomaly_shorter_depth",
+            "rank": 2
+          },
+          {
+            "feature_name": "clean_speed_change_z",
+            "feature_value": -5.423627,
+            "shap_value": -1.306382,
+            "abs_shap_value": 1.306382,
+            "direction": "toward_anomaly_shorter_depth",
+            "rank": 3
+          },
+          {
+            "feature_name": "prev_speed_change_z",
+            "feature_value": -6.525332,
+            "shap_value": -1.301369,
+            "abs_shap_value": 1.301369,
+            "direction": "toward_anomaly_shorter_depth",
+            "rank": 4
+          },
+          {
+            "feature_name": "local_rolling_zscore_z",
+            "feature_value": -3.734154,
+            "shap_value": -0.996543,
+            "abs_shap_value": 0.996543,
+            "direction": "toward_anomaly_shorter_depth",
+            "rank": 5
+          }
+        ],
+        "all_contributions": [
+          {
+            "feature_name": "conditional_hour_zscore_z",
+            "feature_value": -12.695076,
+            "shap_value": -1.761483,
+            "abs_shap_value": 1.761483,
+            "direction": "toward_anomaly_shorter_depth",
+            "rank": 1
+          },
+          {
+            "feature_name": "traffic_speed_z",
+            "feature_value": -4.139807,
+            "shap_value": -1.609237,
+            "abs_shap_value": 1.609237,
+            "direction": "toward_anomaly_shorter_depth",
+            "rank": 2
+          },
+          {
+            "feature_name": "clean_speed_change_z",
+            "feature_value": -5.423627,
+            "shap_value": -1.306382,
+            "abs_shap_value": 1.306382,
+            "direction": "toward_anomaly_shorter_depth",
+            "rank": 3
+          },
+          {
+            "feature_name": "prev_speed_change_z",
+            "feature_value": -6.525332,
+            "shap_value": -1.301369,
+            "abs_shap_value": 1.301369,
+            "direction": "toward_anomaly_shorter_depth",
+            "rank": 4
+          },
+          {
+            "feature_name": "local_rolling_zscore_z",
+            "feature_value": -3.734154,
+            "shap_value": -0.996543,
+            "abs_shap_value": 0.996543,
+            "direction": "toward_anomaly_shorter_depth",
+            "rank": 5
+          },
+          {
+            "feature_name": "rolling_std_z",
+            "feature_value": 1.304466,
+            "shap_value": -0.403459,
+            "abs_shap_value": 0.403459,
+            "direction": "toward_anomaly_shorter_depth",
+            "rank": 6
+          },
+          {
+            "feature_name": "hour_cos",
+            "feature_value": 1.0,
+            "shap_value": -0.200631,
+            "abs_shap_value": 0.200631,
+            "direction": "toward_anomaly_shorter_depth",
+            "rank": 7
+          },
+          {
+            "feature_name": "is_weekend",
+            "feature_value": 0.0,
+            "shap_value": 0.167577,
+            "abs_shap_value": 0.167577,
+            "direction": "toward_normal_deeper_path",
+            "rank": 8
+          },
+          {
+            "feature_name": "is_rush_hour",
+            "feature_value": 0.0,
+            "shap_value": 0.09306,
+            "abs_shap_value": 0.09306,
+            "direction": "toward_normal_deeper_path",
+            "rank": 9
+          },
+          {
+            "feature_name": "hour_sin",
+            "feature_value": 0.0,
+            "shap_value": 0.05007,
+            "abs_shap_value": 0.05007,
+            "direction": "toward_normal_deeper_path",
+            "rank": 10
+          }
+        ],
+        "non_causal_disclaimer": "Model feature attributions explain statistical sensitivity of the trained model's numerical output relative to its training background; they do not establish real-world causality or confirm incident root causes. Furthermore, this unsupervised IsolationForest attribution reflects statistical speed/change deviation only and does not confirm crashes or physical incidents.",
+        "warnings": [
+          "anomaly_score is an uncalibrated unsupervised deviation score (NOT accident probability).",
+          "road_segment_id unavailable (0/532 sensors geocoded); retained verified sensor_id only.",
+          "Isolation Forest scores may decay on flat depressed-speed plateaus after initial shock onset."
+        ],
+        "generated_at_utc": "2026-12-07T16:30:41.046088+00:00"
+      }
+    }
+  },
+  "plots": [
+    "reports\\explainability\\plots\\traffic_xgboost_global_shap.png",
+    "reports\\explainability\\plots\\traffic_xgboost_shap_beeswarm.png",
+    "reports\\explainability\\plots\\traffic_xgboost_local_example.png",
+    "reports\\explainability\\plots\\risk_global_shap.png",
+    "reports\\explainability\\plots\\risk_logreg_shap_beeswarm.png",
+    "reports\\explainability\\plots\\risk_logreg_local_example.png",
+    "reports\\explainability\\plots\\anomaly_isoforest_global_shap.png",
+    "reports\\explainability\\plots\\anomaly_isoforest_local_example.png"
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": "A37.1.0",
+  "run": {
+    "run_id": "60e8917b-f9c2-49a8-86c2-fd30e545add0",
+    "experiment_id": "f12aa455-17b6-41d6-a93e-84b49dd90996",
+    "experiment_name": "roadguard/traffic_forecasting/baselines",
+    "run_name": "a18-pems_bay-persistence",
+    "task_id": "A18",
+    "model_name": "Persistence",
+    "model_version": "baseline-a18",
+    "status": "FINISHED",
+    "start_time_utc": "2026-12-07T09:58:14.965871+00:00",
+    "end_time_utc": "2026-12-07T09:58:14.965871+00:00",
+    "tags": {
+      "dataset_id": "pems_bay",
+      "pipeline": "A18"
+    }
+  },
+  "parameters": {
+    "algorithm": "persistence",
+    "random_seed": null,
+    "horizons_minutes": [
+      15,
+      30,
+      60
+    ],
+    "preprocessing": "zero_dropouts_masked"
+  },
+  "metrics": {
+    "test_15min_mae": 1.5912,
+    "test_15min_rmse": 3.3859,
+    "test_15min_mape_pct": 3.2303,
+    "test_15min_smape_pct": 3.1508,
+    "test_30min_mae": 2.1713,
+    "test_30min_rmse": 4.948,
+    "test_30min_mape_pct": 4.64,
+    "test_30min_smape_pct": 4.3835,
+    "test_60min_mae": 3.0398,
+    "test_60min_rmse": 6.9842,
+    "test_60min_mape_pct": 6.8231,
+    "test_60min_smape_pct": 6.1941,
+    "val_15min_mae": 1.6939,
+    "val_30min_mae": 2.3792,
+    "val_60min_mae": 3.4361
+  },
+  "datasets": [
+    {
+      "dataset_name": "pems_bay",
+      "dataset_source": "PEMS-BAY",
+      "target_variable": "traffic_speed",
+      "dataset_version": "A17_harmonized_splits",
+      "dataset_fingerprint": "scaler_sha256:556d55a193403ec2a83f4ab07d3e6ccd0cce824146bd3a923e2565eb1324705f",
+      "dimensions": {
+        "num_sensors": 325,
+        "total_timestamps": 52116,
+        "sampling_interval_minutes": 5,
+        "train_archive_exists": true
+      },
+      "feature_schema": [
+        "traffic_speed"
+      ],
+      "split_info": {
+        "train": {
+          "rows": 36481,
+          "start": "2017-01-01 00:00:00",
+          "end": "2017-05-07 17:00:00"
+        },
+        "val": {
+          "rows": 5211,
+          "start": "2017-05-07 17:05:00",
+          "end": "2017-05-25 19:15:00"
+        },
+        "test": {
+          "rows": 10424,
+          "start": "2017-05-25 19:20:00",
+          "end": "2017-06-30 23:55:00"
+        }
+      },
+      "missing_fields": []
+    }
+  ],
+  "evaluation_metadata": {
+    "evaluation_dataset": "pems_bay",
+    "evaluation_period": {
+      "rows": 10424,
+      "start": "2017-05-25 19:20:00",
+      "end": "2017-06-30 23:55:00"
+    }
+  },
+  "artifacts": [
+    {
+      "artifact_name": "baseline_results.json",
+      "artifact_type": "report",
+      "artifact_path": "reports/traffic_forecasting/baseline_results.json",
+      "exists_on_disk": true,
+      "size_bytes": 12678,
+      "sha256_checksum": "1f1b17e8aa9129bb65351da986b077c5c94d9f548d8b3f86477e29b05ca61308",
+      "note": null
+    },
+    {
+      "artifact_name": "baseline_report.md",
+      "artifact_type": "report",
+      "artifact_path": "reports/traffic_forecasting/baseline_report.md",
+      "exists_on_disk": true,
+      "size_bytes": 4483,
+      "sha256_checksum": "be289d73ca8fc77711c4a45efc771f5466b6fd2048e1fc07d0ef53779edccf64",
+      "note": null
+    }
+  ],
+  "environment_info": {
+    "python_version": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "package_versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.4.1",
+      "tensorflow": "2.20.0",
+      "shap": "0.52.0",
+      "joblib": "1.5.2",
+      "networkx": "3.6.1"
+    }
+  },
+  "reproducibility_status": "REPRODUCIBLE_IF_SPLITS_PRESENT",
+  "missing_metadata": [
+    "no_serialized_model_binary_heuristic_only"
+  ],
+  "notes": []
+}

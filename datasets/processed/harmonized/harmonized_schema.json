@@ -1,0 +1,254 @@
+{
+  "primary_entity": "ONE DATASET + ONE SENSOR + ONE TIMESTAMP",
+  "total_columns": 31,
+  "columns": [
+    {
+      "name": "dataset_id",
+      "data_type": "string",
+      "description": "Canonical lowercase dataset key",
+      "unit": "categorical",
+      "source": "Engineered (Identity)",
+      "nullable": false
+    },
+    {
+      "name": "source_dataset",
+      "data_type": "string",
+      "description": "Original dataset name (METR-LA / PEMS-BAY)",
+      "unit": "categorical",
+      "source": "Source Metadata",
+      "nullable": false
+    },
+    {
+      "name": "source_file",
+      "data_type": "string",
+      "description": "Original raw CSV filename",
+      "unit": "categorical",
+      "source": "Source Metadata",
+      "nullable": false
+    },
+    {
+      "name": "sensor_id",
+      "data_type": "string",
+      "description": "Original traffic sensor identifier",
+      "unit": "identifier",
+      "source": "Raw Column Header",
+      "nullable": false
+    },
+    {
+      "name": "sensor_index",
+      "data_type": "int32",
+      "description": "0-based deterministic column order index within source dataset",
+      "unit": "index",
+      "source": "Source Column Order",
+      "nullable": false
+    },
+    {
+      "name": "road_id",
+      "data_type": "string",
+      "description": "Nullable placeholder for future A14/A15 road-segment ID",
+      "unit": "identifier",
+      "source": "Graph Interface (Null)",
+      "nullable": true
+    },
+    {
+      "name": "graph_edge_id",
+      "data_type": "string",
+      "description": "Nullable placeholder for future A14/A15 graph edge ID",
+      "unit": "identifier",
+      "source": "Graph Interface (Null)",
+      "nullable": true
+    },
+    {
+      "name": "timestamp",
+      "data_type": "timestamp[ns]",
+      "description": "Observation timestamp preserved in source local wall time",
+      "unit": "datetime",
+      "source": "Raw Timestamp Column",
+      "nullable": false
+    },
+    {
+      "name": "sampling_interval_sec",
+      "data_type": "int32",
+      "description": "Nominal dataset sampling interval in seconds (300 = 5 min)",
+      "unit": "seconds",
+      "source": "Derived Metadata",
+      "nullable": false
+    },
+    {
+      "name": "hour",
+      "data_type": "int8",
+      "description": "Hour of day [0, 23]",
+      "unit": "hours",
+      "source": "Engineered (Temporal)",
+      "nullable": false
+    },
+    {
+      "name": "day_of_week",
+      "data_type": "int8",
+      "description": "Day of week [0=Monday, 6=Sunday]",
+      "unit": "days",
+      "source": "Engineered (Temporal)",
+      "nullable": false
+    },
+    {
+      "name": "day_of_month",
+      "data_type": "int8",
+      "description": "Day of month [1, 31]",
+      "unit": "days",
+      "source": "Engineered (Temporal)",
+      "nullable": false
+    },
+    {
+      "name": "month",
+      "data_type": "int8",
+      "description": "Month of year [1, 12]",
+      "unit": "months",
+      "source": "Engineered (Temporal)",
+      "nullable": false
+    },
+    {
+      "name": "is_weekend",
+      "data_type": "int8",
+      "description": "Weekend binary flag (1 for Saturday/Sunday, else 0)",
+      "unit": "binary",
+      "source": "Engineered (Temporal)",
+      "nullable": false
+    },
+    {
+      "name": "is_rush_hour",
+      "data_type": "int8",
+      "description": "Commute peak flag (hours 7-10 or 16-19)",
+      "unit": "binary",
+      "source": "Engineered (Temporal)",
+      "nullable": false
+    },
+    {
+      "name": "traffic_speed",
+      "data_type": "float32",
+      "description": "Observed highway traffic speed (0.0 denotes detector dropout/zero)",
+      "unit": "mph",
+      "source": "Raw Sensor Measurement",
+      "nullable": true
+    },
+    {
+      "name": "speed_unit",
+      "data_type": "string",
+      "description": "Unit of traffic_speed measurement",
+      "unit": "unit",
+      "source": "Source Documentation",
+      "nullable": false
+    },
+    {
+      "name": "hour_sin",
+      "data_type": "float32",
+      "description": "Sine cyclical encoding of hour (period=24)",
+      "unit": "unitless [-1, 1]",
+      "source": "Engineered (Cyclical)",
+      "nullable": false
+    },
+    {
+      "name": "hour_cos",
+      "data_type": "float32",
+      "description": "Cosine cyclical encoding of hour (period=24)",
+      "unit": "unitless [-1, 1]",
+      "source": "Engineered (Cyclical)",
+      "nullable": false
+    },
+    {
+      "name": "day_sin",
+      "data_type": "float32",
+      "description": "Sine cyclical encoding of day_of_week (period=7)",
+      "unit": "unitless [-1, 1]",
+      "source": "Engineered (Cyclical)",
+      "nullable": false
+    },
+    {
+      "name": "day_cos",
+      "data_type": "float32",
+      "description": "Cosine cyclical encoding of day_of_week (period=7)",
+      "unit": "unitless [-1, 1]",
+      "source": "Engineered (Cyclical)",
+      "nullable": false
+    },
+    {
+      "name": "speed_lag_1",
+      "data_type": "float32",
+      "description": "Previous 1-step (t - 1) traffic speed within same dataset & sensor",
+      "unit": "mph",
+      "source": "Engineered (Lag)",
+      "nullable": true
+    },
+    {
+      "name": "speed_lag_2",
+      "data_type": "float32",
+      "description": "Previous 2-step (t - 2) traffic speed within same dataset & sensor",
+      "unit": "mph",
+      "source": "Engineered (Lag)",
+      "nullable": true
+    },
+    {
+      "name": "speed_rolling_mean",
+      "data_type": "float32",
+      "description": "Strict past 12-step (1-hour) rolling mean over [t-12, t-1]",
+      "unit": "mph",
+      "source": "Engineered (Rolling)",
+      "nullable": true
+    },
+    {
+      "name": "speed_rolling_std",
+      "data_type": "float32",
+      "description": "Strict past 12-step (1-hour) rolling std over [t-12, t-1]",
+      "unit": "mph",
+      "source": "Engineered (Rolling)",
+      "nullable": true
+    },
+    {
+      "name": "speed_change",
+      "data_type": "float32",
+      "description": "1-step backward speed difference: speed[t] - speed[t-1]",
+      "unit": "mph",
+      "source": "Engineered (Delta)",
+      "nullable": true
+    },
+    {
+      "name": "speed_pct_change",
+      "data_type": "float32",
+      "description": "1-step backward relative change when speed[t-1] > 0",
+      "unit": "ratio",
+      "source": "Engineered (Delta)",
+      "nullable": true
+    },
+    {
+      "name": "is_missing",
+      "data_type": "bool",
+      "description": "True when traffic_speed is NaN",
+      "unit": "boolean",
+      "source": "Engineered (Quality)",
+      "nullable": false
+    },
+    {
+      "name": "is_imputed",
+      "data_type": "bool",
+      "description": "True when traffic_speed was imputed (always False here)",
+      "unit": "boolean",
+      "source": "Engineered (Quality)",
+      "nullable": false
+    },
+    {
+      "name": "is_valid",
+      "data_type": "bool",
+      "description": "True when traffic_speed is finite and within [0.0, 120.0] mph",
+      "unit": "boolean",
+      "source": "Engineered (Quality)",
+      "nullable": false
+    },
+    {
+      "name": "quality_flag",
+      "data_type": "string",
+      "description": "Row quality classification (OK, ZERO_READING, MISSING, OUT_OF_RANGE)",
+      "unit": "categorical",
+      "source": "Engineered (Quality)",
+      "nullable": false
+    }
+  ]
+}

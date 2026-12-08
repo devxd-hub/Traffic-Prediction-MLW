@@ -1,0 +1,43 @@
+task,dataset,split,horizon_min,model_name,model_version,primary_metric_name,primary_metric_value,secondary_summary,warnings_count
+traffic_forecasting_regression,metr_la,aligned_test,15.0,Persistence,baseline-a18,test_rmse_15m,6.391336,"MAE=3.4946, R2=0.7807, MAPE=8.60%",0
+traffic_forecasting_regression,metr_la,aligned_test,30.0,Persistence,baseline-a18,test_rmse_30m,8.011015,"MAE=4.1980, R2=0.6556, MAPE=10.84%",0
+traffic_forecasting_regression,metr_la,aligned_test,60.0,Persistence,baseline-a18,test_rmse_60m,10.284018,"MAE=5.3649, R2=0.4326, MAPE=14.50%",0
+traffic_forecasting_regression,metr_la,aligned_test,15.0,Historical Mean,baseline-a18,test_rmse_15m,11.941934,"MAE=7.5212, R2=0.2344, MAPE=24.85%",0
+traffic_forecasting_regression,metr_la,aligned_test,30.0,Historical Mean,baseline-a18,test_rmse_30m,11.94383,"MAE=7.5222, R2=0.2344, MAPE=24.85%",0
+traffic_forecasting_regression,metr_la,aligned_test,60.0,Historical Mean,baseline-a18,test_rmse_60m,11.945421,"MAE=7.5233, R2=0.2344, MAPE=24.86%",0
+traffic_forecasting_regression,metr_la,aligned_test,15.0,Seasonal Naive (24h),baseline-a18,test_rmse_15m,10.97631,"MAE=5.7892, R2=0.3532, MAPE=16.45%",0
+traffic_forecasting_regression,metr_la,aligned_test,30.0,Seasonal Naive (24h),baseline-a18,test_rmse_30m,10.977945,"MAE=5.7895, R2=0.3533, MAPE=16.46%",0
+traffic_forecasting_regression,metr_la,aligned_test,60.0,Seasonal Naive (24h),baseline-a18,test_rmse_60m,10.978674,"MAE=5.7888, R2=0.3533, MAPE=16.46%",0
+traffic_forecasting_regression,metr_la,aligned_test,15.0,XGBoost,xgboost-3.4.1-metr_la,test_rmse_15m,5.696926,"MAE=3.1498, R2=0.8258, MAPE=8.53%",0
+traffic_forecasting_regression,metr_la,aligned_test,30.0,XGBoost,xgboost-3.4.1-metr_la,test_rmse_30m,6.882162,"MAE=3.8336, R2=0.7458, MAPE=11.02%",0
+traffic_forecasting_regression,metr_la,aligned_test,60.0,XGBoost,xgboost-3.4.1-metr_la,test_rmse_60m,8.066884,"MAE=4.6742, R2=0.6509, MAPE=14.03%",0
+traffic_forecasting_regression,metr_la,aligned_test,15.0,LSTM (Multi-Horizon),keras-lstm-metr_la-a20,test_rmse_15m,6.024168,"MAE=3.2233, R2=0.8052, MAPE=9.17%",0
+traffic_forecasting_regression,metr_la,aligned_test,30.0,LSTM (Multi-Horizon),keras-lstm-metr_la-a20,test_rmse_30m,7.162251,"MAE=3.6970, R2=0.7247, MAPE=10.72%",0
+traffic_forecasting_regression,metr_la,aligned_test,60.0,LSTM (Multi-Horizon),keras-lstm-metr_la-a20,test_rmse_60m,8.914643,"MAE=4.6028, R2=0.5736, MAPE=13.64%",0
+traffic_forecasting_regression,pems_bay,aligned_test,15.0,Persistence,baseline-a18,test_rmse_15m,3.383995,"MAE=1.5904, R2=0.8769, MAPE=3.23%",0
+traffic_forecasting_regression,pems_bay,aligned_test,30.0,Persistence,baseline-a18,test_rmse_30m,4.945429,"MAE=2.1701, R2=0.7372, MAPE=4.64%",0
+traffic_forecasting_regression,pems_bay,aligned_test,60.0,Persistence,baseline-a18,test_rmse_60m,6.982488,"MAE=3.0388, R2=0.4763, MAPE=6.82%",0
+traffic_forecasting_regression,pems_bay,aligned_test,15.0,Historical Mean,baseline-a18,test_rmse_15m,9.337946,"MAE=5.4072, R2=0.0628, MAPE=13.89%",0
+traffic_forecasting_regression,pems_bay,aligned_test,30.0,Historical Mean,baseline-a18,test_rmse_30m,9.338989,"MAE=5.4077, R2=0.0628, MAPE=13.90%",0
+traffic_forecasting_regression,pems_bay,aligned_test,60.0,Historical Mean,baseline-a18,test_rmse_60m,9.340913,"MAE=5.4086, R2=0.0628, MAPE=13.90%",0
+traffic_forecasting_regression,pems_bay,aligned_test,15.0,Seasonal Naive (24h),baseline-a18,test_rmse_15m,7.705776,"MAE=3.3625, R2=0.3618, MAPE=7.73%",0
+traffic_forecasting_regression,pems_bay,aligned_test,30.0,Seasonal Naive (24h),baseline-a18,test_rmse_30m,7.706712,"MAE=3.3630, R2=0.3618, MAPE=7.73%",0
+traffic_forecasting_regression,pems_bay,aligned_test,60.0,Seasonal Naive (24h),baseline-a18,test_rmse_60m,7.707918,"MAE=3.3638, R2=0.3619, MAPE=7.73%",0
+traffic_forecasting_regression,pems_bay,aligned_test,15.0,XGBoost,xgboost-3.4.1-pems_bay,test_rmse_15m,2.967992,"MAE=1.4552, R2=0.9053, MAPE=3.11%",0
+traffic_forecasting_regression,pems_bay,aligned_test,30.0,XGBoost,xgboost-3.4.1-pems_bay,test_rmse_30m,4.1134,"MAE=1.9556, R2=0.8182, MAPE=4.50%",0
+traffic_forecasting_regression,pems_bay,aligned_test,60.0,XGBoost,xgboost-3.4.1-pems_bay,test_rmse_60m,5.107578,"MAE=2.5022, R2=0.7198, MAPE=6.07%",0
+traffic_forecasting_regression,pems_bay,aligned_test,15.0,LSTM (Multi-Horizon),keras-lstm-pems_bay-a20,test_rmse_15m,3.197036,"MAE=1.5719, R2=0.8901, MAPE=3.46%",0
+traffic_forecasting_regression,pems_bay,aligned_test,30.0,LSTM (Multi-Horizon),keras-lstm-pems_bay-a20,test_rmse_30m,4.237502,"MAE=1.9172, R2=0.8071, MAPE=4.35%",0
+traffic_forecasting_regression,pems_bay,aligned_test,60.0,LSTM (Multi-Horizon),keras-lstm-pems_bay-a20,test_rmse_60m,5.87585,"MAE=2.5842, R2=0.6292, MAPE=6.07%",0
+accident_risk_classification,accident_prediction_india_kaggle,test,,logistic_regression,A26.1.0-logreg,test_roc_auc,0.647504,"PR-AUC=0.4674, F1=0.4375, Brier=0.2330",2
+accident_risk_classification,accident_prediction_india_kaggle,test,,logistic_regression@th=0.40,A26.1.0-logreg,test_roc_auc,0.647504,"PR-AUC=0.4674, F1=0.4959, Brier=0.2330",2
+accident_risk_classification,accident_prediction_india_kaggle,test,,random_forest,A26.1.0-rf,test_roc_auc,0.63821,"PR-AUC=0.4464, F1=0.4384, Brier=0.2311",2
+accident_risk_classification,accident_prediction_india_kaggle,test,,xgboost,A26.1.0-xgb,test_roc_auc,0.57969,"PR-AUC=0.3411, F1=0.3951, Brier=0.2414",2
+anomaly_detection_unsupervised,metr_la,test,,conditional_z_baseline,A30.1.0-conditional_z_baseline,test_flag_rate_pct,1.311283,"BenignFP=0.0%, AbruptDrop=16.046112%",2
+anomaly_detection_unsupervised,metr_la,test,,isolation_forest,A30.1.0-isolation_forest,test_flag_rate_pct,1.155821,"BenignFP=0.001758%, AbruptDrop=13.369635%",2
+anomaly_detection_unsupervised,metr_la,test,,autoencoder,A30.1.0-autoencoder,test_flag_rate_pct,1.040207,"BenignFP=0.203143%, AbruptDrop=8.155016%",2
+anomaly_detection_unsupervised,metr_la,test_subsampled_100k,,local_outlier_factor,A30.1.0-local_outlier_factor,test_flag_rate_pct,1.106,"BenignFP=0.662006%, AbruptDrop=3.31384%",3
+anomaly_detection_unsupervised,pems_bay,test,,conditional_z_baseline,A30.1.0-conditional_z_baseline,test_flag_rate_pct,1.382283,"BenignFP=0.0%, AbruptDrop=30.202739%",2
+anomaly_detection_unsupervised,pems_bay,test,,isolation_forest,A30.1.0-isolation_forest,test_flag_rate_pct,1.180606,"BenignFP=0.003403%, AbruptDrop=18.275405%",2
+anomaly_detection_unsupervised,pems_bay,test,,autoencoder,A30.1.0-autoencoder,test_flag_rate_pct,1.25963,"BenignFP=0.356192%, AbruptDrop=13.259451%",2
+anomaly_detection_unsupervised,pems_bay,test_subsampled_100k,,local_outlier_factor,A30.1.0-local_outlier_factor,test_flag_rate_pct,1.747,"BenignFP=1.154665%, AbruptDrop=8.94382%",3

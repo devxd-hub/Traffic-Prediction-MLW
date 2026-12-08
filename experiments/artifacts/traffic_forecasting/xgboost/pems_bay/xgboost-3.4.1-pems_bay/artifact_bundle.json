@@ -1,0 +1,95 @@
+{
+  "schema_version": "A38.1.0",
+  "bundle_id": "traffic_forecasting/xgboost/pems_bay/xgboost-3.4.1-pems_bay",
+  "model_family": "traffic_forecasting",
+  "model_name": "xgboost",
+  "scope": "pems_bay",
+  "model_version": "xgboost-3.4.1-pems_bay",
+  "run_id": "bff7f997-4d2b-4bfb-ac21-a9d4ac54e7fc",
+  "primary_model_role": "model_15m",
+  "status": "REGISTERED",
+  "calibration_status": null,
+  "registered_at_utc": "2026-12-08T07:31:44.588257+00:00",
+  "files": [
+    {
+      "role": "model_15m",
+      "artifact_type": "model",
+      "path": "models/traffic/xgboost/pems_bay/xgb_horizon_15min.ubj",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 1304130,
+      "sha256_checksum": "b6d4642a844fdce40f8aa1c1fe0c994a2623f75850510fa5640cb2efaf5a0736"
+    },
+    {
+      "role": "model_30m",
+      "artifact_type": "model",
+      "path": "models/traffic/xgboost/pems_bay/xgb_horizon_30min.ubj",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 1319919,
+      "sha256_checksum": "9d64971e5e046bea3d34b61424ece36b75c65fbf975c7abc97e2701354bcb2b6"
+    },
+    {
+      "role": "model_60m",
+      "artifact_type": "model",
+      "path": "models/traffic/xgboost/pems_bay/xgb_horizon_60min.ubj",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 1367540,
+      "sha256_checksum": "f25afea2286a719ca77c64edc682f9053b0d50943de0a7c07681e8ea36ad1c50"
+    },
+    {
+      "role": "preprocessing",
+      "artifact_type": "preprocessing",
+      "path": "models/traffic/xgboost/pems_bay/preprocessing_metadata.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 1672,
+      "sha256_checksum": "679bc8401c2e7c4a474fc70046d1a323eb2d1d0a42be62693b325511363270fb"
+    },
+    {
+      "role": "feature_schema",
+      "artifact_type": "config",
+      "path": "models/traffic/xgboost/pems_bay/feature_list.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 316,
+      "sha256_checksum": "c66ca089150627cb4003ad43d37067bdb36beae06ff4dd1ef8ce716d814ebbed"
+    },
+    {
+      "role": "config",
+      "artifact_type": "config",
+      "path": "models/traffic/xgboost/pems_bay/model_config.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 397,
+      "sha256_checksum": "cfb51f7ccb03cddc62d3e9e1bca66332840c5ea6e05c3f21f68b9b642419a878"
+    },
+    {
+      "role": "training_metadata",
+      "artifact_type": "metadata",
+      "path": "models/traffic/xgboost/pems_bay/training_metadata.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 647,
+      "sha256_checksum": "bffc07ce1651063f87f21b8df573f47697d6a557c05f5ff44665d312396aa7f7"
+    },
+    {
+      "role": "evaluation_metrics",
+      "artifact_type": "report",
+      "path": "models/traffic/xgboost/pems_bay/evaluation_metrics.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 12258,
+      "sha256_checksum": "a348f841aa6cc0379c8d9c740fddac98b3a878dbd8a8ee3da5042cf7f17277ba"
+    }
+  ],
+  "metadata_summary": {
+    "horizons_minutes": [
+      15,
+      30,
+      60
+    ],
+    "selected_primary_a22": true
+  }
+}

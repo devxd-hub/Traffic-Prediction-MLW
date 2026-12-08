@@ -1,0 +1,64 @@
+{
+  "schema_version": "A38.1.0",
+  "bundle_id": "anomaly_detection/isolation_forest/metr_la/A30.1.0-isolation_forest",
+  "model_family": "anomaly_detection",
+  "model_name": "isolation_forest",
+  "scope": "metr_la",
+  "model_version": "A30.1.0-isolation_forest",
+  "run_id": "905caddb-ad7c-498f-baf0-21d7f0f79b8c",
+  "primary_model_role": "model",
+  "status": "REGISTERED",
+  "calibration_status": null,
+  "registered_at_utc": "2026-12-08T07:31:44.784070+00:00",
+  "files": [
+    {
+      "role": "model",
+      "artifact_type": "model",
+      "path": "models/anomaly/metr_la/isolation_forest/model.joblib",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 1177209,
+      "sha256_checksum": "0114ba9393aa061d66b42b001d20c9ea54e2193ca3226efc61c8a3b84f522cb2"
+    },
+    {
+      "role": "preprocessing",
+      "artifact_type": "preprocessing",
+      "path": "models/anomaly/metr_la/baseline_stats.npz",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 39656,
+      "sha256_checksum": "f9a288938356f4ffbace6e3a196ccc9400da868d17485d3720caa0005065f63e"
+    },
+    {
+      "role": "feature_schema",
+      "artifact_type": "config",
+      "path": "models/anomaly/metr_la/feature_schema.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 225,
+      "sha256_checksum": "6b4cced8baac1ae50c1a293144eda0d725271d421d727f44bd75e3280daf2241"
+    },
+    {
+      "role": "config",
+      "artifact_type": "config",
+      "path": "models/anomaly/metr_la/isolation_forest/model_config.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 141,
+      "sha256_checksum": "b685d101ab5679b32eaae2ca71a64b4c47328355f9db94accb4f1fda3890b25a"
+    },
+    {
+      "role": "threshold_config",
+      "artifact_type": "config",
+      "path": "models/anomaly/metr_la/isolation_forest/threshold_config.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 205,
+      "sha256_checksum": "2e573c47f11fc15d14f12b3a500220e02fc0dc8cc8aad8167bdf2e03c0695cd3"
+    }
+  ],
+  "metadata_summary": {
+    "selected_primary_a31": true,
+    "ground_truth_labels": false
+  }
+}

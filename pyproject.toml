@@ -4,4 +4,14 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "geopandas>=1.0.0",
+    "networkx>=3.4",
+    "numpy>=2.1.0",
+    "osmnx>=2.0.0",
+    "pandas>=2.2.3",
+    "scipy>=1.14.0",
+    "shapely>=2.0.0",
+    "tensorflow>=2.18.0",
+    "xgboost>=2.1.0",
+]

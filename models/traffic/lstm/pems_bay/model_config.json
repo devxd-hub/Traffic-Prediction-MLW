@@ -1,0 +1,16 @@
+{
+  "history_window_steps": 12,
+  "lstm_units_1": 64,
+  "lstm_units_2": 32,
+  "dense_units": 32,
+  "dropout_rate": 0.15,
+  "learning_rate": 0.001,
+  "batch_size": 512,
+  "epochs": 12,
+  "early_stopping_patience": 3,
+  "random_state": 42,
+  "max_train_sequences": 150000,
+  "max_val_sequences": 50000,
+  "eval_batch_size": 4096,
+  "models_dir": "E:\\PROJECTS\\ROADGUARD-1\\models\\traffic\\lstm"
+}

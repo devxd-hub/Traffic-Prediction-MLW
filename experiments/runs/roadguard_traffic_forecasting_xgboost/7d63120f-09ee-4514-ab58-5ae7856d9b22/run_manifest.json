@@ -1,0 +1,249 @@
+{
+  "schema_version": "A37.1.0",
+  "run": {
+    "run_id": "7d63120f-09ee-4514-ab58-5ae7856d9b22",
+    "experiment_id": "fd96bbbf-2c95-4f9f-97d4-9bab2526d95c",
+    "experiment_name": "roadguard/traffic_forecasting/xgboost",
+    "run_name": "a19-metr_la-15min",
+    "task_id": "A19",
+    "model_name": "XGBRegressor",
+    "model_version": "xgboost-3.4.1-metr_la-15min",
+    "status": "FINISHED",
+    "start_time_utc": "2026-12-07T10:12:11.736448+00:00",
+    "end_time_utc": "2026-12-07T10:12:11.736448+00:00",
+    "tags": {
+      "dataset_id": "metr_la",
+      "horizon": "15min",
+      "selected_primary_a22": "true"
+    }
+  },
+  "parameters": {
+    "algorithm": "xgboost.XGBRegressor",
+    "horizon": "15min",
+    "random_seed": 42,
+    "hyperparameters": {
+      "n_estimators": 300,
+      "max_depth": 6,
+      "learning_rate": 0.08,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 5.0,
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "early_stopping_rounds": 20,
+      "tree_method": "hist",
+      "n_jobs": -1,
+      "max_train_samples": 2000000
+    },
+    "train_samples_used": 2000000,
+    "val_samples_used": 659381,
+    "best_iteration": null
+  },
+  "metrics": {
+    "val_mae": 2.8964,
+    "val_rmse": 5.3492,
+    "val_mape_pct": 7.7533,
+    "val_smape_pct": 6.4936,
+    "test_mae": 3.1476,
+    "test_rmse": 5.6926,
+    "test_mape_pct": 8.5187,
+    "test_smape_pct": 7.1663
+  },
+  "datasets": [
+    {
+      "dataset_name": "metr_la",
+      "dataset_source": "METR-LA",
+      "target_variable": "traffic_speed",
+      "dataset_version": "A17_harmonized_splits",
+      "dataset_fingerprint": "scaler_sha256:05c46fddcafaa77202618e6ec76ed41178ca9edb2f1339c0de1152e502a3a41f",
+      "dimensions": {
+        "num_sensors": 207,
+        "total_timestamps": 34272,
+        "sampling_interval_minutes": 5,
+        "train_archive_exists": true
+      },
+      "feature_schema": [
+        "traffic_speed",
+        "speed_lag_1",
+        "speed_lag_2",
+        "speed_lag_3",
+        "speed_lag_6",
+        "speed_lag_11",
+        "speed_rolling_mean",
+        "speed_rolling_std",
+        "speed_change",
+        "hour_sin",
+        "hour_cos",
+        "day_sin",
+        "day_cos",
+        "is_weekend",
+        "is_rush_hour",
+        "origin_is_zero",
+        "sensor_index"
+      ],
+      "split_info": {
+        "train": {
+          "rows": 23990,
+          "start": "2012-03-01 00:00:00",
+          "end": "2012-05-23 07:05:00"
+        },
+        "val": {
+          "rows": 3427,
+          "start": "2012-05-23 07:10:00",
+          "end": "2012-06-04 04:40:00"
+        },
+        "test": {
+          "rows": 6855,
+          "start": "2012-06-04 04:45:00",
+          "end": "2012-06-27 23:55:00"
+        }
+      },
+      "missing_fields": []
+    }
+  ],
+  "evaluation_metadata": {
+    "evaluation_dataset": "metr_la",
+    "evaluation_period": {
+      "rows": 6855,
+      "start": "2012-06-04 04:45:00",
+      "end": "2012-06-27 23:55:00"
+    },
+    "sensor_wise_test": {
+      "evaluated_sensors": 207,
+      "mae_min": 1.2786,
+      "mae_median": 2.8481,
+      "mae_mean": 3.1564,
+      "mae_p90": 4.6472,
+      "mae_max": 5.8984,
+      "best_5_sensors": [
+        {
+          "sensor_id": "767495",
+          "mae": 1.2786,
+          "samples": 6013
+        },
+        {
+          "sensor_id": "767455",
+          "mae": 1.4455,
+          "samples": 6181
+        },
+        {
+          "sensor_id": "718076",
+          "mae": 1.4492,
+          "samples": 5783
+        },
+        {
+          "sensor_id": "717595",
+          "mae": 1.4889,
+          "samples": 6159
+        },
+        {
+          "sensor_id": "767585",
+          "mae": 1.503,
+          "samples": 6057
+        }
+      ],
+      "worst_5_sensors": [
+        {
+          "sensor_id": "717462",
+          "mae": 5.5632,
+          "samples": 6183
+        },
+        {
+          "sensor_id": "718496",
+          "mae": 5.5967,
+          "samples": 6185
+        },
+        {
+          "sensor_id": "716960",
+          "mae": 5.6707,
+          "samples": 5907
+        },
+        {
+          "sensor_id": "718045",
+          "mae": 5.8434,
+          "samples": 5871
+        },
+        {
+          "sensor_id": "773939",
+          "mae": 5.8984,
+          "samples": 6179
+        }
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "artifact_name": "xgb_horizon_15min.ubj",
+      "artifact_type": "model",
+      "artifact_path": "models/traffic/xgboost/metr_la/xgb_horizon_15min.ubj",
+      "exists_on_disk": true,
+      "size_bytes": 1420473,
+      "sha256_checksum": "bfcc0e28baf0263a3256c4adf1bc05c62afc3fb6cf0840474de49862ef7088c8",
+      "note": null
+    },
+    {
+      "artifact_name": "model_config.json",
+      "artifact_type": "config",
+      "artifact_path": "models/traffic/xgboost/metr_la/model_config.json",
+      "exists_on_disk": true,
+      "size_bytes": 397,
+      "sha256_checksum": "cfb51f7ccb03cddc62d3e9e1bca66332840c5ea6e05c3f21f68b9b642419a878",
+      "note": null
+    },
+    {
+      "artifact_name": "feature_list.json",
+      "artifact_type": "config",
+      "artifact_path": "models/traffic/xgboost/metr_la/feature_list.json",
+      "exists_on_disk": true,
+      "size_bytes": 316,
+      "sha256_checksum": "c66ca089150627cb4003ad43d37067bdb36beae06ff4dd1ef8ce716d814ebbed",
+      "note": null
+    },
+    {
+      "artifact_name": "preprocessing_metadata.json",
+      "artifact_type": "preprocessing",
+      "artifact_path": "models/traffic/xgboost/metr_la/preprocessing_metadata.json",
+      "exists_on_disk": true,
+      "size_bytes": 1659,
+      "sha256_checksum": "2f9b0a92de27b40e0d3d8b4df29d5648c4020686af4e74014107d2050d04dafb",
+      "note": null
+    },
+    {
+      "artifact_name": "xgboost_results.json",
+      "artifact_type": "report",
+      "artifact_path": "reports/traffic_forecasting/xgboost_results.json",
+      "exists_on_disk": true,
+      "size_bytes": 29132,
+      "sha256_checksum": "af752cdcbac46fa529529ef1dafc497429c3dceef8770949f33419f2a4305418",
+      "note": null
+    },
+    {
+      "artifact_name": "xgboost_report.md",
+      "artifact_type": "report",
+      "artifact_path": "reports/traffic_forecasting/xgboost_report.md",
+      "exists_on_disk": true,
+      "size_bytes": 4108,
+      "sha256_checksum": "2dbd6a3b179da476af2cab852f8cd49e720fb3ecbbc346f87aade9c1637d9816",
+      "note": null
+    }
+  ],
+  "environment_info": {
+    "python_version": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "package_versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.4.1",
+      "tensorflow": "2.20.0",
+      "shap": "0.52.0",
+      "joblib": "1.5.2",
+      "networkx": "3.6.1"
+    }
+  },
+  "reproducibility_status": "REPRODUCIBLE",
+  "missing_metadata": [],
+  "notes": []
+}

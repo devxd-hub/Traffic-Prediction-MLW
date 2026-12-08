@@ -1,0 +1,95 @@
+{
+  "schema_version": "A38.1.0",
+  "bundle_id": "traffic_forecasting/xgboost/metr_la/xgboost-3.4.1-metr_la",
+  "model_family": "traffic_forecasting",
+  "model_name": "xgboost",
+  "scope": "metr_la",
+  "model_version": "xgboost-3.4.1-metr_la",
+  "run_id": "7d63120f-09ee-4514-ab58-5ae7856d9b22",
+  "primary_model_role": "model_15m",
+  "status": "REGISTERED",
+  "calibration_status": null,
+  "registered_at_utc": "2026-12-08T07:31:44.512893+00:00",
+  "files": [
+    {
+      "role": "model_15m",
+      "artifact_type": "model",
+      "path": "models/traffic/xgboost/metr_la/xgb_horizon_15min.ubj",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 1420473,
+      "sha256_checksum": "bfcc0e28baf0263a3256c4adf1bc05c62afc3fb6cf0840474de49862ef7088c8"
+    },
+    {
+      "role": "model_30m",
+      "artifact_type": "model",
+      "path": "models/traffic/xgboost/metr_la/xgb_horizon_30min.ubj",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 1446321,
+      "sha256_checksum": "832a5645d46fd619c71edeb1d4f256359e8c48699933359deee00f3365de5c16"
+    },
+    {
+      "role": "model_60m",
+      "artifact_type": "model",
+      "path": "models/traffic/xgboost/metr_la/xgb_horizon_60min.ubj",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 1466935,
+      "sha256_checksum": "281da83f6f27c51224d12c7a293ccdf9b32c7d59bf6b42d682e8cd5013d64b26"
+    },
+    {
+      "role": "preprocessing",
+      "artifact_type": "preprocessing",
+      "path": "models/traffic/xgboost/metr_la/preprocessing_metadata.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 1659,
+      "sha256_checksum": "2f9b0a92de27b40e0d3d8b4df29d5648c4020686af4e74014107d2050d04dafb"
+    },
+    {
+      "role": "feature_schema",
+      "artifact_type": "config",
+      "path": "models/traffic/xgboost/metr_la/feature_list.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 316,
+      "sha256_checksum": "c66ca089150627cb4003ad43d37067bdb36beae06ff4dd1ef8ce716d814ebbed"
+    },
+    {
+      "role": "config",
+      "artifact_type": "config",
+      "path": "models/traffic/xgboost/metr_la/model_config.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 397,
+      "sha256_checksum": "cfb51f7ccb03cddc62d3e9e1bca66332840c5ea6e05c3f21f68b9b642419a878"
+    },
+    {
+      "role": "training_metadata",
+      "artifact_type": "metadata",
+      "path": "models/traffic/xgboost/metr_la/training_metadata.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 643,
+      "sha256_checksum": "d9216673ef3d300101ca1c0d7187c8023c37a7a1bd6b0f2779078b474cc35526"
+    },
+    {
+      "role": "evaluation_metrics",
+      "artifact_type": "report",
+      "path": "models/traffic/xgboost/metr_la/evaluation_metrics.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 12249,
+      "sha256_checksum": "8d43f9d2ff586ec94077b920658f606e9a4226d366061929aebd67a85c461cf8"
+    }
+  ],
+  "metadata_summary": {
+    "horizons_minutes": [
+      15,
+      30,
+      60
+    ],
+    "selected_primary_a22": true
+  }
+}

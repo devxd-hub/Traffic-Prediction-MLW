@@ -1,0 +1,88 @@
+{
+  "generated_at_utc": "2026-12-07T15:26:01.922509+00:00",
+  "source_dataset": "dataset_traffic_accident_prediction1.csv",
+  "raw_rows": 840,
+  "quarantined_rows": 56,
+  "quarantine_breakdown": {
+    "MISSING_TARGET_ACCIDENT": 42,
+    "CONFIRMED_EXACT_DUPLICATE": 14
+  },
+  "prepared_rows": 784,
+  "post_dedup_exact_duplicates": 0,
+  "class_balance": {
+    "positive_1": 234,
+    "negative_0": 550,
+    "positive_rate_pct": 29.85,
+    "neg_to_pos_ratio": 2.3504,
+    "recommended_scale_pos_weight": 2.3504
+  },
+  "splits": {
+    "train": {
+      "rows": 549,
+      "positive_1": 164,
+      "negative_0": 385,
+      "positive_rate_pct": 29.87
+    },
+    "val": {
+      "rows": 117,
+      "positive_1": 35,
+      "negative_0": 82,
+      "positive_rate_pct": 29.91
+    },
+    "test": {
+      "rows": 118,
+      "positive_1": 35,
+      "negative_0": 83,
+      "positive_rate_pct": 29.66
+    }
+  },
+  "feature_count_model_ready": 59,
+  "invalid_category_counts": {},
+  "speed_outliers_flagged": 24,
+  "driver_license_narrow_margin_rows": 766,
+  "missing_values_in_prepared_splits": 0,
+  "geography_and_timestamps": {
+    "coordinates_available": false,
+    "road_segment_ids_available": false,
+    "calendar_timestamps_available": false
+  },
+  "indian_city_macro_profile": {
+    "cities_matched": 50,
+    "unmatched_cities": [],
+    "valid_india_bbox_coordinates": 50,
+    "total_2024_accidents_across_50_cities": 82127,
+    "total_2024_fatalities_across_50_cities": 17186,
+    "top_5_cities_by_relative_burden": [
+      {
+        "City": "Delhi",
+        "accidents_2024": 5657,
+        "fatalities_2024": 1551,
+        "relative_city_burden_index": 1.0
+      },
+      {
+        "City": "Bengaluru",
+        "accidents_2024": 4769,
+        "fatalities_2024": 894,
+        "relative_city_burden_index": 0.7004
+      },
+      {
+        "City": "Jaipur",
+        "accidents_2024": 3115,
+        "fatalities_2024": 860,
+        "relative_city_burden_index": 0.5399
+      },
+      {
+        "City": "Jabalpur",
+        "accidents_2024": 3928,
+        "fatalities_2024": 589,
+        "relative_city_burden_index": 0.5226
+      },
+      {
+        "City": "Chennai",
+        "accidents_2024": 3762,
+        "fatalities_2024": 542,
+        "relative_city_burden_index": 0.4919
+      }
+    ]
+  }
+}

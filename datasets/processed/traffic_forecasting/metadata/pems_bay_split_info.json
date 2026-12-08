@@ -1,0 +1,46 @@
+{
+  "dataset_id": "pems_bay",
+  "source_dataset": "PEMS-BAY",
+  "sampling_interval_minutes": 5,
+  "target_column": "traffic_speed",
+  "target_unit": "mph",
+  "history_window_steps": 12,
+  "horizons_minutes": [
+    15,
+    30,
+    60
+  ],
+  "input_features": [
+    "traffic_speed",
+    "hour_sin",
+    "hour_cos",
+    "day_sin",
+    "day_cos",
+    "is_weekend",
+    "is_rush_hour",
+    "speed_lag_1",
+    "speed_lag_2",
+    "speed_rolling_mean",
+    "speed_rolling_std",
+    "speed_change"
+  ],
+  "num_sensors": 325,
+  "total_timestamps": 52116,
+  "splits": {
+    "train": {
+      "rows": 36481,
+      "start": "2017-01-01 00:00:00",
+      "end": "2017-05-07 17:00:00"
+    },
+    "val": {
+      "rows": 5211,
+      "start": "2017-05-07 17:05:00",
+      "end": "2017-05-25 19:15:00"
+    },
+    "test": {
+      "rows": 10424,
+      "start": "2017-05-25 19:20:00",
+      "end": "2017-06-30 23:55:00"
+    }
+  }
+}

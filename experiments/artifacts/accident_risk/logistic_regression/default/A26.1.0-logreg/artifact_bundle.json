@@ -1,0 +1,73 @@
+{
+  "schema_version": "A38.1.0",
+  "bundle_id": "accident_risk/logistic_regression/default/A26.1.0-logreg",
+  "model_family": "accident_risk",
+  "model_name": "logistic_regression",
+  "scope": "default",
+  "model_version": "A26.1.0-logreg",
+  "run_id": "d946e165-c6a7-4a09-8432-b92cdf4673f5",
+  "primary_model_role": "model",
+  "status": "REGISTERED",
+  "calibration_status": "NOT_CALIBRATED_INSUFFICIENT_VAL_DATA",
+  "registered_at_utc": "2026-12-08T07:31:44.667469+00:00",
+  "files": [
+    {
+      "role": "model",
+      "artifact_type": "model",
+      "path": "models/accident_risk/baseline/logistic_regression/model.joblib",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 1343,
+      "sha256_checksum": "bb3ff134fb885209c720f227c7dbfdfa750893e351e9d3504347f36b65341b9e"
+    },
+    {
+      "role": "model_metadata",
+      "artifact_type": "metadata",
+      "path": "models/accident_risk/baseline/logistic_regression/model_metadata.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 2459,
+      "sha256_checksum": "9b4f3e218152ea0d36270e482540469846b381e8aa9df0837a03f682bb447921"
+    },
+    {
+      "role": "preprocessing",
+      "artifact_type": "preprocessing",
+      "path": "datasets/processed/accident_risk/preprocessing_metadata.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 3628,
+      "sha256_checksum": "9d0520af1f342a4df5d0023a62e26908df6661d904fb80139d5602667e2b50a3"
+    },
+    {
+      "role": "imputation_medians",
+      "artifact_type": "preprocessing",
+      "path": "datasets/processed/accident_risk/imputation_medians_train_only.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 344,
+      "sha256_checksum": "79d89d42eb7554d951f0dcd5e0468dc4230bc882c707a578e875f3f361ba6e93"
+    },
+    {
+      "role": "feature_schema",
+      "artifact_type": "config",
+      "path": "datasets/processed/accident_risk/schemas/feature_schema.json",
+      "required": true,
+      "exists_on_disk": true,
+      "size_bytes": 3194,
+      "sha256_checksum": "53a184e79f57addf46c388d09c9fd560ce595238358883846cb6d83940e88f8b"
+    },
+    {
+      "role": "evaluation_metrics",
+      "artifact_type": "report",
+      "path": "reports/accident_risk/evaluation/evaluation_report.json",
+      "required": false,
+      "exists_on_disk": true,
+      "size_bytes": 39970,
+      "sha256_checksum": "2b292e431d2ae8e77e7a6f5a156889a8cd3985d9a86ecb8ebf3d63debd9807f1"
+    }
+  ],
+  "metadata_summary": {
+    "selected_primary_a27": true,
+    "feature_count": 59
+  }
+}
