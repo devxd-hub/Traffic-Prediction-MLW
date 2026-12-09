@@ -1,0 +1,168 @@
+{
+  "metadata": {
+    "doc_id": "technical_documentation_GROUP_A_EVALUATION_FRAMEWORK_61023cf5",
+    "source": "ROADGUARD Engineering Team (Repository Native)",
+    "title": "GROUP A EVALUATION FRAMEWORK",
+    "page": null,
+    "total_pages": 1,
+    "section": "ROADGUARD \u2014 Unified ML Evaluation Framework (`EVAL.1.0.0`)",
+    "publication_date": "2026-12-08",
+    "category": "technical_documentation",
+    "source_authority": "System Governance & Model Card Documentation (HIGH)",
+    "document_identifier": "ROADGUARD-DOC-GROUP_A_EVALUATION_FRAMEWORK",
+    "source_url": "repo://docs/ml/GROUP_A_EVALUATION_FRAMEWORK.md",
+    "file_path": "docs/ml/GROUP_A_EVALUATION_FRAMEWORK.md",
+    "file_format": "md",
+    "sha256": "61023cf5d3c92415425673bb8256b5614d1d263bc2277737cefe2c0f7a6ff816",
+    "file_size_bytes": 7604,
+    "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+  },
+  "extraction_method": "markdown_parser",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "ROADGUARD \u2014 Unified ML Evaluation Framework (`EVAL.1.0.0`)"
+    },
+    {
+      "page": 1,
+      "heading": "1. Architecture & Consistent `EvaluationRecord` Contract"
+    },
+    {
+      "page": 1,
+      "heading": "2. Supported Models & Metric Taxonomy"
+    },
+    {
+      "page": 1,
+      "heading": "2.1 Traffic Forecasting \u2014 Regression (`evaluate_regression`, `evaluate_multi_horizon_regression`)"
+    },
+    {
+      "page": 1,
+      "heading": "2.3 Anomaly Detection \u2014 Unsupervised vs. Synthetic (`evaluate_anomaly_unsupervised`, `evaluate_anomaly_synthetic_or_labeled`)"
+    },
+    {
+      "page": 1,
+      "heading": "3. Report Formats, Plotting & Verification Execution"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 7511,
+      "cleaned_char_count": 7458,
+      "headings": [
+        "ROADGUARD \u2014 Unified ML Evaluation Framework (`EVAL.1.0.0`)",
+        "1. Architecture & Consistent `EvaluationRecord` Contract",
+        "2. Supported Models & Metric Taxonomy",
+        "2.1 Traffic Forecasting \u2014 Regression (`evaluate_regression`, `evaluate_multi_horizon_regression`)",
+        "2.3 Anomaly Detection \u2014 Unsupervised vs. Synthetic (`evaluate_anomaly_unsupervised`, `evaluate_anomaly_synthetic_or_labeled`)",
+        "3. Report Formats, Plotting & Verification Execution"
+      ],
+      "active_section": "ROADGUARD \u2014 Unified ML Evaluation Framework (`EVAL.1.0.0`)",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [
+        {
+          "page_number": 1,
+          "table_index": 0,
+          "headers": [
+            "Field",
+            "Type",
+            "Description"
+          ],
+          "rows": [
+            [
+              "`evaluation_id`",
+              "`str`",
+              "UUID4 identifying a single evaluation run."
+            ],
+            [
+              "`schema_version`",
+              "`str`",
+              "`\"EVAL.1.0.0\"`."
+            ],
+            [
+              "`model_name`",
+              "`str`",
+              "Evaluated estimator name (`\"XGBoost\"`, `\"logistic_regression\"`, `\"isolation_forest\"`, etc.)."
+            ],
+            [
+              "`model_version`",
+              "`str`",
+              "Immutable model version string matching `ArtifactManager`."
+            ],
+            [
+              "`task`",
+              "`str`",
+              "`\"traffic_forecasting_regression\"`, `\"accident_risk_classification\"`, `\"anomaly_detection_unsupervised\"`, or `\"anomaly_detection_synthetic_benchmark\"`."
+            ],
+            [
+              "`dataset_reference`",
+              "`str`",
+              "Source dataset ID (`\"metr_la\"`, `\"pems_bay\"`, `\"accident_prediction_india_kaggle\"`, etc.)."
+            ],
+            [
+              "`evaluation_split`",
+              "`str`",
+              "Split evaluated (`\"val\"`, `\"test\"`, `\"synthetic_benchmark\"`)."
+            ],
+            [
+              "`target`",
+              "`str`",
+              "Target variable or benchmark label source."
+            ],
+            [
+              "`horizon_minutes`",
+              "`Optional[int]`",
+              "Horizon in minutes (`15`, `30`, `60`) for traffic forecasting only; `None` otherwise."
+            ],
+            [
+              "`metrics`",
+              "`Dict[str, Any]`",
+              "Domain-appropriate `sklearn.metrics` dictionary computed strictly from predictions & targets."
+            ],
+            [
+              "`baseline_comparison`",
+              "`Optional[Dict]`",
+              "Optional improvement deltas vs baseline (`delta_mae`, `mae_improvement_pct`, etc.)."
+            ],
+            [
+              "`evaluation_timestamp`",
+              "`str`",
+              "Strict UTC ISO-8601 timestamp (`+00:00`)."
+            ],
+            [
+              "`warnings`",
+              "`Tuple[str, ...]`",
+              "Imbalance caveats, single-class omissions, excluded zero targets, or unlabeled warnings."
+            ]
+          ],
+          "markdown": "| Field | Type | Description |\n| --- | --- | --- |\n| `evaluation_id` | `str` | UUID4 identifying a single evaluation run. |\n| `schema_version` | `str` | `\"EVAL.1.0.0\"`. |\n| `model_name` | `str` | Evaluated estimator name (`\"XGBoost\"`, `\"logistic_regression\"`, `\"isolation_forest\"`, etc.). |\n| `model_version` | `str` | Immutable model version string matching `ArtifactManager`. |\n| `task` | `str` | `\"traffic_forecasting_regression\"`, `\"accident_risk_classification\"`, `\"anomaly_detection_unsupervised\"`, or `\"anomaly_detection_synthetic_benchmark\"`. |\n| `dataset_reference` | `str` | Source dataset ID (`\"metr_la\"`, `\"pems_bay\"`, `\"accident_prediction_india_kaggle\"`, etc.). |\n| `evaluation_split` | `str` | Split evaluated (`\"val\"`, `\"test\"`, `\"synthetic_benchmark\"`). |\n| `target` | `str` | Target variable or benchmark label source. |\n| `horizon_minutes` | `Optional[int]` | Horizon in minutes (`15`, `30`, `60`) for traffic forecasting only; `None` otherwise. |\n| `metrics` | `Dict[str, Any]` | Domain-appropriate `sklearn.metrics` dictionary computed strictly from predictions & targets. |\n| `baseline_comparison` | `Optional[Dict]` | Optional improvement deltas vs baseline (`delta_mae`, `mae_improvement_pct`, etc.). |\n| `evaluation_timestamp` | `str` | Strict UTC ISO-8601 timestamp (`+00:00`). |\n| `warnings` | `Tuple[str, ...]` | Imbalance caveats, single-class omissions, excluded zero targets, or unlabeled warnings. |"
+        }
+      ],
+      "cleaned_text": "# ROADGUARD \u2014 Unified ML Evaluation Framework (`EVAL.1.0.0`)\n\n**Module Location:** `backend/app/ml/evaluation/` (`schemas.py`, `metrics.py`, `reporting.py`, `__init__.py`)\n**Evaluation Runner:** `training/run_unified_evaluation.py`\n**Reports Target Directory:** `reports/ml/evaluation/`\n**Verification Suite:** `backend/tests/evaluation/test_unified_evaluation_framework.py`\n**Dependencies Added:** **None** (uses installed `scikit-learn 1.8.0`, `numpy`, `pandas`, `matplotlib 3.10.8`)\n\n---\n\n## 1. Architecture & Consistent `EvaluationRecord` Contract\n\nEvery evaluator returns a unified immutable `EvaluationRecord` (`schema_version = \"EVAL.1.0.0\"`), ensuring uniform downstream logging, model comparison, JSON/CSV/Markdown serialization, and zero cross-domain metric misuse:\n\n| Field | Type | Description |\n| :--- | :--- | :--- |\n| `evaluation_id` | `str` | UUID4 identifying a single evaluation run. |\n| `schema_version` | `str` | `\"EVAL.1.0.0\"`. |\n| `model_name` | `str` | Evaluated estimator name (`\"XGBoost\"`, `\"logistic_regression\"`, `\"isolation_forest\"`, etc.). |\n| `model_version` | `str` | Immutable model version string matching `ArtifactManager`. |\n| `task` | `str` | `\"traffic_forecasting_regression\"`, `\"accident_risk_classification\"`, `\"anomaly_detection_unsupervised\"`, or `\"anomaly_detection_synthetic_benchmark\"`. |\n| `dataset_reference` | `str` | Source dataset ID (`\"metr_la\"`, `\"pems_bay\"`, `\"accident_prediction_india_kaggle\"`, etc.). |\n| `evaluation_split` | `str` | Split evaluated (`\"val\"`, `\"test\"`, `\"synthetic_benchmark\"`). |\n| `target` | `str` | Target variable or benchmark label source. |\n| `horizon_minutes` | `Optional[int]` | Horizon in minutes (`15`, `30`, `60`) for traffic forecasting only; `None` otherwise. |\n| `metrics` | `Dict[str, Any]` | Domain-appropriate `sklearn.metrics` dictionary computed strictly from predictions & targets. |\n| `baseline_comparison` | `Optional[Dict]` | Optional improvement deltas vs baseline (`delta_mae`, `mae_improvement_pct`, etc.). |\n| `evaluation_timestamp` | `str` | Strict UTC ISO-8601 timestamp (`+00:00`). |\n| `warnings` | `Tuple[str, ...]` | Imbalance caveats, single-class omissions, excluded zero targets, or unlabeled warnings. |\n\n---\n\n## 2. Supported Models & Metric Taxonomy\n\n### 2.1 Traffic Forecasting \u2014 Regression (`evaluate_regression`, `evaluate_multi_horizon_regression`)\n- **Supported Models:** A18 Baselines (`Persistence`, `Historical Mean`, `Seasonal Naive 24h`), A19 `XGBoost` (`15m`, `30m`, `60m`), A20 `LSTM` (`[15m, 30m, 60m]`). *(A21 `Graph WaveNet` is `BLOCKED` and excluded.)*\n- **Input Requirements:** Aligned NumPy arrays `y_true`, `y_pred` (same shape, finite `y_pred`; optional `y_baseline_pred`), `zero_is_missing` flag (`True` masks `0.0 mph` loop-detector dropouts).\n- **Metrics Computed (`sklearn.metrics`):**\n- **MAE** (`mean_absolute_error`)\n- **MSE** (`mean_squared_error`)\n- **RMSE** (`root_mean_squared_error`)\n- **$R^2$** (`r2_score`; omitted cleanly if targets are constant)\n- **Explained Variance** (`explained_variance_score`; omitted if constant targets)\n- **MAPE (%)** (`mean_absolute_percentage_error * 100`, computed **strictly on non-zero targets `|y_true| > 1e-8`**; returns `None` with explicit warning if all valid targets equal zero)\n- **Baseline Comparison:** Calculates `mae_improvement`, `mae_improvement_pct`, `rmse_improvement`, and boolean win flags against supplied baseline predictions.\n- **Limitations:** Classification accuracy is never used; MAPE remains sensitive near small positive speeds (`< 5 mph`).\n\n### 2.2 Accident Risk \u2014 Classification, Probability & Calibration (`evaluate_classification`, `evaluate_calibration`, `evaluate_threshold_sweep`)\n- **Supported Models:** A26 `logistic_regression` (**A27 selected primary**), `random_forest`, `xgboost`.\n- **Input Requirements:** 1D integer labels `y_true`, discrete `y_pred_class` and/or `y_prob` (1D positive-class scores or 2D `(N, K)` multiclass probabilities).\n- **Metrics Computed (`sklearn.metrics`):**\n- **Accuracy** (`accuracy_score`) & **Balanced Accuracy** (`balanced_accuracy_score`) \u2014 warns explicitly when minority class share `< 0.35` so accuracy is never reported alone on imbalanced splits.\n- **Precision**, **Recall**, **F1-Score** (`precision_score`, `recall_score`, `f1_score`; binary pos-class or multiclass macro).\n- **Confusion Matrix** (`confusion_matrix`) & full class-wise **Classification Report** (`classification_report(output_dict=True)` with support counts).\n- **ROC-AUC** (`roc_auc_score`) & **PR-AUC / Average Precision** (`average_precision_score`) \u2014 safely returns `None` with explicit warning on single-class `y_true` splits or missing probabilities.\n- **Probability & Calibration (`evaluate_calibration`):** **Brier Score** (`brier_score_loss`), **Log Loss** (`log_loss`), `calibration_curve` bins, and **Expected Calibration Error (ECE)**.\n- **Threshold Sensitivity (`evaluate_threshold_sweep`):** Threshold-dependent Precision, Recall, F1, FPR, and predicted positive counts across configurable thresholds.\n- **Limitations:** Synthetic/noisy Accident Risk labels (`ROC-AUC = 0.6475`, `NOT_CALIBRATED`) still cap discrimination regardless of metric suite.\n\n### 2.3 Anomaly Detection \u2014 Unsupervised vs. Synthetic (`evaluate_anomaly_unsupervised`, `evaluate_anomaly_synthetic_or_labeled`)\n- **Supported Models:** A30 `isolation_forest` (**A31 selected primary**), `conditional_z_baseline`, `autoencoder`, `local_outlier_factor` (subsample only).\n- **Important Honesty Guarantee:** Real `METR-LA` / `PEMS-BAY` telemetry has **zero** ground-truth incident labels. `evaluate_anomaly_unsupervised()` explicitly sets `labelled_metrics_available = False`, omits supervised accuracy/precision/recall/F1, excludes `0.0 mph` sensor outages (`valid_mask`), and reports:\n- Score distribution quantiles (`min`, `p50`, `p90`, `p95`, `p99`, `max`, `mean`, `std`).\n- Detection flag rates at `selected_threshold` + multi-threshold sensitivity grid.\n- Benign free-flow false-positive candidate rate (`benign_mask`) & abrupt-drop capture rate (`abrupt_drop_mask`).\n- **Controlled Synthetic Benchmarks Only:** `evaluate_anomaly_synthetic_or_labeled()` enforces `label_source in (\"controlled_synthetic_perturbation\", \"verified_incident_labels\")` before computing Precision, Recall, F1, Confusion Matrix, ROC-AUC, and PR-AUC.\n\n---\n\n## 3. Report Formats, Plotting & Verification Execution\n\n- **Machine-Readable & Human-Readable Exports (`serialize_evaluation_reports`):** Writes unified JSON (`unified_evaluation.json`), flattened tabular CSV (`unified_evaluation.csv`), and formatted Markdown summary (`unified_evaluation.md`) to `reports/ml/evaluation/`.\n- **Supported Matplotlib Plots (`backend/app/ml/evaluation/reporting.py`, `Agg` headless mode):**\n1. `plot_actual_vs_predicted` (regression scatter + ideal diagonal)\n2. `plot_residual_distribution` (histogram + zero-error marker)\n3. `plot_confusion_matrix` (`ConfusionMatrixDisplay`)\n4. `plot_roc_curve` (ROC + AUC legend)\n5. `plot_pr_curve` (Precision-Recall + prevalence line)\n6. `plot_calibration_curve` (reliability diagram + Brier score)\n7. `plot_anomaly_score_distribution` (clipped histogram + threshold line)\n- **Runner Entrypoint (`training/run_unified_evaluation.py`):** Pre-validates model eligibility via `ArtifactManager` (`--check-only` confirmed `13 / 13` registered bundles eligible, `0` invalid, `Graph WaveNet` blocked). Full test-split execution is reserved for the next task.",
+      "metadata": {
+        "doc_id": "technical_documentation_GROUP_A_EVALUATION_FRAMEWORK_61023cf5",
+        "source": "ROADGUARD Engineering Team (Repository Native)",
+        "title": "GROUP A EVALUATION FRAMEWORK",
+        "page": 1,
+        "total_pages": 1,
+        "section": "ROADGUARD \u2014 Unified ML Evaluation Framework (`EVAL.1.0.0`)",
+        "publication_date": "2026-12-08",
+        "category": "technical_documentation",
+        "source_authority": "System Governance & Model Card Documentation (HIGH)",
+        "document_identifier": "ROADGUARD-DOC-GROUP_A_EVALUATION_FRAMEWORK",
+        "source_url": "repo://docs/ml/GROUP_A_EVALUATION_FRAMEWORK.md",
+        "file_path": "docs/ml/GROUP_A_EVALUATION_FRAMEWORK.md",
+        "file_format": "md",
+        "sha256": "61023cf5d3c92415425673bb8256b5614d1d263bc2277737cefe2c0f7a6ff816",
+        "file_size_bytes": 7604,
+        "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+      }
+    }
+  ]
+}

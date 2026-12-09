@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "doc_id": "technical_documentation_anomaly_local_outlier_factor_519f46e6",
+    "source": "ROADGUARD Engineering Team (Repository Native)",
+    "title": "anomaly local outlier factor",
+    "page": null,
+    "total_pages": 1,
+    "section": "Model Card \u2014 Local Outlier Factor (Novelty) Anomaly Detector",
+    "publication_date": "2026-12-08",
+    "category": "technical_documentation",
+    "source_authority": "System Governance & Model Card Documentation (HIGH)",
+    "document_identifier": "ROADGUARD-DOC-ANOMALY_LOCAL_OUTLIER_FACTOR",
+    "source_url": "repo://docs/ml/model_cards/anomaly_local_outlier_factor.md",
+    "file_path": "docs/ml/model_cards/anomaly_local_outlier_factor.md",
+    "file_format": "md",
+    "sha256": "519f46e654ed583666f1d41fa0d05bb4cb3c442bb884f9675eac2a23bf17302a",
+    "file_size_bytes": 2425,
+    "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+  },
+  "extraction_method": "markdown_parser",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "Model Card \u2014 Local Outlier Factor (Novelty) Anomaly Detector"
+    },
+    {
+      "page": 1,
+      "heading": "A. Model Identity"
+    },
+    {
+      "page": 1,
+      "heading": "B. Purpose"
+    },
+    {
+      "page": 1,
+      "heading": "C. Training Data"
+    },
+    {
+      "page": 1,
+      "heading": "D. Methodology"
+    },
+    {
+      "page": 1,
+      "heading": "E. Evaluation (`A30` / `A31`)"
+    },
+    {
+      "page": 1,
+      "heading": "F. Artifacts"
+    },
+    {
+      "page": 1,
+      "heading": "G. Explainability"
+    },
+    {
+      "page": 1,
+      "heading": "H. Limitations"
+    },
+    {
+      "page": 1,
+      "heading": "I. Intended Use"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 2381,
+      "cleaned_char_count": 2380,
+      "headings": [
+        "Model Card \u2014 Local Outlier Factor (Novelty) Anomaly Detector",
+        "A. Model Identity",
+        "B. Purpose",
+        "C. Training Data",
+        "D. Methodology",
+        "E. Evaluation (`A30` / `A31`)",
+        "F. Artifacts",
+        "G. Explainability",
+        "H. Limitations",
+        "I. Intended Use"
+      ],
+      "active_section": "Model Card \u2014 Local Outlier Factor (Novelty) Anomaly Detector",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "# Model Card \u2014 Local Outlier Factor (Novelty) Anomaly Detector\n\n## A. Model Identity\n- **Model Name:** `local_outlier_factor` (`sklearn.neighbors.LocalOutlierFactor(novelty=True)`)\n- **Model Family:** `anomaly_detection`\n- **Model Version:** `A30.1.0-local_outlier_factor`\n- **Experiment / Run Identifiers:** `A30` runs `92ae20fb...` (`metr_la`), `bed1ecc4...` (`pems_bay`); Artifact Bundles `anomaly_detection/local_outlier_factor/{metr_la,pems_bay}/A30.1.0-local_outlier_factor`\n- **Current Status:** **Evaluated (Train-Time Comparison) \u2014 Rejected / Deprecated for Production Serving in A31**\n\n## B. Purpose\n- **What it does:** Estimates local k-nearest-neighbor density ratio anomaly scores (`-score_samples`) against a fixed `10,000`-point training reference set.\n\n## C. Training Data\n- **Datasets:** `metr_la` & `pems_bay` (`10,000` strided valid training points per dataset due to $O(N_{\\text{ref}} \\cdot N_{\\text{eval}})$ complexity; `10` `ANOMALY_FEATURE_NAMES`)\n- **Target Variable:** **None (Unsupervised)**\n\n## D. Methodology\n- **Algorithm:** `LocalOutlierFactor(n_neighbors=20, novelty=True)` + p99 training score threshold\n- **Artifact Size:** `~2.26 MB` per dataset (stores KDTree training reference slice)\n\n## E. Evaluation (`A30` / `A31`)\n- **Excluded from Full-Split `A31` Test Audit:** Prohibitively high $O(N_{\\text{ref}} \\cdot N_{\\text{eval}})$ evaluation runtime on multi-million-row test splits; evaluated only on `100,000`-point strided subsamples in A30.\n- **Decision (`A31`):** Rejected for operational serving in favor of `isolation_forest`.\n\n## F. Artifacts\n- **Model Files (`~2.26 MB` each):** `models/anomaly/{metr_la,pems_bay}/local_outlier_factor/model.joblib`\n- **Supporting Files:** `baseline_stats.npz`, `feature_schema.json`, `model_config.json`, `threshold_config.json`\n- **Inference:** Retained in `load_anomaly_model_bundle` only as non-recommended historical comparator.\n\n## G. Explainability\n- **Supported Method:** **Excluded (`UnsupportedModelError` in A33)** \u2014 neighbor-distance KernelSHAP is computationally impractical.\n\n## H. Limitations\n- High inference latency scaling linearly with reference set size; trained on only `10,000` points vs `150,000` for IsolationForest/Autoencoder.\n\n## I. Intended Use\n- **Appropriate:** Archived experimental benchmark only.\n- **Unsupported:** Production anomaly serving or real-time explainability.",
+      "metadata": {
+        "doc_id": "technical_documentation_anomaly_local_outlier_factor_519f46e6",
+        "source": "ROADGUARD Engineering Team (Repository Native)",
+        "title": "anomaly local outlier factor",
+        "page": 1,
+        "total_pages": 1,
+        "section": "Model Card \u2014 Local Outlier Factor (Novelty) Anomaly Detector",
+        "publication_date": "2026-12-08",
+        "category": "technical_documentation",
+        "source_authority": "System Governance & Model Card Documentation (HIGH)",
+        "document_identifier": "ROADGUARD-DOC-ANOMALY_LOCAL_OUTLIER_FACTOR",
+        "source_url": "repo://docs/ml/model_cards/anomaly_local_outlier_factor.md",
+        "file_path": "docs/ml/model_cards/anomaly_local_outlier_factor.md",
+        "file_format": "md",
+        "sha256": "519f46e654ed583666f1d41fa0d05bb4cb3c442bb884f9675eac2a23bf17302a",
+        "file_size_bytes": 2425,
+        "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+      }
+    }
+  ]
+}

@@ -1,0 +1,475 @@
+{
+  "metadata": {
+    "doc_id": "technical_documentation_EXPLANATION_OUTPUT_SCHEMA_10f0e22b",
+    "source": "ROADGUARD Engineering Team (Repository Native)",
+    "title": "EXPLANATION OUTPUT SCHEMA",
+    "page": null,
+    "total_pages": 1,
+    "section": "ROADGUARD \u2014 Standardized Explanation Output Schema (A36)",
+    "publication_date": "2026-12-08",
+    "category": "technical_documentation",
+    "source_authority": "System Governance & Model Card Documentation (HIGH)",
+    "document_identifier": "ROADGUARD-DOC-EXPLANATION_OUTPUT_SCHEMA",
+    "source_url": "repo://docs/ml/explainability/EXPLANATION_OUTPUT_SCHEMA.md",
+    "file_path": "docs/ml/explainability/EXPLANATION_OUTPUT_SCHEMA.md",
+    "file_format": "md",
+    "sha256": "10f0e22bb24082c0a807f8b05858b7cbb932830221178c97500ebfbb64be4e9b",
+    "file_size_bytes": 14251,
+    "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+  },
+  "extraction_method": "markdown_parser",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "ROADGUARD \u2014 Standardized Explanation Output Schema (A36)"
+    },
+    {
+      "page": 1,
+      "heading": "1. Purpose & Eligible Models"
+    },
+    {
+      "page": 1,
+      "heading": "2. Semantic Separation of Concepts"
+    },
+    {
+      "page": 1,
+      "heading": "3. Field Reference Specification (`StandardizedExplanation`)"
+    },
+    {
+      "page": 1,
+      "heading": "Per-Feature Item (`StandardizedFeatureContribution`)"
+    },
+    {
+      "page": 1,
+      "heading": "4. Real Verified Output Examples"
+    },
+    {
+      "page": 1,
+      "heading": "4.1 Standardized Global Example (`traffic_xgboost`, `metr_la`, `15 min`, truncated to Top 3)"
+    },
+    {
+      "page": 1,
+      "heading": "4.2 Standardized Local Example (`traffic_xgboost`, `metr_la` sensor `773869`, `+15 min`, truncated)"
+    },
+    {
+      "page": 1,
+      "heading": "5. Validation Rules, Model Versions & Downstream Integration"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 14052,
+      "cleaned_char_count": 13715,
+      "headings": [
+        "ROADGUARD \u2014 Standardized Explanation Output Schema (A36)",
+        "1. Purpose & Eligible Models",
+        "2. Semantic Separation of Concepts",
+        "3. Field Reference Specification (`StandardizedExplanation`)",
+        "Per-Feature Item (`StandardizedFeatureContribution`)",
+        "4. Real Verified Output Examples",
+        "4.1 Standardized Global Example (`traffic_xgboost`, `metr_la`, `15 min`, truncated to Top 3)",
+        "4.2 Standardized Local Example (`traffic_xgboost`, `metr_la` sensor `773869`, `+15 min`, truncated)",
+        "5. Validation Rules, Model Versions & Downstream Integration"
+      ],
+      "active_section": "ROADGUARD \u2014 Standardized Explanation Output Schema (A36)",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [
+        {
+          "page_number": 1,
+          "table_index": 0,
+          "headers": [
+            "Concept",
+            "Field / Identifier",
+            "Semantics",
+            "Non-Causality Guardrail",
+            "",
+            ""
+          ],
+          "rows": [
+            [
+              "**Global Feature Importance**",
+              "`explanation_scope = \"global\"`, `attribution_role = \"global_feature_importance\"`",
+              "Average `mean(",
+              "SHAP",
+              ")` sensitivity measured across training background rows (`n=300+`). Has `prediction_id = null`.",
+              "Summarizes overall model behavior, not why one prediction happened or causal physical importance."
+            ],
+            [
+              "**Local Feature Contribution**",
+              "`explanation_scope = \"local\"`, `attribution_role = \"local_feature_contribution\"`",
+              "Signed additive contribution of each feature shifting one specific prediction from `base_value` toward `explained_output_value`. Tied to exact `prediction_id`.",
+              "Shows statistical sensitivity of that model's score; never proves real-world crash or congestion causality.",
+              "",
+              ""
+            ],
+            [
+              "**Graph-Level Attribution**",
+              "*Not exposed* (`graph_explainability_status = \"NOT_APPLICABLE_BLOCKED_ON_A21\"`)",
+              "Blocked because no GNN/Graph WaveNet model or sensor-mapped road graph exists (`0/532` GPS coordinates).",
+              "Never fabricated.",
+              "",
+              ""
+            ],
+            [
+              "**Prediction Output Reference**",
+              "`prediction_output_reference`",
+              "Exact downstream output from inference (`predicted_value`, `relative_risk_score`, `anomaly_score`, `detection_status`, thresholds).",
+              "Subject to domain caveats (`NOT_CALIBRATED` risk, zero-incident-label anomaly heuristic).",
+              "",
+              ""
+            ]
+          ],
+          "markdown": "| Concept | Field / Identifier | Semantics | Non-Causality Guardrail |  |  |\n| --- | --- | --- | --- | --- | --- |\n| **Global Feature Importance** | `explanation_scope = \"global\"`, `attribution_role = \"global_feature_importance\"` | Average `mean( | SHAP | )` sensitivity measured across training background rows (`n=300+`). Has `prediction_id = null`. | Summarizes overall model behavior, not why one prediction happened or causal physical importance. |\n| **Local Feature Contribution** | `explanation_scope = \"local\"`, `attribution_role = \"local_feature_contribution\"` | Signed additive contribution of each feature shifting one specific prediction from `base_value` toward `explained_output_value`. Tied to exact `prediction_id`. | Shows statistical sensitivity of that model's score; never proves real-world crash or congestion causality. |  |  |\n| **Graph-Level Attribution** | *Not exposed* (`graph_explainability_status = \"NOT_APPLICABLE_BLOCKED_ON_A21\"`) | Blocked because no GNN/Graph WaveNet model or sensor-mapped road graph exists (`0/532` GPS coordinates). | Never fabricated. |  |  |\n| **Prediction Output Reference** | `prediction_output_reference` | Exact downstream output from inference (`predicted_value`, `relative_risk_score`, `anomaly_score`, `detection_status`, thresholds). | Subject to domain caveats (`NOT_CALIBRATED` risk, zero-incident-label anomaly heuristic). |  |  |"
+        },
+        {
+          "page_number": 1,
+          "table_index": 1,
+          "headers": [
+            "Field Name",
+            "Type",
+            "Required / Optional",
+            "Meaning",
+            "Valid Values",
+            "Null Handling",
+            "Example",
+            "",
+            ""
+          ],
+          "rows": [
+            [
+              "`explanation_id`",
+              "`str`",
+              "Required",
+              "Unique identifier for this explanation payload.",
+              "Non-empty UUID4 string",
+              "Not nullable",
+              "`\"e47a2e4b-7d45-454a-bc94-0f529d950842\"`",
+              "",
+              ""
+            ],
+            [
+              "`schema_version`",
+              "`str`",
+              "Required",
+              "Standardized output contract version.",
+              "`\"A36.1.0\"`",
+              "Not nullable",
+              "`\"A36.1.0\"`",
+              "",
+              ""
+            ],
+            [
+              "`explanation_scope`",
+              "`str`",
+              "Required",
+              "Global model summary vs per-prediction explanation.",
+              "`\"global\"` \\",
+              "`\"local\"`",
+              "Not nullable",
+              "`\"local\"`",
+              ""
+            ],
+            [
+              "`prediction_id`",
+              "`Optional[str]`",
+              "Conditionally required",
+              "Links local explanation to exact inference output ID (`ForecastPrediction.prediction_id`, `AccidentRiskPrediction.prediction_id`, `AnomalyEvent.event_id`).",
+              "Non-empty UUID/ID when `\"local\"`; `None` when `\"global\"`",
+              "`null` iff `\"global\"`",
+              "`\"08ff4745-84db-4d5a-92b3-6fcb301fd87e\"`",
+              "",
+              ""
+            ],
+            [
+              "`task_domain`",
+              "`str`",
+              "Required",
+              "ROADGUARD ML problem domain.",
+              "`\"traffic_forecasting\"` \\",
+              "`\"accident_risk\"` \\",
+              "`\"anomaly_detection\"`",
+              "Not nullable",
+              "`\"traffic_forecasting\"`"
+            ],
+            [
+              "`dataset_id`",
+              "`str`",
+              "Required",
+              "Source dataset identifier.",
+              "`\"metr_la\"`, `\"pems_bay\"`, `\"accident_prediction_india_kaggle\"`",
+              "Not nullable",
+              "`\"metr_la\"`",
+              "",
+              ""
+            ],
+            [
+              "`entity_identifier`",
+              "`Optional[str]`",
+              "Optional",
+              "Sensor ID / road segment ID when spatially/sensor-indexed.",
+              "Non-empty string or `None`",
+              "`null` for global or non-spatial risk scenarios",
+              "`\"773869\"`",
+              "",
+              ""
+            ],
+            [
+              "`model_name`",
+              "`str`",
+              "Required",
+              "Explaining estimator identifier.",
+              "`\"XGBoost\"`, `\"logistic_regression\"`, `\"random_forest\"`, `\"xgboost\"`, `\"isolation_forest\"`",
+              "Not nullable",
+              "`\"XGBoost\"`",
+              "",
+              ""
+            ],
+            [
+              "`model_version`",
+              "`str`",
+              "Required",
+              "Immutable trained artifact version tag.",
+              "Exact saved version string",
+              "Not nullable",
+              "`\"xgboost-3.4.1-metr_la-15min\"`",
+              "",
+              ""
+            ],
+            [
+              "`explanation_method`",
+              "`str`",
+              "Required",
+              "Attribution algorithm applied.",
+              "`\"shap.TreeExplainer\"` \\",
+              "`\"shap.LinearExplainer\"`",
+              "Not nullable",
+              "`\"shap.TreeExplainer\"`",
+              ""
+            ],
+            [
+              "`target_variable`",
+              "`str`",
+              "Required",
+              "Target variable modeled by the underlying estimator.",
+              "`\"traffic_speed\"`, `\"accident_risk_label\"`, `\"traffic_anomaly_score\"`",
+              "Not nullable",
+              "`\"traffic_speed\"`",
+              "",
+              ""
+            ],
+            [
+              "`prediction_output_reference`",
+              "`Optional[Dict[str, Any]]`",
+              "Conditionally required",
+              "Linked prediction numbers (`predicted_value`, horizon, threshold, calibration, status).",
+              "Non-empty dict when `\"local\"`; `None` when `\"global\"`",
+              "`null` iff `\"global\"`",
+              "`{\"predicted_value\": 63.6264, \"output_unit\": \"mph\"}`",
+              "",
+              ""
+            ],
+            [
+              "`important_features`",
+              "`List[StandardizedFeatureContribution]`",
+              "Required",
+              "Top-`k` features ordered by descending `abs_contribution_value`.",
+              "Non-empty list (`len <= F`)",
+              "Not nullable",
+              "Top-5 drivers list",
+              "",
+              ""
+            ],
+            [
+              "`feature_contributions`",
+              "`List[StandardizedFeatureContribution]`",
+              "Required",
+              "Complete ordered feature schema (`17`, `59`, or `10` entries).",
+              "Non-empty list matching model schema 1:1",
+              "Not nullable",
+              "Full `17` traffic features",
+              "",
+              ""
+            ],
+            [
+              "`contribution_direction_semantics`",
+              "`str`",
+              "Required",
+              "Explains how signs/magnitudes map to target output space.",
+              "Non-empty text",
+              "Not nullable",
+              "`\"Additive TreeSHAP contribution in mph...\"`",
+              "",
+              ""
+            ],
+            [
+              "`timestamp`",
+              "`str`",
+              "Required",
+              "Normalized UTC ISO-8601 observation (`local`) or generation (`global`) time.",
+              "Strict UTC `+00:00` ISO-8601",
+              "Not nullable",
+              "`\"2012-05-23T10:00:00+00:00\"`",
+              "",
+              ""
+            ],
+            [
+              "`explanation_metadata`",
+              "`Dict[str, Any]`",
+              "Required",
+              "`output_space`, `output_unit`, `base_value`, `shap_sum`, `additivity_error`, `feature_count`, `graph_explainability_status`.",
+              "JSON-safe dict",
+              "Empty dict not expected",
+              "`{\"output_unit\": \"mph\", \"additivity_error\": 1.001e-05}`",
+              "",
+              ""
+            ],
+            [
+              "`warnings_and_limitations`",
+              "`List[str]`",
+              "Required",
+              "Non-causality disclaimer + domain caveats (`NOT_CALIBRATED`, outages, zero-incident scope).",
+              "Non-empty list",
+              "Not nullable",
+              "`[NON_CAUSAL_DISCLAIMER, ...]`",
+              "",
+              ""
+            ]
+          ],
+          "markdown": "| Field Name | Type | Required / Optional | Meaning | Valid Values | Null Handling | Example |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| `explanation_id` | `str` | Required | Unique identifier for this explanation payload. | Non-empty UUID4 string | Not nullable | `\"e47a2e4b-7d45-454a-bc94-0f529d950842\"` |  |  |\n| `schema_version` | `str` | Required | Standardized output contract version. | `\"A36.1.0\"` | Not nullable | `\"A36.1.0\"` |  |  |\n| `explanation_scope` | `str` | Required | Global model summary vs per-prediction explanation. | `\"global\"` \\ | `\"local\"` | Not nullable | `\"local\"` |  |\n| `prediction_id` | `Optional[str]` | Conditionally required | Links local explanation to exact inference output ID (`ForecastPrediction.prediction_id`, `AccidentRiskPrediction.prediction_id`, `AnomalyEvent.event_id`). | Non-empty UUID/ID when `\"local\"`; `None` when `\"global\"` | `null` iff `\"global\"` | `\"08ff4745-84db-4d5a-92b3-6fcb301fd87e\"` |  |  |\n| `task_domain` | `str` | Required | ROADGUARD ML problem domain. | `\"traffic_forecasting\"` \\ | `\"accident_risk\"` \\ | `\"anomaly_detection\"` | Not nullable | `\"traffic_forecasting\"` |\n| `dataset_id` | `str` | Required | Source dataset identifier. | `\"metr_la\"`, `\"pems_bay\"`, `\"accident_prediction_india_kaggle\"` | Not nullable | `\"metr_la\"` |  |  |\n| `entity_identifier` | `Optional[str]` | Optional | Sensor ID / road segment ID when spatially/sensor-indexed. | Non-empty string or `None` | `null` for global or non-spatial risk scenarios | `\"773869\"` |  |  |\n| `model_name` | `str` | Required | Explaining estimator identifier. | `\"XGBoost\"`, `\"logistic_regression\"`, `\"random_forest\"`, `\"xgboost\"`, `\"isolation_forest\"` | Not nullable | `\"XGBoost\"` |  |  |\n| `model_version` | `str` | Required | Immutable trained artifact version tag. | Exact saved version string | Not nullable | `\"xgboost-3.4.1-metr_la-15min\"` |  |  |\n| `explanation_method` | `str` | Required | Attribution algorithm applied. | `\"shap.TreeExplainer\"` \\ | `\"shap.LinearExplainer\"` | Not nullable | `\"shap.TreeExplainer\"` |  |\n| `target_variable` | `str` | Required | Target variable modeled by the underlying estimator. | `\"traffic_speed\"`, `\"accident_risk_label\"`, `\"traffic_anomaly_score\"` | Not nullable | `\"traffic_speed\"` |  |  |\n| `prediction_output_reference` | `Optional[Dict[str, Any]]` | Conditionally required | Linked prediction numbers (`predicted_value`, horizon, threshold, calibration, status). | Non-empty dict when `\"local\"`; `None` when `\"global\"` | `null` iff `\"global\"` | `{\"predicted_value\": 63.6264, \"output_unit\": \"mph\"}` |  |  |\n| `important_features` | `List[StandardizedFeatureContribution]` | Required | Top-`k` features ordered by descending `abs_contribution_value`. | Non-empty list (`len <= F`) | Not nullable | Top-5 drivers list |  |  |\n| `feature_contributions` | `List[StandardizedFeatureContribution]` | Required | Complete ordered feature schema (`17`, `59`, or `10` entries). | Non-empty list matching model schema 1:1 | Not nullable | Full `17` traffic features |  |  |\n| `contribution_direction_semantics` | `str` | Required | Explains how signs/magnitudes map to target output space. | Non-empty text | Not nullable | `\"Additive TreeSHAP contribution in mph...\"` |  |  |\n| `timestamp` | `str` | Required | Normalized UTC ISO-8601 observation (`local`) or generation (`global`) time. | Strict UTC `+00:00` ISO-8601 | Not nullable | `\"2012-05-23T10:00:00+00:00\"` |  |  |\n| `explanation_metadata` | `Dict[str, Any]` | Required | `output_space`, `output_unit`, `base_value`, `shap_sum`, `additivity_error`, `feature_count`, `graph_explainability_status`. | JSON-safe dict | Empty dict not expected | `{\"output_unit\": \"mph\", \"additivity_error\": 1.001e-05}` |  |  |\n| `warnings_and_limitations` | `List[str]` | Required | Non-causality disclaimer + domain caveats (`NOT_CALIBRATED`, outages, zero-incident scope). | Non-empty list | Not nullable | `[NON_CAUSAL_DISCLAIMER, ...]` |  |  |"
+        },
+        {
+          "page_number": 1,
+          "table_index": 2,
+          "headers": [
+            "Field Name",
+            "Type",
+            "Required / Optional",
+            "Meaning",
+            "Valid Values",
+            "Null Handling",
+            "Example",
+            "",
+            ""
+          ],
+          "rows": [
+            [
+              "`feature_name`",
+              "`str`",
+              "Required",
+              "Exact feature column name from frozen model schema.",
+              "Non-empty schema key",
+              "Not nullable",
+              "`\"traffic_speed\"`",
+              "",
+              ""
+            ],
+            [
+              "`rank`",
+              "`int`",
+              "Required",
+              "Importance/magnitude rank starting at 1.",
+              "`int >= 1`",
+              "Not nullable",
+              "`1`",
+              "",
+              ""
+            ],
+            [
+              "`attribution_role`",
+              "`str`",
+              "Required",
+              "Distinguishes global importance from local instance credit.",
+              "`\"global_feature_importance\"` \\",
+              "`\"local_feature_contribution\"`",
+              "Not nullable",
+              "`\"local_feature_contribution\"`",
+              ""
+            ],
+            [
+              "`contribution_value`",
+              "`float`",
+              "Required",
+              "Signed SHAP (`local`) or `mean(",
+              "SHAP",
+              ")` (`global`).",
+              "Finite `float`",
+              "Not nullable",
+              "`2.926073`"
+            ],
+            [
+              "`abs_contribution_value`",
+              "`float`",
+              "Required",
+              "Magnitude used for ranking.",
+              "Finite `float >= 0.0`",
+              "Not nullable",
+              "`2.926073`",
+              "",
+              ""
+            ],
+            [
+              "`contribution_direction`",
+              "`str`",
+              "Required",
+              "Normalized directional token.",
+              "`\"increases_target\"`, `\"decreases_target\"`, `\"toward_anomaly\"`, `\"toward_normal\"`, `\"neutral\"`, `\"unsigned_global_importance\"`",
+              "Not nullable",
+              "`\"increases_target\"`",
+              "",
+              ""
+            ],
+            [
+              "`feature_value`",
+              "`Optional[float]`",
+              "Optional",
+              "Standardized/model input feature value on local instance.",
+              "Finite `float` or `None` (`NaN` dropout masked to `None`)",
+              "`null` on global explanations or masked `NaN`",
+              "`0.370359`",
+              "",
+              ""
+            ],
+            [
+              "`reference_stats`",
+              "`Optional[Dict[str, float]]`",
+              "Optional",
+              "Training distribution stats (`mean_signed_shap`, `std_abs_shap`).",
+              "Dict on `\"global\"`",
+              "`null` on `\"local\"`",
+              "`{\"mean_signed_shap\": 0.361142, \"std_abs_shap\": 4.775182}`",
+              "",
+              ""
+            ]
+          ],
+          "markdown": "| Field Name | Type | Required / Optional | Meaning | Valid Values | Null Handling | Example |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| `feature_name` | `str` | Required | Exact feature column name from frozen model schema. | Non-empty schema key | Not nullable | `\"traffic_speed\"` |  |  |\n| `rank` | `int` | Required | Importance/magnitude rank starting at 1. | `int >= 1` | Not nullable | `1` |  |  |\n| `attribution_role` | `str` | Required | Distinguishes global importance from local instance credit. | `\"global_feature_importance\"` \\ | `\"local_feature_contribution\"` | Not nullable | `\"local_feature_contribution\"` |  |\n| `contribution_value` | `float` | Required | Signed SHAP (`local`) or `mean( | SHAP | )` (`global`). | Finite `float` | Not nullable | `2.926073` |\n| `abs_contribution_value` | `float` | Required | Magnitude used for ranking. | Finite `float >= 0.0` | Not nullable | `2.926073` |  |  |\n| `contribution_direction` | `str` | Required | Normalized directional token. | `\"increases_target\"`, `\"decreases_target\"`, `\"toward_anomaly\"`, `\"toward_normal\"`, `\"neutral\"`, `\"unsigned_global_importance\"` | Not nullable | `\"increases_target\"` |  |  |\n| `feature_value` | `Optional[float]` | Optional | Standardized/model input feature value on local instance. | Finite `float` or `None` (`NaN` dropout masked to `None`) | `null` on global explanations or masked `NaN` | `0.370359` |  |  |\n| `reference_stats` | `Optional[Dict[str, float]]` | Optional | Training distribution stats (`mean_signed_shap`, `std_abs_shap`). | Dict on `\"global\"` | `null` on `\"local\"` | `{\"mean_signed_shap\": 0.361142, \"std_abs_shap\": 4.775182}` |  |  |"
+        }
+      ],
+      "cleaned_text": "# ROADGUARD \u2014 Standardized Explanation Output Schema (A36)\n\n**Task:** Master Taskbook **A36 \u2014 Standardized Explanation Output**\n**Module:** `backend/app/explainability/output.py` (`StandardizedExplanation`, `StandardizedFeatureContribution`, `standardize_explanation`, `standardize_explanations`)\n**Schema Version:** `A36.1.0`\n**Status:** **IMPLEMENTED, TESTED & VERIFIED**\n\n---\n\n## 1. Purpose & Eligible Models\n\n`StandardizedExplanation` wraps model-specific A33 explanations (`GlobalExplanation`, `LocalExplanation`) into one HTTP-independent, JSON-serializable contract for Group B RAG/AI orchestration, Group C FastAPI routes, and frontend charts\u2014without duplicating SHAP execution logic.\n\n- **Supported Models & Methods:**\n- `traffic_xgboost` (`metr_la`, `pems_bay`; `15m`, `30m`, `60m`) $\\to$ `\"shap.TreeExplainer\"`\n- `accident_risk_logistic_regression` (A27 primary), `accident_risk_random_forest`, `accident_risk_xgboost` $\\to$ `\"shap.LinearExplainer\"` / `\"shap.TreeExplainer\"`\n- `anomaly_isolation_forest` (`metr_la`, `pems_bay`) $\\to$ `\"shap.TreeExplainer\"`\n- **Strictly Rejected (`UnsupportedModelError`):** `traffic_graph_wavenet` (A21/A34 `BLOCKED`), `traffic_lstm`, `anomaly_autoencoder`, `anomaly_local_outlier_factor`, and unsupported methods (`\"GNNExplainer\"`, `\"KernelExplainer\"`, `\"GradientExplainer\"`).\n- **Graph Attribution Fields:** Omitted completely because **A34** is `NOT APPLICABLE (BLOCKED ON A21)`. Availability state is explicitly recorded via `explanation_metadata[\"graph_explainability_status\"] = \"NOT_APPLICABLE_BLOCKED_ON_A21\"`.\n\n---\n\n## 2. Semantic Separation of Concepts\n\nConsumers (APIs, UI widgets, Group B prompts) must keep four concepts strictly separate:\n\n| Concept | Field / Identifier | Semantics | Non-Causality Guardrail |\n| :--- | :--- | :--- | :--- |\n| **Global Feature Importance** | `explanation_scope = \"global\"`, `attribution_role = \"global_feature_importance\"` | Average `mean(|SHAP|)` sensitivity measured across training background rows (`n=300+`). Has `prediction_id = null`. | Summarizes overall model behavior, not why one prediction happened or causal physical importance. |\n| **Local Feature Contribution** | `explanation_scope = \"local\"`, `attribution_role = \"local_feature_contribution\"` | Signed additive contribution of each feature shifting one specific prediction from `base_value` toward `explained_output_value`. Tied to exact `prediction_id`. | Shows statistical sensitivity of that model's score; never proves real-world crash or congestion causality. |\n| **Graph-Level Attribution** | *Not exposed* (`graph_explainability_status = \"NOT_APPLICABLE_BLOCKED_ON_A21\"`) | Blocked because no GNN/Graph WaveNet model or sensor-mapped road graph exists (`0/532` GPS coordinates). | Never fabricated. |\n| **Prediction Output Reference** | `prediction_output_reference` | Exact downstream output from inference (`predicted_value`, `relative_risk_score`, `anomaly_score`, `detection_status`, thresholds). | Subject to domain caveats (`NOT_CALIBRATED` risk, zero-incident-label anomaly heuristic). |\n\n---\n\n## 3. Field Reference Specification (`StandardizedExplanation`)\n\n| Field Name | Type | Required / Optional | Meaning | Valid Values | Null Handling | Example |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| `explanation_id` | `str` | Required | Unique identifier for this explanation payload. | Non-empty UUID4 string | Not nullable | `\"e47a2e4b-7d45-454a-bc94-0f529d950842\"` |\n| `schema_version` | `str` | Required | Standardized output contract version. | `\"A36.1.0\"` | Not nullable | `\"A36.1.0\"` |\n| `explanation_scope` | `str` | Required | Global model summary vs per-prediction explanation. | `\"global\"` \\| `\"local\"` | Not nullable | `\"local\"` |\n| `prediction_id` | `Optional[str]` | Conditionally required | Links local explanation to exact inference output ID (`ForecastPrediction.prediction_id`, `AccidentRiskPrediction.prediction_id`, `AnomalyEvent.event_id`). | Non-empty UUID/ID when `\"local\"`; `None` when `\"global\"` | `null` iff `\"global\"` | `\"08ff4745-84db-4d5a-92b3-6fcb301fd87e\"` |\n| `task_domain` | `str` | Required | ROADGUARD ML problem domain. | `\"traffic_forecasting\"` \\| `\"accident_risk\"` \\| `\"anomaly_detection\"` | Not nullable | `\"traffic_forecasting\"` |\n| `dataset_id` | `str` | Required | Source dataset identifier. | `\"metr_la\"`, `\"pems_bay\"`, `\"accident_prediction_india_kaggle\"` | Not nullable | `\"metr_la\"` |\n| `entity_identifier` | `Optional[str]` | Optional | Sensor ID / road segment ID when spatially/sensor-indexed. | Non-empty string or `None` | `null` for global or non-spatial risk scenarios | `\"773869\"` |\n| `model_name` | `str` | Required | Explaining estimator identifier. | `\"XGBoost\"`, `\"logistic_regression\"`, `\"random_forest\"`, `\"xgboost\"`, `\"isolation_forest\"` | Not nullable | `\"XGBoost\"` |\n| `model_version` | `str` | Required | Immutable trained artifact version tag. | Exact saved version string | Not nullable | `\"xgboost-3.4.1-metr_la-15min\"` |\n| `explanation_method` | `str` | Required | Attribution algorithm applied. | `\"shap.TreeExplainer\"` \\| `\"shap.LinearExplainer\"` | Not nullable | `\"shap.TreeExplainer\"` |\n| `target_variable` | `str` | Required | Target variable modeled by the underlying estimator. | `\"traffic_speed\"`, `\"accident_risk_label\"`, `\"traffic_anomaly_score\"` | Not nullable | `\"traffic_speed\"` |\n| `prediction_output_reference` | `Optional[Dict[str, Any]]` | Conditionally required | Linked prediction numbers (`predicted_value`, horizon, threshold, calibration, status). | Non-empty dict when `\"local\"`; `None` when `\"global\"` | `null` iff `\"global\"` | `{\"predicted_value\": 63.6264, \"output_unit\": \"mph\"}` |\n| `important_features` | `List[StandardizedFeatureContribution]` | Required | Top-`k` features ordered by descending `abs_contribution_value`. | Non-empty list (`len <= F`) | Not nullable | Top-5 drivers list |\n| `feature_contributions` | `List[StandardizedFeatureContribution]` | Required | Complete ordered feature schema (`17`, `59`, or `10` entries). | Non-empty list matching model schema 1:1 | Not nullable | Full `17` traffic features |\n| `contribution_direction_semantics` | `str` | Required | Explains how signs/magnitudes map to target output space. | Non-empty text | Not nullable | `\"Additive TreeSHAP contribution in mph...\"` |\n| `timestamp` | `str` | Required | Normalized UTC ISO-8601 observation (`local`) or generation (`global`) time. | Strict UTC `+00:00` ISO-8601 | Not nullable | `\"2012-05-23T10:00:00+00:00\"` |\n| `explanation_metadata` | `Dict[str, Any]` | Required | `output_space`, `output_unit`, `base_value`, `shap_sum`, `additivity_error`, `feature_count`, `graph_explainability_status`. | JSON-safe dict | Empty dict not expected | `{\"output_unit\": \"mph\", \"additivity_error\": 1.001e-05}` |\n| `warnings_and_limitations` | `List[str]` | Required | Non-causality disclaimer + domain caveats (`NOT_CALIBRATED`, outages, zero-incident scope). | Non-empty list | Not nullable | `[NON_CAUSAL_DISCLAIMER, ...]` |\n\n### Per-Feature Item (`StandardizedFeatureContribution`)\n\n| Field Name | Type | Required / Optional | Meaning | Valid Values | Null Handling | Example |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| `feature_name` | `str` | Required | Exact feature column name from frozen model schema. | Non-empty schema key | Not nullable | `\"traffic_speed\"` |\n| `rank` | `int` | Required | Importance/magnitude rank starting at 1. | `int >= 1` | Not nullable | `1` |\n| `attribution_role` | `str` | Required | Distinguishes global importance from local instance credit. | `\"global_feature_importance\"` \\| `\"local_feature_contribution\"` | Not nullable | `\"local_feature_contribution\"` |\n| `contribution_value` | `float` | Required | Signed SHAP (`local`) or `mean(|SHAP|)` (`global`). | Finite `float` | Not nullable | `2.926073` |\n| `abs_contribution_value` | `float` | Required | Magnitude used for ranking. | Finite `float >= 0.0` | Not nullable | `2.926073` |\n| `contribution_direction` | `str` | Required | Normalized directional token. | `\"increases_target\"`, `\"decreases_target\"`, `\"toward_anomaly\"`, `\"toward_normal\"`, `\"neutral\"`, `\"unsigned_global_importance\"` | Not nullable | `\"increases_target\"` |\n| `feature_value` | `Optional[float]` | Optional | Standardized/model input feature value on local instance. | Finite `float` or `None` (`NaN` dropout masked to `None`) | `null` on global explanations or masked `NaN` | `0.370359` |\n| `reference_stats` | `Optional[Dict[str, float]]` | Optional | Training distribution stats (`mean_signed_shap`, `std_abs_shap`). | Dict on `\"global\"` | `null` on `\"local\"` | `{\"mean_signed_shap\": 0.361142, \"std_abs_shap\": 4.775182}` |\n\n---\n\n## 4. Real Verified Output Examples\n\n### 4.1 Standardized Global Example (`traffic_xgboost`, `metr_la`, `15 min`, truncated to Top 3)\n\n```json\n{\n\"explanation_id\": \"d2629edd-a745-441c-b467-b6fb1e01a4c0\",\n\"schema_version\": \"A36.1.0\",\n\"explanation_scope\": \"global\",\n\"prediction_id\": null,\n\"task_domain\": \"traffic_forecasting\",\n\"dataset_id\": \"metr_la\",\n\"entity_identifier\": null,\n\"model_name\": \"XGBoost\",\n\"model_version\": \"xgboost-3.4.1-metr_la-15min\",\n\"explanation_method\": \"shap.TreeExplainer\",\n\"target_variable\": \"traffic_speed\",\n\"prediction_output_reference\": null,\n\"important_features\": [\n{\n\"feature_name\": \"traffic_speed\",\n\"rank\": 1,\n\"attribution_role\": \"global_feature_importance\",\n\"contribution_value\": 4.535064,\n\"abs_contribution_value\": 4.535064,\n\"contribution_direction\": \"unsigned_global_importance\",\n\"feature_value\": null,\n\"reference_stats\": { \"mean_signed_shap\": 0.361142, \"std_abs_shap\": 4.775182 }\n}\n],\n\"timestamp\": \"2026-12-07T16:47:05.960597+00:00\",\n\"explanation_metadata\": {\n\"source_schema_version\": \"A33.1.0\",\n\"model_key\": \"traffic_xgboost\",\n\"output_space\": \"predicted_speed_mph\",\n\"output_unit\": \"mph\",\n\"background_split\": \"train\",\n\"sample_count\": 200,\n\"feature_count\": 17,\n\"graph_explainability_status\": \"NOT_APPLICABLE_BLOCKED_ON_A21\"\n},\n\"warnings_and_limitations\": [\n\"Model feature attributions explain statistical sensitivity of the trained model's numerical output relative to its training background; they do not establish real-world causality or confirm incident root causes.\"\n]\n}\n```\n\n### 4.2 Standardized Local Example (`traffic_xgboost`, `metr_la` sensor `773869`, `+15 min`, truncated)\n\n```json\n{\n\"explanation_id\": \"e47a2e4b-7d45-454a-bc94-0f529d950842\",\n\"schema_version\": \"A36.1.0\",\n\"explanation_scope\": \"local\",\n\"prediction_id\": \"08ff4745-84db-4d5a-92b3-6fcb301fd87e\",\n\"task_domain\": \"traffic_forecasting\",\n\"dataset_id\": \"metr_la\",\n\"entity_identifier\": \"773869\",\n\"model_name\": \"XGBoost\",\n\"model_version\": \"xgboost-3.4.1-metr_la-15min\",\n\"explanation_method\": \"shap.TreeExplainer\",\n\"target_variable\": \"traffic_speed\",\n\"prediction_output_reference\": {\n\"prediction_id\": \"08ff4745-84db-4d5a-92b3-6fcb301fd87e\",\n\"predicted_value\": 63.6264,\n\"output_unit\": \"mph\",\n\"sensor_id\": \"773869\",\n\"road_id\": null,\n\"forecast_horizon_minutes\": 15,\n\"forecast_timestamp\": \"2012-05-23T10:15:00\",\n\"predicted_speed_mph\": 63.6264\n},\n\"important_features\": [\n{\n\"feature_name\": \"traffic_speed\",\n\"rank\": 1,\n\"attribution_role\": \"local_feature_contribution\",\n\"contribution_value\": 2.926073,\n\"abs_contribution_value\": 2.926073,\n\"contribution_direction\": \"increases_target\",\n\"feature_value\": 0.370359,\n\"reference_stats\": null\n}\n],\n\"timestamp\": \"2012-05-23T10:00:00+00:00\",\n\"explanation_metadata\": {\n\"source_schema_version\": \"A33.1.0\",\n\"model_key\": \"traffic_xgboost\",\n\"output_space\": \"predicted_speed_mph\",\n\"output_unit\": \"mph\",\n\"base_value\": 58.58057,\n\"shap_sum\": 5.045813,\n\"explained_output_value\": 63.626383,\n\"additivity_error\": 1.001e-05,\n\"feature_count\": 17,\n\"generated_at_utc\": \"2026-12-07T16:47:07.820950+00:00\",\n\"graph_explainability_status\": \"NOT_APPLICABLE_BLOCKED_ON_A21\"\n},\n\"warnings_and_limitations\": [\n\"Model feature attributions explain statistical sensitivity of the trained model's numerical output relative to its training background; they do not establish real-world causality or confirm incident root causes.\"\n]\n}\n```\n\n---\n\n## 5. Validation Rules, Model Versions & Downstream Integration\n\n1. **Structural Validation Rules (`__post_init__` + A35 Contracts):**\n- Rejects unsupported methods/models (`UnsupportedModelError`), `NaN`/`Inf`/`bool` values, invalid direction strings, empty `prediction_id` or `prediction_output_reference` on local payloads, non-null `prediction_id` on global payloads, or missing warnings.\n- Normalizes all `timestamp` fields strictly to UTC `+00:00`.\n2. **Model-Version Handling:**\n- Exact trained version strings (`xgboost-3.4.1-{ds}-{H}min`, `A26.1.0-{logreg|rf|xgb}`, `A30.1.0-isolation_forest`) are preserved unchanged across standardization so Group B/C logs remain auditable across horizon or model upgrades.\n3. **Group C Backend API Integration:**\n- Services call `standardize_explanation(result)` and return `.to_dict()` / `.to_json()` directly inside FastAPI JSON responses without model-specific adapters.\n4. **Group B RAG & AI Orchestration Integration:**\n- Call `.to_rag_summary()` to retrieve a compact dictionary (`prediction_id`, `top_drivers`, `warnings_and_limitations`) ready for prompt grounding and citation. Prompts must echo `warnings_and_limitations` verbatim when summarizing risk or anomaly drivers.\n5. **Frontend Charts:**\n- Render `important_features` uniformly using `contribution_direction` (`increases_target`/`toward_normal` vs `decreases_target`/`toward_anomaly`) and display `contribution_direction_semantics` + `warnings_and_limitations` captions.\n6. **Limitations:** Risk feature values are standardized z-scores/indicators (not raw km/h or ages), collinear one-hot + missing-indicator splits apply on imputed rows, and zero graph attributions exist until A21/A34 unblocks.",
+      "metadata": {
+        "doc_id": "technical_documentation_EXPLANATION_OUTPUT_SCHEMA_10f0e22b",
+        "source": "ROADGUARD Engineering Team (Repository Native)",
+        "title": "EXPLANATION OUTPUT SCHEMA",
+        "page": 1,
+        "total_pages": 1,
+        "section": "ROADGUARD \u2014 Standardized Explanation Output Schema (A36)",
+        "publication_date": "2026-12-08",
+        "category": "technical_documentation",
+        "source_authority": "System Governance & Model Card Documentation (HIGH)",
+        "document_identifier": "ROADGUARD-DOC-EXPLANATION_OUTPUT_SCHEMA",
+        "source_url": "repo://docs/ml/explainability/EXPLANATION_OUTPUT_SCHEMA.md",
+        "file_path": "docs/ml/explainability/EXPLANATION_OUTPUT_SCHEMA.md",
+        "file_format": "md",
+        "sha256": "10f0e22bb24082c0a807f8b05858b7cbb932830221178c97500ebfbb64be4e9b",
+        "file_size_bytes": 14251,
+        "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+      }
+    }
+  ]
+}

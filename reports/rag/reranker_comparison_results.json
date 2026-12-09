@@ -1,0 +1,153 @@
+{
+  "generated_at_utc": "2026-12-08T14:27:36.886870+00:00",
+  "reranker_model": "Xenova/ms-marco-MiniLM-L-6-v2",
+  "candidate_k": 15,
+  "final_k": 5,
+  "baseline_hybrid_rrf": {
+    "recall_at_1": 0.9333,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "precision_at_3": 0.8,
+    "precision_at_5": 0.7467,
+    "mrr_at_5": 0.9667,
+    "category_coverage_pct": 100.0,
+    "unique_docs_surfaced": 18,
+    "mean_latency_ms": 58.34
+  },
+  "hybrid_with_reranker": {
+    "recall_at_1": 0.7333,
+    "recall_at_3": 0.8667,
+    "recall_at_5": 1.0,
+    "precision_at_3": 0.7778,
+    "precision_at_5": 0.7333,
+    "mrr_at_5": 0.83,
+    "mean_latency_ms": 760.83
+  },
+  "decision": {
+    "reranking_default_enabled": false,
+    "selected_default_path": "hybrid_rrf (simpler path retained)",
+    "rationale": "Xenova/ms-marco-MiniLM-L-6-v2 decreased Recall@1 (0.9333 -> 0.7333), Recall@3 (1.0 -> 0.8667), and MRR@5 (0.9667 -> 0.83) while adding ~13.0x latency."
+  },
+  "per_query_reranked": [
+    {
+      "query_id": "law_01_speed_limits",
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 558.79
+    },
+    {
+      "query_id": "law_02_drunk_driving_185",
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 718.08
+    },
+    {
+      "query_id": "law_03_good_samaritan_2019",
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 699.78
+    },
+    {
+      "query_id": "law_04_helmet_seatbelt_penalty",
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "latency_ms": 725.74
+    },
+    {
+      "query_id": "gov_01_rsa_stages",
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 648.83
+    },
+    {
+      "query_id": "gov_02_blackspot_audit",
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 710.75
+    },
+    {
+      "query_id": "who_01_india_profile",
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 821.44
+    },
+    {
+      "query_id": "who_02_save_lives_speed",
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 636.19
+    },
+    {
+      "query_id": "who_03_post_crash_care",
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 683.77
+    },
+    {
+      "query_id": "res_01_dcrnn_metr_la",
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "latency_ms": 794.6
+    },
+    {
+      "query_id": "res_02_graph_wavenet_adaptive",
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 860.08
+    },
+    {
+      "query_id": "tech_01_xgboost_forecast",
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 919.69
+    },
+    {
+      "query_id": "tech_02_graph_blocked",
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 880.55
+    },
+    {
+      "query_id": "tech_03_risk_uncalibrated",
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.2,
+      "latency_ms": 822.16
+    },
+    {
+      "query_id": "tech_04_anomaly_isoforest",
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.25,
+      "latency_ms": 931.94
+    }
+  ]
+}

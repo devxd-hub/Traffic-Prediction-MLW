@@ -1,0 +1,65 @@
+import type { ReactNode } from 'react';
+
+export type StatusTone = 'ready' | 'degraded' | 'coral' | 'hypothetical' | 'charcoal' | 'neutral';
+
+export function toneFromStatus(raw?: string | null): StatusTone {
+  const s = (raw ?? '').toUpperCase();
+  if (s === 'READY' || s === 'HEALTHY' || s === 'OK' || s === 'PASSED' || s === 'NORMAL') {
+    return 'ready';
+  }
+  if (s === 'UNAVAILABLE' || s === 'OFFLINE' || s === 'STATISTICAL_ANOMALY' || s === 'POSSIBLE_TRAFFIC_DISRUPTION') {
+    return 'coral';
+  }
+  if (s === 'HYPOTHETICAL' || s === 'HIGH') {
+    return 'hypothetical';
+  }
+  if (s === 'DEGRADED' || s === 'CONFIGURED_NOT_CONNECTED' || s === 'WARNINGS' || s === 'MODERATE') {
+    return 'degraded';
+  }
+  return 'neutral';
+}
+
+const TONE_CLASS: Record<StatusTone, string> = {
+  ready: 'rg-badge-ready',
+  degraded: 'rg-badge-degraded',
+  coral: 'rg-badge-coral',
+  hypothetical: 'rg-badge-hypothetical',
+  charcoal: 'rg-badge-charcoal',
+  neutral: '',
+};
+
+const DOT_COLOR: Record<StatusTone, string> = {
+  ready: 'var(--rg-status-ready-dot)',
+  degraded: 'var(--rg-status-degraded-dot)',
+  coral: 'var(--rg-status-error-dot)',
+  hypothetical: 'var(--rg-status-hypothetical-dot)',
+  charcoal: '#FFFFFF',
+  neutral: 'var(--rg-status-neutral-dot)',
+};
+
+export function StatusBadge({
+  tone = 'neutral',
+  dot = false,
+  children,
+  className = '',
+  title,
+}: {
+  tone?: StatusTone;
+  dot?: boolean;
+  children: ReactNode;
+  className?: string;
+  title?: string;
+}) {
+  return (
+    <span className={`rg-badge ${TONE_CLASS[tone]} ${className}`.trim()} title={title}>
+      {dot ? (
+        <span
+          aria-hidden="true"
+          className="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
+          style={{ backgroundColor: DOT_COLOR[tone] }}
+        />
+      ) : null}
+      <span>{children}</span>
+    </span>
+  );
+}

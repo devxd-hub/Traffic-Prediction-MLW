@@ -30,3 +30,17 @@ experiments/*.db-wal
 datasets/processed/harmonized/traffic_harmonized.csv
 datasets/processed/harmonized/traffic_harmonized.parquet
 datasets/processed/traffic_forecasting/splits/*.npz
+
+# Environment files & local secrets (never commit real credentials)
+.env
+.env.local
+.env.*.local
+!.env*.example
+
+# Local SQLite DBs & backup archives
+*.db
+!experiments/roadguard_experiments.db
+backups/
+*.dump
+*.bak
+

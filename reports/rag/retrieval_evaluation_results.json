@@ -1,0 +1,1566 @@
+{
+  "generated_at_utc": "2026-12-08T14:23:13.634029+00:00",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_version": "fastembed-0.9.1/bge-small-en-v1.5",
+  "collection_name": "roadguard_knowledge",
+  "total_points_indexed": 1849,
+  "semantic_only": {
+    "mode": "semantic",
+    "num_queries": 15,
+    "metrics": {
+      "recall_at_1": 0.8667,
+      "recall_at_3": 0.8667,
+      "recall_at_5": 1.0,
+      "precision_at_3": 0.6889,
+      "precision_at_5": 0.6533,
+      "mrr_at_5": 0.9,
+      "category_coverage_pct": 100.0,
+      "unique_docs_surfaced": 17,
+      "mean_latency_ms": 37.95
+    },
+    "per_query": [
+      {
+        "query_id": "law_01_speed_limits",
+        "category": "laws_and_regulations",
+        "query": "What does Section 112 of the Motor Vehicles Act 1988 state about maximum speed limits?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 0.6667,
+        "precision_at_5": 0.4,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 423.38,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "laws_and_regulations_motor_vehicles_act_1988_1515b622",
+            "page": 65,
+            "score": 0.823768,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 90,
+            "score": 0.78699,
+            "relevant": false
+          },
+          {
+            "rank": 3,
+            "doc_id": "laws_and_regulations_motor_vehicles_act_1988_1515b622",
+            "page": 66,
+            "score": 0.78213,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 90,
+            "score": 0.774554,
+            "relevant": false
+          },
+          {
+            "rank": 5,
+            "doc_id": "road_safety_guidelines_who_save_lives_road_safety_package_861fc1e0",
+            "page": 34,
+            "score": 0.762754,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "query_id": "law_02_drunk_driving_185",
+        "category": "laws_and_regulations",
+        "query": "What is the blood alcohol concentration limit and punishment under Section 185 for driving by a drunken person?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 0.6667,
+        "precision_at_5": 0.4,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 9.05,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "laws_and_regulations_motor_vehicles_act_1988_1515b622",
+            "page": 89,
+            "score": 0.791633,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 91,
+            "score": 0.756253,
+            "relevant": false
+          },
+          {
+            "rank": 3,
+            "doc_id": "laws_and_regulations_motor_vehicles_act_1988_1515b622",
+            "page": 89,
+            "score": 0.755698,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 91,
+            "score": 0.746382,
+            "relevant": false
+          },
+          {
+            "rank": 5,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 43,
+            "score": 0.740286,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "query_id": "law_03_good_samaritan_2019",
+        "category": "laws_and_regulations",
+        "query": "Protection of Good Samaritans from civil or criminal liability under Section 134A Motor Vehicles Amendment Act 2019",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 0.3333,
+        "precision_at_5": 0.2,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 9.45,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "laws_and_regulations_motor_vehicles_amendment_act_2019_488b7fc7",
+            "page": 17,
+            "score": 0.842827,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "laws_and_regulations_motor_vehicles_amendment_act_2019_488b7fc7",
+            "page": 40,
+            "score": 0.747349,
+            "relevant": false
+          },
+          {
+            "rank": 3,
+            "doc_id": "laws_and_regulations_motor_vehicles_amendment_act_2019_488b7fc7",
+            "page": 34,
+            "score": 0.74465,
+            "relevant": false
+          },
+          {
+            "rank": 4,
+            "doc_id": "laws_and_regulations_motor_vehicles_amendment_act_2019_488b7fc7",
+            "page": 17,
+            "score": 0.740847,
+            "relevant": false
+          },
+          {
+            "rank": 5,
+            "doc_id": "laws_and_regulations_motor_vehicles_act_1988_1515b622",
+            "page": 75,
+            "score": 0.738998,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "query_id": "law_04_helmet_seatbelt_penalty",
+        "category": "laws_and_regulations",
+        "query": "Updated penalty fines for driving without protective headgear helmet or safety belt in Motor Vehicles Amendment Act 2019",
+        "hit_at_1": false,
+        "hit_at_3": false,
+        "hit_at_5": true,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.2,
+        "reciprocal_rank": 0.25,
+        "latency_ms": 12.08,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "laws_and_regulations_motor_vehicles_amendment_act_2019_488b7fc7",
+            "page": 41,
+            "score": 0.771129,
+            "relevant": false
+          },
+          {
+            "rank": 2,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 86,
+            "score": 0.75464,
+            "relevant": false
+          },
+          {
+            "rank": 3,
+            "doc_id": "laws_and_regulations_motor_vehicles_act_1988_1515b622",
+            "page": 6,
+            "score": 0.752863,
+            "relevant": false
+          },
+          {
+            "rank": 4,
+            "doc_id": "laws_and_regulations_motor_vehicles_amendment_act_2019_488b7fc7",
+            "page": 17,
+            "score": 0.751713,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 5,
+            "score": 0.748413,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "query_id": "gov_01_rsa_stages",
+        "category": "government_reports",
+        "query": "What are the stages of a Road Safety Audit on National Highways from planning to existing roads?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 8.72,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 30,
+            "score": 0.85365,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 39,
+            "score": 0.847041,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 14,
+            "score": 0.843733,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 36,
+            "score": 0.840855,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 45,
+            "score": 0.835036,
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "query_id": "gov_02_blackspot_audit",
+        "category": "government_reports",
+        "query": "How are accident blackspots and hazardous highway locations audited and mitigated in the NHAI manual?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 12.35,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 14,
+            "score": 0.767231,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 14,
+            "score": 0.759524,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 41,
+            "score": 0.750304,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 13,
+            "score": 0.745549,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 45,
+            "score": 0.735706,
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "query_id": "who_01_india_profile",
+        "category": "road_safety_guidelines",
+        "query": "Global Status Report on Road Safety 2023 road traffic fatalities trends and legislation",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 8.19,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 13,
+            "score": 0.906972,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 20,
+            "score": 0.902918,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 5,
+            "score": 0.88565,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 10,
+            "score": 0.884869,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 26,
+            "score": 0.881682,
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "query_id": "who_02_save_lives_speed",
+        "category": "road_safety_guidelines",
+        "query": "WHO Save LIVES technical package speed management interventions and urban speed limits",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 8.11,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "road_safety_guidelines_who_save_lives_road_safety_package_861fc1e0",
+            "page": 14,
+            "score": 0.839659,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "road_safety_guidelines_who_save_lives_road_safety_package_861fc1e0",
+            "page": 5,
+            "score": 0.831502,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "road_safety_guidelines_who_save_lives_road_safety_package_861fc1e0",
+            "page": 9,
+            "score": 0.827333,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "road_safety_guidelines_who_save_lives_road_safety_package_861fc1e0",
+            "page": 42,
+            "score": 0.816897,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "road_safety_guidelines_who_save_lives_road_safety_package_861fc1e0",
+            "page": 49,
+            "score": 0.811768,
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "query_id": "who_03_post_crash_care",
+        "category": "road_safety_guidelines",
+        "query": "Save LIVES emergency pre-hospital survival post-crash trauma care interventions",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 10.65,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "road_safety_guidelines_who_save_lives_road_safety_package_861fc1e0",
+            "page": 16,
+            "score": 0.843073,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "road_safety_guidelines_who_save_lives_road_safety_package_861fc1e0",
+            "page": 37,
+            "score": 0.825292,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "road_safety_guidelines_who_save_lives_road_safety_package_861fc1e0",
+            "page": 41,
+            "score": 0.800045,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 50,
+            "score": 0.792374,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 51,
+            "score": 0.791445,
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "query_id": "res_01_dcrnn_metr_la",
+        "category": "research_papers",
+        "query": "How does DCRNN model traffic speed as a diffusion process on METR-LA and PEMS-BAY sensor graphs?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 12.74,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+            "page": 1,
+            "score": 0.87377,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+            "page": 2,
+            "score": 0.866059,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+            "page": 7,
+            "score": 0.857834,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+            "page": 1,
+            "score": 0.857659,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+            "page": 2,
+            "score": 0.85013,
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "query_id": "res_02_graph_wavenet_adaptive",
+        "category": "research_papers",
+        "query": "How does Graph WaveNet learn a self-adaptive adjacency matrix using dilated causal convolution?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 12.72,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+            "page": 2,
+            "score": 0.93088,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+            "page": 6,
+            "score": 0.893378,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+            "page": 3,
+            "score": 0.893265,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+            "page": 2,
+            "score": 0.884532,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+            "page": 3,
+            "score": 0.881852,
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "query_id": "tech_01_xgboost_forecast",
+        "category": "technical_documentation",
+        "query": "Why was XGBoost selected as primary model for ROADGUARD traffic speed forecasting over LSTM?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 0.6667,
+        "precision_at_5": 0.6,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 9.13,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "technical_documentation_traffic_xgboost_c0686ade",
+            "page": 1,
+            "score": 0.867058,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "technical_documentation_MODEL_EXPLAINABILITY_3fbb9180",
+            "page": 1,
+            "score": 0.852239,
+            "relevant": false
+          },
+          {
+            "rank": 3,
+            "doc_id": "technical_documentation_MODEL_CATALOGUE_dd2cf693",
+            "page": 1,
+            "score": 0.837182,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "technical_documentation_MODEL_CATALOGUE_dd2cf693",
+            "page": 1,
+            "score": 0.830661,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "technical_documentation_traffic_baselines_a18_10212772",
+            "page": 1,
+            "score": 0.827835,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "query_id": "tech_02_graph_blocked",
+        "category": "technical_documentation",
+        "query": "Why is Graph WaveNet blocked in ROADGUARD A21 and why is graph explainability not applicable in A34?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 0.6667,
+        "precision_at_5": 0.4,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 11.02,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "technical_documentation_GRAPH_EXPLAINABILITY_c8787b95",
+            "page": 1,
+            "score": 0.873321,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "technical_documentation_GRAPH_EXPLAINABILITY_c8787b95",
+            "page": 1,
+            "score": 0.851879,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "technical_documentation_GRAPH_EXPLAINABILITY_c8787b95",
+            "page": 1,
+            "score": 0.831762,
+            "relevant": false
+          },
+          {
+            "rank": 4,
+            "doc_id": "technical_documentation_GRAPH_EXPLAINABILITY_c8787b95",
+            "page": 1,
+            "score": 0.831439,
+            "relevant": false
+          },
+          {
+            "rank": 5,
+            "doc_id": "technical_documentation_LOCAL_ML_EXECUTION_3343b435",
+            "page": 1,
+            "score": 0.823867,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "query_id": "tech_03_risk_uncalibrated",
+        "category": "technical_documentation",
+        "query": "Why are ROADGUARD accident risk logistic regression predictions labeled NOT_CALIBRATED?",
+        "hit_at_1": false,
+        "hit_at_3": false,
+        "hit_at_5": true,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.2,
+        "reciprocal_rank": 0.25,
+        "latency_ms": 10.52,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "technical_documentation_MODEL_CATALOGUE_dd2cf693",
+            "page": 1,
+            "score": 0.851414,
+            "relevant": false
+          },
+          {
+            "rank": 2,
+            "doc_id": "technical_documentation_MODEL_CATALOGUE_dd2cf693",
+            "page": 1,
+            "score": 0.850932,
+            "relevant": false
+          },
+          {
+            "rank": 3,
+            "doc_id": "technical_documentation_LOCAL_ML_EXECUTION_3343b435",
+            "page": 1,
+            "score": 0.846478,
+            "relevant": false
+          },
+          {
+            "rank": 4,
+            "doc_id": "technical_documentation_accident_risk_logistic_regression_ba36af36",
+            "page": 1,
+            "score": 0.845865,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "technical_documentation_ML_DASHBOARD_b057330b",
+            "page": 1,
+            "score": 0.833409,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "query_id": "tech_04_anomaly_isoforest",
+        "category": "technical_documentation",
+        "query": "How does ROADGUARD Isolation Forest handle sensor outages and lack of incident labels on METR-LA?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 0.3333,
+        "precision_at_5": 0.4,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 11.15,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "technical_documentation_ANOMALY_EVALUATION_70789087",
+            "page": 1,
+            "score": 0.762836,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "technical_documentation_ANOMALY_OUTPUT_SCHEMA_b7f0e51f",
+            "page": 1,
+            "score": 0.761695,
+            "relevant": false
+          },
+          {
+            "rank": 3,
+            "doc_id": "technical_documentation_LOCAL_ML_EXECUTION_3343b435",
+            "page": 1,
+            "score": 0.754255,
+            "relevant": false
+          },
+          {
+            "rank": 4,
+            "doc_id": "technical_documentation_ANOMALY_EVALUATION_70789087",
+            "page": 1,
+            "score": 0.750424,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "technical_documentation_ML_DASHBOARD_b057330b",
+            "page": 1,
+            "score": 0.749964,
+            "relevant": false
+          }
+        ]
+      }
+    ]
+  },
+  "hybrid_rrf": {
+    "mode": "hybrid",
+    "num_queries": 15,
+    "metrics": {
+      "recall_at_1": 0.9333,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "precision_at_3": 0.8,
+      "precision_at_5": 0.7467,
+      "mrr_at_5": 0.9667,
+      "category_coverage_pct": 100.0,
+      "unique_docs_surfaced": 18,
+      "mean_latency_ms": 29.43
+    },
+    "per_query": [
+      {
+        "query_id": "law_01_speed_limits",
+        "category": "laws_and_regulations",
+        "query": "What does Section 112 of the Motor Vehicles Act 1988 state about maximum speed limits?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 0.6667,
+        "precision_at_5": 0.6,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 188.28,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "laws_and_regulations_motor_vehicles_act_1988_1515b622",
+            "page": 65,
+            "score": 1.0,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "laws_and_regulations_motor_vehicles_act_1988_1515b622",
+            "page": 66,
+            "score": 0.974501,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 90,
+            "score": 0.953125,
+            "relevant": false
+          },
+          {
+            "rank": 4,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 86,
+            "score": 0.905092,
+            "relevant": false
+          },
+          {
+            "rank": 5,
+            "doc_id": "laws_and_regulations_motor_vehicles_act_1988_1515b622",
+            "page": 89,
+            "score": 0.893434,
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "query_id": "law_02_drunk_driving_185",
+        "category": "laws_and_regulations",
+        "query": "What is the blood alcohol concentration limit and punishment under Section 185 for driving by a drunken person?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 0.6667,
+        "precision_at_5": 0.6,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 18.15,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "laws_and_regulations_motor_vehicles_act_1988_1515b622",
+            "page": 89,
+            "score": 0.987302,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 91,
+            "score": 0.983871,
+            "relevant": false
+          },
+          {
+            "rank": 3,
+            "doc_id": "laws_and_regulations_motor_vehicles_act_1988_1515b622",
+            "page": 89,
+            "score": 0.962202,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "laws_and_regulations_motor_vehicles_act_1988_1515b622",
+            "page": 6,
+            "score": 0.946269,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 43,
+            "score": 0.932774,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "query_id": "law_03_good_samaritan_2019",
+        "category": "laws_and_regulations",
+        "query": "Protection of Good Samaritans from civil or criminal liability under Section 134A Motor Vehicles Amendment Act 2019",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 0.3333,
+        "precision_at_5": 0.2,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 21.58,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "laws_and_regulations_motor_vehicles_amendment_act_2019_488b7fc7",
+            "page": 17,
+            "score": 1.0,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "laws_and_regulations_motor_vehicles_amendment_act_2019_488b7fc7",
+            "page": 9,
+            "score": 0.840259,
+            "relevant": false
+          },
+          {
+            "rank": 3,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 89,
+            "score": 0.828841,
+            "relevant": false
+          },
+          {
+            "rank": 4,
+            "doc_id": "laws_and_regulations_motor_vehicles_amendment_act_2019_488b7fc7",
+            "page": 40,
+            "score": 0.590323,
+            "relevant": false
+          },
+          {
+            "rank": 5,
+            "doc_id": "laws_and_regulations_motor_vehicles_amendment_act_2019_488b7fc7",
+            "page": 34,
+            "score": 0.580952,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "query_id": "law_04_helmet_seatbelt_penalty",
+        "category": "laws_and_regulations",
+        "query": "Updated penalty fines for driving without protective headgear helmet or safety belt in Motor Vehicles Amendment Act 2019",
+        "hit_at_1": false,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 0.6667,
+        "precision_at_5": 0.6,
+        "reciprocal_rank": 0.5,
+        "latency_ms": 23.0,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "laws_and_regulations_motor_vehicles_amendment_act_2019_488b7fc7",
+            "page": 41,
+            "score": 0.969697,
+            "relevant": false
+          },
+          {
+            "rank": 2,
+            "doc_id": "laws_and_regulations_motor_vehicles_amendment_act_2019_488b7fc7",
+            "page": 17,
+            "score": 0.965423,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "laws_and_regulations_motor_vehicles_amendment_act_2019_488b7fc7",
+            "page": 38,
+            "score": 0.954545,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "laws_and_regulations_motor_vehicles_act_1988_1515b622",
+            "page": 6,
+            "score": 0.915199,
+            "relevant": false
+          },
+          {
+            "rank": 5,
+            "doc_id": "laws_and_regulations_motor_vehicles_act_1988_1515b622",
+            "page": 69,
+            "score": 0.91362,
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "query_id": "gov_01_rsa_stages",
+        "category": "government_reports",
+        "query": "What are the stages of a Road Safety Audit on National Highways from planning to existing roads?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 24.73,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 30,
+            "score": 0.964179,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 14,
+            "score": 0.962202,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 30,
+            "score": 0.907932,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 31,
+            "score": 0.89484,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 17,
+            "score": 0.889258,
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "query_id": "gov_02_blackspot_audit",
+        "category": "government_reports",
+        "query": "How are accident blackspots and hazardous highway locations audited and mitigated in the NHAI manual?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 17.37,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 7,
+            "score": 0.881897,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 45,
+            "score": 0.850136,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 37,
+            "score": 0.840245,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 46,
+            "score": 0.835714,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "government_reports_nhai_road_safety_audit_manual_734dea13",
+            "page": 14,
+            "score": 0.6,
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "query_id": "who_01_india_profile",
+        "category": "road_safety_guidelines",
+        "query": "Global Status Report on Road Safety 2023 road traffic fatalities trends and legislation",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 17.23,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 20,
+            "score": 0.990323,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 28,
+            "score": 0.851995,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 80,
+            "score": 0.821726,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 62,
+            "score": 0.774383,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 77,
+            "score": 0.760318,
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "query_id": "who_02_save_lives_speed",
+        "category": "road_safety_guidelines",
+        "query": "WHO Save LIVES technical package speed management interventions and urban speed limits",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 13.99,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "road_safety_guidelines_who_save_lives_road_safety_package_861fc1e0",
+            "page": 5,
+            "score": 0.965707,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "road_safety_guidelines_who_save_lives_road_safety_package_861fc1e0",
+            "page": 16,
+            "score": 0.954545,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "road_safety_guidelines_who_save_lives_road_safety_package_861fc1e0",
+            "page": 9,
+            "score": 0.939776,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "road_safety_guidelines_who_save_lives_road_safety_package_861fc1e0",
+            "page": 44,
+            "score": 0.910159,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "road_safety_guidelines_who_save_lives_road_safety_package_861fc1e0",
+            "page": 14,
+            "score": 0.897561,
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "query_id": "who_03_post_crash_care",
+        "category": "road_safety_guidelines",
+        "query": "Save LIVES emergency pre-hospital survival post-crash trauma care interventions",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 14.22,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "road_safety_guidelines_who_save_lives_road_safety_package_861fc1e0",
+            "page": 16,
+            "score": 0.993548,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "road_safety_guidelines_who_save_lives_road_safety_package_861fc1e0",
+            "page": 41,
+            "score": 0.980952,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "road_safety_guidelines_who_save_lives_road_safety_package_861fc1e0",
+            "page": 37,
+            "score": 0.954502,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 51,
+            "score": 0.950379,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "road_safety_guidelines_who_global_status_report_road_safety_2023_8d65d10d",
+            "page": 50,
+            "score": 0.920446,
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "query_id": "res_01_dcrnn_metr_la",
+        "category": "research_papers",
+        "query": "How does DCRNN model traffic speed as a diffusion process on METR-LA and PEMS-BAY sensor graphs?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 18.71,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+            "page": 2,
+            "score": 0.977624,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+            "page": 2,
+            "score": 0.956625,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+            "page": 1,
+            "score": 0.930699,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+            "page": 6,
+            "score": 0.930435,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+            "page": 2,
+            "score": 0.919485,
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "query_id": "res_02_graph_wavenet_adaptive",
+        "category": "research_papers",
+        "query": "How does Graph WaveNet learn a self-adaptive adjacency matrix using dilated causal convolution?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 14.57,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+            "page": 2,
+            "score": 1.0,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+            "page": 3,
+            "score": 0.974501,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+            "page": 6,
+            "score": 0.96002,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+            "page": 2,
+            "score": 0.953125,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+            "page": 3,
+            "score": 0.950379,
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "query_id": "tech_01_xgboost_forecast",
+        "category": "technical_documentation",
+        "query": "Why was XGBoost selected as primary model for ROADGUARD traffic speed forecasting over LSTM?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 0.6667,
+        "precision_at_5": 0.6,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 18.07,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "technical_documentation_traffic_xgboost_c0686ade",
+            "page": 1,
+            "score": 0.969697,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "technical_documentation_traffic_xgboost_c0686ade",
+            "page": 1,
+            "score": 0.921653,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "technical_documentation_MODEL_EXPLAINABILITY_3fbb9180",
+            "page": 1,
+            "score": 0.915656,
+            "relevant": false
+          },
+          {
+            "rank": 4,
+            "doc_id": "technical_documentation_MODEL_CATALOGUE_dd2cf693",
+            "page": 1,
+            "score": 0.915199,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "technical_documentation_MODEL_EXPLAINABILITY_3fbb9180",
+            "page": 1,
+            "score": 0.901882,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "query_id": "tech_02_graph_blocked",
+        "category": "technical_documentation",
+        "query": "Why is Graph WaveNet blocked in ROADGUARD A21 and why is graph explainability not applicable in A34?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 16.85,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "technical_documentation_GRAPH_EXPLAINABILITY_c8787b95",
+            "page": 1,
+            "score": 0.993548,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "technical_documentation_GRAPH_EXPLAINABILITY_c8787b95",
+            "page": 1,
+            "score": 0.990323,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "doc_id": "technical_documentation_GROUP_A_FINAL_ML_READINESS_AUDIT_47a013b7",
+            "page": 1,
+            "score": 0.905819,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "technical_documentation_GRAPH_EXPLAINABILITY_c8787b95",
+            "page": 1,
+            "score": 0.885952,
+            "relevant": false
+          },
+          {
+            "rank": 5,
+            "doc_id": "technical_documentation_GRAPH_EXPLAINABILITY_c8787b95",
+            "page": 1,
+            "score": 0.865851,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "query_id": "tech_03_risk_uncalibrated",
+        "category": "technical_documentation",
+        "query": "Why are ROADGUARD accident risk logistic regression predictions labeled NOT_CALIBRATED?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 0.3333,
+        "precision_at_5": 0.2,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 16.37,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "technical_documentation_accident_risk_logistic_regression_ba36af36",
+            "page": 1,
+            "score": 0.971875,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "technical_documentation_INFERENCE_MODULE_7e49d984",
+            "page": 1,
+            "score": 0.869324,
+            "relevant": false
+          },
+          {
+            "rank": 3,
+            "doc_id": "technical_documentation_INFERENCE_MODULE_7e49d984",
+            "page": 1,
+            "score": 0.866519,
+            "relevant": false
+          },
+          {
+            "rank": 4,
+            "doc_id": "technical_documentation_accident_risk_logistic_regression_ba36af36",
+            "page": 1,
+            "score": 0.862779,
+            "relevant": false
+          },
+          {
+            "rank": 5,
+            "doc_id": "technical_documentation_ML_DASHBOARD_b057330b",
+            "page": 1,
+            "score": 0.860638,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "query_id": "tech_04_anomaly_isoforest",
+        "category": "technical_documentation",
+        "query": "How does ROADGUARD Isolation Forest handle sensor outages and lack of incident labels on METR-LA?",
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "precision_at_3": 0.6667,
+        "precision_at_5": 0.8,
+        "reciprocal_rank": 1.0,
+        "latency_ms": 18.37,
+        "top_results": [
+          {
+            "rank": 1,
+            "doc_id": "technical_documentation_ANOMALY_EVALUATION_70789087",
+            "page": 1,
+            "score": 0.910764,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "technical_documentation_ML_DASHBOARD_b057330b",
+            "page": 1,
+            "score": 0.892807,
+            "relevant": false
+          },
+          {
+            "rank": 3,
+            "doc_id": "technical_documentation_ANOMALY_DEFINITION_ccd14eb2",
+            "page": 1,
+            "score": 0.852179,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "doc_id": "technical_documentation_anomaly_isolation_forest_6b0e1bdd",
+            "page": 1,
+            "score": 0.835796,
+            "relevant": true
+          },
+          {
+            "rank": 5,
+            "doc_id": "technical_documentation_ANOMALY_DEFINITION_ccd14eb2",
+            "page": 1,
+            "score": 0.832988,
+            "relevant": true
+          }
+        ]
+      }
+    ]
+  },
+  "metadata_filtering_verification": {
+    "all_filters_passed_purity": true,
+    "checks": [
+      {
+        "filter_name": "laws_only",
+        "expected_categories": [
+          "laws_and_regulations"
+        ],
+        "semantic_count": 5,
+        "semantic_100pct_pure": true,
+        "hybrid_count": 5,
+        "hybrid_100pct_pure": true
+      },
+      {
+        "filter_name": "research_only",
+        "expected_categories": [
+          "research_papers"
+        ],
+        "semantic_count": 5,
+        "semantic_100pct_pure": true,
+        "hybrid_count": 5,
+        "hybrid_100pct_pure": true
+      },
+      {
+        "filter_name": "tech_only",
+        "expected_categories": [
+          "technical_documentation"
+        ],
+        "semantic_count": 5,
+        "semantic_100pct_pure": true,
+        "hybrid_count": 5,
+        "hybrid_100pct_pure": true
+      },
+      {
+        "filter_name": "who_only",
+        "expected_categories": [
+          "road_safety_guidelines"
+        ],
+        "semantic_count": 5,
+        "semantic_100pct_pure": true,
+        "hybrid_count": 5,
+        "hybrid_100pct_pure": true
+      },
+      {
+        "filter_name": "gov_only",
+        "expected_categories": [
+          "government_reports"
+        ],
+        "semantic_count": 5,
+        "semantic_100pct_pure": true,
+        "hybrid_count": 5,
+        "hybrid_100pct_pure": true
+      }
+    ]
+  }
+}

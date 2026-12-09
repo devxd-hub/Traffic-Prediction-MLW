@@ -1,0 +1,18 @@
+# Exclude secrets, local builds, caches, backups, and raw training scratch directories from Docker build contexts
+.git
+.venv
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.local
+.env.*.local
+frontend/node_modules
+frontend/.next
+backups/
+*.db
+experiments/*.db
+datasets/raw/
+Traffic-Prediction-MLW/

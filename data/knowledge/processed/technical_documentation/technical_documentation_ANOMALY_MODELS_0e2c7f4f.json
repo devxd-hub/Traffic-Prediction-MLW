@@ -1,0 +1,287 @@
+{
+  "metadata": {
+    "doc_id": "technical_documentation_ANOMALY_MODELS_0e2c7f4f",
+    "source": "ROADGUARD Engineering Team (Repository Native)",
+    "title": "ANOMALY MODELS",
+    "page": null,
+    "total_pages": 1,
+    "section": "ROADGUARD A30 \u2014 Traffic Anomaly Detection Models",
+    "publication_date": "2026-12-08",
+    "category": "technical_documentation",
+    "source_authority": "System Governance & Model Card Documentation (HIGH)",
+    "document_identifier": "ROADGUARD-DOC-ANOMALY_MODELS",
+    "source_url": "repo://docs/ml/anomaly/ANOMALY_MODELS.md",
+    "file_path": "docs/ml/anomaly/ANOMALY_MODELS.md",
+    "file_format": "md",
+    "sha256": "0e2c7f4f7d3a59f3b53e5394f757508e86db079dc1b8fffbf88a7f64e66f3c52",
+    "file_size_bytes": 8327,
+    "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+  },
+  "extraction_method": "markdown_parser",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "ROADGUARD A30 \u2014 Traffic Anomaly Detection Models"
+    },
+    {
+      "page": 1,
+      "heading": "1. Input Features & Leakage Controls"
+    },
+    {
+      "page": 1,
+      "heading": "2. Models Investigated, Implemented, and Excluded"
+    },
+    {
+      "page": 1,
+      "heading": "3. Cross-Dataset Empirical Comparison (No Ground-Truth Incident Labels)"
+    },
+    {
+      "page": 1,
+      "heading": "4. Model Comparison Findings & Selection for A31"
+    },
+    {
+      "page": 1,
+      "heading": "5. Artifact & Visualization Locations"
+    },
+    {
+      "page": 1,
+      "heading": "6. Limitations"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 8216,
+      "cleaned_char_count": 8189,
+      "headings": [
+        "ROADGUARD A30 \u2014 Traffic Anomaly Detection Models",
+        "1. Input Features & Leakage Controls",
+        "2. Models Investigated, Implemented, and Excluded",
+        "3. Cross-Dataset Empirical Comparison (No Ground-Truth Incident Labels)",
+        "4. Model Comparison Findings & Selection for A31",
+        "5. Artifact & Visualization Locations",
+        "6. Limitations"
+      ],
+      "active_section": "ROADGUARD A30 \u2014 Traffic Anomaly Detection Models",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [
+        {
+          "page_number": 1,
+          "table_index": 0,
+          "headers": [
+            "Model",
+            "Implemented & Trained",
+            "Score Definition (Higher = More Anomalous)",
+            "Reproducible Threshold Method (`train` Only)",
+            "Computational Notes"
+          ],
+          "rows": [
+            [
+              "**Conditional Robust Z-Score (`conditional_z_baseline`)**",
+              "**Yes** (Interpretable reference)",
+              "Max one-sided standardized slowdown across `conditional_hour_zscore`, `local_rolling_zscore`, and `clean_speed_change`",
+              "`train` `99.0th` percentile (`metr_la`: `4.8901`, `pems_bay`: `4.1191`)",
+              "Sub-second fit & full-split inference (`< 0.3s`); tabular formula, no serialized ML binary"
+            ],
+            [
+              "**Isolation Forest (`isolation_forest`)**",
+              "**Yes (Trained & Saved)**",
+              "Negated `sklearn.ensemble.IsolationForest.score_samples(X)` (shorter tree path = higher score)",
+              "`train` `99.0th` percentile (`metr_la`: `0.6203`, `pems_bay`: `0.6345`)",
+              "`n_estimators=100`, `max_samples=256`, `max_train_samples=150,000`; `1.1s` fit, scores millions in `5\u201313s`, `~1.1 MB` artifact"
+            ],
+            [
+              "**Local Outlier Factor (`local_outlier_factor`)**",
+              "**Yes (`novelty=True`)**",
+              "Negated `sklearn.neighbors.LocalOutlierFactor.score_samples(X)` (sparse k-NN density = higher score)",
+              "`train` ref `99.0th` percentile (`metr_la`: `1.6322`, `pems_bay`: `1.6442`)",
+              "`n_neighbors=20`, subsampled `10,000` ref index & `100,000` strided eval cap due to $O(N_{\\text{ref}} \\cdot N_{\\text{eval}})$ CPU cost (`15\u201318s` per `100k` evals); `2.155 MB` artifact"
+            ],
+            [
+              "**Dense Autoencoder (`autoencoder`)**",
+              "**Yes (Trained & Saved)**",
+              "Reconstruction MSE `mean((X - X_hat)^2)` from `10 -> 16 -> 4 -> 16 -> 10` MLP (`relu`/`linear`)",
+              "`train` `99.0th` percentile (`metr_la`: `0.7674`, `pems_bay`: `1.1254`)",
+              "EarlyStopping `patience=2` (`8` epochs max, `150,000` train samples); `2.8s` train, fastest neural test inference (`0.59s\u20131.48s`), tiny `0.037 MB` `.keras` binary"
+            ],
+            [
+              "**LSTM Autoencoder**",
+              "**Investigated & Excluded**",
+              "\u2014",
+              "\u2014",
+              "Deliberately excluded: sliding `12`-step 3D sequence tensors across `~24M` windows require heavy CPU RNN unrolling and replicate the lag/rolling context already represented in `ANOMALY_FEATURE_NAMES` & A23 LSTM"
+            ]
+          ],
+          "markdown": "| Model | Implemented & Trained | Score Definition (Higher = More Anomalous) | Reproducible Threshold Method (`train` Only) | Computational Notes |\n| --- | --- | --- | --- | --- |\n| **Conditional Robust Z-Score (`conditional_z_baseline`)** | **Yes** (Interpretable reference) | Max one-sided standardized slowdown across `conditional_hour_zscore`, `local_rolling_zscore`, and `clean_speed_change` | `train` `99.0th` percentile (`metr_la`: `4.8901`, `pems_bay`: `4.1191`) | Sub-second fit & full-split inference (`< 0.3s`); tabular formula, no serialized ML binary |\n| **Isolation Forest (`isolation_forest`)** | **Yes (Trained & Saved)** | Negated `sklearn.ensemble.IsolationForest.score_samples(X)` (shorter tree path = higher score) | `train` `99.0th` percentile (`metr_la`: `0.6203`, `pems_bay`: `0.6345`) | `n_estimators=100`, `max_samples=256`, `max_train_samples=150,000`; `1.1s` fit, scores millions in `5\u201313s`, `~1.1 MB` artifact |\n| **Local Outlier Factor (`local_outlier_factor`)** | **Yes (`novelty=True`)** | Negated `sklearn.neighbors.LocalOutlierFactor.score_samples(X)` (sparse k-NN density = higher score) | `train` ref `99.0th` percentile (`metr_la`: `1.6322`, `pems_bay`: `1.6442`) | `n_neighbors=20`, subsampled `10,000` ref index & `100,000` strided eval cap due to $O(N_{\\text{ref}} \\cdot N_{\\text{eval}})$ CPU cost (`15\u201318s` per `100k` evals); `2.155 MB` artifact |\n| **Dense Autoencoder (`autoencoder`)** | **Yes (Trained & Saved)** | Reconstruction MSE `mean((X - X_hat)^2)` from `10 -> 16 -> 4 -> 16 -> 10` MLP (`relu`/`linear`) | `train` `99.0th` percentile (`metr_la`: `0.7674`, `pems_bay`: `1.1254`) | EarlyStopping `patience=2` (`8` epochs max, `150,000` train samples); `2.8s` train, fastest neural test inference (`0.59s\u20131.48s`), tiny `0.037 MB` `.keras` binary |\n| **LSTM Autoencoder** | **Investigated & Excluded** | \u2014 | \u2014 | Deliberately excluded: sliding `12`-step 3D sequence tensors across `~24M` windows require heavy CPU RNN unrolling and replicate the lag/rolling context already represented in `ANOMALY_FEATURE_NAMES` & A23 LSTM |"
+        },
+        {
+          "page_number": 1,
+          "table_index": 1,
+          "headers": [
+            "Dataset",
+            "Model",
+            "Train (s)",
+            "Val+Test Infer (s)",
+            "Test Samples Scored",
+            "Train `p99` Th",
+            "Val Flag (%)",
+            "Test Flag (%)",
+            "Abrupt Drop / `-3\u03c3` Flag (%)",
+            "Expected Rush Flag (%)",
+            "`<25 mph` Flag (%)",
+            "Persist Disruptions (`>=3` steps)",
+            "Artifact (MB)"
+          ],
+          "rows": [
+            [
+              "`METR-LA`",
+              "`conditional_z_baseline`",
+              "0.007",
+              "0.074",
+              "1,247,252",
+              "4.8901",
+              "1.334%",
+              "1.298%",
+              "17.834%",
+              "0.139%",
+              "12.550%",
+              "8,529",
+              "0.000"
+            ],
+            [
+              "`METR-LA`",
+              "**`isolation_forest`**",
+              "1.067",
+              "5.108",
+              "1,247,252",
+              "0.6203",
+              "1.113%",
+              "1.156%",
+              "**14.933%**",
+              "**0.226%**",
+              "11.329%",
+              "4,571",
+              "1.123"
+            ],
+            [
+              "`METR-LA`",
+              "`local_outlier_factor`",
+              "1.485",
+              "15.157",
+              "100,000*",
+              "1.6322",
+              "1.849%",
+              "1.106%",
+              "3.611%",
+              "1.350%",
+              "0.695%",
+              "\u2014",
+              "2.155"
+            ],
+            [
+              "`METR-LA`",
+              "`autoencoder`",
+              "2.763",
+              "**0.592**",
+              "1,247,252",
+              "0.7674",
+              "1.105%",
+              "1.040%",
+              "9.050%",
+              "1.135%",
+              "3.029%",
+              "2,558",
+              "**0.037**"
+            ],
+            [
+              "`PEMS-BAY`",
+              "`conditional_z_baseline`",
+              "0.009",
+              "0.253",
+              "3,387,583",
+              "4.1191",
+              "1.340%",
+              "1.376%",
+              "29.359%",
+              "0.283%",
+              "12.207%",
+              "25,064",
+              "0.000"
+            ],
+            [
+              "`PEMS-BAY`",
+              "**`isolation_forest`**",
+              "1.328",
+              "12.726",
+              "3,387,583",
+              "0.6345",
+              "1.370%",
+              "1.181%",
+              "**18.202%**",
+              "**0.707%**",
+              "**15.019%**",
+              "18,171",
+              "1.083"
+            ],
+            [
+              "`PEMS-BAY`",
+              "`local_outlier_factor`",
+              "1.790",
+              "17.722",
+              "100,000*",
+              "1.6442",
+              "1.567%",
+              "1.747%",
+              "9.053%",
+              "1.479%",
+              "8.138%",
+              "\u2014",
+              "2.155"
+            ],
+            [
+              "`PEMS-BAY`",
+              "`autoencoder`",
+              "2.785",
+              "**1.483**",
+              "3,387,583",
+              "1.1254",
+              "1.333%",
+              "1.260%",
+              "12.989%",
+              "1.552%",
+              "12.601%",
+              "19,800",
+              "**0.037**"
+            ]
+          ],
+          "markdown": "| Dataset | Model | Train (s) | Val+Test Infer (s) | Test Samples Scored | Train `p99` Th | Val Flag (%) | Test Flag (%) | Abrupt Drop / `-3\u03c3` Flag (%) | Expected Rush Flag (%) | `<25 mph` Flag (%) | Persist Disruptions (`>=3` steps) | Artifact (MB) |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| `METR-LA` | `conditional_z_baseline` | 0.007 | 0.074 | 1,247,252 | 4.8901 | 1.334% | 1.298% | 17.834% | 0.139% | 12.550% | 8,529 | 0.000 |\n| `METR-LA` | **`isolation_forest`** | 1.067 | 5.108 | 1,247,252 | 0.6203 | 1.113% | 1.156% | **14.933%** | **0.226%** | 11.329% | 4,571 | 1.123 |\n| `METR-LA` | `local_outlier_factor` | 1.485 | 15.157 | 100,000* | 1.6322 | 1.849% | 1.106% | 3.611% | 1.350% | 0.695% | \u2014 | 2.155 |\n| `METR-LA` | `autoencoder` | 2.763 | **0.592** | 1,247,252 | 0.7674 | 1.105% | 1.040% | 9.050% | 1.135% | 3.029% | 2,558 | **0.037** |\n| `PEMS-BAY` | `conditional_z_baseline` | 0.009 | 0.253 | 3,387,583 | 4.1191 | 1.340% | 1.376% | 29.359% | 0.283% | 12.207% | 25,064 | 0.000 |\n| `PEMS-BAY` | **`isolation_forest`** | 1.328 | 12.726 | 3,387,583 | 0.6345 | 1.370% | 1.181% | **18.202%** | **0.707%** | **15.019%** | 18,171 | 1.083 |\n| `PEMS-BAY` | `local_outlier_factor` | 1.790 | 17.722 | 100,000* | 1.6442 | 1.567% | 1.747% | 9.053% | 1.479% | 8.138% | \u2014 | 2.155 |\n| `PEMS-BAY` | `autoencoder` | 2.785 | **1.483** | 3,387,583 | 1.1254 | 1.333% | 1.260% | 12.989% | 1.552% | 12.601% | 19,800 | **0.037** |"
+        }
+      ],
+      "cleaned_text": "# ROADGUARD A30 \u2014 Traffic Anomaly Detection Models\n\n**Status:** Completed (Models Implemented, Trained, Thresholded & Benchmarked; Detailed Unsupervised Evaluation in A31)\n**Modules:** `backend/app/ml/anomaly/{features.py,models.py}`, `training/anomaly/train_anomaly_models.py`\n**Datasets Used (Strictly Independent):** A17 chronological splits from `traffic_harmonized.parquet` for `metr_la` (`207` sensors; valid obs `4,611,750` train / `660,000` val / `1,247,252` test) and `pems_bay` (`325` sensors; valid obs `11,856,153` train / `1,693,443` val / `3,387,583` test).\n\n---\n\n## 1. Input Features & Leakage Controls\n\nReusing A17 split panels (`load_prepared_splits`) while strictly adhering to A29 constraints:\n- **Zero-Outage Quarantine:** All `0.0 mph` readings and NaNs (`171,733` test readings in `metr_la`, `217` in `pems_bay`) are isolated via `valid_mask` (`SENSOR_OUTAGE_EXCLUDED`) before feature scaling or anomaly scoring. Outage-recovery jumps (`0.0 -> 60.0 mph`) are zero-gated via `clean_transition`.\n- **Gap / DST Integrity:** Step intervals `!= 5 min` (including `PEMS-BAY` `2017-03-12 01:55 -> 03:00`) reset `clean_speed_change` and persistent disruption streaks.\n- **10 Leakage-Free Features (`ANOMALY_FEATURE_NAMES`, normalized solely on `train`):**\n1. `traffic_speed_z` \u2014 Z-score of valid observed speed (`mph`)\n2. `clean_speed_change_z` \u2014 5-minute delta (`speed[t] - speed[t-1]` only on valid contiguous 5-min steps)\n3. `local_rolling_zscore_z` \u2014 `(speed[t] - speed_rolling_mean_lag1) / max(speed_rolling_std_lag1, 1.5)`\n4. `conditional_hour_zscore_z` \u2014 deviation relative to per-sensor `(hour_of_day x is_weekend)` train median/MAD (prevents flagging predictable weekday rush-hour patterns)\n5. `rolling_std_z` \u2014 60-minute backward volatility prior to `t`\n6. `prev_speed_change_z` \u2014 prior 5-minute step change (`t-1` minus `t-2`)\n7\u201310. `hour_sin`, `hour_cos`, `is_weekend`, `is_rush_hour`.\n\n---\n\n## 2. Models Investigated, Implemented, and Excluded\n\n| Model | Implemented & Trained | Score Definition (Higher = More Anomalous) | Reproducible Threshold Method (`train` Only) | Computational Notes |\n|---|---|---|---|---|\n| **Conditional Robust Z-Score (`conditional_z_baseline`)** | **Yes** (Interpretable reference) | Max one-sided standardized slowdown across `conditional_hour_zscore`, `local_rolling_zscore`, and `clean_speed_change` | `train` `99.0th` percentile (`metr_la`: `4.8901`, `pems_bay`: `4.1191`) | Sub-second fit & full-split inference (`< 0.3s`); tabular formula, no serialized ML binary |\n| **Isolation Forest (`isolation_forest`)** | **Yes (Trained & Saved)** | Negated `sklearn.ensemble.IsolationForest.score_samples(X)` (shorter tree path = higher score) | `train` `99.0th` percentile (`metr_la`: `0.6203`, `pems_bay`: `0.6345`) | `n_estimators=100`, `max_samples=256`, `max_train_samples=150,000`; `1.1s` fit, scores millions in `5\u201313s`, `~1.1 MB` artifact |\n| **Local Outlier Factor (`local_outlier_factor`)** | **Yes (`novelty=True`)** | Negated `sklearn.neighbors.LocalOutlierFactor.score_samples(X)` (sparse k-NN density = higher score) | `train` ref `99.0th` percentile (`metr_la`: `1.6322`, `pems_bay`: `1.6442`) | `n_neighbors=20`, subsampled `10,000` ref index & `100,000` strided eval cap due to $O(N_{\\text{ref}} \\cdot N_{\\text{eval}})$ CPU cost (`15\u201318s` per `100k` evals); `2.155 MB` artifact |\n| **Dense Autoencoder (`autoencoder`)** | **Yes (Trained & Saved)** | Reconstruction MSE `mean((X - X_hat)^2)` from `10 -> 16 -> 4 -> 16 -> 10` MLP (`relu`/`linear`) | `train` `99.0th` percentile (`metr_la`: `0.7674`, `pems_bay`: `1.1254`) | EarlyStopping `patience=2` (`8` epochs max, `150,000` train samples); `2.8s` train, fastest neural test inference (`0.59s\u20131.48s`), tiny `0.037 MB` `.keras` binary |\n| **LSTM Autoencoder** | **Investigated & Excluded** | \u2014 | \u2014 | Deliberately excluded: sliding `12`-step 3D sequence tensors across `~24M` windows require heavy CPU RNN unrolling and replicate the lag/rolling context already represented in `ANOMALY_FEATURE_NAMES` & A23 LSTM |\n\n---\n\n## 3. Cross-Dataset Empirical Comparison (No Ground-Truth Incident Labels)\n\n> Because `METR-LA` and `PEMS-BAY` contain zero ground-truth crash/incident labels, classification accuracy and precision are **not claimed**. Instead, models are compared on split flag stability (`train p99 ~1%` $\\to$ `val`/`test`), compute efficiency, and separation between abrupt shock slowdowns vs. normal recurring rush-hour traffic.\n\n| Dataset | Model | Train (s) | Val+Test Infer (s) | Test Samples Scored | Train `p99` Th | Val Flag (%) | Test Flag (%) | Abrupt Drop / `-3\u03c3` Flag (%) | Expected Rush Flag (%) | `<25 mph` Flag (%) | Persist Disruptions (`>=3` steps) | Artifact (MB) |\n|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n| `METR-LA` | `conditional_z_baseline` | 0.007 | 0.074 | 1,247,252 | 4.8901 | 1.334% | 1.298% | 17.834% | 0.139% | 12.550% | 8,529 | 0.000 |\n| `METR-LA` | **`isolation_forest`** | 1.067 | 5.108 | 1,247,252 | 0.6203 | 1.113% | 1.156% | **14.933%** | **0.226%** | 11.329% | 4,571 | 1.123 |\n| `METR-LA` | `local_outlier_factor` | 1.485 | 15.157 | 100,000* | 1.6322 | 1.849% | 1.106% | 3.611% | 1.350% | 0.695% | \u2014 | 2.155 |\n| `METR-LA` | `autoencoder` | 2.763 | **0.592** | 1,247,252 | 0.7674 | 1.105% | 1.040% | 9.050% | 1.135% | 3.029% | 2,558 | **0.037** |\n| `PEMS-BAY` | `conditional_z_baseline` | 0.009 | 0.253 | 3,387,583 | 4.1191 | 1.340% | 1.376% | 29.359% | 0.283% | 12.207% | 25,064 | 0.000 |\n| `PEMS-BAY` | **`isolation_forest`** | 1.328 | 12.726 | 3,387,583 | 0.6345 | 1.370% | 1.181% | **18.202%** | **0.707%** | **15.019%** | 18,171 | 1.083 |\n| `PEMS-BAY` | `local_outlier_factor` | 1.790 | 17.722 | 100,000* | 1.6442 | 1.567% | 1.747% | 9.053% | 1.479% | 8.138% | \u2014 | 2.155 |\n| `PEMS-BAY` | `autoencoder` | 2.785 | **1.483** | 3,387,583 | 1.1254 | 1.333% | 1.260% | 12.989% | 1.552% | 12.601% | 19,800 | **0.037** |\n\n*\\*LOF evaluated on 100,000 strided observations due to $O(N_{\\text{ref}} \\cdot N_{\\text{eval}})$ k-NN scaling bottleneck.*\n\n---\n\n## 4. Model Comparison Findings & Selection for A31\n\n1. **`Isolation Forest` (Recommended Primary Model for A31):**\n- Achieves clean split tail stability (`1.11% -> 1.16%` on METR-LA, `1.37% -> 1.18%` on PEMS-BAY), strong abrupt-slowdown sensitivity (`14.9%` / `18.2%` flagged) with very low expected rush-hour noise (`0.23%` / `0.71%`), compact `.joblib` binaries (`1.1 MB`), and zero deep-learning runtime dependencies.\n2. **`Dense Autoencoder` (Strong Secondary Neural Model for A31):**\n- Fastest batch vectorized inference (`0.59s` / `1.48s` across millions of rows) and smallest artifact (`0.037 MB`), though symmetric reconstruction MSE reacts slightly more to multi-feature volatility during rush hours (`1.14%\u20131.55%` expected-rush flag rate) and lower `<25 mph` sensitivity on METR-LA (`3.03%`).\n3. **`Conditional Robust Z-Baseline`:**\n- Serves as an immediate interpretable signed-drop reference (`17.8%` / `29.4%` abrupt drop flagging, `< 0.3%` expected rush-hour false alarm rate).\n4. **`Local Outlier Factor (novelty=True)` (Not Recommended for Production):**\n- Severely bottlenecked by k-NN distance queries (`15\u201318s` per `100k` rows even with only `10k` reference neighbors), poorest abrupt-slowdown capture (`3.61%` on METR-LA), and unstable val/test tail rates (`1.85% -> 1.11%`).\n\n---\n\n## 5. Artifact & Visualization Locations\n- Saved models & configs: `models/anomaly/{metr_la,pems_bay}/{baseline_stats.npz,feature_schema.json,{isolation_forest,local_outlier_factor,autoencoder}/*}`\n- Comparison reports: `reports/anomaly/anomaly_models_comparison.{json,csv,md}`\n- Score distribution plots: `reports/anomaly/plots/anomaly_scores_{metr_la,pems_bay}.png`\n\n## 6. Limitations\n- Unlabeled anomaly datasets cannot verify incident detection precision or recall against ground truth; A31 evaluation must benchmark synthetic shock/drop injection sensitivity, temporal continuity stability, and correlation with A23 forecast residuals.\n- Anomaly scores from Isolation Forest (`-log path length`), LOF (`-density ratio`), and Autoencoder (`MSE`) are on incompatible scales and can only be compared after thresholding or rank/percentile normalization.",
+      "metadata": {
+        "doc_id": "technical_documentation_ANOMALY_MODELS_0e2c7f4f",
+        "source": "ROADGUARD Engineering Team (Repository Native)",
+        "title": "ANOMALY MODELS",
+        "page": 1,
+        "total_pages": 1,
+        "section": "ROADGUARD A30 \u2014 Traffic Anomaly Detection Models",
+        "publication_date": "2026-12-08",
+        "category": "technical_documentation",
+        "source_authority": "System Governance & Model Card Documentation (HIGH)",
+        "document_identifier": "ROADGUARD-DOC-ANOMALY_MODELS",
+        "source_url": "repo://docs/ml/anomaly/ANOMALY_MODELS.md",
+        "file_path": "docs/ml/anomaly/ANOMALY_MODELS.md",
+        "file_format": "md",
+        "sha256": "0e2c7f4f7d3a59f3b53e5394f757508e86db079dc1b8fffbf88a7f64e66f3c52",
+        "file_size_bytes": 8327,
+        "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+      }
+    }
+  ]
+}

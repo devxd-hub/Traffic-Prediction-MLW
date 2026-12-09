@@ -1,0 +1,11 @@
+{
+  "dataset_name": "test_network",
+  "total_records": 10,
+  "start_time": "2024-01-01 00:00:00",
+  "end_time": "2024-01-01 00:45:00",
+  "is_monotonic": true,
+  "expected_frequency": "5min",
+  "missing_intervals": 0,
+  "duplicate_timestamps": 0,
+  "gap_timestamps": []
+}

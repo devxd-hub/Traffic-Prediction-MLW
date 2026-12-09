@@ -1,0 +1,440 @@
+{
+  "metadata": {
+    "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+    "source": "arXiv / IJCAI 2019 Open-Access Preprint",
+    "title": "Graph WaveNet for Deep Spatial-Temporal Graph Modeling (Wu et al., IJCAI 2019)",
+    "page": null,
+    "total_pages": 7,
+    "section": "Graph WaveNet for Deep Spatial-Temporal Graph Modeling",
+    "publication_date": "2019-05-31",
+    "category": "research_papers",
+    "source_authority": "Peer-Reviewed Spatio-Temporal Graph Paper (IJCAI 2019) (HIGH)",
+    "document_identifier": "arXiv:1906.00121",
+    "source_url": "https://arxiv.org/pdf/1906.00121",
+    "file_path": "data/knowledge/raw/research_papers/graph_wavenet_wu_2019.pdf",
+    "file_format": "pdf",
+    "sha256": "ad36e2b1a8a92fbfc15e6cf0bbd50c03ace60b8af6a28b16ed9953f42b10f9ee",
+    "file_size_bytes": 817437,
+    "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+  },
+  "extraction_method": "pymupdf",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "Graph WaveNet for Deep Spatial-Temporal Graph Modeling"
+    },
+    {
+      "page": 1,
+      "heading": "Zonghan Wu 1 , Shirui Pan 2 \u2217 , Guodong Long 1 , Jing Jiang 1 , Chengqi Zhang 1"
+    },
+    {
+      "page": 1,
+      "heading": "1 Centre for Arti\ufb01cial Intelligence, FEIT, University of Technology Sydney, Australia"
+    },
+    {
+      "page": 1,
+      "heading": "2 Faculty of Information Technology, Monash University, Australia"
+    },
+    {
+      "page": 1,
+      "heading": "zonghan.wu-3@student.uts.edu.au, shirui.pan@monash.edu,"
+    },
+    {
+      "page": 1,
+      "heading": "{ guodong.long, jing.jiang, chengqi.zhang } @uts.edu.au"
+    },
+    {
+      "page": 1,
+      "heading": "Abstract"
+    },
+    {
+      "page": 1,
+      "heading": "Introduction"
+    },
+    {
+      "page": 1,
+      "heading": "arXiv:1906.00121v1 [cs.LG] 31 May 2019"
+    },
+    {
+      "page": 2,
+      "heading": "Related Works"
+    },
+    {
+      "page": 2,
+      "heading": "Methodology"
+    },
+    {
+      "page": 4,
+      "heading": "Experiments"
+    },
+    {
+      "page": 6,
+      "heading": "Conclusion"
+    },
+    {
+      "page": 6,
+      "heading": "Acknowledgments"
+    },
+    {
+      "page": 7,
+      "heading": "References"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 4351,
+      "cleaned_char_count": 4308,
+      "headings": [
+        "Graph WaveNet for Deep Spatial-Temporal Graph Modeling",
+        "Zonghan Wu 1 , Shirui Pan 2 \u2217 , Guodong Long 1 , Jing Jiang 1 , Chengqi Zhang 1",
+        "1 Centre for Arti\ufb01cial Intelligence, FEIT, University of Technology Sydney, Australia",
+        "2 Faculty of Information Technology, Monash University, Australia",
+        "zonghan.wu-3@student.uts.edu.au, shirui.pan@monash.edu,",
+        "{ guodong.long, jing.jiang, chengqi.zhang } @uts.edu.au",
+        "Abstract",
+        "Introduction",
+        "arXiv:1906.00121v1 [cs.LG] 31 May 2019"
+      ],
+      "active_section": "Graph WaveNet for Deep Spatial-Temporal Graph Modeling",
+      "image_count": 9,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "Graph WaveNet for Deep Spatial-Temporal Graph Modeling\nZonghan Wu1 , Shirui Pan2\u2217, Guodong Long1 , Jing Jiang1 , Chengqi Zhang1\n1Centre for Artificial Intelligence, FEIT, University of Technology Sydney, Australia\n2Faculty of Information Technology, Monash University, Australia\nzonghan.wu-3@student.uts.edu.au, shirui.pan@monash.edu,\n{guodong.long, jing.jiang, chengqi.zhang}@uts.edu.au\nAbstract\nSpatial-temporal graph modeling is an important\ntask to analyze the spatial relations and temporal\ntrends of components in a system.\nExisting approaches mostly capture the spatial dependency on\na fixed graph structure, assuming that the underlying relation between entities is pre-determined.\nHowever, the explicit graph structure (relation)\ndoes not necessarily reflect the true dependency and\ngenuine relation may be missing due to the incomplete connections in the data.\nFurthermore, existing methods are ineffective to capture the temporal trends as the RNNs or CNNs employed in\nthese methods cannot capture long-range temporal sequences. To overcome these limitations, we\npropose in this paper a novel graph neural network\narchitecture, Graph WaveNet, for spatial-temporal\ngraph modeling. By developing a novel adaptive\ndependency matrix and learn it through node embedding, our model can precisely capture the hidden spatial dependency in the data. With a stacked\ndilated 1D convolution component whose receptive field grows exponentially as the number of\nlayers increases, Graph WaveNet is able to handle\nvery long sequences. These two components are\nintegrated seamlessly in a unified framework and\nthe whole framework is learned in an end-to-end\nmanner. Experimental results on two public traffic network datasets, METR-LA and PEMS-BAY,\ndemonstrate the superior performance of our algorithm.\nIntroduction\nSpatial-temporal graph modeling has received increasing attention with the advance of graph neural networks. It aims\nto model the dynamic node-level inputs by assuming interdependency between connected nodes, as demonstrated by\nFigure 1. Spatial-temporal graph modeling has wide applications in solving complex system problems such as traffic speed forecasting [Li et al., 2018b], taxi demand prediction [Yao et al., 2018], human action recognition [Yan\n\u2217Corresponding Author.\nFigure 1: Spatial-temporal graph modeling. In a spatial-temporal\ngraph, each node has dynamic input features. The aim is to model\neach node\u2019s dynamic features given the graph structure.\net al., 2018], and driver maneuver anticipation [Jain et al.,\n2016]. For a concrete example, in traffic speed forecasting,\nspeed sensors on roads of a city form a graph where the edge\nweights are judged by two nodes\u2019 Euclidean distance. As the\ntraffic congestion on one road could cause lower traffic speed\non its incoming roads, it is natural to consider the underlying\ngraph structure of the traffic system as the prior knowledge of\ninter-dependency relationships among nodes when modeling\ntime series data of the traffic speed on each road.\nA basic assumption behind spatial-temporal graph modeling is that a node\u2019s future information is conditioned on its\nhistorical information as well as its neighbors\u2019 historical information. Therefore how to capture spatial and temporal dependencies simultaneously becomes a primary challenge. Recent studies on spatial-temporal graph modeling mainly follow two directions. They either integrate graph convolution\nnetworks (GCN) into recurrent neural networks (RNN) [Seo\net al., 2018; Li et al., 2018b] or into convolution neural networks (CNN) [Yu et al., 2018; Yan et al., 2018]. While having shown the effectiveness of introducing the graph structure\nof data into a model, these approaches face two major shortcomings.\nFirst, these studies assume the graph structure of data reflects the genuine dependency relationships among nodes.\nHowever, there are circumstances when a connection does not\nentail the inter-dependency relationship between two nodes\nand when the inter-dependency relationship between two\nnodes exists but a connection is missing. To give each circumstance an example, let us consider a recommendation system.\nIn the first case, two users are connected, but they may have\ndistinct preferences over products. In the second case, two\narXiv:1906.00121v1 [cs.LG] 31 May 2019",
+      "metadata": {
+        "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+        "source": "arXiv / IJCAI 2019 Open-Access Preprint",
+        "title": "Graph WaveNet for Deep Spatial-Temporal Graph Modeling (Wu et al., IJCAI 2019)",
+        "page": 1,
+        "total_pages": 7,
+        "section": "Graph WaveNet for Deep Spatial-Temporal Graph Modeling",
+        "publication_date": "2019-05-31",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed Spatio-Temporal Graph Paper (IJCAI 2019) (HIGH)",
+        "document_identifier": "arXiv:1906.00121",
+        "source_url": "https://arxiv.org/pdf/1906.00121",
+        "file_path": "data/knowledge/raw/research_papers/graph_wavenet_wu_2019.pdf",
+        "file_format": "pdf",
+        "sha256": "ad36e2b1a8a92fbfc15e6cf0bbd50c03ace60b8af6a28b16ed9953f42b10f9ee",
+        "file_size_bytes": 817437,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 2,
+      "raw_char_count": 6041,
+      "cleaned_char_count": 5990,
+      "headings": [
+        "Related Works",
+        "Methodology"
+      ],
+      "active_section": "Related Works",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "users may share a similar preference, but they are not linked\ntogether. Zhang et al. [2018] used attention mechanisms to\naddress the first circumstance by adjusting the dependency\nweight between two connected nodes, but they failed to consider the second circumstance.\nSecond, current studies for spatial-temporal graph modeling are ineffective to learn temporal dependencies. RNNbased approaches suffer from time-consuming iterative propagation and gradient explosion/vanishing for capturing longrange sequences [Seo et al., 2018; Li et al., 2018b; Zhang\net al., 2018]. On the contrary, CNN-based approaches enjoy the advantages of parallel computing, stable gradients and\nlow memory requirement [Yu et al., 2018; Yan et al., 2018].\nHowever, these works need to use many layers in order to\ncapture very long sequences because they adopt standard 1D\nconvolution whose receptive field size grows linearly with an\nincrease in the number of hidden layers.\nIn this work, we present a CNN-based method named\nGraph WaveNet, which addresses the two shortcomings we\nhave aforementioned. We propose a graph convolution layer\nin which a self-adaptive adjacency matrix can be learned from\nthe data through an end-to-end supervised training. In this\nway, the self-adaptive adjacency matrix preserves hidden spatial dependencies. Motivated by WaveNet [Oord et al., 2016],\nwe adopt stacked dilated casual convolutions to capture temporal dependencies. The receptive field size of stacked dilated casual convolution networks grows exponentially with\nan increase in the number of hidden layers. With the support of stacked dilated casual convolutions, Graph WaveNet\nis able to handle spatial-temporal graph data with long-range\ntemporal sequences efficiently and effectively. The main contributions of this work are as follows:\n\u2022 We construct a self-adaptive adjacency matrix which\npreserves hidden spatial dependencies. Our proposed\nself-adaptive adjacency matrix is able to uncover unseen\ngraph structures automatically from the data without any\nguidance of prior knowledge. Experiments validate that\nour method improves the results when spatial dependencies are known to exist but are not provided.\n\u2022 We present an effective and efficient framework to capture spatial-temporal dependencies simultaneously. The\ncore idea is to assemble our proposed graph convolution\nwith dilated casual convolution in a way that each graph\nconvolution layer tackles spatial dependencies of nodes\u2019\ninformation extracted by dilated casual convolution layers at different granular levels.\n\u2022 We evaluate our proposed model on traffic datasets\nand achieve state-of-the-art results with low computation costs.\nThe source codes of Graph WaveNet\nare publicly available from https://github.com/\nnnzhan/Graph-WaveNet.\nRelated Works\n2.1\nGraph Convolution Networks\nGraph convolution networks are building blocks for learning\ngraph-structured data [Wu et al., 2019]. They are widely applied in domains such as node embedding [Pan et al., 2018],\nnode classification [Kipf and Welling, 2017], graph classification [Ying et al., 2018], link prediction [Zhang and Chen,\n2018] and node clustering [Wang et al., 2017]. There are\ntwo mainstreams of graph convolution networks, the spectralbased approaches and the spatial-based approaches. Spectralbased approaches smooth a node\u2019s input signals using graph\nspectral filters [Bruna et al., 2014; Defferrard et al., 2016;\nKipf and Welling, 2017]. Spatial-based approaches extract\na node\u2019s high-level representation by aggregating feature information from neighborhoods [Atwood and Towsley, 2016;\nGilmer et al., 2017; Hamilton et al., 2017].\nIn these approaches, the adjacency matrix is considered as prior knowledge and is fixed throughout training. Monti et al. [2017]\nlearned the weight of a node\u2019s neighbor through Gaussian\nkernels. Velickovic et al. [2017] updated the weight of a\nnode\u2019s neighbor via attention mechanisms. Liu et al. [2019]\nproposed an adaptive path layer to explore the breadth and\ndepth of a node\u2019s neighborhood. Although these methods assume the contribution of each neighbor to the central node\nis different and need to be learned, they still rely on a predefined graph structure. Li et al. [2018a] adopted distance\nmetrics to adaptively learn a graph\u2019s adjacency matrix for\ngraph classification problems. This generated adjacency matrix is conditioned on nodes\u2019 inputs. As inputs of a spatialtemporal graph are dynamic, their method is unstable for\nspatial-temporal graph modeling.\n2.2\nSpatial-temporal Graph Networks\nThe majority of Spatial-temporal Graph Networks follows\ntwo directions, namely, RNN-based and CNN-based approaches.\nOne of the early RNN-based methods captured\nspatial-temporal dependencies by filtering inputs and hidden states passed to a recurrent unit using graph convolution [Seo et al., 2018].\nLater works adopted different\nstrategies such as diffusion convolution [Li et al., 2018b]\nand attention mechanisms [Zhang et al., 2018] to improve\nmodel performance. Another parallel work used node-level\nRNNs and edge-level RNNs to handle different aspects of\ntemporal information [Jain et al., 2016]. The main drawbacks of RNN-based approaches are that it becomes inefficient for long sequences and its gradients are more likely\nto explode when they are combined with graph convolution\nnetworks.\nCNN-based approaches combine a graph convolution with a standard 1D convolution [Yu et al., 2018;\nYan et al., 2018].\nWhile being computationally efficient,\nthese two approaches have to stack many layers or use global\npooling to expand the receptive field of a neural network\nmodel.\nMethodology\nIn this section, we first give the mathematical definition of the\nproblem we are addressing in this paper. Next, we describe\ntwo building blocks of our framework, the graph convolution\nlayer (GCN) and the temporal convolution layer (TCN). They\nwork together to capture the spatial-temporal dependencies.\nFinally, we outline the architecture of our framework.",
+      "metadata": {
+        "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+        "source": "arXiv / IJCAI 2019 Open-Access Preprint",
+        "title": "Graph WaveNet for Deep Spatial-Temporal Graph Modeling (Wu et al., IJCAI 2019)",
+        "page": 2,
+        "total_pages": 7,
+        "section": "Related Works",
+        "publication_date": "2019-05-31",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed Spatio-Temporal Graph Paper (IJCAI 2019) (HIGH)",
+        "document_identifier": "arXiv:1906.00121",
+        "source_url": "https://arxiv.org/pdf/1906.00121",
+        "file_path": "data/knowledge/raw/research_papers/graph_wavenet_wu_2019.pdf",
+        "file_format": "pdf",
+        "sha256": "ad36e2b1a8a92fbfc15e6cf0bbd50c03ace60b8af6a28b16ed9953f42b10f9ee",
+        "file_size_bytes": 817437,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 3,
+      "raw_char_count": 5192,
+      "cleaned_char_count": 5151,
+      "headings": [],
+      "active_section": "Related Works",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "3.1\nProblem Definition\nA graph is represented by G = (V, E) where V is the set of\nnodes and E is the set of edges. The adjacency matrix derived from a graph is denoted by A \u2208RN\u00d7N. If vi, vj \u2208V\nand (vi, vj) \u2208E, then Aij is one otherwise it is zero. At\neach time step t, the graph G has a dynamic feature matrix\nX(t) \u2208RN\u00d7D. In this paper, the feature matrix is used interchangeably with graph signals. Given a graph G and its historical S step graph signals, our problem is to learn a function\nf which is able to forecast its next T step graph signals. The\nmapping relation is represented as follows\n[X(t\u2212S):t, G]\nf\u2212\u2192X(t+1):(t+T ),\n(1)\nwhere X(t\u2212S):t \u2208RN\u00d7D\u00d7S and X(t+1):(t+T ) \u2208RN\u00d7D\u00d7T .\n3.2\nGraph Convolution Layer\nGraph convolution is an essential operation to extract a node\u2019s\nfeatures given its structural information. Kipf et al. [2017]\nproposed a first approximation of Chebyshev spectral filter [Defferrard et al., 2016]. From a spatial-based perspective, it smoothed a node\u2019s signal by aggregating and transforming its neighborhood information.\nThe advantages of\ntheir method are that it is a compositional layer, its filter\nis localized in space, and it supports multi-dimensional inputs. Let \u0303A \u2208RN\u00d7N denote the normalized adjacency matrix with self-loops, X \u2208RN\u00d7D denote the input signals ,\nZ \u2208RN\u00d7M denote the output, and W \u2208RD\u00d7M denote\nthe model parameter matrix, in [Kipf and Welling, 2017] the\ngraph convolution layer is defined as\nZ = \u0303AXW.\n(2)\nLi et al.\n[2018b] proposed a diffusion convolution layer\nwhich proves to be effective in spatial-temporal modeling.\nThey modeled the diffusion process of graph signals with K\nfinite steps. We generalize its diffusion convolution layer into\nthe form of Equation 2, which results in,\nZ =\nK\nX\nk=0\nPkXWk,\n(3)\nwhere Pk represents the power series of the transition matrix.\nIn the case of an undirected graph, P = A/rowsum(A).\nIn the case of a directed graph, the diffusion process have\ntwo directions, the forward and backward directions, where\nthe forward transition matrix Pf = A/rowsum(A) and the\nbackward transition matrix Pb = AT/rowsum(AT). With\nthe forward and the backward transition matrix, the diffusion\ngraph convolution layer is written as\nZ =\nK\nX\nk=0\nPk\nfXWk1 + Pk\nbXWk2.\n(4)\nSelf-adaptive Adjacency Matrix: In our work, we propose a\nself-adaptive adjacency matrix \u0303Aadp. This self-adaptive adjacency matrix does not require any prior knowledge and is\nlearned end-to-end through stochastic gradient descent. In\ndoing so, we let the model discover hidden spatial dependencies by itself. We achieve this by randomly initializing\ntwo node embedding dictionaries with learnable parameters\nE1, E2 \u2208RN\u00d7c. We propose the self-adaptive adjacency\nmatrix as\n\u0303Aadp = SoftMax(ReLU(E1ET\n2 )).\n(5)\nWe name E1 as the source node embedding and E2 as the\ntarget node embedding. By multiplying E1 and E2, we derive the spatial dependency weights between the source nodes\nand the target nodes. We use the ReLU activation function to\neliminate weak connections. The SoftMax function is applied\nto normalize the self-adaptive adjacency matrix. The normalized self-adaptive adjacency matrix, therefore, can be considered as the transition matrix of a hidden diffusion process. By\ncombining pre-defined spatial dependencies and self-learned\nhidden graph dependencies, we propose the following graph\nconvolution layer\nZ =\nK\nX\nk=0\nPk\nfXWk1 + Pk\nbXWk2 + \u0303Ak\naptXWk3.\n(6)\nWhen the graph structure is unavailable, we propose to use\nthe self-adaptive adjacency matrix alone to capture hidden\nspatial dependencies, i.e.,\nZ =\nK\nX\nk=0\n\u0303Ak\naptXWk.\n(7)\nIt is worth to note that our graph convolution falls into\nspatial-based approaches. Although we use graph signals interchangeably with node feature matrix for consistency, our\ngraph convolution in Equation 7 indeed is interpreted as aggregating transformed feature information from different orders of neighborhoods.\n3.3\nTemporal Convolution Layer\nWe adopt the dilated causal convolution [Yu and Koltun,\n2016] as our temporal convolution layer (TCN) to capture\na node\u2019s temporal trends.\nDilated causal convolution networks allow an exponentially large receptive field by increasing the layer depth. As opposed to RNN-based approaches,\ndilated casual convolution networks are able to handle longrange sequences properly in a non-recursive manner, which\nfacilitates parallel computation and alleviates the gradient explosion problem. The dilated causal convolution preserves\nthe temporal causal order by padding zeros to the inputs so\nthat predictions made on the current time step only involve\nhistorical information.\nAs a special case of standard 1D-\nconvolution, the dilated causal convolution operation slides\nover inputs by skipping values with a certain step, as illustrated by Figure 2. Mathematically, given a 1D sequence input x \u2208RT and a filter f \u2208RK, the dilated causal convolution operation of x with f at step t is represented as\nx \u22c6f(t) =\nK\u22121\nX\ns=0\nf(s)x(t \u2212d \u00d7 s),\n(8)\nwhere d is the dilation factor which controls the skipping distance. By stacking dilated causal convolution layers with dilation factors in an increasing order, the receptive field of a",
+      "metadata": {
+        "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+        "source": "arXiv / IJCAI 2019 Open-Access Preprint",
+        "title": "Graph WaveNet for Deep Spatial-Temporal Graph Modeling (Wu et al., IJCAI 2019)",
+        "page": 3,
+        "total_pages": 7,
+        "section": "Related Works",
+        "publication_date": "2019-05-31",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed Spatio-Temporal Graph Paper (IJCAI 2019) (HIGH)",
+        "document_identifier": "arXiv:1906.00121",
+        "source_url": "https://arxiv.org/pdf/1906.00121",
+        "file_path": "data/knowledge/raw/research_papers/graph_wavenet_wu_2019.pdf",
+        "file_format": "pdf",
+        "sha256": "ad36e2b1a8a92fbfc15e6cf0bbd50c03ace60b8af6a28b16ed9953f42b10f9ee",
+        "file_size_bytes": 817437,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 4,
+      "raw_char_count": 4731,
+      "cleaned_char_count": 4690,
+      "headings": [
+        "Experiments"
+      ],
+      "active_section": "Experiments",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [
+        {
+          "page_number": 4,
+          "table_index": 0,
+          "headers": [
+            "",
+            "K layers Residual + GCN Gated TCN \u00d7 tanh \u03c3 TCN-a TCN-b",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "rows": [
+            [
+              "",
+              "K layers Residual + GCN Gated TCN \u00d7 tanh \u03c3 TCN-a TCN-b",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "K layers Residual + GCN Gated TCN \u00d7 tanh \u03c3 TCN-a TCN-b",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "markdown": "|  | K layers Residual + GCN Gated TCN \u00d7 tanh \u03c3 TCN-a TCN-b |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- |\n|  | K layers Residual + GCN Gated TCN \u00d7 tanh \u03c3 TCN-a TCN-b |  |  |  |  |  |\n|  | K layers Residual + GCN Gated TCN \u00d7 tanh \u03c3 TCN-a TCN-b |  |  |  |  |  |"
+        }
+      ],
+      "cleaned_text": "TCN\nDilation = 1\nTCN\nDilation = 2\nTCN\nDilation = 4\nFigure 2: Dilated casual convolution with kernel size 2. With a\ndilation factor k, it picks inputs every k step and applies the standard\n1D convolution to the selected inputs.\nmodel grows exponentially. It enables dilated causal convolution networks to capture longer sequences with less layers,\nwhich saves computation resources.\nGated TCN: Gating mechanisms are critical in recurrent\nneural networks. They have been shown to be powerful to\ncontrol information flow through layers for temporal convolution networks as well [Dauphin et al., 2017]. A simple\nGated TCN only contains an output gate. Given the input\nX \u2208RN\u00d7D\u00d7S, it takes the form\nh = g(\u03981 \u22c6X + b) \u2299\u03c3(\u03982 \u22c6X + c),\n(9)\nwhere \u03981, \u03982, b and c are model parameters, \u2299is the\nelement-wise product, g(\u00b7) is an activation function of the\noutputs, and \u03c3(\u00b7) is the sigmoid function which determines\nthe ratio of information passed to the next layer. We adopt\nGated TCN in our model to learn complex temporal dependencies. Although we empirically set the tangent hyperbolic\nfunction as the activation function g(\u00b7), other forms of Gated\nTCN can be easily fitted into our framework, such as an\nLSTM-like Gated TCN [Kalchbrenner et al., 2016].\n3.4\nFramework of Graph WaveNet\nWe present the framework of Graph WaveNet in Figure 3.\nIt consists of stacked spatial-temporal layers and an output\nlayer. A spatial-temporal layer is constructed by a graph convolution layer (GCN) and a gated temporal convolution layer\n(Gated TCN) which consists of two parallel temporal convolution layers (TCN-a and TCN-b). By stacking multiple\nspatial-temporal layers, Graph WaveNet is able to handle spatial dependencies at different temporal levels. For example, at\nthe bottom layer, GCN receives short-term temporal information while at the top layer GCN tackles long-term temporal\ninformation. The inputs h to a graph convolution layer in\npractice are three-dimension tensors with size [N,C,L] where\nN is the number of nodes, and C is the hidden dimension, L\nis the sequence length. We apply the graph convolution layer\nto each of h[:, :, i] \u2208RN\u00d7C.\nWe choose to use mean absolute error (MAE) as the training objective of Graph WaveNet, which is defined by\nL(\u02c6X(t+1):(t+T ); \u0398) =\nTND\ni=T\nX\ni=1\nj=N\nX\nj=1\nk=D\nX\nk=1\n|\u02c6X(t+i)\njk\n\u2212X(t+i)\njk\n|\n(10)\nUnlike previous works such as [Li et al., 2018b; Yu et al.,\n2018], our Graph WaveNet outputs \u02c6X(t+1):(t+T ) as a whole\nrather than generating \u02c6X(t) recursively through T steps. It\naddresses the problem of inconsistency between training and\nGCN\ntanh\n\u03c3\nResidual\n+\n\u00d7\nLinear\nInput\nTCN-a\nTCN-b\nK layers\nLinear\nLinear\nOutput\nReLU\n+\nSkip\nconnections\nReLU\nGated TCN\nFigure 3: The framework of Graph WaveNet.\nIt consists of K\nspatial-temporal layers on the left and an output layer on the right.\nThe inputs are first transformed by a linear layer and then passed to\nthe gated temporal convolution module (Gated TCN) followed by\nthe graph convolution layer (GCN). Each spatial-temporal layer has\nresidual connections and is skip-connected to the output layer.\nData\n#Nodes\n#Edges\n#Time Steps\nMETR-LA\n34272\nPEMS-BAY\n52116\nTable 1: Summary statistics of METR-LA and PEMS-BAY.\ntesting due to the fact that a model learns to make predictions\nfor one step during training and is expected to produce predictions for multiple steps during inference. To achieve this, we\nartificially design the receptive field size of Graph WaveNet\nequals to the sequence length of the inputs so that in the last\nspatial-temporal layer the temporal dimension of the outputs\nexactly equals to one. After that we set the number of output\nchannels of the last layer as a factor of step length T to get\nour desired output dimension.\nExperiments\nWe verify Graph WaveNet on two public traffic network\ndatasets, METR-LA and PEMS-BAY released by Li et al.\n[2018b]. METR-LA records four months of statistics on traffic speed on 207 sensors on the highways of Los Angeles\nCounty. PEMS-BAY contains six months of traffic speed information on 325 sensors in the Bay area. We adopt the same\ndata pre-processing procedures as in [Li et al., 2018b]. The\nreadings of the sensors are aggregated into 5-minutes windows. The adjacency matrix of the nodes is constructed by\nroad network distance with a thresholded Gaussian kernel\n[Shuman et al., 2012]. Z-score normalization is applied to inputs. The datasets are split in chronological order with 70%\nfor training, 10% for validation and 20% for testing. Detailed\ndataset statistics are provided in Table 1.\n4.1\nBaselines\nWe compare Graph WaveNet with the following models.\n\u2022 ARIMA. Auto-Regressive Integrated Moving Average\nmodel with Kalman filter [Li et al., 2018b].",
+      "metadata": {
+        "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+        "source": "arXiv / IJCAI 2019 Open-Access Preprint",
+        "title": "Graph WaveNet for Deep Spatial-Temporal Graph Modeling (Wu et al., IJCAI 2019)",
+        "page": 4,
+        "total_pages": 7,
+        "section": "Experiments",
+        "publication_date": "2019-05-31",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed Spatio-Temporal Graph Paper (IJCAI 2019) (HIGH)",
+        "document_identifier": "arXiv:1906.00121",
+        "source_url": "https://arxiv.org/pdf/1906.00121",
+        "file_path": "data/knowledge/raw/research_papers/graph_wavenet_wu_2019.pdf",
+        "file_format": "pdf",
+        "sha256": "ad36e2b1a8a92fbfc15e6cf0bbd50c03ace60b8af6a28b16ed9953f42b10f9ee",
+        "file_size_bytes": 817437,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 5,
+      "raw_char_count": 4528,
+      "cleaned_char_count": 4456,
+      "headings": [],
+      "active_section": "Experiments",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [
+        {
+          "page_number": 5,
+          "table_index": 2,
+          "headers": [
+            "with fully con- 18b]. hitecture for se-",
+            "",
+            "70 65 60 lue",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "rows": [
+            [
+              "Va rent neural net- 55 es graph convo- networks in an 50 WaveNet Graph WaveNet 45 Real Value 0 100 200 twork [Zhang et T es. GGRU uses Figure 4: Comparison of predicti tion. Graph WaveNet for 60 minutes a the test data of METR-LA.",
+              "nt neural net-",
+              "Va",
+              "55 50 WaveNet Graph WaveNet 45 Real Value 0 100 200 T",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "graph convo- etworks in an",
+              "",
+              "",
+              "WaveNet",
+              "",
+              ""
+            ],
+            [
+              "",
+              "[",
+              "",
+              "",
+              "",
+              "300 400 ime",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "on curves between WaveNet and head prediction on a snapshot of",
+              ""
+            ],
+            [
+              "",
+              "ork Zhang et",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "GGRU uses",
+              "Figure 4: Com",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "n.",
+              "Graph WaveNe",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "markdown": "| with fully con- 18b]. hitecture for se- |  | 70 65 60 lue |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- |\n| Va rent neural net- 55 es graph convo- networks in an 50 WaveNet Graph WaveNet 45 Real Value 0 100 200 twork [Zhang et T es. GGRU uses Figure 4: Comparison of predicti tion. Graph WaveNet for 60 minutes a the test data of METR-LA. | nt neural net- | Va | 55 50 WaveNet Graph WaveNet 45 Real Value 0 100 200 T |  |  |  |\n|  | graph convo- etworks in an |  |  | WaveNet |  |  |\n|  | [ |  |  |  | 300 400 ime |  |\n|  |  |  |  |  | on curves between WaveNet and head prediction on a snapshot of |  |\n|  | ork Zhang et |  |  |  |  |  |\n|  | GGRU uses | Figure 4: Com |  |  |  |  |\n|  | n. | Graph WaveNe |  |  |  |  |"
+        }
+      ],
+      "cleaned_text": "Data\nModels\n15 min\n30 min\n60 min\nMAE\nRMSE\nMAPE\nMAE\nRMSE\nMAPE\nMAE\nRMSE\nMAPE\nMETR-LA\nARIMA [Li et al., 2018b]\n3.99\n8.21\n9.60%\n5.15\n10.45\n12.70%\n6.90\n13.23\n17.40%\nFC-LSTM [Li et al., 2018b]\n3.44\n6.30\n9.60%\n3.77\n7.23\n10.90%\n4.37\n8.69\n13.20%\nWaveNet [Oord et al., 2016]\n2.99\n5.89\n8.04%\n3.59\n7.28\n10.25%\n4.45\n8.93\n13.62%\nDCRNN [Li et al., 2018b]\n2.77\n5.38\n7.30%\n3.15\n6.45\n8.80%\n3.60\n7.60\n10.50%\nGGRU [Zhang et al., 2018]\n2.71\n5.24\n6.99%\n3.12\n6.36\n8.56%\n3.64\n7.65\n10.62%\nSTGCN [Yu et al., 2018]\n2.88\n5.74\n7.62%\n3.47\n7.24\n9.57%\n4.59\n9.40\n12.70%\nGraph WaveNet\n2.69\n5.15\n6.90%\n3.07\n6.22\n8.37%\n3.53\n7.37\n10.01%\nPEMS-BAY\nARIMA [Li et al., 2018b]\n1.62\n3.30\n3.50%\n2.33\n4.76\n5.40%\n3.38\n6.50\n8.30%\nFC-LSTM [Li et al., 2018b]\n2.05\n4.19\n4.80%\n2.20\n4.55\n5.20%\n2.37\n4.96\n5.70%\nWaveNet [Oord et al., 2016]\n1.39\n3.01\n2.91%\n1.83\n4.21\n4.16%\n2.35\n5.43\n5.87%\nDCRNN [Li et al., 2018b]\n1.38\n2.95\n2.90%\n1.74\n3.97\n3.90%\n2.07\n4.74\n4.90%\nGGRU [Zhang et al., 2018]\n-\n-\n-\n-\n-\n-\n-\n-\n-\nSTGCN [Yu et al., 2018]\n1.36\n2.96\n2.90%\n1.81\n4.27\n4.17%\n2.49\n5.69\n5.79%\nGraph WaveNet\n1.30\n2.74\n2.73%\n1.63\n3.70\n3.67%\n1.95\n4.52\n4.63%\nTable 2: Performance comparison of Graph WaveNet and other baseline models. Graph WaveNet achieves the best results on both datasets.\n\u2022 FC-LSTM Recurrent neural network with fully connected LSTM hidden units [Li et al., 2018b].\n\u2022 WaveNet. A convolution network architecture for sequence data [Oord et al., 2016].\n\u2022 DCRNN. Diffusion convolution recurrent neural network [Li et al., 2018b], which combines graph convolution networks with recurrent neural networks in an\nencoder-decoder manner.\n\u2022 GGRU. Graph gated recurrent unit network [Zhang et\nal., 2018]. Recurrent-based approaches. GGRU uses\nattention mechanisms in graph convolution.\n\u2022 STGCN. Spatial-temporal graph convolution network\n[Yu et al., 2018], which combines graph convolution\nwith 1D convolution.\n4.2\nExperimental Setups\nOur experiments are conducted under a computer environment with one Intel(R) Core(TM) i9-7900X CPU @ 3.30GHz\nand one NVIDIA Titan Xp GPU card. To cover the input sequence length, we use eight layers of Graph WaveNet with a\nsequence of dilation factors 1, 2, 1, 2, 1, 2, 1, 2. We use Equation 4 as our graph convolution layer with a diffusion step\nK = 2. We randomly initialize node embeddings by a uniform distribution with a size of 10. We train our model using Adam optimizer with an initial learning rate of 0.001.\nDropout with p=0.3 is applied to the outputs of the graph\nconvolution layer.\nThe evaluation metrics we choose include mean absolute error (MAE), root mean squared error\n(RMSE), and mean absolute percentage error (MAPE). Missing values are excluded both from training and testing.\n4.3\nExperimental Results\nTable 2 compares the performance of Graph WaveNet and\nbaseline models for 15 minutes, 30 minutes and 60 minutes\nahead prediction on METR-LA and PEMS-BAY datasets.\nGraph WaveNet obtains the superior results on both datasets.\nTime\nValue\nWaveNet\nGraph WaveNet\nReal Value\nFigure 4: Comparison of prediction curves between WaveNet and\nGraph WaveNet for 60 minutes ahead prediction on a snapshot of\nthe test data of METR-LA.\nIt outperforms temporal models including ARIMA, FC-\nLSTM, and WaveNet by a large margin. Compared to other\nspatial-temporal models, Graph WaveNet surpasses the previous convolution-based approach STGCN significantly and\nexcels recurrent-based approaches DCRNN and GGRU at the\nsame time. In respect of the second best model GGRU as suggested in Table 2, Graph WaveNet achieves small improvement over GGRU on the 15-minute horizons; however, realizes bigger enhancement on the 60-minute horizons. We\nthink this is because our architecture is more capable of detecting spatial dependencies at each temporal stage. GGRU\nuses recurrent architectures in which parameters of the GCN\nlayer are shared across all recurrent units. In contrast, Graph\nWaveNet employs stacked spatial-temporal layers which contain separate GCN layers with different parameters. Therefore each GCN layer in Graph WaveNet is able to focus on its\nown range of temporal inputs.\nWe plot 60-minutes-ahead predicted values v.s real values\nof Graph WaveNet and WaveNet on a snapshot of the test data\nin Figure 4. It shows that Graph WaveNet generates more\nstable predictions than WaveNet. In particular, there is a red\nsharp spike produced by WaveNet, which deviates far from\nreal values. On the contrary, the curve of Graph WaveNet\ngoes in the middle of real values all the time.",
+      "metadata": {
+        "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+        "source": "arXiv / IJCAI 2019 Open-Access Preprint",
+        "title": "Graph WaveNet for Deep Spatial-Temporal Graph Modeling (Wu et al., IJCAI 2019)",
+        "page": 5,
+        "total_pages": 7,
+        "section": "Experiments",
+        "publication_date": "2019-05-31",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed Spatio-Temporal Graph Paper (IJCAI 2019) (HIGH)",
+        "document_identifier": "arXiv:1906.00121",
+        "source_url": "https://arxiv.org/pdf/1906.00121",
+        "file_path": "data/knowledge/raw/research_papers/graph_wavenet_wu_2019.pdf",
+        "file_format": "pdf",
+        "sha256": "ad36e2b1a8a92fbfc15e6cf0bbd50c03ace60b8af6a28b16ed9953f42b10f9ee",
+        "file_size_bytes": 817437,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 6,
+      "raw_char_count": 4091,
+      "cleaned_char_count": 4056,
+      "headings": [
+        "Conclusion",
+        "Acknowledgments"
+      ],
+      "active_section": "Conclusion",
+      "image_count": 13,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "Dataset\nModel Name\nAdjacency Matrix Configuration\nMean MAE\nMean RMSE\nMean MAPE\nMETR-\nLR\nIdentity\n[I]\n3.58\n7.18\n10.21%\nForward-only\n[P]\n3.13\n6.26\n8.65%\nAdaptive-only\n[ \u0303Aadp]\n3.10\n6.21\n8.68%\nForward-backward\n[Pf, Pb]\n3.08\n6.13\n8.25%\nForward-backward-adaptive\n[Pf, Pb, \u0303Aadp ]\n3.04\n6.09\n8.23%\nPEMS-\nBAY\nIdentity\n[I]\n1.80\n4.05\n4.18%\nForward-only\n[Pf]\n1.62\n3.61\n3.72%\nAdaptive-only\n[ \u0303Aadp]\n1.61\n3.63\n3.59%\nForward-backward\n[Pf, Pb]\n1.59\n3.55\n3.57%\nForward-backward-adaptive\n[Pf, Pb, \u0303Aadp ]\n1.58\n3.52\n3.55%\nTable 3: Experimental results of different adjacency matrix configurations. The forward-backward-adaptive model achieves the best results\non both datasets. The adaptive-only model achieves nearly the same performance with the forward-only model.\n(a) The heatmap of the learned\nself-adaptive adjacency matrix\nfor the first 50 nodes.\n(b) The geographical location\nof a part of nodes marked on\nGoogle Maps.\nFigure 5: The learned self-adaptive adjacency matrix.\nEffect of the Self-Adaptive Adjacency Matrix\nTo verify the effectiveness of our proposed adaptive adjacency matrix, we conduct experiments with Graph WaveNet\nusing five different adjacency matrix configurations.\nTable 3 shows the average score of MAE, RMSE, and MAPE\nover 12 prediction horizons. We find that the adaptive-only\nmodel works even better than the forward-only model with\nmean MAE. When the graph structure is unavailable, Graph\nWaveNet would still be able to realize a good performance.\nThe forward-backward-adaptive model achieves the lowest\nscores on all three evaluation metrics. It indicates that if graph\nstructural information is given, adding the self-adaptive adjacency matrix could introduce new and useful information to\nthe model. In Figure 5, we further investigate the learned\nself-adaptive adjacency matrix under the configuration of the\nforward-backward-adaptive model trained on the METR-LA\ndataset. According to Figure 5a, some columns have more\nhigh-value points than others such as column 9 in the left box\ncompared to column 47 in the right box. It suggests that some\nnodes are influential to most nodes in a graph while other\nnodes have weaker impacts. Figure 5b confirms our observation. It can be seen that node 9 locates nearby the intersection\nof several main roads while node 47 lies in a single road.\nComputation Time\nWe compare the computation cost of Graph WaveNet with\nDCRNN and STGCN on the METR-LA dataset in Table 4.\nModel\nComputation Time\nTraining(s/epoch)\nInference(s)\nDCRNN\n249.31\n18.73\nSTGCN\n19.10\n11.37\nGraph WaveNet\n53.68\n2.27\nTable 4: The computation cost on the METR-LA dataset.\nGraph WaveNet runs five times faster than DCRNN but two\ntimes slower than STGCN in training. For inference, we measure the total time cost of each model on the validation data.\nGraph WaveNet is the most efficient of all at the inference\nstage. This is because that Graph WaveNet generates 12 predictions in one run while DCRNN and STGCN have to produce the results conditioned on previous predictions.\nConclusion\nIn this paper, we present a novel model for spatial-temporal\ngraph modeling. Our model captures spatial-temporal dependencies efficiently and effectively by combining graph convolution with dilated casual convolution. We propose an effective method to learn hidden spatial dependencies automatically from the data. This opens up a new direction in spatialtemporal graph modeling where the dependency structure of\na system is unknown but needs to be discovered. On two public traffic network datasets, Graph WaveNet achieves state-ofthe-art results. In future work, we will study scalable methods\nto apply Graph WaveNet on large-scale datasets and explore\napproaches to learn dynamic spatial dependencies.\nAcknowledgments\nThis research was funded by the Australian Government\nthrough the Australian Research Council (ARC) under grants\n1) LP160100630 partnership with Australia Government\nDepartment of Health and 2) LP150100671 partnership\nwith Australia Research Alliance for Children and Youth\n(ARACY) and Global Business College Australia (GBCA).",
+      "metadata": {
+        "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+        "source": "arXiv / IJCAI 2019 Open-Access Preprint",
+        "title": "Graph WaveNet for Deep Spatial-Temporal Graph Modeling (Wu et al., IJCAI 2019)",
+        "page": 6,
+        "total_pages": 7,
+        "section": "Conclusion",
+        "publication_date": "2019-05-31",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed Spatio-Temporal Graph Paper (IJCAI 2019) (HIGH)",
+        "document_identifier": "arXiv:1906.00121",
+        "source_url": "https://arxiv.org/pdf/1906.00121",
+        "file_path": "data/knowledge/raw/research_papers/graph_wavenet_wu_2019.pdf",
+        "file_format": "pdf",
+        "sha256": "ad36e2b1a8a92fbfc15e6cf0bbd50c03ace60b8af6a28b16ed9953f42b10f9ee",
+        "file_size_bytes": 817437,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 7,
+      "raw_char_count": 5015,
+      "cleaned_char_count": 4995,
+      "headings": [
+        "References"
+      ],
+      "active_section": "References",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "References\n[Atwood and Towsley, 2016] James\nAtwood\nand\nDon\nTowsley.\nDiffusion-convolutional neural networks.\nIn\nNIPS, pages 1993\u20132001, 2016.\n[Bruna et al., 2014] Joan Bruna, Wojciech Zaremba, Arthur\nSzlam, and Yann LeCun. Spectral networks and locally\nconnected networks on graphs. In ICLR, 2014.\n[Dauphin et al., 2017] Yann\nN\nDauphin,\nAngela\nFan,\nMichael Auli, and David Grangier. Language modeling\nwith gated convolutional networks.\nIn ICML, pages\n933\u2013941, 2017.\n[Defferrard et al., 2016] Micha \u0308el Defferrard, Xavier Bresson, and Pierre Vandergheynst. Convolutional neural networks on graphs with fast localized spectral filtering. In\nNIPS, pages 3844\u20133852, 2016.\n[Gilmer et al., 2017] Justin Gilmer, Samuel S Schoenholz,\nPatrick F Riley, Oriol Vinyals, and George E Dahl. Neural\nmessage passing for quantum chemistry. In ICML, pages\n1263\u20131272, 2017.\n[Hamilton et al., 2017] Will Hamilton, Zhitao Ying, and Jure\nLeskovec.\nInductive representation learning on large\ngraphs. In NIPS, pages 1024\u20131034, 2017.\n[Jain et al., 2016] Ashesh Jain,\nAmir R Zamir,\nSilvio\nSavarese, and Ashutosh Saxena.\nStructural-rnn: Deep\nlearning on spatio-temporal graphs. In CVPR, pages 5308\u2013\n5317, 2016.\n[Kalchbrenner et al., 2016] Nal Kalchbrenner, Lasse Espeholt, Karen Simonyan, Aaron van den Oord, Alex Graves,\nand Koray Kavukcuoglu. Neural machine translation in\nlinear time. arXiv preprint arXiv:1610.10099, 2016.\n[Kipf and Welling, 2017] Thomas N Kipf and Max Welling.\nSemi-supervised classification with graph convolutional\nnetworks. In ICLR, 2017.\n[Li et al., 2018a] Ruoyu Li, Sheng Wang, Feiyun Zhu, and\nJunzhou Huang. Adaptive graph convolutional neural networks. In AAAI, pages 3546\u20133553, 2018.\n[Li et al., 2018b] Yaguang Li, Rose Yu, Cyrus Shahabi, and\nYan Liu.\nDiffusion convolutional recurrent neural network: Data-driven traffic forecasting. In ICLR, 2018.\n[Liu et al., 2019] Ziqi Liu, Chaochao Chen, Longfei Li, Jun\nZhou, Xiaolong Li, Le Song, and Yuan Qi. Geniepath:\nGraph neural networks with adaptive receptive paths. In\nAAAI, 2019.\n[Monti et al., 2017] Federico\nMonti,\nDavide\nBoscaini,\nJonathan Masci, Emanuele Rodola, Jan Svoboda, and\nMichael M Bronstein. Geometric deep learning on graphs\nand manifolds using mixture model cnns. In CVPR, pages\n5115\u20135124, 2017.\n[Oord et al., 2016] Aaron van den Oord, Sander Dieleman, Heiga Zen, Karen Simonyan, Oriol Vinyals, Alex\nGraves, Nal Kalchbrenner, Andrew Senior, and Koray\nKavukcuoglu. Wavenet: A generative model for raw audio. arXiv preprint arXiv:1609.03499, 2016.\n[Pan et al., 2018] Shirui\nPan,\nRuiqi\nHu,\nSai-fu\nFung,\nGuodong Long, Jing Jiang, and Chengqi Zhang. Learning graph embedding with adversarial training methods.\nIn IJCAI, 2018.\n[Seo et al., 2018] Youngjoo Seo, Micha \u0308el Defferrard, Pierre\nVandergheynst, and Xavier Bresson. Structured sequence\nmodeling with graph convolutional recurrent networks. In\nNIPS, pages 362\u2013373, 2018.\n[Shuman et al., 2012] David I Shuman, Sunil K Narang, Pascal Frossard, Antonio Ortega, and Pierre Vandergheynst.\nThe emerging field of signal processing on graphs: Extending high-dimensional data analysis to networks and\nother irregular domains. arXiv preprint arXiv:1211.0053,\n2012.\n[Velickovic et al., 2017] Petar Velickovic, Guillem Cucurull,\nArantxa Casanova, Adriana Romero, Pietro Lio, and\nYoshua Bengio. Graph attention networks. In ICLR, 2017.\n[Wang et al., 2017] Chun Wang, Shirui Pan, Guodong Long,\nXingquan Zhu, and Jing Jiang. Mgae: Marginalized graph\nautoencoder for graph clustering. In CIKM, pages 889\u2013\n898. ACM, 2017.\n[Wu et al., 2019] Zonghan Wu, Shirui Pan, Fengwen Chen,\nGuodong Long, Chengqi Zhang, and Philip S Yu.\nA\ncomprehensive survey on graph neural networks. arXiv\npreprint arXiv:1901.00596, 2019.\n[Yan et al., 2018] Sijie Yan, Yuanjun Xiong, and Dahua\nLin. Spatial temporal graph convolutional networks for\nskeleton-based action recognition. In AAAI, pages 3482\u2013\n3489, 2018.\n[Yao et al., 2018] Huaxiu Yao, Fei Wu, Jintao Ke, Xianfeng\nTang, Yitian Jia, Siyu Lu, Pinghua Gong, Jieping Ye, and\nZhenhui Li. Deep multi-view spatial-temporal network for\ntaxi demand prediction. In AAAI, pages 2588\u20132595, 2018.\n[Ying et al., 2018] Zhitao Ying, Jiaxuan You, Christopher\nMorris, Xiang Ren, Will Hamilton, and Jure Leskovec.\nHierarchical graph representation learning with differentiable pooling. In NIPS, pages 4800\u20134810, 2018.\n[Yu and Koltun, 2016] Fisher Yu and Vladlen Koltun. Multiscale context aggregation by dilated convolutions.\nIn\nICLR, 2016.\n[Yu et al., 2018] Bing Yu, Haoteng Yin, and Zhanxing Zhu.\nSpatio-temporal graph convolutional networks: A deep\nlearning framework for traffic forecasting. In IJCAI, pages\n3634\u20133640, 2018.\n[Zhang and Chen, 2018] Muhan Zhang and Yixin Chen.\nLink prediction based on graph neural networks. In NIPS,\npages 5165\u20135175, 2018.\n[Zhang et al., 2018] Jiani Zhang, Xingjian Shi, Junyuan Xie,\nHao Ma, Irwin King, and Dit-Yan Yeung. Gaan: Gated attention networks for learning on large and spatiotemporal\ngraphs. arXiv preprint arXiv:1803.07294, 2018.",
+      "metadata": {
+        "doc_id": "research_papers_graph_wavenet_wu_2019_ad36e2b1",
+        "source": "arXiv / IJCAI 2019 Open-Access Preprint",
+        "title": "Graph WaveNet for Deep Spatial-Temporal Graph Modeling (Wu et al., IJCAI 2019)",
+        "page": 7,
+        "total_pages": 7,
+        "section": "References",
+        "publication_date": "2019-05-31",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed Spatio-Temporal Graph Paper (IJCAI 2019) (HIGH)",
+        "document_identifier": "arXiv:1906.00121",
+        "source_url": "https://arxiv.org/pdf/1906.00121",
+        "file_path": "data/knowledge/raw/research_papers/graph_wavenet_wu_2019.pdf",
+        "file_format": "pdf",
+        "sha256": "ad36e2b1a8a92fbfc15e6cf0bbd50c03ace60b8af6a28b16ed9953f42b10f9ee",
+        "file_size_bytes": 817437,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    }
+  ]
+}

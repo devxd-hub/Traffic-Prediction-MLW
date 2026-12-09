@@ -1,0 +1,158 @@
+{
+  "metadata": {
+    "doc_id": "technical_documentation_ANOMALY_DEFINITION_ccd14eb2",
+    "source": "ROADGUARD Engineering Team (Repository Native)",
+    "title": "ANOMALY DEFINITION",
+    "page": null,
+    "total_pages": 1,
+    "section": "ROADGUARD A29 \u2014 Traffic Anomaly Definition & Detection Scope",
+    "publication_date": "2026-12-08",
+    "category": "technical_documentation",
+    "source_authority": "System Governance & Model Card Documentation (HIGH)",
+    "document_identifier": "ROADGUARD-DOC-ANOMALY_DEFINITION",
+    "source_url": "repo://docs/ml/anomaly/ANOMALY_DEFINITION.md",
+    "file_path": "docs/ml/anomaly/ANOMALY_DEFINITION.md",
+    "file_format": "md",
+    "sha256": "ccd14eb25c600e980b7bf7830ca9949f095aacad85fe5a6521e661375cfa5387",
+    "file_size_bytes": 10888,
+    "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+  },
+  "extraction_method": "markdown_parser",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "ROADGUARD A29 \u2014 Traffic Anomaly Definition & Detection Scope"
+    },
+    {
+      "page": 1,
+      "heading": "1. Existing Project Audit & Available Data Assessment"
+    },
+    {
+      "page": 1,
+      "heading": "2. Core Taxonomy: Statistical Anomaly vs. Disruption vs. Confirmed Incident"
+    },
+    {
+      "page": 1,
+      "heading": "3. Monitored Variables & Detection Scope"
+    },
+    {
+      "page": 1,
+      "heading": "3.1 Variables Monitored vs. Explicitly Unavailable"
+    },
+    {
+      "page": 1,
+      "heading": "3.2 Spatial, Temporal & Context Scope Decisions"
+    },
+    {
+      "page": 1,
+      "heading": "4. Standardized Output Semantics (`AnomalyOutputContract`)"
+    },
+    {
+      "page": 1,
+      "heading": "5. Limitations, Assumptions & Recommendations for A30"
+    },
+    {
+      "page": 1,
+      "heading": "Key Assumptions & Limitations"
+    },
+    {
+      "page": 1,
+      "heading": "Actionable Decisions & Architecture Recommended for A30"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 10791,
+      "cleaned_char_count": 10748,
+      "headings": [
+        "ROADGUARD A29 \u2014 Traffic Anomaly Definition & Detection Scope",
+        "1. Existing Project Audit & Available Data Assessment",
+        "2. Core Taxonomy: Statistical Anomaly vs. Disruption vs. Confirmed Incident",
+        "3. Monitored Variables & Detection Scope",
+        "3.1 Variables Monitored vs. Explicitly Unavailable",
+        "3.2 Spatial, Temporal & Context Scope Decisions",
+        "4. Standardized Output Semantics (`AnomalyOutputContract`)",
+        "5. Limitations, Assumptions & Recommendations for A30",
+        "Key Assumptions & Limitations",
+        "Actionable Decisions & Architecture Recommended for A30"
+      ],
+      "active_section": "ROADGUARD A29 \u2014 Traffic Anomaly Definition & Detection Scope",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [
+        {
+          "page_number": 1,
+          "table_index": 0,
+          "headers": [
+            "Category (`EventCategory`)",
+            "Definition",
+            "Evidence Required",
+            "Allowed From Current Data (`METR-LA` / `PEMS-BAY`)?",
+            "",
+            ""
+          ],
+          "rows": [
+            [
+              "**`STATISTICAL_ANOMALY`**",
+              "An observation or sequence that significantly deviates from a sensor's conditional expected behavior (e.g., extreme negative `speed_change`, unusually low local Z-score against backward rolling mean, or large forecast residual $\\",
+              "y_t - \\hat{y}_t\\",
+              "$). Includes transient sensor noise or single-step spikes.",
+              "Unsupervised deviation / residual exceeds dataset-specific threshold after excluding `0.0` outages.",
+              "**Yes.** Core primary category detectable per `(dataset_id, sensor_id)`."
+            ],
+            [
+              "**`TRAFFIC_DISRUPTION`** *(Possible Disruption)*",
+              "A **sustained** anomalous traffic condition persisting across multiple consecutive intervals (e.g., $\\ge 3$ contiguous 5-min steps = `15+` min) with unusually depressed speeds or shock-wave drops inconsistent with normal recurring rush-hour patterns. May reflect severe congestion, lane blockage, stalled vehicle, or unusual demand.",
+              "Multi-step persistence (`>= disruption_persistence_steps`) + contextual severity relative to sensor time-of-day baseline.",
+              "**Yes (as *Possible* Disruption).** Must carry explicit non-confirmed uncertainty framing.",
+              "",
+              ""
+            ],
+            [
+              "**`CONFIRMED_INCIDENT`**",
+              "An independently verified real-world event (police accident report, TMC incident log, construction closure, or verified sensor-matched crash feed).",
+              "External authoritative incident feed timestamped and location-matched to the sensor/road segment.",
+              "**NO \u2014 Blocked.** Cannot be emitted automatically without verified incident labels.",
+              "",
+              ""
+            ],
+            [
+              "**`SENSOR_OUTAGE_EXCLUDED`** *(Data Health Gate)*",
+              "Missing telemetry (`NaN`) or `0.0 mph` loop-detector dropout reading (`8.11%` in `METR-LA`, `0.003%` in `PEMS-BAY`).",
+              "`traffic_speed == 0.0` or non-finite value.",
+              "Isolated before scoring so detector dropouts do not trigger false disruption alerts.",
+              "",
+              ""
+            ]
+          ],
+          "markdown": "| Category (`EventCategory`) | Definition | Evidence Required | Allowed From Current Data (`METR-LA` / `PEMS-BAY`)? |  |  |\n| --- | --- | --- | --- | --- | --- |\n| **`STATISTICAL_ANOMALY`** | An observation or sequence that significantly deviates from a sensor's conditional expected behavior (e.g., extreme negative `speed_change`, unusually low local Z-score against backward rolling mean, or large forecast residual $\\ | y_t - \\hat{y}_t\\ | $). Includes transient sensor noise or single-step spikes. | Unsupervised deviation / residual exceeds dataset-specific threshold after excluding `0.0` outages. | **Yes.** Core primary category detectable per `(dataset_id, sensor_id)`. |\n| **`TRAFFIC_DISRUPTION`** *(Possible Disruption)* | A **sustained** anomalous traffic condition persisting across multiple consecutive intervals (e.g., $\\ge 3$ contiguous 5-min steps = `15+` min) with unusually depressed speeds or shock-wave drops inconsistent with normal recurring rush-hour patterns. May reflect severe congestion, lane blockage, stalled vehicle, or unusual demand. | Multi-step persistence (`>= disruption_persistence_steps`) + contextual severity relative to sensor time-of-day baseline. | **Yes (as *Possible* Disruption).** Must carry explicit non-confirmed uncertainty framing. |  |  |\n| **`CONFIRMED_INCIDENT`** | An independently verified real-world event (police accident report, TMC incident log, construction closure, or verified sensor-matched crash feed). | External authoritative incident feed timestamped and location-matched to the sensor/road segment. | **NO \u2014 Blocked.** Cannot be emitted automatically without verified incident labels. |  |  |\n| **`SENSOR_OUTAGE_EXCLUDED`** *(Data Health Gate)* | Missing telemetry (`NaN`) or `0.0 mph` loop-detector dropout reading (`8.11%` in `METR-LA`, `0.003%` in `PEMS-BAY`). | `traffic_speed == 0.0` or non-finite value. | Isolated before scoring so detector dropouts do not trigger false disruption alerts. |  |  |"
+        }
+      ],
+      "cleaned_text": "# ROADGUARD A29 \u2014 Traffic Anomaly Definition & Detection Scope\n\n**Status:** Completed (Definition, Taxonomy & Contract Specification Only \u2014 Models Implemented in A30)\n**Target Module:** `backend/app/ml/anomaly/schemas.py`\n**Reusable Data Foundation:** A4\u2013A8 (`backend/app/data/preprocessing/`), A17/A23 (`backend/app/ml/traffic/`)\n\n---\n\n## 1. Existing Project Audit & Available Data Assessment\n\nDirect inspection of the repository, `DONE-WORK.md`, `datasets/processed/harmonized/`, and `backend/app/ml/traffic/` established the exact capabilities and boundaries for traffic anomaly detection:\n\n1. **Primary Traffic Sensor Datasets (`traffic_harmonized.parquet`, `24,032,004` rows total):**\n- **`metr_la` (`METR-LA.csv`):** `207` Los Angeles highway loop detectors, `34,272` continuous 5-minute intervals (`2012-03-01 00:00:00` to `2012-06-27 23:55:00`, `7,094,304` rows). Positive speed percentiles (`> 0.0` mph): `p1=13.12`, `p5=25.62`, `p50=63.22`, `max=70.0` mph; `4.73% < 25 mph`; `8.1094%` (`575,302` readings, `25,961` transitions to `0.0`) are `0.0` loop-detector dropouts. Clean 5-minute transitions (`speed[t] > 0` and `speed[t-1] > 0`) have `0.1% / 1% / 5%` drop quantiles of **`-27.69 / -13.25 / -6.65 mph`**.\n- **`pems_bay` (`PEMS-BAY.csv`):** `325` SF Bay Area highway sensors, `52,116` 5-minute intervals (`2017-01-01 00:00:00` to `2017-06-30 23:55:00`, `16,937,700` rows; includes `1` DST clock jump `2017-03-12 01:55 -> 03:00`). Positive speeds: `p1=19.80`, `p5=40.00`, `p50=65.30`, `max=85.10` mph; `1.92% < 25 mph`; only `0.0031%` (`521` readings) `0.0` dropouts. Clean 5-minute `speed_change` quantiles `[0.1%, 1%, 5%]` are **`-13.10 / -5.50 / -2.10 mph`**.\n2. **Existing Modules Available for Reuse (No Duplication in A30):**\n- **Data Loading & Paneling:** `forecasting_data.py` (`load_dataset_dataframe`, `prepare_panel_from_dataframe`, `load_prepared_splits`) and `traffic_harmonized.parquet` (already precomputes backward `speed_lag_1`, `speed_lag_2`, `speed_rolling_mean`, `speed_rolling_std`, `speed_change`, `is_rush_hour`, cyclical encodings, and `is_valid`/`quality_flag`).\n- **Expected-Behavior Predictor:** A23 `TrafficForecastEngine` (`backend/app/ml/traffic/inference.py`) generates fast expected conditional speed $\\hat{y}_t$ from `XGBoost` (`15min`/`30min`/`60min` horizons), enabling prediction-residual anomaly scoring $r_t = \\hat{y}_t - y_t$ alongside unsupervised local statistical detectors.\n3. **Incompatible / Missing Data Sources:**\n- **Road Graph (`A14\u2013A16`) & GPS Coordinates:** `sensor_metadata_inventory.csv` has **`0 / 532`** geocoded sensors (`road_id` and `graph_edge_id` are 100% null), and `datasets/processed/road_network/` has not been extracted. Sensor-to-road mapping is unavailable.\n- **Accident Datasets (`A24\u2013A28`):** `dataset_traffic_accident_prediction1.csv` (`840` synthetic-like rows, no dates/coords) and `road-accidents-2024-*` (`2020\u20132024` Indian city/state totals) have zero temporal/spatial overlap with `2012` LA or `2017` Bay Area sensors. **Zero verified incident or crash labels exist on the traffic timeseries.**\n\n---\n\n## 2. Core Taxonomy: Statistical Anomaly vs. Disruption vs. Confirmed Incident\n\nROADGUARD enforces a strict three-way conceptual separation so that statistical outliers are never misrepresented as crashes (`AUTOMATED_DETECTOR_ALLOWED_CATEGORIES` prohibits automated models from emitting `CONFIRMED_INCIDENT`):\n\n| Category (`EventCategory`) | Definition | Evidence Required | Allowed From Current Data (`METR-LA` / `PEMS-BAY`)? |\n|---|---|---|---|\n| **`STATISTICAL_ANOMALY`** | An observation or sequence that significantly deviates from a sensor's conditional expected behavior (e.g., extreme negative `speed_change`, unusually low local Z-score against backward rolling mean, or large forecast residual $\\|y_t - \\hat{y}_t\\|$). Includes transient sensor noise or single-step spikes. | Unsupervised deviation / residual exceeds dataset-specific threshold after excluding `0.0` outages. | **Yes.** Core primary category detectable per `(dataset_id, sensor_id)`. |\n| **`TRAFFIC_DISRUPTION`** *(Possible Disruption)* | A **sustained** anomalous traffic condition persisting across multiple consecutive intervals (e.g., $\\ge 3$ contiguous 5-min steps = `15+` min) with unusually depressed speeds or shock-wave drops inconsistent with normal recurring rush-hour patterns. May reflect severe congestion, lane blockage, stalled vehicle, or unusual demand. | Multi-step persistence (`>= disruption_persistence_steps`) + contextual severity relative to sensor time-of-day baseline. | **Yes (as *Possible* Disruption).** Must carry explicit non-confirmed uncertainty framing. |\n| **`CONFIRMED_INCIDENT`** | An independently verified real-world event (police accident report, TMC incident log, construction closure, or verified sensor-matched crash feed). | External authoritative incident feed timestamped and location-matched to the sensor/road segment. | **NO \u2014 Blocked.** Cannot be emitted automatically without verified incident labels. |\n| **`SENSOR_OUTAGE_EXCLUDED`** *(Data Health Gate)* | Missing telemetry (`NaN`) or `0.0 mph` loop-detector dropout reading (`8.11%` in `METR-LA`, `0.003%` in `PEMS-BAY`). | `traffic_speed == 0.0` or non-finite value. | Isolated before scoring so detector dropouts do not trigger false disruption alerts. |\n\n---\n\n## 3. Monitored Variables & Detection Scope\n\n### 3.1 Variables Monitored vs. Explicitly Unavailable\n- **Monitored:** `traffic_speed` (`mph`, primary observed variable) and backward-looking derivatives already present in `traffic_harmonized.parquet` (`speed_change`, `speed_pct_change`, 60-min `speed_rolling_mean`, `speed_rolling_std`), plus optional time-of-day / rush-hour context (`hour_sin`, `hour_cos`, `is_rush_hour`, `is_weekend`) and future A30 prediction residuals from `TrafficForecastEngine`.\n- **Unavailable (Do Not Fabricate):** `traffic_flow`, `traffic_volume`, `lane_occupancy`, weather observations at sensor timestamps, `verified_incident_label`, `road_id`, and `graph_edge_id`.\n\n### 3.2 Spatial, Temporal & Context Scope Decisions\n1. **Detection Granularity (Hybrid Point + Sequence Context):**\n- Requires a **60-minute backward historical context window (`12` contiguous 5-min steps)** per sensor (matching A17/A23) so local expected mean/volatility and cyclical time-of-day baselines reflect recent traffic state with zero future leakage.\n- Distinguishes isolated 1-step deviations (`STATISTICAL_ANOMALY`) from multi-step sustained slowdowns (`>= 3` consecutive 5-min steps = `15 min` $\\implies$ `POSSIBLE_TRAFFIC_DISRUPTION`), filtering transient glitches.\n2. **Spatial Identification:**\n- Strictly **Sensor-Level (`dataset_id`, `sensor_id`, `sensor_index`)** (`207` METR-LA sensors, `325` PEMS-BAY sensors). `road_id` stays explicitly `None`. No spatial neighbor aggregation across sensors because no verified road graph or GPS coordinates exist (`A21` blocker).\n3. **Dataset Independence:**\n- Because `METR-LA` (`5%` clean drop `-6.65 mph`, local Z-score `1%` = `-5.77`) has much higher variance than `PEMS-BAY` (`5%` clean drop `-2.10 mph`, local Z-score `1%` = `-3.57`), thresholds and baselines must be fit **independently per `dataset_id` (and per sensor where appropriate)** using strictly historical/training splits without peeking at test evaluation intervals.\n4. **Temporal Integrity:**\n- Discrete `5-minute` (`300s`) sampling; step transitions across timestamp gaps > 5 min (e.g., `PEMS-BAY` `2017-03-12 01:55 -> 03:00` DST jump) must reset lag differencing and persistence streaks so calendar jumps are not misclassified as abrupt drops.\n\n---\n\n## 4. Standardized Output Semantics (`AnomalyOutputContract`)\n\n- **`anomaly_score`:** Continuous scalar measuring how extreme the sensor observation or sequence deviates from expected conditional behavior (e.g., robust modified Z-score, Isolation Forest decision extremeness, or signed residual drop `expected - observed`). **Explicitly NOT an accident probability or injury risk.**\n- **`detection_threshold`:** Quantile or statistical tail threshold (e.g., `1st` / `0.5th` percentile or $k$-sigma cutoff calibrated on clean `train`/`val` behavior) separating `NORMAL` from anomalous observations.\n- **`observation_status`:** Enum in `{NORMAL, STATISTICAL_ANOMALY, POSSIBLE_TRAFFIC_DISRUPTION, SENSOR_OUTAGE_EXCLUDED}`.\n- **`detection_confidence`:** Fixed to `None` (`confidence_note`: *\"No ground-truth incident labels exist in METR-LA/PEMS-BAY...\"*) \u2014 probabilistic precision/recall confidence cannot be claimed without labeled ground-truth events.\n\n---\n\n## 5. Limitations, Assumptions & Recommendations for A30\n\n### Key Assumptions & Limitations\n- Unlabeled time-series evaluation means true false-alarm rates vs. real-world crashes cannot be measured directly on `METR-LA`/`PEMS-BAY`; evaluation in A30 must inspect anomaly prevalence stability across splits, synthetic fault/drop injection sensitivity, separation from `0.0` sensor outages, and residual vs. recurring rush-hour alignment.\n- Recurring weekday peak congestion (e.g., predictable 8:00 AM / 5:00 PM slowdowns) should **not** always be flagged as abnormal \u2014 detectors should benchmark against **conditional expectations** (time-of-day/day-of-week baselines, A23 XGBoost forecasts, or rolling deviations) rather than only static global speed cutoffs!\n\n### Actionable Decisions & Architecture Recommended for A30\n1. **Reuse `traffic_harmonized.parquet` / A17 Splits:** Keep `metr_la` and `pems_bay` strictly separate; fit thresholds/detectors strictly on `train` split (`[0 .. train_end)`) and validate stability on `val`/`test`.\n2. **Enforce Outage Filtering First:** Skip/quarantine any observation where `traffic_speed <= 0.0` or across >5-min DST/missing intervals before computing step changes or anomalies.\n3. **Compare Complementary Detector Families in A30:**\n- **Detector 1 (Interpretable Statistical Baseline):** Conditional robust Z-score / abrupt negative `speed_change` against sensor-specific time-of-day (`hour` $\\times$ `is_weekend`) historical quantiles.\n- **Detector 2 (Forecast-Residual Detector):** Compare A23 `TrafficForecastEngine` (`15min` XGBoost prediction) vs. actual observed speed ($r_t = \\hat{y}_t - y_t$), isolating *unexpected* slowdowns beyond recurring rush-hour predictions.\n- **Detector 3 (Unsupervised Multivariate Sequence Outlier Model):** Lightweight `IsolationForest` trained on leakage-free `train` non-outage feature vectors (`speed_change`, `rolling_std`, conditional Z-score, cyclical time).\n4. **Sequential Disruption Escalation Rule:** Promote single-step `STATISTICAL_ANOMALY` flags to `POSSIBLE_TRAFFIC_DISRUPTION` only when extreme negative deviation persists for $\\ge 3$ consecutive valid 5-minute intervals (`15+` min).",
+      "metadata": {
+        "doc_id": "technical_documentation_ANOMALY_DEFINITION_ccd14eb2",
+        "source": "ROADGUARD Engineering Team (Repository Native)",
+        "title": "ANOMALY DEFINITION",
+        "page": 1,
+        "total_pages": 1,
+        "section": "ROADGUARD A29 \u2014 Traffic Anomaly Definition & Detection Scope",
+        "publication_date": "2026-12-08",
+        "category": "technical_documentation",
+        "source_authority": "System Governance & Model Card Documentation (HIGH)",
+        "document_identifier": "ROADGUARD-DOC-ANOMALY_DEFINITION",
+        "source_url": "repo://docs/ml/anomaly/ANOMALY_DEFINITION.md",
+        "file_path": "docs/ml/anomaly/ANOMALY_DEFINITION.md",
+        "file_format": "md",
+        "sha256": "ccd14eb25c600e980b7bf7830ca9949f095aacad85fe5a6521e661375cfa5387",
+        "file_size_bytes": 10888,
+        "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+      }
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "generated_at_utc": "2026-12-08T15:13:10.623752+00:00",
+  "commands": {
+    "offline_mocked_suite": "python -B -m pytest -p no:cacheprovider backend/tests/llm/test_b21_b27_llm_tools.py backend/tests/llm/test_llm_provider_comprehensive.py backend/tests/intelligence/test_b28_b32_orchestration.py backend/tests/intelligence/test_orchestration_comprehensive.py -k \"not real_gemini\" -v",
+    "full_live_suite": "python -B -m pytest -p no:cacheprovider backend/tests/llm/test_b21_b27_llm_tools.py backend/tests/llm/test_llm_provider_comprehensive.py backend/tests/intelligence/test_b28_b32_orchestration.py backend/tests/intelligence/test_orchestration_comprehensive.py -v"
+  },
+  "provider_under_test": {
+    "provider": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "sdk": "google-genai 1.67.0",
+    "credentials_masked": "Verified via environment variable without secret logging"
+  },
+  "summary": {
+    "total_tests": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "offline_mocked_or_unit": {
+      "total": 14,
+      "passed": 14,
+      "failed": 0
+    },
+    "real_gemini_live": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    }
+  },
+  "registered_tools_verified": [
+    "get_traffic_forecast",
+    "get_accident_risk",
+    "get_risk_explanation",
+    "get_historical_accidents",
+    "get_road_details",
+    "get_weather_conditions",
+    "search_safety_guidelines",
+    "compare_road_segments",
+    "generate_risk_report"
+  ],
+  "defects_and_limitations_observed": [
+    "validator.py (B24): concealed_tool_unavailability is emitted as WARNING rather than ERROR, and anomaly false-claim phrases ('confirmed incident'/'confirmed crash') lack an explicit validator regex.",
+    "pipeline.py (B20/B30): RoadguardOrchestrator builds circular pseudo_backing from truncated Citation excerpts instead of raw RetrievedChunk objects, and ignores cit_val.metadata_all_valid in OrchestrationResult.status.",
+    "pipeline.py & registry.py (B25/B28/B30): scenario_engine (B33-B37) and report_generator (B38-B39) remain unwired from ROADGUARD_TOOLS and RoadguardOrchestrator.",
+    "registry.py & simulator.py: Per-call KnowledgeRetriever() instantiation opens embedded Qdrant .lock per request (concurrency hazard for Group C) and imports private helpers from training/ml_runner.py.",
+    "config.py (B22): LLMProviderConfig.from_env() reads os.environ directly without auto-loading .env via python-dotenv.",
+    "B26 vs B30 dual architecture: run_controlled_assistant (multi-turn Gemini function calling) and RoadguardOrchestrator (IntentClassifier + Python tools + single-turn synthesis) operate separately."
+  ],
+  "test_cases": [
+    {
+      "classname": "backend.tests.llm.test_b21_b27_llm_tools",
+      "name": "test_provider_config_and_error_classification",
+      "layer": "llm_provider_and_tools",
+      "execution_mode": "mocked_or_unit_with_local_ml_rag",
+      "status": "PASSED",
+      "duration_seconds": 0.003
+    },
+    {
+      "classname": "backend.tests.llm.test_b21_b27_llm_tools",
+      "name": "test_prompt_construction_and_response_validation",
+      "layer": "llm_provider_and_tools",
+      "execution_mode": "mocked_or_unit_with_local_ml_rag",
+      "status": "PASSED",
+      "duration_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.llm.test_b21_b27_llm_tools",
+      "name": "test_all_nine_tools_execution_and_validation_and_unavailable_paths",
+      "layer": "llm_provider_and_tools",
+      "execution_mode": "mocked_or_unit_with_local_ml_rag",
+      "status": "PASSED",
+      "duration_seconds": 3.364
+    },
+    {
+      "classname": "backend.tests.llm.test_b21_b27_llm_tools",
+      "name": "test_controlled_tool_calling_workflow_mocked_and_failure_handling",
+      "layer": "llm_provider_and_tools",
+      "execution_mode": "mocked_or_unit_with_local_ml_rag",
+      "status": "PASSED",
+      "duration_seconds": 0.731
+    },
+    {
+      "classname": "backend.tests.llm.test_b21_b27_llm_tools",
+      "name": "test_real_gemini_live_tool_calling_integration",
+      "layer": "llm_provider_and_tools",
+      "execution_mode": "real_gemini_live",
+      "status": "PASSED",
+      "duration_seconds": 5.491
+    },
+    {
+      "classname": "backend.tests.llm.test_llm_provider_comprehensive",
+      "name": "test_unit_provider_retry_classification_secrets_and_context_limits",
+      "layer": "llm_provider_and_tools",
+      "execution_mode": "mocked_or_unit_with_local_ml_rag",
+      "status": "PASSED",
+      "duration_seconds": 1.002
+    },
+    {
+      "classname": "backend.tests.llm.test_llm_provider_comprehensive",
+      "name": "test_unit_prompts_all_task_types_and_malformed_response_validation",
+      "layer": "llm_provider_and_tools",
+      "execution_mode": "mocked_or_unit_with_local_ml_rag",
+      "status": "PASSED",
+      "duration_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.llm.test_llm_provider_comprehensive",
+      "name": "test_unit_all_nine_tools_schema_edge_cases_and_security_boundaries",
+      "layer": "llm_provider_and_tools",
+      "execution_mode": "mocked_or_unit_with_local_ml_rag",
+      "status": "PASSED",
+      "duration_seconds": 1.563
+    },
+    {
+      "classname": "backend.tests.llm.test_llm_provider_comprehensive",
+      "name": "test_unit_controlled_tool_loop_blocks_dangerous_calls_and_max_rounds",
+      "layer": "llm_provider_and_tools",
+      "execution_mode": "mocked_or_unit_with_local_ml_rag",
+      "status": "PASSED",
+      "duration_seconds": 0.009
+    },
+    {
+      "classname": "backend.tests.llm.test_llm_provider_comprehensive",
+      "name": "test_real_gemini_forecast_tool_calling_smoke",
+      "layer": "llm_provider_and_tools",
+      "execution_mode": "real_gemini_live",
+      "status": "PASSED",
+      "duration_seconds": 8.188
+    },
+    {
+      "classname": "backend.tests.intelligence.test_b28_b32_orchestration",
+      "name": "test_intent_classifier_all_categories_and_llm_disambiguation",
+      "layer": "intent_and_orchestration",
+      "execution_mode": "mocked_or_unit_with_local_ml_rag",
+      "status": "PASSED",
+      "duration_seconds": 0.003
+    },
+    {
+      "classname": "backend.tests.intelligence.test_b28_b32_orchestration",
+      "name": "test_orchestration_representative_queries_with_real_ml_rag_and_context_separation",
+      "layer": "intent_and_orchestration",
+      "execution_mode": "mocked_or_unit_with_local_ml_rag",
+      "status": "PASSED",
+      "duration_seconds": 2.012
+    },
+    {
+      "classname": "backend.tests.intelligence.test_b28_b32_orchestration",
+      "name": "test_missing_data_validation_failure_and_provider_error_handling",
+      "layer": "intent_and_orchestration",
+      "execution_mode": "mocked_or_unit_with_local_ml_rag",
+      "status": "PASSED",
+      "duration_seconds": 1.473
+    },
+    {
+      "classname": "backend.tests.intelligence.test_b28_b32_orchestration",
+      "name": "test_real_gemini_orchestration_e2e",
+      "layer": "intent_and_orchestration",
+      "execution_mode": "real_gemini_live",
+      "status": "PASSED",
+      "duration_seconds": 15.502
+    },
+    {
+      "classname": "backend.tests.intelligence.test_orchestration_comprehensive",
+      "name": "test_unit_intent_ambiguous_fallback_and_unsupported_requests",
+      "layer": "intent_and_orchestration",
+      "execution_mode": "mocked_or_unit_with_local_ml_rag",
+      "status": "PASSED",
+      "duration_seconds": 0.008
+    },
+    {
+      "classname": "backend.tests.intelligence.test_orchestration_comprehensive",
+      "name": "test_unit_cascading_tool_failure_does_not_fabricate_ok_prediction",
+      "layer": "intent_and_orchestration",
+      "execution_mode": "mocked_or_unit_with_local_ml_rag",
+      "status": "PASSED",
+      "duration_seconds": 0.002
+    },
+    {
+      "classname": "backend.tests.intelligence.test_orchestration_comprehensive",
+      "name": "test_unit_grounding_followups_irrelevant_history_conflict_and_false_assumptions",
+      "layer": "intent_and_orchestration",
+      "execution_mode": "mocked_or_unit_with_local_ml_rag",
+      "status": "PASSED",
+      "duration_seconds": 0.774
+    },
+    {
+      "classname": "backend.tests.intelligence.test_orchestration_comprehensive",
+      "name": "test_real_gemini_risk_shap_and_historical_orchestration_e2e",
+      "layer": "intent_and_orchestration",
+      "execution_mode": "real_gemini_live",
+      "status": "PASSED",
+      "duration_seconds": 13.709
+    }
+  ]
+}

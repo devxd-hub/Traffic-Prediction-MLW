@@ -1,0 +1,302 @@
+{
+  "metadata": {
+    "doc_id": "technical_documentation_ANOMALY_EVALUATION_70789087",
+    "source": "ROADGUARD Engineering Team (Repository Native)",
+    "title": "ANOMALY EVALUATION",
+    "page": null,
+    "total_pages": 1,
+    "section": "ROADGUARD A31 \u2014 Traffic Anomaly Evaluation Report",
+    "publication_date": "2026-12-08",
+    "category": "technical_documentation",
+    "source_authority": "System Governance & Model Card Documentation (HIGH)",
+    "document_identifier": "ROADGUARD-DOC-ANOMALY_EVALUATION",
+    "source_url": "repo://docs/ml/anomaly/ANOMALY_EVALUATION.md",
+    "file_path": "docs/ml/anomaly/ANOMALY_EVALUATION.md",
+    "file_format": "md",
+    "sha256": "707890873d37fc8f78956d6aa33699be77be7de6f3796b800b429576f9da9ac9",
+    "file_size_bytes": 7637,
+    "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+  },
+  "extraction_method": "markdown_parser",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "ROADGUARD A31 \u2014 Traffic Anomaly Evaluation Report"
+    },
+    {
+      "page": 1,
+      "heading": "1. Label Availability Audit (Supervised Evaluation Blocked)"
+    },
+    {
+      "page": 1,
+      "heading": "2. Unlabeled Real-World Evaluation (`test` Split)"
+    },
+    {
+      "page": 1,
+      "heading": "2.1 Consistency, Temporal Stability & False-Positive Attribution"
+    },
+    {
+      "page": 1,
+      "heading": "2.2 Threshold Sensitivity (`train` Quantiles Evaluated on `test` for `isolation_forest`)"
+    },
+    {
+      "page": 1,
+      "heading": "2.3 Representative Detections & Sensor Alert Skew Audit"
+    },
+    {
+      "page": 1,
+      "heading": "3. Controlled Synthetic Perturbation Benchmarks *(Strictly Separated from Real Evaluation)*"
+    },
+    {
+      "page": 1,
+      "heading": "Key Synthetic Finding (Plateau Decay Behavior)"
+    },
+    {
+      "page": 1,
+      "heading": "4. Final Model Selection Decision for ROADGUARD"
+    },
+    {
+      "page": 1,
+      "heading": "5. Generated Reports & Plots"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 7530,
+      "cleaned_char_count": 7517,
+      "headings": [
+        "ROADGUARD A31 \u2014 Traffic Anomaly Evaluation Report",
+        "1. Label Availability Audit (Supervised Evaluation Blocked)",
+        "2. Unlabeled Real-World Evaluation (`test` Split)",
+        "2.1 Consistency, Temporal Stability & False-Positive Attribution",
+        "2.2 Threshold Sensitivity (`train` Quantiles Evaluated on `test` for `isolation_forest`)",
+        "2.3 Representative Detections & Sensor Alert Skew Audit",
+        "3. Controlled Synthetic Perturbation Benchmarks *(Strictly Separated from Real Evaluation)*",
+        "Key Synthetic Finding (Plateau Decay Behavior)",
+        "4. Final Model Selection Decision for ROADGUARD",
+        "5. Generated Reports & Plots"
+      ],
+      "active_section": "ROADGUARD A31 \u2014 Traffic Anomaly Evaluation Report",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [
+        {
+          "page_number": 1,
+          "table_index": 0,
+          "headers": [
+            "Dataset",
+            "Model",
+            "Test Flag (%)",
+            "Early vs. Late Half (%)",
+            "Rush vs. Off-Peak (%)",
+            "Weekday vs. Weekend (%)",
+            "Sensor Med / Max (%)",
+            "Slowdown + Drop Cause Share (%)",
+            "Benign Steady `>=55 mph` FP (%)"
+          ],
+          "rows": [
+            [
+              "`METR-LA`",
+              "`conditional_z_baseline`",
+              "`1.2979%`",
+              "`1.3534 / 1.2369`",
+              "`1.5865 / 1.1518`",
+              "`1.1476 / 1.7016`",
+              "`0.662 / 8.507`",
+              "**`100.00%`**",
+              "**`0.00%`**"
+            ],
+            [
+              "`METR-LA`",
+              "**`isolation_forest`**",
+              "`1.1558%`",
+              "`1.0708 / 1.2492`",
+              "`1.4706 / 0.9965`",
+              "`0.9498 / 1.9598`",
+              "`0.695 / 8.068`",
+              "**`96.72%`**",
+              "**`0.00%`**"
+            ],
+            [
+              "`METR-LA`",
+              "`autoencoder`",
+              "`1.0402%`",
+              "`0.9488 / 1.1407`",
+              "`1.6089 / 0.7523`",
+              "\u2014",
+              "`0.697 / 12.708`",
+              "`71.54%`",
+              "**`7.43%`**"
+            ],
+            [
+              "`PEMS-BAY`",
+              "`conditional_z_baseline`",
+              "`1.3760%`",
+              "`1.1475 / 1.6045`",
+              "`1.8826 / 1.1238`",
+              "\u2014",
+              "`0.787 / 17.642`",
+              "`98.65%`",
+              "**`0.00%`**"
+            ],
+            [
+              "`PEMS-BAY`",
+              "**`isolation_forest`**",
+              "`1.1806%`",
+              "`1.1014 / 1.2598`",
+              "`1.8447 / 0.8500`",
+              "`1.4049 / 0.5932`",
+              "**`0.796 / 8.855`**",
+              "`85.64%`",
+              "**`0.01%`**"
+            ],
+            [
+              "`PEMS-BAY`",
+              "`autoencoder`",
+              "`1.2596%`",
+              "`1.1578 / 1.3615`",
+              "`2.0766 / 0.8530`",
+              "\u2014",
+              "`0.710 / 12.059`",
+              "`62.18%`",
+              "**`6.75%`**"
+            ]
+          ],
+          "markdown": "| Dataset | Model | Test Flag (%) | Early vs. Late Half (%) | Rush vs. Off-Peak (%) | Weekday vs. Weekend (%) | Sensor Med / Max (%) | Slowdown + Drop Cause Share (%) | Benign Steady `>=55 mph` FP (%) |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| `METR-LA` | `conditional_z_baseline` | `1.2979%` | `1.3534 / 1.2369` | `1.5865 / 1.1518` | `1.1476 / 1.7016` | `0.662 / 8.507` | **`100.00%`** | **`0.00%`** |\n| `METR-LA` | **`isolation_forest`** | `1.1558%` | `1.0708 / 1.2492` | `1.4706 / 0.9965` | `0.9498 / 1.9598` | `0.695 / 8.068` | **`96.72%`** | **`0.00%`** |\n| `METR-LA` | `autoencoder` | `1.0402%` | `0.9488 / 1.1407` | `1.6089 / 0.7523` | \u2014 | `0.697 / 12.708` | `71.54%` | **`7.43%`** |\n| `PEMS-BAY` | `conditional_z_baseline` | `1.3760%` | `1.1475 / 1.6045` | `1.8826 / 1.1238` | \u2014 | `0.787 / 17.642` | `98.65%` | **`0.00%`** |\n| `PEMS-BAY` | **`isolation_forest`** | `1.1806%` | `1.1014 / 1.2598` | `1.8447 / 0.8500` | `1.4049 / 0.5932` | **`0.796 / 8.855`** | `85.64%` | **`0.01%`** |\n| `PEMS-BAY` | `autoencoder` | `1.2596%` | `1.1578 / 1.3615` | `2.0766 / 0.8530` | \u2014 | `0.710 / 12.059` | `62.18%` | **`6.75%`** |"
+        },
+        {
+          "page_number": 1,
+          "table_index": 1,
+          "headers": [
+            "Dataset",
+            "`p98.5` Flag % (Disruptions)",
+            "**`p99.0` Selected** Flag % (Disruptions)",
+            "`p99.5` Flag % (Disruptions)",
+            "`p99.9` Flag % (Disruptions)"
+          ],
+          "rows": [
+            [
+              "`METR-LA`",
+              "`1.7925%` (`8,142`)",
+              "**`1.1558%`** (`4,571`)",
+              "`0.5284%` (`1,623`)",
+              "`0.0835%` (`73`)"
+            ],
+            [
+              "`PEMS-BAY`",
+              "`1.7052%` (`28,393`)",
+              "**`1.1806%`** (`18,172`)",
+              "`0.5992%` (`8,290`)",
+              "`0.1328%` (`1,380`)"
+            ]
+          ],
+          "markdown": "| Dataset | `p98.5` Flag % (Disruptions) | **`p99.0` Selected** Flag % (Disruptions) | `p99.5` Flag % (Disruptions) | `p99.9` Flag % (Disruptions) |\n| --- | --- | --- | --- | --- |\n| `METR-LA` | `1.7925%` (`8,142`) | **`1.1558%`** (`4,571`) | `0.5284%` (`1,623`) | `0.0835%` (`73`) |\n| `PEMS-BAY` | `1.7052%` (`28,393`) | **`1.1806%`** (`18,172`) | `0.5992%` (`8,290`) | `0.1328%` (`1,380`) |"
+        },
+        {
+          "page_number": 1,
+          "table_index": 2,
+          "headers": [
+            "Dataset",
+            "Model",
+            "Control False Alarms (`0/5`)",
+            "Abrupt `-25 mph` Ratio & Detected",
+            "Sustained Ramp Flags (`of 6`) / Disr Triggered",
+            "`0.0 mph` Outage False Alarms"
+          ],
+          "rows": [
+            [
+              "`METR-LA`",
+              "`conditional_z_baseline`",
+              "`0`",
+              "`17.56x` (`True`)",
+              "**`6 / 6`** (`True`, `delay = 3 steps`)",
+              "**`0`**"
+            ],
+            [
+              "`METR-LA`",
+              "`isolation_forest`",
+              "`0`",
+              "`1.41x` (`True`)",
+              "`2 / 6` (`False` \u2014 decays once speed plateaus)",
+              "**`0`**"
+            ],
+            [
+              "`METR-LA`",
+              "`autoencoder`",
+              "`0`",
+              "`1.01x` (`False`)",
+              "`2 / 6` (`False`)",
+              "**`0`**"
+            ],
+            [
+              "`METR-LA`",
+              "`local_outlier_factor`",
+              "**`3` false alarms**",
+              "`1.03x` (`True`)",
+              "`1 / 6` (`False`)",
+              "**`0`**"
+            ],
+            [
+              "`PEMS-BAY`",
+              "`conditional_z_baseline`",
+              "`0`",
+              "`12.23x` (`True`)",
+              "`3 / 6` (`False` non-consecutive)",
+              "**`0`**"
+            ],
+            [
+              "`PEMS-BAY`",
+              "`isolation_forest`",
+              "`0`",
+              "`1.42x` (`True`)",
+              "`2 / 6` (`False`)",
+              "**`0`**"
+            ],
+            [
+              "`PEMS-BAY`",
+              "`autoencoder`",
+              "`0`",
+              "`10.10x` (`True`)",
+              "`5 / 6` (`True`, `delay = 4 steps`)",
+              "**`0`**"
+            ],
+            [
+              "`PEMS-BAY`",
+              "`local_outlier_factor`",
+              "`0`",
+              "`2.76x` (`True`)",
+              "`2 / 6` (`False`)",
+              "**`0`**"
+            ]
+          ],
+          "markdown": "| Dataset | Model | Control False Alarms (`0/5`) | Abrupt `-25 mph` Ratio & Detected | Sustained Ramp Flags (`of 6`) / Disr Triggered | `0.0 mph` Outage False Alarms |\n| --- | --- | --- | --- | --- | --- |\n| `METR-LA` | `conditional_z_baseline` | `0` | `17.56x` (`True`) | **`6 / 6`** (`True`, `delay = 3 steps`) | **`0`** |\n| `METR-LA` | `isolation_forest` | `0` | `1.41x` (`True`) | `2 / 6` (`False` \u2014 decays once speed plateaus) | **`0`** |\n| `METR-LA` | `autoencoder` | `0` | `1.01x` (`False`) | `2 / 6` (`False`) | **`0`** |\n| `METR-LA` | `local_outlier_factor` | **`3` false alarms** | `1.03x` (`True`) | `1 / 6` (`False`) | **`0`** |\n| `PEMS-BAY` | `conditional_z_baseline` | `0` | `12.23x` (`True`) | `3 / 6` (`False` non-consecutive) | **`0`** |\n| `PEMS-BAY` | `isolation_forest` | `0` | `1.42x` (`True`) | `2 / 6` (`False`) | **`0`** |\n| `PEMS-BAY` | `autoencoder` | `0` | `10.10x` (`True`) | `5 / 6` (`True`, `delay = 4 steps`) | **`0`** |\n| `PEMS-BAY` | `local_outlier_factor` | `0` | `2.76x` (`True`) | `2 / 6` (`False`) | **`0`** |"
+        }
+      ],
+      "cleaned_text": "# ROADGUARD A31 \u2014 Traffic Anomaly Evaluation Report\n\n**Status:** Completed (Unlabeled Real-World Audit, False-Positive Inspection & Separated Synthetic Benchmarks)\n**Modules:** `backend/app/ml/anomaly/evaluation.py`, `training/anomaly/evaluate_anomaly_models.py`\n**Evaluation Datasets:** Held-out `test` splits from `traffic_harmonized.parquet` (`metr_la`: `1,247,252` valid test obs across `207` sensors; `pems_bay`: `3,387,583` valid test obs across `325` sensors). All thresholds & baselines fit strictly on `train`.\n\n---\n\n## 1. Label Availability Audit (Supervised Evaluation Blocked)\n\nDirect inspection (`audit_anomaly_labels()`) confirms **labelled evaluation against confirmed incidents is NOT possible**:\n- `METR-LA` (`2012-03`\u2013`2012-06`) and `PEMS-BAY` (`2017-01`\u2013`2017-06`) contain continuous `traffic_speed` and `0.0` detector dropouts only \u2014 zero verified accident, road-closure, or congestion incident labels exist.\n- All tabular accident datasets in `datasets/raw/` belong to unmatched years/regions or un-dated synthetic snapshots (`dataset_traffic_accident_prediction1.csv`).\n- **Unsupported Metrics Explicitly Omitted:** Real-world crash `Precision`, `Recall`, `F1-score`, `Confusion Matrix`, and `Detection Delay vs. Crash` are **not reported** on unlabelled data.\n\n---\n\n## 2. Unlabeled Real-World Evaluation (`test` Split)\n\n### 2.1 Consistency, Temporal Stability & False-Positive Attribution\n\n| Dataset | Model | Test Flag (%) | Early vs. Late Half (%) | Rush vs. Off-Peak (%) | Weekday vs. Weekend (%) | Sensor Med / Max (%) | Slowdown + Drop Cause Share (%) | Benign Steady `>=55 mph` FP (%) |\n|---|---|---:|---|---|---|---|---:|---:|\n| `METR-LA` | `conditional_z_baseline` | `1.2979%` | `1.3534 / 1.2369` | `1.5865 / 1.1518` | `1.1476 / 1.7016` | `0.662 / 8.507` | **`100.00%`** | **`0.00%`** |\n| `METR-LA` | **`isolation_forest`** | `1.1558%` | `1.0708 / 1.2492` | `1.4706 / 0.9965` | `0.9498 / 1.9598` | `0.695 / 8.068` | **`96.72%`** | **`0.00%`** |\n| `METR-LA` | `autoencoder` | `1.0402%` | `0.9488 / 1.1407` | `1.6089 / 0.7523` | \u2014 | `0.697 / 12.708` | `71.54%` | **`7.43%`** |\n| `PEMS-BAY` | `conditional_z_baseline` | `1.3760%` | `1.1475 / 1.6045` | `1.8826 / 1.1238` | \u2014 | `0.787 / 17.642` | `98.65%` | **`0.00%`** |\n| `PEMS-BAY` | **`isolation_forest`** | `1.1806%` | `1.1014 / 1.2598` | `1.8447 / 0.8500` | `1.4049 / 0.5932` | **`0.796 / 8.855`** | `85.64%` | **`0.01%`** |\n| `PEMS-BAY` | `autoencoder` | `1.2596%` | `1.1578 / 1.3615` | `2.0766 / 0.8530` | \u2014 | `0.710 / 12.059` | `62.18%` | **`6.75%`** |\n\n### 2.2 Threshold Sensitivity (`train` Quantiles Evaluated on `test` for `isolation_forest`)\n\n| Dataset | `p98.5` Flag % (Disruptions) | **`p99.0` Selected** Flag % (Disruptions) | `p99.5` Flag % (Disruptions) | `p99.9` Flag % (Disruptions) |\n|---|---:|---:|---:|---:|\n| `METR-LA` | `1.7925%` (`8,142`) | **`1.1558%`** (`4,571`) | `0.5284%` (`1,623`) | `0.0835%` (`73`) |\n| `PEMS-BAY` | `1.7052%` (`28,393`) | **`1.1806%`** (`18,172`) | `0.5992%` (`8,290`) | `0.1328%` (`1,380`) |\n\n### 2.3 Representative Detections & Sensor Alert Skew Audit\n- **Highest-Flagging Sensors Are High-Variance Corridors:** On `METR-LA`, the top-alerting sensor (`717472`, `8.068%` flag rate) has `speed_std = 22.96 mph` and `13.39%` loop outages; on `PEMS-BAY`, top sensor `400073` (`8.855%` flag rate) has `speed_std = 15.26 mph`, whereas median sensors sit at `0.695%` (LA) and `0.796%` (Bay Area).\n- **Real Extreme Detections Confirmed (`isolation_forest`):**\n- `METR-LA`: `2012-06-17 20:00:00` sensor `717489` (`14.25 mph`, clean 5-min drop **`-22.19 mph`**, `cond_z = -28.04`, score `0.7566`); `2012-06-24 01:40:00` sensor `716339` (`8.00 mph`, drop **`-37.33 mph`**, `cond_z = -38.44`).\n- `PEMS-BAY`: `2017-06-04 21:50:00` sensor `400280` (`8.90 mph`, drop `-9.50 mph`, `cond_z = -39.40`, score `0.7752`).\n- **False-Positive Audit Finding:**\n- `0` loop-detector `0.0 mph` outages were flagged as traffic anomalies across all models (`SENSOR_OUTAGE_EXCLUDED` verified).\n- Dense `autoencoder` flags **`7.43%` (`METR-LA`) and `6.75%` (`PEMS-BAY`) benign steady free-flow (`>= 55 mph`, `< 3 mph` step delta)** intervals as anomalous due to multi-feature cyclical boundary MSE, whereas `isolation_forest` exhibits near-zero benign free-flow false positives (`0.00%` LA, `0.01%` Bay).\n\n---\n\n## 3. Controlled Synthetic Perturbation Benchmarks *(Strictly Separated from Real Evaluation)*\n\n> **Notice:** Synthetic injections measure sensitivity on controlled test perturbations and **never represent real-world incident accuracy**.\n\nPerturbations injected onto clean `>58 mph` test trajectories with engineered lags/rolling features recomputed cleanly:\n- **Scenarios:** Unperturbed Control (`5` steps), Abrupt Single-Step Drop (`-25 mph` at `t=60`), Sustained Disruption Ramp (`-24 mph` held for `6` steps), and `0.0 mph` Loop-Detector Outage Negative Control (`3` steps).\n\n| Dataset | Model | Control False Alarms (`0/5`) | Abrupt `-25 mph` Ratio & Detected | Sustained Ramp Flags (`of 6`) / Disr Triggered | `0.0 mph` Outage False Alarms |\n|---|---|---|---|---|---:|\n| `METR-LA` | `conditional_z_baseline` | `0` | `17.56x` (`True`) | **`6 / 6`** (`True`, `delay = 3 steps`) | **`0`** |\n| `METR-LA` | `isolation_forest` | `0` | `1.41x` (`True`) | `2 / 6` (`False` \u2014 decays once speed plateaus) | **`0`** |\n| `METR-LA` | `autoencoder` | `0` | `1.01x` (`False`) | `2 / 6` (`False`) | **`0`** |\n| `METR-LA` | `local_outlier_factor` | **`3` false alarms** | `1.03x` (`True`) | `1 / 6` (`False`) | **`0`** |\n| `PEMS-BAY` | `conditional_z_baseline` | `0` | `12.23x` (`True`) | `3 / 6` (`False` non-consecutive) | **`0`** |\n| `PEMS-BAY` | `isolation_forest` | `0` | `1.42x` (`True`) | `2 / 6` (`False`) | **`0`** |\n| `PEMS-BAY` | `autoencoder` | `0` | `10.10x` (`True`) | `5 / 6` (`True`, `delay = 4 steps`) | **`0`** |\n| `PEMS-BAY` | `local_outlier_factor` | `0` | `2.76x` (`True`) | `2 / 6` (`False`) | **`0`** |\n\n### Key Synthetic Finding (Plateau Decay Behavior)\nWhen speed plunges abruptly (`-24 mph`) and **holds flat** at depressed speeds, step-change returns to `0.0` and local rolling mean catches up after `2\u20133` steps (`isolation_forest` flags steps `1\u20132` strongly, then scores decay below `p99`). By contrast, `conditional_z_baseline` continues flagging the depressed plateau via `conditional_hour_zscore`. Combining `isolation_forest` with a conditional slowdown guardrail in future operational serving addresses flat plateau blind spots cleanly.\n\n---\n\n## 4. Final Model Selection Decision for ROADGUARD\n\n- **Selected Model:** **`isolation_forest`** (`models/anomaly/{metr_la,pems_bay}/isolation_forest/model.joblib`), paired with **`conditional_z_baseline`** as an interpretable companion check for flat sustained plateaus.\n- **Rejected Models:**\n- `local_outlier_factor`: Suffered `3/5` control false alarms on LA, weak real-world abrupt-drop sensitivity, and unacceptable $O(N_{\\text{ref}} \\cdot N_{\\text{eval}})$ k-NN runtime (`15\u201318s` per `100k` slice).\n- `autoencoder`: Missed `METR-LA` synthetic `-25 mph` abrupt drop at `train p99` threshold (`0.6031 < 0.7674`) and exhibited high `6.75%\u20137.43%` benign free-flow false alarms on real data.\n\n---\n\n## 5. Generated Reports & Plots\n- Structured reports: `reports/anomaly/evaluation/{a31_evaluation_report.json,model_comparison_a31.csv,threshold_sensitivity.csv,evaluation_summary.md}`\n- Plots (`reports/anomaly/evaluation/plots/`): `temporal_stability_flag_rates.png`, `false_positive_cause_breakdown.png`, `synthetic_perturbation_scores.png`.",
+      "metadata": {
+        "doc_id": "technical_documentation_ANOMALY_EVALUATION_70789087",
+        "source": "ROADGUARD Engineering Team (Repository Native)",
+        "title": "ANOMALY EVALUATION",
+        "page": 1,
+        "total_pages": 1,
+        "section": "ROADGUARD A31 \u2014 Traffic Anomaly Evaluation Report",
+        "publication_date": "2026-12-08",
+        "category": "technical_documentation",
+        "source_authority": "System Governance & Model Card Documentation (HIGH)",
+        "document_identifier": "ROADGUARD-DOC-ANOMALY_EVALUATION",
+        "source_url": "repo://docs/ml/anomaly/ANOMALY_EVALUATION.md",
+        "file_path": "docs/ml/anomaly/ANOMALY_EVALUATION.md",
+        "file_format": "md",
+        "sha256": "707890873d37fc8f78956d6aa33699be77be7de6f3796b800b429576f9da9ac9",
+        "file_size_bytes": 7637,
+        "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+      }
+    }
+  ]
+}

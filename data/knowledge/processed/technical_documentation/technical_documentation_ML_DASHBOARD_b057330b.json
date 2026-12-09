@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "doc_id": "technical_documentation_ML_DASHBOARD_b057330b",
+    "source": "ROADGUARD Engineering Team (Repository Native)",
+    "title": "ML DASHBOARD",
+    "page": null,
+    "total_pages": 1,
+    "section": "ROADGUARD \u2014 Local ML Demonstration Dashboard",
+    "publication_date": "2026-12-08",
+    "category": "technical_documentation",
+    "source_authority": "System Governance & Model Card Documentation (HIGH)",
+    "document_identifier": "ROADGUARD-DOC-ML_DASHBOARD",
+    "source_url": "repo://docs/ml/ML_DASHBOARD.md",
+    "file_path": "docs/ml/ML_DASHBOARD.md",
+    "file_format": "md",
+    "sha256": "b057330b8a2e78944283533d32345f8884b0810a04b142be356a212884a38414",
+    "file_size_bytes": 8775,
+    "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+  },
+  "extraction_method": "markdown_parser",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "ROADGUARD \u2014 Local ML Demonstration Dashboard"
+    },
+    {
+      "page": 1,
+      "heading": "1. Dashboard Architecture"
+    },
+    {
+      "page": 1,
+      "heading": "2. Dependencies & Installation"
+    },
+    {
+      "page": 1,
+      "heading": "3. Startup Command (Local Execution)"
+    },
+    {
+      "page": 1,
+      "heading": "4. Dashboard Pages & Capabilities"
+    },
+    {
+      "page": 1,
+      "heading": "Page 1 \u2014 ML Overview (`1. ML Overview`)"
+    },
+    {
+      "page": 1,
+      "heading": "Page 2 \u2014 Traffic Forecasting (`2. Traffic Forecasting`)"
+    },
+    {
+      "page": 1,
+      "heading": "Page 3 \u2014 Accident Risk (`3. Accident Risk`)"
+    },
+    {
+      "page": 1,
+      "heading": "Page 4 \u2014 Anomaly Detection (`4. Anomaly Detection`)"
+    },
+    {
+      "page": 1,
+      "heading": "Page 5 \u2014 Model Performance (`5. Model Performance`)"
+    },
+    {
+      "page": 1,
+      "heading": "5. Report & Artifact Locations"
+    },
+    {
+      "page": 1,
+      "heading": "6. Known Limitations"
+    },
+    {
+      "page": 1,
+      "heading": "7. Troubleshooting"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 8584,
+      "cleaned_char_count": 8459,
+      "headings": [
+        "ROADGUARD \u2014 Local ML Demonstration Dashboard",
+        "1. Dashboard Architecture",
+        "2. Dependencies & Installation",
+        "3. Startup Command (Local Execution)",
+        "4. Dashboard Pages & Capabilities",
+        "Page 1 \u2014 ML Overview (`1. ML Overview`)",
+        "Page 2 \u2014 Traffic Forecasting (`2. Traffic Forecasting`)",
+        "Page 3 \u2014 Accident Risk (`3. Accident Risk`)",
+        "Page 4 \u2014 Anomaly Detection (`4. Anomaly Detection`)",
+        "Page 5 \u2014 Model Performance (`5. Model Performance`)",
+        "5. Report & Artifact Locations",
+        "6. Known Limitations",
+        "7. Troubleshooting"
+      ],
+      "active_section": "ROADGUARD \u2014 Local ML Demonstration Dashboard",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "# ROADGUARD \u2014 Local ML Demonstration Dashboard\n\n**Entry File:** [`dashboard/ml_dashboard.py`](file:///e:/PROJECTS/ROADGUARD-1/dashboard/ml_dashboard.py)\n**Service Layer:** [`dashboard/dashboard_service.py`](file:///e:/PROJECTS/ROADGUARD-1/dashboard/dashboard_service.py)\n**Test Suite:** [`backend/tests/test_ml_dashboard.py`](file:///e:/PROJECTS/ROADGUARD-1/backend/tests/test_ml_dashboard.py)\n\n---\n\n## 1. Dashboard Architecture\n\nThe ROADGUARD ML Demonstration Dashboard is a lightweight, standalone **Streamlit** interface layered cleanly over ROADGUARD's HTTP-independent Python ML modules:\n\n```\ndashboard/ml_dashboard.py (5-page Streamlit UI + Altair charts)\n\u2502\n\u25bc\ndashboard/dashboard_service.py (thin orchestration & provenance tagging; zero duplicated ML logic)\n\u2502\n\u251c\u2500\u2500\u25b6 backend/app/ml/registry/ (MODEL_CARD_ENTRIES, ArtifactManager)\n\u251c\u2500\u2500\u25b6 backend/app/ml/traffic/ (XGBoost, LSTM, Persistence, ForecastingConfig, Data Splits)\n\u251c\u2500\u2500\u25b6 backend/app/ml/accident_risk/ (AccidentRiskEngine, load_trained_risk_model, test.parquet)\n\u251c\u2500\u2500\u25b6 backend/app/ml/anomaly/ (AnomalyEventService, AnomalyBaselineStats, conditional_z_baseline)\n\u251c\u2500\u2500\u25b6 backend/app/ml/evaluation/ (EvaluationRecord & regression evaluation)\n\u2514\u2500\u2500\u25b6 reports/ml/evaluation/ (final_evaluation_results.json + PNG plots)\n```\n\nNo FastAPI server, PostgreSQL/Redis database, RAG vector store, or Next.js production frontend is required. All predictions run directly through saved artifacts and frozen preprocessing pipelines.\n\n---\n\n## 2. Dependencies & Installation\n\nVerified on `Python 3.13.7` (`C:\\Python313\\python.exe`):\n- **Dashboard UI:** `streamlit` (`1.52.1`), `altair` (`6.0.0`)\n- **Core ML & Data:** `numpy` (`2.2.6`), `pandas` (`2.3.3`), `scipy` (`1.16.3`), `scikit-learn` (`1.8.0`), `xgboost` (`3.4.1`), `shap` (`0.52.0`), `joblib` (`1.5.2`), `matplotlib` (`3.10.8`), `tensorflow` (`2.20.0`)\n\nInstall all required UI + core ML packages locally if starting from a fresh environment:\n\n```bash\npip install streamlit altair numpy pandas scipy scikit-learn xgboost shap joblib matplotlib tensorflow pyarrow\n```\n\n*(Note: Optional GIS/tracking packages `osmnx`, `geopandas`, `shapely`, and `mlflow` are not installed; graph forecasting models remain blocked in A21.)*\n\n---\n\n## 3. Startup Command (Local Execution)\n\nRun from the repository root (`e:\\PROJECTS\\ROADGUARD-1`):\n\n```bash\nstreamlit run dashboard/ml_dashboard.py\n```\n\nOr explicitly via the verified Python `3.13` interpreter:\n\n```bash\npython -B -m streamlit run dashboard/ml_dashboard.py --server.headless true --server.port 8501\n```\n\nOpen `http://localhost:8501` in a local browser. No cloud connection is needed once dependencies and local artifacts are present.\n\n---\n\n## 4. Dashboard Pages & Capabilities\n\n### Page 1 \u2014 ML Overview (`1. ML Overview`)\n- Reads live counts dynamically from `MODEL_CARD_ENTRIES`, `BLOCKED_OR_EXCLUDED_CATALOGUE_MODELS`, and `ArtifactManager` (never hardcoded):\n- Models implemented, trained binary models & validated bundle ratio (`13/13`), inference-ready count, evaluated model count, and blocked/excluded count.\n- Displays last recorded evaluation timestamp (`generated_at_utc`) from `reports/ml/evaluation/final_evaluation_results.json`, plus graceful warnings if reports are absent.\n- Shows interactive tables for Active Model Inventory, Blocked/Excluded Models, and Available Datasets/Splits.\n\n### Page 2 \u2014 Traffic Forecasting (`2. Traffic Forecasting`)\n- Select model (`xgboost`, `lstm`, `persistence`, or blocked `graph_wavenet`), dataset (`metr_la`, `pems_bay`), and horizon (`15m`, `30m`, `60m`).\n- Displays held-out **MAE, RMSE, $R^2$, MAPE** from the canonical evaluation report.\n- Runs real inference either on **Held-Out Test Sequences** (`HELD_OUT_TEST_SAMPLE`) or **Documented Demo / Custom JSON Sequences** (`DEMONSTRATION_INPUT` / `NEW_USER_PREDICTION`).\n- Renders interactive **Actual vs. Predicted** and **Stepwise Prediction Error (Residuals)** Altair charts, plus optional report PNGs.\n- Selecting `graph_wavenet` halts cleanly with the A21 blocker explanation (`0/532` geocoded sensors, missing `road_network`).\n\n### Page 3 \u2014 Accident Risk (`3. Accident Risk`)\n- Displays an explicit `NOT_CALIBRATED` statistical scenario estimate warning (outputs are relative propensity scores inside the synthetic Kaggle dataset, not definitive safety assessments or calibrated probabilities).\n- Supports `logistic_regression` (`A26.1.0-logreg`), `random_forest` (`A26.1.0-rf`), and `xgboost` (`A26.1.0-xgb`) with adjustable decision threshold.\n- Accepts validated 12-field interactive scenario inputs (strictly checked by `AccidentRiskRequest`) or held-out `test.parquet` rows.\n- Shows held-out **Accuracy, Balanced Accuracy, Precision, Recall, F1-Score, ROC-AUC, PR-AUC**, an interactive **Confusion Matrix heatmap**, and ROC/PR evaluation plots.\n\n### Page 4 \u2014 Anomaly Detection (`4. Anomaly Detection`)\n- Explicit unsupervised caveat banner: `METR-LA` and `PEMS-BAY` carry **zero verified incident/crash labels**; flagged observations indicate statistical deviation (`STATISTICAL_ANOMALY` / `POSSIBLE_TRAFFIC_DISRUPTION`), not confirmed accidents. `<= 0.0 mph` dropouts are categorized cleanly as `SENSOR_OUTAGE_EXCLUDED`.\n- Supports `isolation_forest` (primary), `conditional_z_baseline`, `autoencoder`, and `local_outlier_factor`.\n- Runs over held-out telemetry windows or custom JSON sequences (including `-25 mph` abrupt-drop demo or `0.0 mph` outage test).\n- Renders **Detected Score Timeline vs. Train p99 Threshold**, **Window Score Distribution Histogram**, **Observed Speed Timeline**, anomaly count/proportion metrics, and sensor metadata.\n\n### Page 5 \u2014 Model Performance (`5. Model Performance`)\n- Separates performance tables and comparison charts strictly by task domain (never combines regression, classification, and unsupervised telemetry into an arbitrary score):\n- **Traffic Forecasting:** MAE, MSE, RMSE, $R^2$, Explained Variance, MAPE across horizons & datasets.\n- **Accident Risk:** Accuracy, Balanced Accuracy, Precision, Recall, F1-Score, ROC-AUC, PR-AUC, Brier Score.\n- **Anomaly Detection:** Valid observation counts, thresholds, overall/benign/abrupt-drop flag rates, percentiles (`p50`/`p95`/`p99`), and a strictly separated Controlled Synthetic Perturbation Benchmark table.\n- Displays official Matplotlib report PNGs and verified local report artifact links under `reports/ml/evaluation/`.\n\n---\n\n## 5. Report & Artifact Locations\n\n- **Evaluation JSON & Markdown:** [`reports/ml/evaluation/final_evaluation_results.json`](file:///e:/PROJECTS/ROADGUARD-1/reports/ml/evaluation/final_evaluation_results.json), [`reports/ml/evaluation/FINAL_ML_PERFORMANCE_REPORT.md`](file:///e:/PROJECTS/ROADGUARD-1/reports/ml/evaluation/FINAL_ML_PERFORMANCE_REPORT.md)\n- **Evaluation CSVs:** `traffic_forecasting_metrics.csv`, `accident_risk_metrics.csv`, `anomaly_metrics.csv`, `overall_model_comparison.csv`\n- **Evaluation Plots:** `reports/ml/evaluation/plots/*.png` (`8` plots)\n- **Trained Model Bundles:** `models/traffic/`, `models/accident_risk/`, `models/anomaly/`\n\n---\n\n## 6. Known Limitations\n\n1. **Graph WaveNet Blocked:** `Graph WaveNet`, `DCRNN`, and `STGCN` are blocked (`0/532` geocoded sensors and missing OSMnx `road_network/`).\n2. **No Road-Segment Binding:** Traffic and anomaly views report verified sensor IDs (`road_id = None`).\n3. **Uncalibrated Risk Estimates:** Accident risk outputs are uncalibrated relative scores trained on `784` clean Kaggle rows (`118` held-out test rows).\n4. **Unlabeled Telemetry:** Anomaly detectors cannot report real-world incident Precision/Recall/F1 on `METR-LA`/`PEMS-BAY`.\n5. **TensorFlow Latency:** Selecting `lstm` (Traffic) or `autoencoder` (Anomaly) loads TensorFlow (`2.20.0`), taking noticeably longer than CPU-native `XGBoost` or `IsolationForest`.\n\n---\n\n## 7. Troubleshooting\n\n- **Missing Evaluation Report Warning on Page 1 / Page 5:** Run `python -B training/run_unified_evaluation.py` to regenerate `reports/ml/evaluation/final_evaluation_results.json`.\n- **Keras Cache Permission Issue (`~/.keras`):** Automatically mitigated inside `dashboard/dashboard_service.py` by defaulting `KERAS_HOME` to a writable temporary directory (`<TEMP>/roadguard_keras`).\n- **`Graph WaveNet` Error Banner on Page 2:** Expected behavior; switch to `XGBoost`, `LSTM`, or `Persistence`.\n- **Risk Validation Error (`Driver_Experience cannot exceed Driver_Age`):** Ensure `Driver_Experience <= Driver_Age` and all numeric bounds match schema constraints.",
+      "metadata": {
+        "doc_id": "technical_documentation_ML_DASHBOARD_b057330b",
+        "source": "ROADGUARD Engineering Team (Repository Native)",
+        "title": "ML DASHBOARD",
+        "page": 1,
+        "total_pages": 1,
+        "section": "ROADGUARD \u2014 Local ML Demonstration Dashboard",
+        "publication_date": "2026-12-08",
+        "category": "technical_documentation",
+        "source_authority": "System Governance & Model Card Documentation (HIGH)",
+        "document_identifier": "ROADGUARD-DOC-ML_DASHBOARD",
+        "source_url": "repo://docs/ml/ML_DASHBOARD.md",
+        "file_path": "docs/ml/ML_DASHBOARD.md",
+        "file_format": "md",
+        "sha256": "b057330b8a2e78944283533d32345f8884b0810a04b142be356a212884a38414",
+        "file_size_bytes": 8775,
+        "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "doc_id": "technical_documentation_anomaly_autoencoder_e6b492bc",
+    "source": "ROADGUARD Engineering Team (Repository Native)",
+    "title": "anomaly autoencoder",
+    "page": null,
+    "total_pages": 1,
+    "section": "Model Card \u2014 Dense Autoencoder Traffic Anomaly Detector",
+    "publication_date": "2026-12-08",
+    "category": "technical_documentation",
+    "source_authority": "System Governance & Model Card Documentation (HIGH)",
+    "document_identifier": "ROADGUARD-DOC-ANOMALY_AUTOENCODER",
+    "source_url": "repo://docs/ml/model_cards/anomaly_autoencoder.md",
+    "file_path": "docs/ml/model_cards/anomaly_autoencoder.md",
+    "file_format": "md",
+    "sha256": "e6b492bc66fef9974a7c4193adf5701d7499567fb731cd9c50c596e7a6433bde",
+    "file_size_bytes": 2514,
+    "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+  },
+  "extraction_method": "markdown_parser",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "Model Card \u2014 Dense Autoencoder Traffic Anomaly Detector"
+    },
+    {
+      "page": 1,
+      "heading": "A. Model Identity"
+    },
+    {
+      "page": 1,
+      "heading": "B. Purpose"
+    },
+    {
+      "page": 1,
+      "heading": "C. Training Data"
+    },
+    {
+      "page": 1,
+      "heading": "D. Methodology"
+    },
+    {
+      "page": 1,
+      "heading": "E. Evaluation (`A31` Audit)"
+    },
+    {
+      "page": 1,
+      "heading": "F. Artifacts"
+    },
+    {
+      "page": 1,
+      "heading": "G. Explainability"
+    },
+    {
+      "page": 1,
+      "heading": "H. Limitations"
+    },
+    {
+      "page": 1,
+      "heading": "I. Intended Use"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 2463,
+      "cleaned_char_count": 2462,
+      "headings": [
+        "Model Card \u2014 Dense Autoencoder Traffic Anomaly Detector",
+        "A. Model Identity",
+        "B. Purpose",
+        "C. Training Data",
+        "D. Methodology",
+        "E. Evaluation (`A31` Audit)",
+        "F. Artifacts",
+        "G. Explainability",
+        "H. Limitations",
+        "I. Intended Use"
+      ],
+      "active_section": "Model Card \u2014 Dense Autoencoder Traffic Anomaly Detector",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "# Model Card \u2014 Dense Autoencoder Traffic Anomaly Detector\n\n## A. Model Identity\n- **Model Name:** `autoencoder` (Dense Reconstruction Autoencoder)\n- **Model Family:** `anomaly_detection`\n- **Model Version:** `A30.1.0-autoencoder`\n- **Experiment / Run Identifiers:** `A30` runs `dacbf985...` (`metr_la`), `7701a615...` (`pems_bay`); Artifact Bundles `anomaly_detection/autoencoder/{metr_la,pems_bay}/A30.1.0-autoencoder`\n- **Current Status:** **Evaluated \u2014 Secondary / Not Selected for Production Serving in A31**\n\n## B. Purpose\n- **What it does:** Measures squared reconstruction error (`MSE`) of `10`-dimensional traffic speed & cyclical features compressed through a 4-unit bottleneck.\n\n## C. Training Data\n- **Datasets:** `metr_la` & `pems_bay` (`150,000` strided valid training samples per dataset, `10` `ANOMALY_FEATURE_NAMES`)\n- **Target Variable:** **None (Unsupervised \u2014 reconstruction error proxy)**\n\n## D. Methodology\n- **Architecture:** `10 -> Dense(16, relu) -> Dense(4, relu) -> Dense(16, relu) -> Dense(10, linear)`\n- **Training Config:** TensorFlow/Keras CPU, `MSE` loss, `Adam(lr=1e-3)`, `epochs=8`, `batch_size=1024`, `random_state=42`, p99 MSE train threshold\n\n## E. Evaluation (`A31` Audit)\n- **METR-LA Test Audit:** `Test Flag = 1.0402%`, `Slowdown+Drop Share = 71.54%`, **Benign `>=55 mph` FP = `7.43%`**, `Sensor Max Skew = 12.708%`\n- **PEMS-BAY Test Audit:** `Test Flag = 1.2596%`, `Slowdown+Drop Share = 62.18%`, **Benign `>=55 mph` FP = `6.75%`**, `Sensor Max Skew = 12.059%`\n- **Comparison (`A31`):** Not selected because non-directional MSE triggers excessive benign free-flow flags (`6.75%\u20137.43%` vs `isolation_forest`'s `0.0%\u20130.01%`) and requires TensorFlow `KERAS_HOME` isolation.\n\n## F. Artifacts\n- **Model Files (`~38.8 KB` each):** `models/anomaly/{metr_la,pems_bay}/autoencoder/model.keras`\n- **Supporting Files:** `baseline_stats.npz`, `feature_schema.json`, `model_config.json`, `threshold_config.json`\n\n## G. Explainability\n- **Supported Method:** **Excluded (`UnsupportedModelError` in A33)** \u2014 symmetric MSE reconstruction lacks clean directional Shapley attribution and is TF-coupled.\n\n## H. Limitations\n- Cannot distinguish free-flow surges/recoveries from dangerous slowdowns (symmetric error).\n- High benign free-flow false-positive candidate share (`~7%`).\n\n## I. Intended Use\n- **Appropriate:** Offline neural reconstruction comparator.\n- **Unsupported:** Production anomaly serving or directional alert explanations.",
+      "metadata": {
+        "doc_id": "technical_documentation_anomaly_autoencoder_e6b492bc",
+        "source": "ROADGUARD Engineering Team (Repository Native)",
+        "title": "anomaly autoencoder",
+        "page": 1,
+        "total_pages": 1,
+        "section": "Model Card \u2014 Dense Autoencoder Traffic Anomaly Detector",
+        "publication_date": "2026-12-08",
+        "category": "technical_documentation",
+        "source_authority": "System Governance & Model Card Documentation (HIGH)",
+        "document_identifier": "ROADGUARD-DOC-ANOMALY_AUTOENCODER",
+        "source_url": "repo://docs/ml/model_cards/anomaly_autoencoder.md",
+        "file_path": "docs/ml/model_cards/anomaly_autoencoder.md",
+        "file_format": "md",
+        "sha256": "e6b492bc66fef9974a7c4193adf5701d7499567fb731cd9c50c596e7a6433bde",
+        "file_size_bytes": 2514,
+        "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+      }
+    }
+  ]
+}

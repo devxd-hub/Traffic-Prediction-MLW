@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "doc_id": "technical_documentation_accident_risk_xgboost_731b6919",
+    "source": "ROADGUARD Engineering Team (Repository Native)",
+    "title": "accident risk xgboost",
+    "page": null,
+    "total_pages": 1,
+    "section": "Model Card \u2014 Constrained XGBoost Accident Risk Classifier",
+    "publication_date": "2026-12-08",
+    "category": "technical_documentation",
+    "source_authority": "System Governance & Model Card Documentation (HIGH)",
+    "document_identifier": "ROADGUARD-DOC-ACCIDENT_RISK_XGBOOST",
+    "source_url": "repo://docs/ml/model_cards/accident_risk_xgboost.md",
+    "file_path": "docs/ml/model_cards/accident_risk_xgboost.md",
+    "file_format": "md",
+    "sha256": "731b6919a101073381bc0f4a5835b17262317856787ffd7c34eb94ad700d2ba3",
+    "file_size_bytes": 2453,
+    "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+  },
+  "extraction_method": "markdown_parser",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "Model Card \u2014 Constrained XGBoost Accident Risk Classifier"
+    },
+    {
+      "page": 1,
+      "heading": "A. Model Identity"
+    },
+    {
+      "page": 1,
+      "heading": "B. Purpose"
+    },
+    {
+      "page": 1,
+      "heading": "C. Training Data"
+    },
+    {
+      "page": 1,
+      "heading": "D. Methodology"
+    },
+    {
+      "page": 1,
+      "heading": "E. Evaluation (`n=118` Held-Out Test Split, `A27`)"
+    },
+    {
+      "page": 1,
+      "heading": "F. Artifacts"
+    },
+    {
+      "page": 1,
+      "heading": "G. Explainability"
+    },
+    {
+      "page": 1,
+      "heading": "H. Limitations"
+    },
+    {
+      "page": 1,
+      "heading": "I. Intended Use"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 2409,
+      "cleaned_char_count": 2408,
+      "headings": [
+        "Model Card \u2014 Constrained XGBoost Accident Risk Classifier",
+        "A. Model Identity",
+        "B. Purpose",
+        "C. Training Data",
+        "D. Methodology",
+        "E. Evaluation (`n=118` Held-Out Test Split, `A27`)",
+        "F. Artifacts",
+        "G. Explainability",
+        "H. Limitations",
+        "I. Intended Use"
+      ],
+      "active_section": "Model Card \u2014 Constrained XGBoost Accident Risk Classifier",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "# Model Card \u2014 Constrained XGBoost Accident Risk Classifier\n\n## A. Model Identity\n- **Model Name:** `xgboost` (`xgboost.XGBClassifier`)\n- **Model Family:** `accident_risk`\n- **Model Version:** `A26.1.0-xgb`\n- **Experiment / Run Identifiers:** `A26` run `114c674b...` (`roadguard/accident_risk/baselines`); Artifact Bundle `accident_risk/xgboost/default/A26.1.0-xgb`\n- **Current Status:** **Evaluated \u2014 Baseline Comparator (Not Selected in A27)**\n\n## B. Purpose\n- **What it does:** Depth-regularized gradient-boosted comparator for the 59-feature A25 scenario risk task.\n\n## C. Training Data\n- **Dataset & Source:** `accident_prediction_india_kaggle` (`549` train / `117` val / `118` test)\n- **Geographical & Temporal Coverage:** **Not available**\n- **Target Variable & Features:** `accident_risk_label`; `59` features (`A25`)\n\n## D. Methodology\n- **Algorithm:** `XGBClassifier(n_estimators=100, max_depth=3, learning_rate=0.05, subsample=0.85, colsample_bytree=0.85, reg_lambda=2.0, scale_pos_weight=2.3476, random_state=42)`\n\n## E. Evaluation (`n=118` Held-Out Test Split, `A27`)\n- **Test Metrics:** `ROC-AUC = 0.5797`, `PR-AUC = 0.3411`, `Brier = 0.2414`, `ECE = 0.1811`\n- **Thresholds:** At `0.50`: `P=0.348 / R=0.457 / F1=0.395`; at val-selected `0.40`: `P=0.330 / R=0.857 / F1=0.476`\n- **Calibration Status:** **`NOT_CALIBRATED`**\n- **Comparison:** Weakest test generalization among the 3 risk baselines (overfits small `n=549` noisy train rows compared to L2 `LogisticRegression`).\n\n## F. Artifacts\n- **Model File (`112,591 B`):** `models/accident_risk/baseline/xgboost/model.ubj`\n- **Supporting Files:** `model_metadata.json`, `datasets/processed/accident_risk/` schemas & preprocessing, `reports/accident_risk/evaluation/evaluation_report.json`\n- **Inference Module:** Available via `load_trained_risk_model(\"xgboost\")` / explainability comparator (`RoadguardExplainer`)\n\n## G. Explainability\n- **Supported Method:** `shap.TreeExplainer` (`log_odds`, `A33`/`A36`), ranking `Driver_Age` (`0.1895`) and `Driver_Experience` (`0.1267`) highest; global `Spearman = 0.6018` vs `LogisticRegression`.\n\n## H. Limitations\n- Elevated variance/overfitting on `n=549` noisy tabular rows; lacks geographic/exposure inputs and calibration.\n\n## I. Intended Use\n- **Appropriate:** Comparator illustrating overfitting sensitivity of boosted trees on tiny noisy crash tables.\n- **Unsupported:** Production risk scoring.",
+      "metadata": {
+        "doc_id": "technical_documentation_accident_risk_xgboost_731b6919",
+        "source": "ROADGUARD Engineering Team (Repository Native)",
+        "title": "accident risk xgboost",
+        "page": 1,
+        "total_pages": 1,
+        "section": "Model Card \u2014 Constrained XGBoost Accident Risk Classifier",
+        "publication_date": "2026-12-08",
+        "category": "technical_documentation",
+        "source_authority": "System Governance & Model Card Documentation (HIGH)",
+        "document_identifier": "ROADGUARD-DOC-ACCIDENT_RISK_XGBOOST",
+        "source_url": "repo://docs/ml/model_cards/accident_risk_xgboost.md",
+        "file_path": "docs/ml/model_cards/accident_risk_xgboost.md",
+        "file_format": "md",
+        "sha256": "731b6919a101073381bc0f4a5835b17262317856787ffd7c34eb94ad700d2ba3",
+        "file_size_bytes": 2453,
+        "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+      }
+    }
+  ]
+}

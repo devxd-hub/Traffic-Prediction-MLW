@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "doc_id": "technical_documentation_anomaly_conditional_z_baseline_3e811e73",
+    "source": "ROADGUARD Engineering Team (Repository Native)",
+    "title": "anomaly conditional z baseline",
+    "page": null,
+    "total_pages": 1,
+    "section": "Model Card \u2014 Conditional Robust Z-Score Anomaly Reference Baseline",
+    "publication_date": "2026-12-08",
+    "category": "technical_documentation",
+    "source_authority": "System Governance & Model Card Documentation (HIGH)",
+    "document_identifier": "ROADGUARD-DOC-ANOMALY_CONDITIONAL_Z_BASELINE",
+    "source_url": "repo://docs/ml/model_cards/anomaly_conditional_z_baseline.md",
+    "file_path": "docs/ml/model_cards/anomaly_conditional_z_baseline.md",
+    "file_format": "md",
+    "sha256": "3e811e7345158aca41575c569f817465b0630b1d1b17bdd02ae9a27c8c824a04",
+    "file_size_bytes": 3077,
+    "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+  },
+  "extraction_method": "markdown_parser",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "Model Card \u2014 Conditional Robust Z-Score Anomaly Reference Baseline"
+    },
+    {
+      "page": 1,
+      "heading": "A. Model Identity"
+    },
+    {
+      "page": 1,
+      "heading": "B. Purpose"
+    },
+    {
+      "page": 1,
+      "heading": "C. Training Data"
+    },
+    {
+      "page": 1,
+      "heading": "D. Methodology"
+    },
+    {
+      "page": 1,
+      "heading": "E. Evaluation (`A31` Unlabeled Stability & Regime Audit)"
+    },
+    {
+      "page": 1,
+      "heading": "F. Artifacts"
+    },
+    {
+      "page": 1,
+      "heading": "G. Explainability"
+    },
+    {
+      "page": 1,
+      "heading": "H. Limitations"
+    },
+    {
+      "page": 1,
+      "heading": "I. Intended Use"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 3023,
+      "cleaned_char_count": 3022,
+      "headings": [
+        "Model Card \u2014 Conditional Robust Z-Score Anomaly Reference Baseline",
+        "A. Model Identity",
+        "B. Purpose",
+        "C. Training Data",
+        "D. Methodology",
+        "E. Evaluation (`A31` Unlabeled Stability & Regime Audit)",
+        "F. Artifacts",
+        "G. Explainability",
+        "H. Limitations",
+        "I. Intended Use"
+      ],
+      "active_section": "Model Card \u2014 Conditional Robust Z-Score Anomaly Reference Baseline",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "# Model Card \u2014 Conditional Robust Z-Score Anomaly Reference Baseline\n\n## A. Model Identity\n- **Model Name:** `conditional_z_baseline`\n- **Model Family:** `anomaly_detection` (Statistical Reference Baseline)\n- **Model Version:** `A30.1.0-conditional_z_baseline`\n- **Experiment / Run Identifiers:** `A30` runs `07d57d22...` (`metr_la`) and `8befc5d0...` (`pems_bay`) under `roadguard/anomaly_detection/models`\n- **Current Status:** **Evaluated \u2014 Secondary Reference Baseline (Alongside Primary `isolation_forest`)**\n\n## B. Purpose\n- **What it does:** Flags extreme statistical traffic speed deviations relative to per-sensor, hour-of-day, and weekday/weekend median/MAD profiles (`score_observations_with_model(\"conditional_z_baseline\", ...)`).\n- **Intended Task:** Interpretable univariate + local-change statistical baseline (`A30`/`A31`).\n\n## C. Training Data\n- **Datasets & Sources:** `metr_la` (`207` sensors) and `pems_bay` (`325` sensors), chronological splits (`A17`)\n- **Time Period:** `METR-LA` `2012-03-01`\u2013`2012-06-27`; `PEMS-BAY` `2017-01-01`\u2013`2017-06-30` (`5-min` sampling)\n- **Target Variable:** **None (Unsupervised \u2014 zero labeled crash/incident ground truth)**\n- **Important Features:** `conditional_hour_zscore_z`, `clean_speed_change_z`, `local_rolling_zscore_z`\n\n## D. Methodology\n- **Algorithm:** Maximum absolute robust z-score across conditioned hour/sensor deviation, clean speed change, and local rolling z-score (`baseline_stats.npz`)\n- **Thresholding:** Train valid 99th percentile (`metr_la` `4.890053`, `pems_bay` `4.197735` per A30)\n\n## E. Evaluation (`A31` Unlabeled Stability & Regime Audit)\n- **Labelled Classification Metrics:** **Not applicable** (no labeled incidents exist on `METR-LA`/`PEMS-BAY`)\n- **METR-LA Test Flag Rate:** `1.2979%` (Early `1.3534%` / Late `1.2369%`; Rush `1.5865%` / OffPeak `1.1518%`; Slowdown/Drop share `100.0%`; Benign `>= 55 mph` FP `0.0%`)\n- **PEMS-BAY Test Flag Rate:** `1.3760%` (Early `1.1475%` / Late `1.6045%`; Slowdown/Drop share `98.65%`; Benign `>= 55 mph` FP `0.0%`; Sensor max skew `17.642%`)\n- **Synthetic Benchmark:** Fast (`0.07s` inference); `1.000` sensor max skew reaches `17.6%` on one PEMS-BAY detector.\n\n## F. Artifacts\n- **Model Binary:** None (non-parametric statistical baseline)\n- **Preprocessing Artifact:** `models/anomaly/{metr_la,pems_bay}/baseline_stats.npz` & `feature_schema.json`\n- **Evaluation Reports:** `reports/anomaly/anomaly_models_comparison.json`, `reports/anomaly/evaluation/a31_evaluation_report.json`\n\n## G. Explainability\n- **Supported Method:** Not registered in `A33`/`A36` (`RoadguardExplainer` targets `isolation_forest`).\n\n## H. Limitations\n- Unlabeled heuristic only; sensitive to per-sensor noisy baseline distributions (max single-sensor flag rate `17.64%` on `PEMS-BAY`).\n- Excludes `0.0 mph` dropouts as outages rather than disruptions.\n\n## I. Intended Use\n- **Appropriate:** Lightweight statistical reference baseline in `A31` audits.\n- **Unsupported:** Confirming traffic collisions or causal incidents.",
+      "metadata": {
+        "doc_id": "technical_documentation_anomaly_conditional_z_baseline_3e811e73",
+        "source": "ROADGUARD Engineering Team (Repository Native)",
+        "title": "anomaly conditional z baseline",
+        "page": 1,
+        "total_pages": 1,
+        "section": "Model Card \u2014 Conditional Robust Z-Score Anomaly Reference Baseline",
+        "publication_date": "2026-12-08",
+        "category": "technical_documentation",
+        "source_authority": "System Governance & Model Card Documentation (HIGH)",
+        "document_identifier": "ROADGUARD-DOC-ANOMALY_CONDITIONAL_Z_BASELINE",
+        "source_url": "repo://docs/ml/model_cards/anomaly_conditional_z_baseline.md",
+        "file_path": "docs/ml/model_cards/anomaly_conditional_z_baseline.md",
+        "file_format": "md",
+        "sha256": "3e811e7345158aca41575c569f817465b0630b1d1b17bdd02ae9a27c8c824a04",
+        "file_size_bytes": 3077,
+        "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+      }
+    }
+  ]
+}

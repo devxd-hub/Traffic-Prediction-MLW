@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "doc_id": "technical_documentation_EXPERIMENT_TRACKING_636807ad",
+    "source": "ROADGUARD Engineering Team (Repository Native)",
+    "title": "EXPERIMENT TRACKING",
+    "page": null,
+    "total_pages": 1,
+    "section": "ROADGUARD \u2014 Model Experiment Tracking Architecture & Usage (A37)",
+    "publication_date": "2026-12-08",
+    "category": "technical_documentation",
+    "source_authority": "System Governance & Model Card Documentation (HIGH)",
+    "document_identifier": "ROADGUARD-DOC-EXPERIMENT_TRACKING",
+    "source_url": "repo://docs/ml/model_management/EXPERIMENT_TRACKING.md",
+    "file_path": "docs/ml/model_management/EXPERIMENT_TRACKING.md",
+    "file_format": "md",
+    "sha256": "636807ad26d915bbb7b584a911655a5a094015d5c7c4d69cbcba497fe814e825",
+    "file_size_bytes": 7585,
+    "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+  },
+  "extraction_method": "markdown_parser",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "ROADGUARD \u2014 Model Experiment Tracking Architecture & Usage (A37)"
+    },
+    {
+      "page": 1,
+      "heading": "1. Selected Tracking Solution & Justification (Why Not MLflow Here)"
+    },
+    {
+      "page": 1,
+      "heading": "2. Experiment Naming Convention"
+    },
+    {
+      "page": 1,
+      "heading": "3. Tracked Metadata Schema (`A37.1.0`)"
+    },
+    {
+      "page": 1,
+      "heading": "4. Usage Examples & CLI Integration"
+    },
+    {
+      "page": 1,
+      "heading": "4.1 Logging a Training Run Programmatically"
+    },
+    {
+      "page": 1,
+      "heading": "4.2 Retrieving Experiments & Runs"
+    },
+    {
+      "page": 1,
+      "heading": "4.3 Integrated Training Runners & Historical Backfill"
+    },
+    {
+      "page": 1,
+      "heading": "5. Reproducibility Limitations Documented Honestly"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 7450,
+      "cleaned_char_count": 7311,
+      "headings": [
+        "ROADGUARD \u2014 Model Experiment Tracking Architecture & Usage (A37)",
+        "1. Selected Tracking Solution & Justification (Why Not MLflow Here)",
+        "2. Experiment Naming Convention",
+        "3. Tracked Metadata Schema (`A37.1.0`)",
+        "4. Usage Examples & CLI Integration",
+        "4.1 Logging a Training Run Programmatically",
+        "4.2 Retrieving Experiments & Runs",
+        "4.3 Integrated Training Runners & Historical Backfill",
+        "5. Reproducibility Limitations Documented Honestly"
+      ],
+      "active_section": "ROADGUARD \u2014 Model Experiment Tracking Architecture & Usage (A37)",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [
+        {
+          "page_number": 1,
+          "table_index": 0,
+          "headers": [
+            "Task Domain",
+            "Registered Experiments",
+            "Task IDs",
+            "Tracked Runs"
+          ],
+          "rows": [
+            [
+              "`traffic_forecasting`",
+              "`roadguard/traffic_forecasting/baselines`",
+              "A18",
+              "6"
+            ],
+            [
+              "`traffic_forecasting`",
+              "`roadguard/traffic_forecasting/xgboost`",
+              "A19",
+              "6"
+            ],
+            [
+              "`traffic_forecasting`",
+              "`roadguard/traffic_forecasting/lstm`",
+              "A20",
+              "2"
+            ],
+            [
+              "`traffic_forecasting`",
+              "`roadguard/traffic_forecasting/graph_wavenet`",
+              "A21 (`BLOCKED`)",
+              "1"
+            ],
+            [
+              "`traffic_forecasting`",
+              "`roadguard/traffic_forecasting/evaluation`",
+              "A22",
+              "1"
+            ],
+            [
+              "`accident_risk`",
+              "`roadguard/accident_risk/baselines`",
+              "A26",
+              "3"
+            ],
+            [
+              "`accident_risk`",
+              "`roadguard/accident_risk/evaluation`",
+              "A27",
+              "1"
+            ],
+            [
+              "`anomaly_detection`",
+              "`roadguard/anomaly_detection/models`",
+              "A30",
+              "8"
+            ],
+            [
+              "`anomaly_detection`",
+              "`roadguard/anomaly_detection/evaluation`",
+              "A31",
+              "1"
+            ],
+            [
+              "**Total**",
+              "**`9` Experiments**",
+              "**A18\u2013A31**",
+              "**`29` Runs**"
+            ]
+          ],
+          "markdown": "| Task Domain | Registered Experiments | Task IDs | Tracked Runs |\n| --- | --- | --- | --- |\n| `traffic_forecasting` | `roadguard/traffic_forecasting/baselines` | A18 | 6 |\n| `traffic_forecasting` | `roadguard/traffic_forecasting/xgboost` | A19 | 6 |\n| `traffic_forecasting` | `roadguard/traffic_forecasting/lstm` | A20 | 2 |\n| `traffic_forecasting` | `roadguard/traffic_forecasting/graph_wavenet` | A21 (`BLOCKED`) | 1 |\n| `traffic_forecasting` | `roadguard/traffic_forecasting/evaluation` | A22 | 1 |\n| `accident_risk` | `roadguard/accident_risk/baselines` | A26 | 3 |\n| `accident_risk` | `roadguard/accident_risk/evaluation` | A27 | 1 |\n| `anomaly_detection` | `roadguard/anomaly_detection/models` | A30 | 8 |\n| `anomaly_detection` | `roadguard/anomaly_detection/evaluation` | A31 | 1 |\n| **Total** | **`9` Experiments** | **A18\u2013A31** | **`29` Runs** |"
+        }
+      ],
+      "cleaned_text": "# ROADGUARD \u2014 Model Experiment Tracking Architecture & Usage (A37)\n\n**Task:** Master Taskbook **A37 \u2014 Model Experiment Tracking**\n**Module:** `backend/app/ml/registry/` (`schemas.py`, `tracker.py`, `__init__.py`)\n**Integration Hooks:** `training/tracking_hooks.py` & `training/backfill_experiment_tracking.py`\n**Local Tracking Store:** `experiments/roadguard_experiments.db` + `experiments/runs/<experiment>/<run_id>/run_manifest.json`\n**Schema Version:** `A37.1.0`\n\n---\n\n## 1. Selected Tracking Solution & Justification (Why Not MLflow Here)\n\nAfter auditing `pyproject.toml` and installed packages in the active Python `3.13` environment:\n- **`mlflow` is not installed** and is not declared in `pyproject.toml`. Installing MLflow solely for tracking pulls heavy transitive server/UI/ORM dependencies (`Flask`, `alembic`, `docker`, `gunicorn`, `gitpython`, `pyarrow`/protobuf bounds) and introduces a local daemon dependency incompatible with ROADGUARD's zero-infrastructure offline design.\n- **Selected Solution:** **`ExperimentTracker`** (`backend/app/ml/registry/tracker.py`) \u2014 a **lightweight, stdlib-only local SQLite + JSON manifest tracker** requiring zero extra packages, zero background servers, and zero cloud accounts:\n- Queryable relational index: `experiments/roadguard_experiments.db` (`experiments`, `runs`, `metrics`, `params` tables).\n- Self-contained run manifests: `experiments/runs/<experiment_slug>/<run_id>/run_manifest.json`.\n- Artifact integrity without duplication: model binaries (`.ubj`, `.joblib`, `.keras`), preprocessing metadata, configs, reports, and plots remain in `models/`, `datasets/`, and `reports/` and are tracked by relative path, byte size, `exists_on_disk`, and **SHA-256 checksum**.\n\n---\n\n## 2. Experiment Naming Convention\n\nAll experiments follow one canonical naming pattern generated via `format_experiment_name(task_domain, pipeline_name)`:\n\n```text\nroadguard/<task_domain>/<pipeline_name>\n```\n\n| Task Domain | Registered Experiments | Task IDs | Tracked Runs |\n| :--- | :--- | :--- |---:|\n| `traffic_forecasting` | `roadguard/traffic_forecasting/baselines` | A18 | 6 |\n| `traffic_forecasting` | `roadguard/traffic_forecasting/xgboost` | A19 | 6 |\n| `traffic_forecasting` | `roadguard/traffic_forecasting/lstm` | A20 | 2 |\n| `traffic_forecasting` | `roadguard/traffic_forecasting/graph_wavenet` | A21 (`BLOCKED`) | 1 |\n| `traffic_forecasting` | `roadguard/traffic_forecasting/evaluation` | A22 | 1 |\n| `accident_risk` | `roadguard/accident_risk/baselines` | A26 | 3 |\n| `accident_risk` | `roadguard/accident_risk/evaluation` | A27 | 1 |\n| `anomaly_detection` | `roadguard/anomaly_detection/models` | A30 | 8 |\n| `anomaly_detection` | `roadguard/anomaly_detection/evaluation` | A31 | 1 |\n| **Total** | **`9` Experiments** | **A18\u2013A31** | **`29` Runs** |\n\n---\n\n## 3. Tracked Metadata Schema (`A37.1.0`)\n\nEach `RunManifest` records five structured pillars without fabricating missing fields:\n1. **Identity:** `experiment_id`, `experiment_name`, `run_id` (UUID4), `run_name`, `task_id`, `model_name`, `model_version`, `status` (`RUNNING` | `FINISHED` | `FAILED` | `BLOCKED`), `start_time_utc`, `end_time_utc`, `tags`.\n2. **Dataset Metadata (`DatasetMetadataRecord`):** `dataset_name`, `dataset_version`, `dataset_fingerprint` (SHA-256 of scaler/parquet), `dataset_source`, `dimensions`, `feature_schema`, `target_variable`, `split_info`, and explicit `missing_fields`.\n3. **Training Configuration & Environment:** `parameters` (`algorithm`, `hyperparameters`, `random_seed`, preprocessing version), `environment_info` (`python_version`, `platform`, installed library versions captured without triggering TensorFlow `KERAS_HOME` startup), `reproducibility_status`, and `missing_metadata`.\n4. **Evaluation:** finite `metrics` dict (`val_*`, `test_*`, latencies, thresholds) and `evaluation_metadata` (`evaluation_dataset`, `evaluation_period`, comparison summaries).\n5. **Artifacts (`ArtifactRecord`):** `artifact_name`, `artifact_type` (`model` | `preprocessing` | `config` | `report` | `plot` | `metadata`), `artifact_path`, `exists_on_disk`, `size_bytes`, `sha256_checksum`.\n\n---\n\n## 4. Usage Examples & CLI Integration\n\n### 4.1 Logging a Training Run Programmatically\n\n```python\nfrom pathlib import Path\nfrom backend.app.ml.registry import (\nDatasetMetadataRecord,\nExperimentTracker,\nformat_experiment_name,\n)\n\ntracker = ExperimentTracker()\nexp_name = format_experiment_name(\"traffic_forecasting\", \"xgboost\")\n\nwith tracker.track_run(\nexp_name,\nrun_name=\"a19-metr_la-15min\",\ntask_id=\"A19\",\nmodel_name=\"XGBRegressor\",\nmodel_version=\"xgboost-3.4.1-metr_la-15min\",\n) as run:\ntracker.log_params(run.run_id, {\"max_depth\": 6, \"learning_rate\": 0.08, \"random_seed\": 42})\ntracker.log_dataset(\nrun.run_id,\nDatasetMetadataRecord(\ndataset_name=\"metr_la\",\ndataset_source=\"METR-LA\",\ntarget_variable=\"traffic_speed\",\ndimensions={\"num_sensors\": 207},\n),\n)\ntracker.log_metrics(run.run_id, {\"val_mae\": 2.8964, \"test_mae\": 3.1476, \"test_rmse\": 5.6926})\ntracker.log_artifact(run.run_id, Path(\"models/traffic/xgboost/metr_la/xgb_horizon_15min.ubj\"), artifact_type=\"model\")\n```\n\n### 4.2 Retrieving Experiments & Runs\n\n```python\nfrom backend.app.ml.registry import ExperimentTracker\n\ntracker = ExperimentTracker()\nexperiments = tracker.list_experiments()\nxgb_runs = tracker.list_runs(task_id=\"A19\")\nmanifest = tracker.get_run(xgb_runs[0].run.run_id)\nprint(manifest.metrics, manifest.artifacts[0].sha256_checksum)\n```\n\n### 4.3 Integrated Training Runners & Historical Backfill\n\nTracking hooks (`training/tracking_hooks.py`) are wired cleanly via optional `tracker: Optional[ExperimentTracker] = None` across:\n- `training/traffic/train_baselines.py` (`run_train_baselines`)\n- `training/traffic/train_xgboost.py` (`run_train_xgboost`)\n- `training/traffic/train_lstm.py` (`run_train_lstm`)\n- `training/accident_risk/train_baselines.py` (`run_train_risk_baselines`)\n- `training/anomaly/train_anomaly_models.py` (`run_train_anomaly_models`)\n\nWhen tests pass custom temporary directories (`tmp_path`), default tracking skips mutating the production `experiments/` store unless an explicit `tracker` is provided. Historical backfill executes cleanly via:\n\n```bash\npython -B training/backfill_experiment_tracking.py\n```\n\n---\n\n## 5. Reproducibility Limitations Documented Honestly\n\n1. **Historical Artifact Hash vs. Raw Source Snapshots:** Model weights (`.ubj`, `.joblib`, `.keras`) and preprocessing artifacts have verified SHA-256 digests, but large `.ubj`/`.keras`/`.npz` binaries remain untracked by git (`.gitignore`) and must exist locally to re-execute inference or retrain identically.\n2. **Accident Risk (`A26`/`A27`):** `missing_metadata` explicitly records `\"dataset_calendar_period_unavailable\"` and `\"calibration_not_applied\"` (no real timestamps, GPS, or road IDs on the Kaggle tabular dataset).\n3. **Anomaly Detection (`A30`/`A31`):** `missing_metadata` explicitly records `\"no_labeled_incident_ground_truth_on_metr_la_pems_bay\"`.\n4. **Graph WaveNet (`A21`):** Logged with `status = \"BLOCKED\"` and zero fabricated metrics/weights (`0/532` GPS coordinates, missing `datasets/processed/road_network/`).\n5. **Single-Process SQLite Concurrency:** Suitable for local training and sequential API reads; heavy multi-worker production write concurrency later belongs in PostgreSQL (Group C).",
+      "metadata": {
+        "doc_id": "technical_documentation_EXPERIMENT_TRACKING_636807ad",
+        "source": "ROADGUARD Engineering Team (Repository Native)",
+        "title": "EXPERIMENT TRACKING",
+        "page": 1,
+        "total_pages": 1,
+        "section": "ROADGUARD \u2014 Model Experiment Tracking Architecture & Usage (A37)",
+        "publication_date": "2026-12-08",
+        "category": "technical_documentation",
+        "source_authority": "System Governance & Model Card Documentation (HIGH)",
+        "document_identifier": "ROADGUARD-DOC-EXPERIMENT_TRACKING",
+        "source_url": "repo://docs/ml/model_management/EXPERIMENT_TRACKING.md",
+        "file_path": "docs/ml/model_management/EXPERIMENT_TRACKING.md",
+        "file_format": "md",
+        "sha256": "636807ad26d915bbb7b584a911655a5a094015d5c7c4d69cbcba497fe814e825",
+        "file_size_bytes": 7585,
+        "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+      }
+    }
+  ]
+}

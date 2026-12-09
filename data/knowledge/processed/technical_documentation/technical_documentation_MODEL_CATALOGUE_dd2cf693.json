@@ -1,0 +1,242 @@
+{
+  "metadata": {
+    "doc_id": "technical_documentation_MODEL_CATALOGUE_dd2cf693",
+    "source": "ROADGUARD Engineering Team (Repository Native)",
+    "title": "MODEL CATALOGUE",
+    "page": null,
+    "total_pages": 1,
+    "section": "ROADGUARD \u2014 Central Model Catalogue (`A39`)",
+    "publication_date": "2026-12-08",
+    "category": "technical_documentation",
+    "source_authority": "System Governance & Model Card Documentation (HIGH)",
+    "document_identifier": "ROADGUARD-DOC-MODEL_CATALOGUE",
+    "source_url": "repo://docs/ml/model_cards/MODEL_CATALOGUE.md",
+    "file_path": "docs/ml/model_cards/MODEL_CATALOGUE.md",
+    "file_format": "md",
+    "sha256": "dd2cf693c5fae3cefb1cd18731dd9fdb5dd5a58cee7d5e46cac103d0ebe0cc5f",
+    "file_size_bytes": 6788,
+    "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+  },
+  "extraction_method": "markdown_parser",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "ROADGUARD \u2014 Central Model Catalogue (`A39`)"
+    },
+    {
+      "page": 1,
+      "heading": "1. Master Model Inventory Table"
+    },
+    {
+      "page": 1,
+      "heading": "Explicitly Excluded / Not Implemented Models (Zero Trained Artifacts)"
+    },
+    {
+      "page": 1,
+      "heading": "2. Recommended Discovery & Access Pattern for Group B and Group C"
+    },
+    {
+      "page": 1,
+      "heading": "Group B RAG indexing: iterate documented model cards + disclaimers deterministically"
+    },
+    {
+      "page": 1,
+      "heading": "Group C Backend startup / status endpoints: inspect verified runtime artifacts"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 6697,
+      "cleaned_char_count": 6608,
+      "headings": [
+        "ROADGUARD \u2014 Central Model Catalogue (`A39`)",
+        "1. Master Model Inventory Table",
+        "Explicitly Excluded / Not Implemented Models (Zero Trained Artifacts)",
+        "2. Recommended Discovery & Access Pattern for Group B and Group C",
+        "Group B RAG indexing: iterate documented model cards + disclaimers deterministically",
+        "Group C Backend startup / status endpoints: inspect verified runtime artifacts"
+      ],
+      "active_section": "ROADGUARD \u2014 Central Model Catalogue (`A39`)",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [
+        {
+          "page_number": 1,
+          "table_index": 0,
+          "headers": [
+            "Model Name",
+            "Model Family",
+            "Task",
+            "Dataset(s)",
+            "Version",
+            "Evaluation Status",
+            "Artifact Location",
+            "Inference Availability",
+            "Model Card",
+            "Current Status"
+          ],
+          "rows": [
+            [
+              "**Persistence / Hist Mean / Seasonal Naive (24h)**",
+              "`traffic_forecasting`",
+              "Speed Forecast (`15/30/60m`)",
+              "`metr_la`, `pems_bay`",
+              "`baseline-a18`",
+              "Evaluated (`A18`, `A22`)",
+              "Algorithmic / none (`reports/traffic_forecasting/baseline_results.json`)",
+              "Opt-in `BASELINE_FALLBACK` (`A23`)",
+              "[traffic_baselines_a18.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/traffic_baselines_a18.md)",
+              "**Evaluated \u2014 Reference Baselines**"
+            ],
+            [
+              "**XGBoost (`XGBRegressor`)**",
+              "`traffic_forecasting`",
+              "Speed Forecast (`15/30/60m`)",
+              "`metr_la`, `pems_bay`",
+              "`xgboost-3.4.1-{ds}`",
+              "Evaluated (`A19`, `A22` \u2014 **6/6 RMSE, 3/6 MAE wins**)",
+              "`models/traffic/xgboost/{metr_la,pems_bay}/`",
+              "**Production Ready (`TrafficForecastEngine`, A23)**",
+              "[traffic_xgboost.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/traffic_xgboost.md)",
+              "**Selected Primary (Inference)**"
+            ],
+            [
+              "**LSTM (Multi-Horizon)**",
+              "`traffic_forecasting`",
+              "Speed Forecast (`[15,30,60]m`)",
+              "`metr_la`, `pems_bay`",
+              "`keras-lstm-{ds}-a20`",
+              "Evaluated (`A20`, `A22`)",
+              "`models/traffic/lstm/{metr_la,pems_bay}/`",
+              "Research helper only",
+              "[traffic_lstm.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/traffic_lstm.md)",
+              "**Evaluated \u2014 Secondary Comparator**"
+            ],
+            [
+              "**Graph WaveNet**",
+              "`traffic_forecasting`",
+              "Spatio-Temporal Graph Forecast",
+              "`metr_la`, `pems_bay`",
+              "*Not applicable*",
+              "**Not trained / Not evaluated (`BLOCKED` in A21)**",
+              "None (`reports/traffic_forecasting/graph_readiness_audit.json`)",
+              "**Unavailable (`BLOCKED`)**",
+              "*No card (blocked \u2014 see A21 & A34)*",
+              "**BLOCKED (A21: 0/532 GPS coords)**"
+            ],
+            [
+              "**Logistic Regression**",
+              "`accident_risk`",
+              "Relative Scenario Risk Score",
+              "`accident_prediction_india_kaggle`",
+              "`A26.1.0-logreg`",
+              "Evaluated (`A26`, `A27` \u2014 **ROC-AUC `0.6475`**, `NOT_CALIBRATED`)",
+              "`models/accident_risk/baseline/logistic_regression/`",
+              "**Ready (`AccidentRiskEngine`, A28, uncalibrated caveat)**",
+              "[accident_risk_logistic_regression.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/accident_risk_logistic_regression.md)",
+              "**Selected Primary (Inference)**"
+            ],
+            [
+              "**Random Forest**",
+              "`accident_risk`",
+              "Relative Scenario Risk Score",
+              "`accident_prediction_india_kaggle`",
+              "`A26.1.0-rf`",
+              "Evaluated (`A26`, `A27` \u2014 ROC-AUC `0.6382`)",
+              "`models/accident_risk/baseline/random_forest/`",
+              "A26 loader only",
+              "[accident_risk_random_forest.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/accident_risk_random_forest.md)",
+              "**Evaluated \u2014 Comparator**"
+            ],
+            [
+              "**XGBoost (Constrained)**",
+              "`accident_risk`",
+              "Relative Scenario Risk Score",
+              "`accident_prediction_india_kaggle`",
+              "`A26.1.0-xgb`",
+              "Evaluated (`A26`, `A27` \u2014 ROC-AUC `0.5797`)",
+              "`models/accident_risk/baseline/xgboost/`",
+              "A26 loader only",
+              "[accident_risk_xgboost.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/accident_risk_xgboost.md)",
+              "**Evaluated \u2014 Comparator**"
+            ],
+            [
+              "**Conditional Z-Baseline**",
+              "`anomaly_detection`",
+              "Unsupervised Speed Anomaly",
+              "`metr_la`, `pems_bay`",
+              "`A30.1.0-conditional_z_baseline`",
+              "Audited (`A30`, `A31`, **no incident labels**)",
+              "`models/anomaly/{ds}/baseline_stats.npz`",
+              "Heuristic scorer (`score_observations_with_model`)",
+              "[anomaly_conditional_z_baseline.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/anomaly_conditional_z_baseline.md)",
+              "**Evaluated \u2014 Secondary Reference**"
+            ],
+            [
+              "**Isolation Forest**",
+              "`anomaly_detection`",
+              "Unsupervised Speed Anomaly",
+              "`metr_la`, `pems_bay`",
+              "`A30.1.0-isolation_forest`",
+              "Audited (`A30`, `A31` \u2014 **lowest benign FP `0.0\u20130.01%`**)",
+              "`models/anomaly/{ds}/isolation_forest/`",
+              "**Production Ready (`AnomalyEventService`, A32)**",
+              "[anomaly_isolation_forest.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/anomaly_isolation_forest.md)",
+              "**Selected Primary (Inference)**"
+            ],
+            [
+              "**Local Outlier Factor**",
+              "`anomaly_detection`",
+              "Unsupervised Speed Anomaly",
+              "`metr_la`, `pems_bay`",
+              "`A30.1.0-local_outlier_factor`",
+              "Partial (`A30` subsample only; **skipped A31 full test**)",
+              "`models/anomaly/{ds}/local_outlier_factor/`",
+              "Legacy loader only",
+              "[anomaly_local_outlier_factor.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/anomaly_local_outlier_factor.md)",
+              "**Evaluated \u2014 Deprecated / Rejected (A31)**"
+            ],
+            [
+              "**Dense Autoencoder**",
+              "`anomaly_detection`",
+              "Unsupervised Speed Anomaly",
+              "`metr_la`, `pems_bay`",
+              "`A30.1.0-autoencoder`",
+              "Audited (`A30`, `A31` \u2014 `6.75\u20137.43%` benign FP)",
+              "`models/anomaly/{ds}/autoencoder/`",
+              "Legacy loader only",
+              "[anomaly_autoencoder.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/anomaly_autoencoder.md)",
+              "**Evaluated \u2014 Secondary / Not Selected**"
+            ]
+          ],
+          "markdown": "| Model Name | Model Family | Task | Dataset(s) | Version | Evaluation Status | Artifact Location | Inference Availability | Model Card | Current Status |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| **Persistence / Hist Mean / Seasonal Naive (24h)** | `traffic_forecasting` | Speed Forecast (`15/30/60m`) | `metr_la`, `pems_bay` | `baseline-a18` | Evaluated (`A18`, `A22`) | Algorithmic / none (`reports/traffic_forecasting/baseline_results.json`) | Opt-in `BASELINE_FALLBACK` (`A23`) | [traffic_baselines_a18.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/traffic_baselines_a18.md) | **Evaluated \u2014 Reference Baselines** |\n| **XGBoost (`XGBRegressor`)** | `traffic_forecasting` | Speed Forecast (`15/30/60m`) | `metr_la`, `pems_bay` | `xgboost-3.4.1-{ds}` | Evaluated (`A19`, `A22` \u2014 **6/6 RMSE, 3/6 MAE wins**) | `models/traffic/xgboost/{metr_la,pems_bay}/` | **Production Ready (`TrafficForecastEngine`, A23)** | [traffic_xgboost.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/traffic_xgboost.md) | **Selected Primary (Inference)** |\n| **LSTM (Multi-Horizon)** | `traffic_forecasting` | Speed Forecast (`[15,30,60]m`) | `metr_la`, `pems_bay` | `keras-lstm-{ds}-a20` | Evaluated (`A20`, `A22`) | `models/traffic/lstm/{metr_la,pems_bay}/` | Research helper only | [traffic_lstm.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/traffic_lstm.md) | **Evaluated \u2014 Secondary Comparator** |\n| **Graph WaveNet** | `traffic_forecasting` | Spatio-Temporal Graph Forecast | `metr_la`, `pems_bay` | *Not applicable* | **Not trained / Not evaluated (`BLOCKED` in A21)** | None (`reports/traffic_forecasting/graph_readiness_audit.json`) | **Unavailable (`BLOCKED`)** | *No card (blocked \u2014 see A21 & A34)* | **BLOCKED (A21: 0/532 GPS coords)** |\n| **Logistic Regression** | `accident_risk` | Relative Scenario Risk Score | `accident_prediction_india_kaggle` | `A26.1.0-logreg` | Evaluated (`A26`, `A27` \u2014 **ROC-AUC `0.6475`**, `NOT_CALIBRATED`) | `models/accident_risk/baseline/logistic_regression/` | **Ready (`AccidentRiskEngine`, A28, uncalibrated caveat)** | [accident_risk_logistic_regression.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/accident_risk_logistic_regression.md) | **Selected Primary (Inference)** |\n| **Random Forest** | `accident_risk` | Relative Scenario Risk Score | `accident_prediction_india_kaggle` | `A26.1.0-rf` | Evaluated (`A26`, `A27` \u2014 ROC-AUC `0.6382`) | `models/accident_risk/baseline/random_forest/` | A26 loader only | [accident_risk_random_forest.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/accident_risk_random_forest.md) | **Evaluated \u2014 Comparator** |\n| **XGBoost (Constrained)** | `accident_risk` | Relative Scenario Risk Score | `accident_prediction_india_kaggle` | `A26.1.0-xgb` | Evaluated (`A26`, `A27` \u2014 ROC-AUC `0.5797`) | `models/accident_risk/baseline/xgboost/` | A26 loader only | [accident_risk_xgboost.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/accident_risk_xgboost.md) | **Evaluated \u2014 Comparator** |\n| **Conditional Z-Baseline** | `anomaly_detection` | Unsupervised Speed Anomaly | `metr_la`, `pems_bay` | `A30.1.0-conditional_z_baseline` | Audited (`A30`, `A31`, **no incident labels**) | `models/anomaly/{ds}/baseline_stats.npz` | Heuristic scorer (`score_observations_with_model`) | [anomaly_conditional_z_baseline.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/anomaly_conditional_z_baseline.md) | **Evaluated \u2014 Secondary Reference** |\n| **Isolation Forest** | `anomaly_detection` | Unsupervised Speed Anomaly | `metr_la`, `pems_bay` | `A30.1.0-isolation_forest` | Audited (`A30`, `A31` \u2014 **lowest benign FP `0.0\u20130.01%`**) | `models/anomaly/{ds}/isolation_forest/` | **Production Ready (`AnomalyEventService`, A32)** | [anomaly_isolation_forest.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/anomaly_isolation_forest.md) | **Selected Primary (Inference)** |\n| **Local Outlier Factor** | `anomaly_detection` | Unsupervised Speed Anomaly | `metr_la`, `pems_bay` | `A30.1.0-local_outlier_factor` | Partial (`A30` subsample only; **skipped A31 full test**) | `models/anomaly/{ds}/local_outlier_factor/` | Legacy loader only | [anomaly_local_outlier_factor.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/anomaly_local_outlier_factor.md) | **Evaluated \u2014 Deprecated / Rejected (A31)** |\n| **Dense Autoencoder** | `anomaly_detection` | Unsupervised Speed Anomaly | `metr_la`, `pems_bay` | `A30.1.0-autoencoder` | Audited (`A30`, `A31` \u2014 `6.75\u20137.43%` benign FP) | `models/anomaly/{ds}/autoencoder/` | Legacy loader only | [anomaly_autoencoder.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/anomaly_autoencoder.md) | **Evaluated \u2014 Secondary / Not Selected** |"
+        }
+      ],
+      "cleaned_text": "# ROADGUARD \u2014 Central Model Catalogue (`A39`)\n\n**Catalogue Version:** `A39.1.0`\n**Unified Registry & Discovery:** `backend/app/ml/registry/` (`ExperimentTracker`, `ArtifactManager`, `model_cards.py`)\n**Completion Audit:** `docs/ml/GROUP_A_COMPLETION_AUDIT.md`\n\n---\n\n## 1. Master Model Inventory Table\n\n| Model Name | Model Family | Task | Dataset(s) | Version | Evaluation Status | Artifact Location | Inference Availability | Model Card | Current Status |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Persistence / Hist Mean / Seasonal Naive (24h)** | `traffic_forecasting` | Speed Forecast (`15/30/60m`) | `metr_la`, `pems_bay` | `baseline-a18` | Evaluated (`A18`, `A22`) | Algorithmic / none (`reports/traffic_forecasting/baseline_results.json`) | Opt-in `BASELINE_FALLBACK` (`A23`) | [traffic_baselines_a18.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/traffic_baselines_a18.md) | **Evaluated \u2014 Reference Baselines** |\n| **XGBoost (`XGBRegressor`)** | `traffic_forecasting` | Speed Forecast (`15/30/60m`) | `metr_la`, `pems_bay` | `xgboost-3.4.1-{ds}` | Evaluated (`A19`, `A22` \u2014 **6/6 RMSE, 3/6 MAE wins**) | `models/traffic/xgboost/{metr_la,pems_bay}/` | **Production Ready (`TrafficForecastEngine`, A23)** | [traffic_xgboost.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/traffic_xgboost.md) | **Selected Primary (Inference)** |\n| **LSTM (Multi-Horizon)** | `traffic_forecasting` | Speed Forecast (`[15,30,60]m`) | `metr_la`, `pems_bay` | `keras-lstm-{ds}-a20` | Evaluated (`A20`, `A22`) | `models/traffic/lstm/{metr_la,pems_bay}/` | Research helper only | [traffic_lstm.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/traffic_lstm.md) | **Evaluated \u2014 Secondary Comparator** |\n| **Graph WaveNet** | `traffic_forecasting` | Spatio-Temporal Graph Forecast | `metr_la`, `pems_bay` | *Not applicable* | **Not trained / Not evaluated (`BLOCKED` in A21)** | None (`reports/traffic_forecasting/graph_readiness_audit.json`) | **Unavailable (`BLOCKED`)** | *No card (blocked \u2014 see A21 & A34)* | **BLOCKED (A21: 0/532 GPS coords)** |\n| **Logistic Regression** | `accident_risk` | Relative Scenario Risk Score | `accident_prediction_india_kaggle` | `A26.1.0-logreg` | Evaluated (`A26`, `A27` \u2014 **ROC-AUC `0.6475`**, `NOT_CALIBRATED`) | `models/accident_risk/baseline/logistic_regression/` | **Ready (`AccidentRiskEngine`, A28, uncalibrated caveat)** | [accident_risk_logistic_regression.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/accident_risk_logistic_regression.md) | **Selected Primary (Inference)** |\n| **Random Forest** | `accident_risk` | Relative Scenario Risk Score | `accident_prediction_india_kaggle` | `A26.1.0-rf` | Evaluated (`A26`, `A27` \u2014 ROC-AUC `0.6382`) | `models/accident_risk/baseline/random_forest/` | A26 loader only | [accident_risk_random_forest.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/accident_risk_random_forest.md) | **Evaluated \u2014 Comparator** |\n| **XGBoost (Constrained)** | `accident_risk` | Relative Scenario Risk Score | `accident_prediction_india_kaggle` | `A26.1.0-xgb` | Evaluated (`A26`, `A27` \u2014 ROC-AUC `0.5797`) | `models/accident_risk/baseline/xgboost/` | A26 loader only | [accident_risk_xgboost.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/accident_risk_xgboost.md) | **Evaluated \u2014 Comparator** |\n| **Conditional Z-Baseline** | `anomaly_detection` | Unsupervised Speed Anomaly | `metr_la`, `pems_bay` | `A30.1.0-conditional_z_baseline` | Audited (`A30`, `A31`, **no incident labels**) | `models/anomaly/{ds}/baseline_stats.npz` | Heuristic scorer (`score_observations_with_model`) | [anomaly_conditional_z_baseline.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/anomaly_conditional_z_baseline.md) | **Evaluated \u2014 Secondary Reference** |\n| **Isolation Forest** | `anomaly_detection` | Unsupervised Speed Anomaly | `metr_la`, `pems_bay` | `A30.1.0-isolation_forest` | Audited (`A30`, `A31` \u2014 **lowest benign FP `0.0\u20130.01%`**) | `models/anomaly/{ds}/isolation_forest/` | **Production Ready (`AnomalyEventService`, A32)** | [anomaly_isolation_forest.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/anomaly_isolation_forest.md) | **Selected Primary (Inference)** |\n| **Local Outlier Factor** | `anomaly_detection` | Unsupervised Speed Anomaly | `metr_la`, `pems_bay` | `A30.1.0-local_outlier_factor` | Partial (`A30` subsample only; **skipped A31 full test**) | `models/anomaly/{ds}/local_outlier_factor/` | Legacy loader only | [anomaly_local_outlier_factor.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/anomaly_local_outlier_factor.md) | **Evaluated \u2014 Deprecated / Rejected (A31)** |\n| **Dense Autoencoder** | `anomaly_detection` | Unsupervised Speed Anomaly | `metr_la`, `pems_bay` | `A30.1.0-autoencoder` | Audited (`A30`, `A31` \u2014 `6.75\u20137.43%` benign FP) | `models/anomaly/{ds}/autoencoder/` | Legacy loader only | [anomaly_autoencoder.md](file:///E:/PROJECTS/ROADGUARD-1/docs/ml/model_cards/anomaly_autoencoder.md) | **Evaluated \u2014 Secondary / Not Selected** |\n\n### Explicitly Excluded / Not Implemented Models (Zero Trained Artifacts)\n- **LightGBM & CatBoost (`A26`):** Intentionally excluded (`549` train rows; packages absent).\n- **LSTM Autoencoder (`A30`):** Intentionally excluded due to CPU cost and redundancy against engineered temporal/lag features.\n- **DCRNN & STGCN (`A21`):** Evaluated conceptually against Graph WaveNet on paper only; never implemented or trained.\n\n---\n\n## 2. Recommended Discovery & Access Pattern for Group B and Group C\n\n1. **Programmatic Model Card & Registry Discovery (`backend/app/ml/registry/`):**\n```python\nfrom backend.app.ml.registry import (\nArtifactManager,\nExperimentTracker,\nget_model_card_path,\nlist_documented_models,\nload_model_card_text,\n)\n\n# Group B RAG indexing: iterate documented model cards + disclaimers deterministically\nfor entry in list_documented_models():\nmarkdown_doc = load_model_card_text(entry.model_key)\n\n# Group C Backend startup / status endpoints: inspect verified runtime artifacts\nmgr = ArtifactManager()\nbundle = mgr.resolve_bundle(\"traffic_forecasting\", \"xgboost\", \"metr_la\")\nassert mgr.validate_bundle(\"traffic_forecasting\", \"xgboost\", \"metr_la\").valid\n```\n2. **Production Inference Contracts (No Direct Model File Hardcoding Needed):**\n- Forecasting: `TrafficForecastEngine` (`backend/app/ml/traffic/inference.py`)\n- Accident Risk: `AccidentRiskEngine` (`backend/app/ml/accident_risk/inference.py`)\n- Anomaly Events: `AnomalyEventService` (`backend/app/ml/anomaly/events.py`)\n- Explainability: `RoadguardExplainer` + `standardize_explanation` (`backend/app/explainability/`)",
+      "metadata": {
+        "doc_id": "technical_documentation_MODEL_CATALOGUE_dd2cf693",
+        "source": "ROADGUARD Engineering Team (Repository Native)",
+        "title": "MODEL CATALOGUE",
+        "page": 1,
+        "total_pages": 1,
+        "section": "ROADGUARD \u2014 Central Model Catalogue (`A39`)",
+        "publication_date": "2026-12-08",
+        "category": "technical_documentation",
+        "source_authority": "System Governance & Model Card Documentation (HIGH)",
+        "document_identifier": "ROADGUARD-DOC-MODEL_CATALOGUE",
+        "source_url": "repo://docs/ml/model_cards/MODEL_CATALOGUE.md",
+        "file_path": "docs/ml/model_cards/MODEL_CATALOGUE.md",
+        "file_format": "md",
+        "sha256": "dd2cf693c5fae3cefb1cd18731dd9fdb5dd5a58cee7d5e46cac103d0ebe0cc5f",
+        "file_size_bytes": 6788,
+        "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+      }
+    }
+  ]
+}

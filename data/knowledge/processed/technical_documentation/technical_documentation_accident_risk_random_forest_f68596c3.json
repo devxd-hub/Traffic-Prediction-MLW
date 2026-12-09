@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "doc_id": "technical_documentation_accident_risk_random_forest_f68596c3",
+    "source": "ROADGUARD Engineering Team (Repository Native)",
+    "title": "accident risk random forest",
+    "page": null,
+    "total_pages": 1,
+    "section": "Model Card \u2014 Random Forest Accident Risk Classifier",
+    "publication_date": "2026-12-08",
+    "category": "technical_documentation",
+    "source_authority": "System Governance & Model Card Documentation (HIGH)",
+    "document_identifier": "ROADGUARD-DOC-ACCIDENT_RISK_RANDOM_FOREST",
+    "source_url": "repo://docs/ml/model_cards/accident_risk_random_forest.md",
+    "file_path": "docs/ml/model_cards/accident_risk_random_forest.md",
+    "file_format": "md",
+    "sha256": "f68596c35c3eb848a10bf042a8161c979f74a0188f168b33bc66f420d8248556",
+    "file_size_bytes": 2755,
+    "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+  },
+  "extraction_method": "markdown_parser",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "Model Card \u2014 Random Forest Accident Risk Classifier"
+    },
+    {
+      "page": 1,
+      "heading": "A. Model Identity"
+    },
+    {
+      "page": 1,
+      "heading": "B. Purpose"
+    },
+    {
+      "page": 1,
+      "heading": "C. Training Data"
+    },
+    {
+      "page": 1,
+      "heading": "D. Methodology"
+    },
+    {
+      "page": 1,
+      "heading": "E. Evaluation (`n=118` Held-Out Test Split, `A27`)"
+    },
+    {
+      "page": 1,
+      "heading": "F. Artifacts"
+    },
+    {
+      "page": 1,
+      "heading": "G. Explainability"
+    },
+    {
+      "page": 1,
+      "heading": "H. Limitations"
+    },
+    {
+      "page": 1,
+      "heading": "I. Intended Use"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 2710,
+      "cleaned_char_count": 2709,
+      "headings": [
+        "Model Card \u2014 Random Forest Accident Risk Classifier",
+        "A. Model Identity",
+        "B. Purpose",
+        "C. Training Data",
+        "D. Methodology",
+        "E. Evaluation (`n=118` Held-Out Test Split, `A27`)",
+        "F. Artifacts",
+        "G. Explainability",
+        "H. Limitations",
+        "I. Intended Use"
+      ],
+      "active_section": "Model Card \u2014 Random Forest Accident Risk Classifier",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "# Model Card \u2014 Random Forest Accident Risk Classifier\n\n## A. Model Identity\n- **Model Name:** `random_forest` (`sklearn.ensemble.RandomForestClassifier`)\n- **Model Family:** `accident_risk`\n- **Model Version:** `A26.1.0-rf`\n- **Experiment / Run Identifiers:** `A26` run `4b908bf2...` (`roadguard/accident_risk/baselines`); Artifact Bundle `accident_risk/random_forest/default/A26.1.0-rf`\n- **Current Status:** **Evaluated \u2014 Baseline Comparator (Not Selected for Inference in A27)**\n\n## B. Purpose\n- **What it does:** Non-linear bagging ensemble comparator producing relative scenario risk scores from the 59-feature A25 accident-risk schema.\n\n## C. Training Data\n- **Dataset & Source:** `accident_prediction_india_kaggle` (`784` cleaned rows: `549` train / `117` val / `118` test, zero outcome leakage)\n- **Geographical & Temporal Coverage:** **Not available** (no GPS/road IDs or real timestamps)\n- **Target Variable & Features:** `accident_risk_label`; `59` model-ready features (`A25`)\n\n## D. Methodology\n- **Algorithm:** `RandomForestClassifier(n_estimators=200, max_depth=6, min_samples_leaf=5, class_weight=\"balanced\", random_state=42)`\n- **Preprocessing:** Identical A25/A5 frozen pipeline (`train.parquet` standardized matrix)\n\n## E. Evaluation (`n=118` Held-Out Test Split, `A27`)\n- **Test Metrics:** `ROC-AUC = 0.6382`, `PR-AUC = 0.4464`, `Brier = 0.2311`, `ECE = 0.1764`\n- **Thresholds:** At `0.50`: `P=0.421 / R=0.457 / F1=0.438`; at val-selected `0.40`: `P=0.324 / R=0.971 / F1=0.486`\n- **Calibration Status:** **`NOT_CALIBRATED`** (rejected in A27)\n- **Comparison:** Slightly trails `logistic_regression` on ROC-AUC (`0.6382` vs `0.6475`) and PR-AUC (`0.4464` vs `0.4674`) with `562x` larger binary artifact (`754 KB` vs `1.3 KB`).\n\n## F. Artifacts\n- **Model File (`754,873 B`):** `models/accident_risk/baseline/random_forest/model.joblib`\n- **Supporting Files:** `model_metadata.json`, `datasets/processed/accident_risk/` preprocessing & schemas, `reports/accident_risk/evaluation/evaluation_report.json`\n- **Inference Module:** Available via A26 `load_trained_risk_model(\"random_forest\")` / explainability engine (not selected as A28 default)\n\n## G. Explainability\n- **Supported Method:** `shap.TreeExplainer` (`class_1_score`, `A33`/`A36`), sharing `Spearman = 0.8043` global importance agreement with `XGBoost` vs `0.6066` with `LogisticRegression`.\n\n## H. Limitations\n- Inherits all `accident_prediction_india_kaggle` dataset size (`784` rows), noise, synthetic margin, and zero-GPS limitations.\n\n## I. Intended Use\n- **Appropriate:** Non-linear ensemble benchmark comparator and tree SHAP reference.\n- **Unsupported:** Production calibrated probability prediction or real-world deployment.",
+      "metadata": {
+        "doc_id": "technical_documentation_accident_risk_random_forest_f68596c3",
+        "source": "ROADGUARD Engineering Team (Repository Native)",
+        "title": "accident risk random forest",
+        "page": 1,
+        "total_pages": 1,
+        "section": "Model Card \u2014 Random Forest Accident Risk Classifier",
+        "publication_date": "2026-12-08",
+        "category": "technical_documentation",
+        "source_authority": "System Governance & Model Card Documentation (HIGH)",
+        "document_identifier": "ROADGUARD-DOC-ACCIDENT_RISK_RANDOM_FOREST",
+        "source_url": "repo://docs/ml/model_cards/accident_risk_random_forest.md",
+        "file_path": "docs/ml/model_cards/accident_risk_random_forest.md",
+        "file_format": "md",
+        "sha256": "f68596c35c3eb848a10bf042a8161c979f74a0188f168b33bc66f420d8248556",
+        "file_size_bytes": 2755,
+        "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+      }
+    }
+  ]
+}

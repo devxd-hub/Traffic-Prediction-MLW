@@ -1,0 +1,276 @@
+{
+  "generated_at_utc": "2026-12-08T15:08:49.987559+00:00",
+  "command": "python -B -m pytest -p no:cacheprovider backend/tests/rag/ -v",
+  "summary": {
+    "total_tests": 20,
+    "passed": 19,
+    "failed": 1,
+    "skipped": 0,
+    "unit_or_mocked": {
+      "total": 15,
+      "passed": 15,
+      "failed": 0
+    },
+    "real_integration": {
+      "total": 5,
+      "passed": 4,
+      "failed": 1
+    }
+  },
+  "corpus_and_index_metrics": {
+    "ingestion_summary": {
+      "total_files_scanned": 37,
+      "processed_documents": 37,
+      "failed_documents": 0,
+      "duplicate_files_skipped": 0,
+      "unsupported_files_skipped": 0,
+      "total_pages_processed": 473,
+      "total_valid_text_pages": 448,
+      "total_tables_extracted": 95,
+      "total_cleaned_characters": 1300860,
+      "error_issues_count": 0,
+      "warning_issues_count": 27
+    },
+    "qdrant_collection": "roadguard_knowledge",
+    "total_points_indexed": 1849,
+    "unique_documents_indexed": 37
+  },
+  "retrieval_benchmark_15_queries": {
+    "semantic_only": {
+      "recall_at_1": 0.8667,
+      "recall_at_3": 0.8667,
+      "recall_at_5": 1.0,
+      "precision_at_3": 0.6889,
+      "precision_at_5": 0.6533,
+      "mrr_at_5": 0.9,
+      "category_coverage_pct": 100.0,
+      "unique_docs_surfaced": 17,
+      "mean_latency_ms": 37.95
+    },
+    "hybrid_rrf": {
+      "recall_at_1": 0.9333,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "precision_at_3": 0.8,
+      "precision_at_5": 0.7467,
+      "mrr_at_5": 0.9667,
+      "category_coverage_pct": 100.0,
+      "unique_docs_surfaced": 18,
+      "mean_latency_ms": 29.43
+    },
+    "metadata_filtering_100pct_pure": true,
+    "reranker_comparison": {
+      "model": "Xenova/ms-marco-MiniLM-L-6-v2",
+      "baseline_hybrid_rrf": {
+        "recall_at_1": 0.9333,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_3": 0.8,
+        "precision_at_5": 0.7467,
+        "mrr_at_5": 0.9667,
+        "category_coverage_pct": 100.0,
+        "unique_docs_surfaced": 18,
+        "mean_latency_ms": 58.34
+      },
+      "hybrid_with_reranker": {
+        "recall_at_1": 0.7333,
+        "recall_at_3": 0.8667,
+        "recall_at_5": 1.0,
+        "precision_at_3": 0.7778,
+        "precision_at_5": 0.7333,
+        "mrr_at_5": 0.83,
+        "mean_latency_ms": 760.83
+      },
+      "reranking_default_enabled": false
+    }
+  },
+  "known_defects_and_limitations": [
+    "Tier-2 citation semantic threshold calibration (citation_manager.py): BAAI/bge-small-en-v1.5 baseline cosine (~0.4410) exceeds min_semantic_similarity*0.8 (0.36), causing unrelated claims with lex_overlap=0.0 to register WEAK_OVERLAP instead of UNSUPPORTED.",
+    "Hybrid RRF normalized min_score thresholding (retriever.py): divides RRF by rank-1 max score, allowing rank-1 dense+BM25 items to score 1.0 regardless of raw cosine similarity.",
+    "B5 OCR runtimes (paddleocr/pytesseract) are NOT_INSTALLED; rag_ingest.py defaults --run-ocr=False; 27 low-text/image-page warnings recorded.",
+    "4 catalogued authoritative external sources remain uncollected (BLOCKED_BOT_GATE MoRTH, PORTAL_INTERACTIVE CMVR 1989, PAYWALLED_EXCLUDED IRC).",
+    "Embedded Qdrant file lock (.lock) restricts storage to single-process access; headers/footers stripping skips documents under min_pages=4."
+  ],
+  "test_cases": [
+    {
+      "classname": "backend.tests.rag.test_b17_b20_citations",
+      "name": "test_reranker_preserving_metadata_and_default_decision",
+      "test_kind": "unit_or_mocked",
+      "status": "PASSED",
+      "duration_seconds": 0.162,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_b17_b20_citations",
+      "name": "test_context_selector_deduplication_tail_pruning_and_limits",
+      "test_kind": "unit_or_mocked",
+      "status": "PASSED",
+      "duration_seconds": 0.0,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_b17_b20_citations",
+      "name": "test_citation_generation_missing_metadata_and_validation_tiers",
+      "test_kind": "unit_or_mocked",
+      "status": "PASSED",
+      "duration_seconds": 0.001,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_b17_b20_citations",
+      "name": "test_real_end_to_end_retrieval_selection_citation_and_benchmark_report",
+      "test_kind": "real_integration",
+      "status": "PASSED",
+      "duration_seconds": 0.959,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_b1_b7_ingestion",
+      "name": "test_authoritative_source_catalog_completeness",
+      "test_kind": "unit_or_mocked",
+      "status": "PASSED",
+      "duration_seconds": 0.001,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_b1_b7_ingestion",
+      "name": "test_text_cleaning_boilerplate_removal_and_metadata_validation",
+      "test_kind": "unit_or_mocked",
+      "status": "PASSED",
+      "duration_seconds": 0.001,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_b1_b7_ingestion",
+      "name": "test_extraction_formats_and_scanned_pdf_ocr_detection",
+      "test_kind": "unit_or_mocked",
+      "status": "PASSED",
+      "duration_seconds": 0.065,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_b1_b7_ingestion",
+      "name": "test_quality_checks_empty_duplicate_corrupt_unsupported",
+      "test_kind": "unit_or_mocked",
+      "status": "PASSED",
+      "duration_seconds": 0.06,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_b1_b7_ingestion",
+      "name": "test_real_knowledge_corpus_artifacts_generated_and_valid",
+      "test_kind": "real_integration",
+      "status": "PASSED",
+      "duration_seconds": 0.005,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_b8_b16_retrieval",
+      "name": "test_chunking_preserves_metadata_skips_failed_and_deduplicates",
+      "test_kind": "unit_or_mocked",
+      "status": "PASSED",
+      "duration_seconds": 0.0,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_b8_b16_retrieval",
+      "name": "test_embedding_service_incremental_cache_and_query_parity",
+      "test_kind": "unit_or_mocked",
+      "status": "PASSED",
+      "duration_seconds": 0.388,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_b8_b16_retrieval",
+      "name": "test_in_memory_qdrant_indexing_filtering_and_hybrid_retrieval",
+      "test_kind": "unit_or_mocked",
+      "status": "PASSED",
+      "duration_seconds": 0.379,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_b8_b16_retrieval",
+      "name": "test_real_corpus_index_and_b16_evaluation_reports",
+      "test_kind": "real_integration",
+      "status": "PASSED",
+      "duration_seconds": 0.003,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_rag_pipeline_comprehensive",
+      "name": "test_unit_ingestion_page_section_preservation_and_cleaning",
+      "test_kind": "unit_or_mocked",
+      "status": "PASSED",
+      "duration_seconds": 0.037,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_rag_pipeline_comprehensive",
+      "name": "test_unit_scanned_pdf_empty_corrupt_and_missing_metadata",
+      "test_kind": "unit_or_mocked",
+      "status": "PASSED",
+      "duration_seconds": 0.107,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_rag_pipeline_comprehensive",
+      "name": "test_unit_chunking_overlap_constraints_empty_and_incomplete_metadata",
+      "test_kind": "unit_or_mocked",
+      "status": "PASSED",
+      "duration_seconds": 0.001,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_rag_pipeline_comprehensive",
+      "name": "test_unit_embedding_failed_request_isolation_and_numerical_validity",
+      "test_kind": "unit_or_mocked",
+      "status": "PASSED",
+      "duration_seconds": 0.011,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_rag_pipeline_comprehensive",
+      "name": "test_unit_qdrant_reindexing_thresholds_empty_queries_and_unavailable",
+      "test_kind": "unit_or_mocked",
+      "status": "PASSED",
+      "duration_seconds": 0.414,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_rag_pipeline_comprehensive",
+      "name": "test_integration_real_qdrant_provenance_eval_and_citations",
+      "test_kind": "real_integration",
+      "status": "PASSED",
+      "duration_seconds": 2.118,
+      "failure_message": null,
+      "failure_detail": null
+    },
+    {
+      "classname": "backend.tests.rag.test_rag_pipeline_comprehensive",
+      "name": "test_integration_tier2_embedding_unsupported_claim_detection",
+      "test_kind": "real_integration",
+      "status": "FAILED",
+      "duration_seconds": 0.78,
+      "failure_message": "AssertionError: Expected UNSUPPORTED for unrelated quantum claim with lex_overlap=0.0, got {'citation_id': 'CIT-1', 'marker': '[1]', 'doc_id': 'laws_and_regulations_motor_vehicles_act_1988_1515b622', 'page': 89, 'metadata_valid': True, 'metadata_errors': [], 'semantic_support_status': 'WEAK_OVERLAP', 'semantic_similarity': 0.441, 'lexical_overlap_ratio': 0.0}\nassert 0 == 1",
+      "failure_detail": "def test_integration_tier2_embedding_unsupported_claim_detection() -> None:\n        \"\"\"Verify completely unrelated claim with 0.0 lexical overlap is flagged UNSUPPORTED under live embeddings.\"\"\"\n        with KnowledgeRetriever() as ret:\n            hits = ret.retrieve_hybrid(\n                \"What is the blood alcohol limit and punishment under Section 185?\",\n                top_k=4,\n                metadata_filter=MetadataFilter(categories=[\"laws_and_regulations\"]),\n            )\n            cits = generate_citations(hits[:1])\n            val = validate_citations(\n                cits,\n                hits[:1],\n                claims_by_citation_number={\n                    1: \"Superconducting quantum processor error correction threshold is unrelated.\"\n                },\n                embedding_service=ret.embedding_service,\n                metadata_dir=DEFAULT_METADATA_DIR,\n            )\n            assert val.metadata_all_valid is True\n>           assert val.semantic_support_summary[\"UNSUPPORTED\"] == 1, (\n                f\"Expected UNSUPPORTED for unrelated quantum claim with lex_overlap=0.0, \"\n                f\"got {val.per_citation[0]}\"\n            )\nE           AssertionError: Expected UNSUPPORTED for unrelated quantum claim with lex_overlap=0.0, got {'citation_id': 'CIT-1', 'marker': '[1]', 'doc_id': 'laws_and_regulations_motor_vehicles_act_1988_1515b622', 'page': 89, 'metadata_valid': True, 'metadata_errors': [], 'semantic_support_status': 'WEAK_OVERLAP', 'semantic_similarity': 0.441, 'lexical_overlap_ratio': 0.0}\nE           assert 0 == 1\n\nbackend\\tests\\rag\\test_rag_pipeline_comprehensive.py:423: AssertionError"
+    }
+  ]
+}

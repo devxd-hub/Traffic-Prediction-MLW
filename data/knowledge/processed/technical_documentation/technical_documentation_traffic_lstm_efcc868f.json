@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "doc_id": "technical_documentation_traffic_lstm_efcc868f",
+    "source": "ROADGUARD Engineering Team (Repository Native)",
+    "title": "traffic lstm",
+    "page": null,
+    "total_pages": 1,
+    "section": "Model Card \u2014 Multi-Horizon Sequential LSTM Traffic Forecaster",
+    "publication_date": "2026-12-08",
+    "category": "technical_documentation",
+    "source_authority": "System Governance & Model Card Documentation (HIGH)",
+    "document_identifier": "ROADGUARD-DOC-TRAFFIC_LSTM",
+    "source_url": "repo://docs/ml/model_cards/traffic_lstm.md",
+    "file_path": "docs/ml/model_cards/traffic_lstm.md",
+    "file_format": "md",
+    "sha256": "efcc868f1d857caf642869aeed2df94837b67786afdf24e15268e0c6a38a6a0f",
+    "file_size_bytes": 3782,
+    "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+  },
+  "extraction_method": "markdown_parser",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "Model Card \u2014 Multi-Horizon Sequential LSTM Traffic Forecaster"
+    },
+    {
+      "page": 1,
+      "heading": "A. Model Identity"
+    },
+    {
+      "page": 1,
+      "heading": "B. Purpose"
+    },
+    {
+      "page": 1,
+      "heading": "C. Training Data"
+    },
+    {
+      "page": 1,
+      "heading": "D. Methodology"
+    },
+    {
+      "page": 1,
+      "heading": "E. Evaluation (`y_true > 0.0` mph, Aligned Test Origins `[val_end + 11 .. T)`)"
+    },
+    {
+      "page": 1,
+      "heading": "F. Artifacts"
+    },
+    {
+      "page": 1,
+      "heading": "G. Explainability"
+    },
+    {
+      "page": 1,
+      "heading": "H. Limitations"
+    },
+    {
+      "page": 1,
+      "heading": "I. Intended Use"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 3724,
+      "cleaned_char_count": 3723,
+      "headings": [
+        "Model Card \u2014 Multi-Horizon Sequential LSTM Traffic Forecaster",
+        "A. Model Identity",
+        "B. Purpose",
+        "C. Training Data",
+        "D. Methodology",
+        "E. Evaluation (`y_true > 0.0` mph, Aligned Test Origins `[val_end + 11 .. T)`)",
+        "F. Artifacts",
+        "G. Explainability",
+        "H. Limitations",
+        "I. Intended Use"
+      ],
+      "active_section": "Model Card \u2014 Multi-Horizon Sequential LSTM Traffic Forecaster",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "# Model Card \u2014 Multi-Horizon Sequential LSTM Traffic Forecaster\n\n## A. Model Identity\n- **Model Name:** `LSTM (Multi-Horizon)`\n- **Model Family:** `traffic_forecasting`\n- **Model Version:** `keras-lstm-metr_la-a20` and `keras-lstm-pems_bay-a20`\n- **Experiment / Run Identifiers:** `A20` runs under `roadguard/traffic_forecasting/lstm` (`29b75021...`, `c20edc34...`); Artifact Bundles `traffic_forecasting/lstm/{metr_la,pems_bay}/keras-lstm-{metr_la,pems_bay}-a20`\n- **Current Status:** **Evaluated \u2014 Secondary Comparator (Not Selected as Primary Inference Engine)**\n\n## B. Purpose\n- **What it does:** Jointly predicts `[15min, 30min, 60min]` future sensor speeds from a 60-minute `(12, 11)` temporal window per sensor.\n- **Intended Users & Use Cases:** Deep-learning benchmark comparator against tabular `XGBoost` and potential future `30\u201360 min` MAE research.\n\n## C. Training Data\n- **Datasets & Sources:** `metr_la` (`METR-LA`, `207` sensors) and `pems_bay` (`PEMS-BAY`, `325` sensors), chronological `70/10/20` splits (`A17`)\n- **Time Period:** Same splits as `traffic_xgboost` (`2012-03`\u2013`06` and `2017-01`\u2013`06`)\n- **Target Variable:** `traffic_speed` (`mph`) across `[15m, 30m, 60m]`\n- **Important Features (`11` sequential inputs):** `traffic_speed_scaled`, `speed_change_scaled`, `speed_rolling_std_scaled`, `sensor_baseline_scaled`, `hour_sin`, `hour_cos`, `day_sin`, `day_cos`, `is_weekend`, `is_rush_hour`, `is_zero_dropout`\n\n## D. Methodology\n- **Architecture:** `Input(12, 11) -> LSTM(64, return_sequences=True) -> Dropout(0.15) -> LSTM(32) -> Dropout(0.15) -> Dense(32, relu) -> Dense(3, linear)`\n- **Training Configuration:** TensorFlow/Keras CPU, `Adam(lr=0.001)`, custom `masked_mae_loss` ignoring `0.0`/NaN targets, `batch_size=512`, `epochs=12`, `EarlyStopping(patience=3)`, `random_state=42`, strided `150,000` train / `50,000` val sequences (METR-LA stopped at best epoch `7`, PEMS-BAY best epoch `12`)\n- **Preprocessing:** Per-sensor forward-fill on `0.0` dropouts + train-only scaling (`scaling_parameters.json`)\n\n## E. Evaluation (`y_true > 0.0` mph, Aligned Test Origins `[val_end + 11 .. T)`)\n- **METR-LA (`15m` / `30m` / `60m`):** MAE `3.2233` / **`3.6970`** / **`4.6028`** mph; RMSE `6.0242` / `7.1623` / `8.9146` mph\n- **PEMS-BAY (`15m` / `30m` / `60m`):** MAE `1.5719` / **`1.9172`** / `2.5842` mph; RMSE `3.1970` / `4.2375` / `5.8759` mph\n- **Comparison (`A22`):** Wins **3/6** MAE comparisons (`METR-LA 30m/60m`, `PEMS-BAY 30m`), loses **6/6** RMSE comparisons to `XGBoost`, and runs ~`35.8x` slower on CPU (`28.35s` avg test infer).\n\n## F. Artifacts\n- **Model Files (`0.84 MB` total):** `models/traffic/lstm/{metr_la,pems_bay}/lstm_multihorizon.keras`\n- **Supporting Files:** `scaling_parameters.json`, `feature_order.json`, `model_config.json`, `training_metadata.json`, `evaluation_metrics.json`\n- **Inference Module:** Research helper `predict_lstm_on_grid()` in `backend/app/ml/traffic/lstm_model.py` (not exposed in production A23 `TrafficForecastEngine`).\n\n## G. Explainability\n- **Supported Method:** **Excluded (`UnsupportedModelError` in A33)** \u2014 recurrent `(12, 11)` attributions via Gradient/KernelSHAP are noisy, slow, and TensorFlow/`KERAS_HOME`-coupled.\n\n## H. Limitations\n- Requires TensorFlow `KERAS_HOME` sandbox workaround; `~35.8x` higher CPU inference cost than XGBoost.\n- Higher tail-error RMSE across all 6 evaluations; forward-filled sequences can smooth prolonged dropouts.\n- No road-graph topology (`0/532` GPS coords).\n\n## I. Intended Use\n- **Appropriate:** Offline research baseline / comparative benchmark.\n- **Unsupported:** Production API serving (`TrafficForecastEngine` uses `XGBoost`), real-time explainability UI.\n- **Maintenance:** Frozen `A20` comparator.",
+      "metadata": {
+        "doc_id": "technical_documentation_traffic_lstm_efcc868f",
+        "source": "ROADGUARD Engineering Team (Repository Native)",
+        "title": "traffic lstm",
+        "page": 1,
+        "total_pages": 1,
+        "section": "Model Card \u2014 Multi-Horizon Sequential LSTM Traffic Forecaster",
+        "publication_date": "2026-12-08",
+        "category": "technical_documentation",
+        "source_authority": "System Governance & Model Card Documentation (HIGH)",
+        "document_identifier": "ROADGUARD-DOC-TRAFFIC_LSTM",
+        "source_url": "repo://docs/ml/model_cards/traffic_lstm.md",
+        "file_path": "docs/ml/model_cards/traffic_lstm.md",
+        "file_format": "md",
+        "sha256": "efcc868f1d857caf642869aeed2df94837b67786afdf24e15268e0c6a38a6a0f",
+        "file_size_bytes": 3782,
+        "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+      }
+    }
+  ]
+}

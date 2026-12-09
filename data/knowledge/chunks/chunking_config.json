@@ -1,0 +1,21 @@
+{
+  "generated_at_utc": "2026-12-08T14:23:12.096705+00:00",
+  "config": {
+    "chunk_size_chars": 1200,
+    "chunk_overlap_chars": 200,
+    "min_chunk_chars": 50,
+    "include_tables": true,
+    "version": "B8.1.0"
+  },
+  "documents_chunked": 37,
+  "skipped_empty_or_missing_docs": [],
+  "total_chunks": 1849,
+  "avg_chunk_chars": 905.59,
+  "chunks_per_category": {
+    "laws_and_regulations": 675,
+    "government_reports": 228,
+    "road_safety_guidelines": 417,
+    "research_papers": 100,
+    "technical_documentation": 429
+  }
+}

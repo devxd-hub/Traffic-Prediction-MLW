@@ -1,0 +1,223 @@
+{
+  "metadata": {
+    "doc_id": "technical_documentation_LOCAL_ML_EXECUTION_3343b435",
+    "source": "ROADGUARD Engineering Team (Repository Native)",
+    "title": "LOCAL ML EXECUTION",
+    "page": null,
+    "total_pages": 1,
+    "section": "ROADGUARD \u2014 Local ML Execution Guide",
+    "publication_date": "2026-12-08",
+    "category": "technical_documentation",
+    "source_authority": "System Governance & Model Card Documentation (HIGH)",
+    "document_identifier": "ROADGUARD-DOC-LOCAL_ML_EXECUTION",
+    "source_url": "repo://docs/ml/LOCAL_ML_EXECUTION.md",
+    "file_path": "docs/ml/LOCAL_ML_EXECUTION.md",
+    "file_format": "md",
+    "sha256": "3343b4355302cf3e48709da66728f3060bcd8df2f0c7dcf75dc64f65dc05fb07",
+    "file_size_bytes": 10687,
+    "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+  },
+  "extraction_method": "markdown_parser",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "ROADGUARD \u2014 Local ML Execution Guide"
+    },
+    {
+      "page": 1,
+      "heading": "1. Purpose & Independence"
+    },
+    {
+      "page": 1,
+      "heading": "2. Python Environment & Dependencies"
+    },
+    {
+      "page": 1,
+      "heading": "3. Data Provenance & Output Tagging Policy"
+    },
+    {
+      "page": 1,
+      "heading": "4. Available Commands & Examples"
+    },
+    {
+      "page": 1,
+      "heading": "A. Inspect Available & Blocked Models (`list`)"
+    },
+    {
+      "page": 1,
+      "heading": "B. Traffic Speed Forecasting (`predict-traffic`)"
+    },
+    {
+      "page": 1,
+      "heading": "1. Held-out test slice prediction + actual targets + slice MAE/RMSE/MAPE"
+    },
+    {
+      "page": 1,
+      "heading": "2. Custom user JSON prediction"
+    },
+    {
+      "page": 1,
+      "heading": "3. LSTM held-out checkpoint comparison"
+    },
+    {
+      "page": 1,
+      "heading": "4. Expected clean failure for blocked Graph WaveNet (returns exit code 1)"
+    },
+    {
+      "page": 1,
+      "heading": "C. Scenario-Based Accident Risk Prediction (`predict-risk`)"
+    },
+    {
+      "page": 1,
+      "heading": "1. Held-out test split row inspection (test.parquet)"
+    },
+    {
+      "page": 1,
+      "heading": "2. User JSON scenario prediction (12 required raw fields; rejects partial payloads)"
+    },
+    {
+      "page": 1,
+      "heading": "3. Direct CLI scenario flags (all 12 required if any flag is given)"
+    },
+    {
+      "page": 1,
+      "heading": "D. Traffic Anomaly Detection (`detect-anomaly`)"
+    },
+    {
+      "page": 1,
+      "heading": "1. Held-out test telemetry window"
+    },
+    {
+      "page": 1,
+      "heading": "2. User JSON sequence or outage detection"
+    },
+    {
+      "page": 1,
+      "heading": "3. Synthetic smoke test (-25 mph slowdown shock)"
+    },
+    {
+      "page": 1,
+      "heading": "E. Model Evaluation (`evaluate`)"
+    },
+    {
+      "page": 1,
+      "heading": "Inspect saved Group A evaluation metrics immediately"
+    },
+    {
+      "page": 1,
+      "heading": "Re-run live held-out Accident Risk evaluation"
+    },
+    {
+      "page": 1,
+      "heading": "Re-run full live evaluation across Traffic, Risk, and Anomaly (skips blocked Graph WaveNet)"
+    },
+    {
+      "page": 1,
+      "heading": "F. Environment & Readiness Check (`status`)"
+    },
+    {
+      "page": 1,
+      "heading": "5. Error Handling & Exit Codes"
+    },
+    {
+      "page": 1,
+      "heading": "6. Known Limitations"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 10470,
+      "cleaned_char_count": 10445,
+      "headings": [
+        "ROADGUARD \u2014 Local ML Execution Guide",
+        "1. Purpose & Independence",
+        "2. Python Environment & Dependencies",
+        "3. Data Provenance & Output Tagging Policy",
+        "4. Available Commands & Examples",
+        "A. Inspect Available & Blocked Models (`list`)",
+        "B. Traffic Speed Forecasting (`predict-traffic`)",
+        "1. Held-out test slice prediction + actual targets + slice MAE/RMSE/MAPE",
+        "2. Custom user JSON prediction",
+        "3. LSTM held-out checkpoint comparison",
+        "4. Expected clean failure for blocked Graph WaveNet (returns exit code 1)",
+        "C. Scenario-Based Accident Risk Prediction (`predict-risk`)",
+        "1. Held-out test split row inspection (test.parquet)",
+        "2. User JSON scenario prediction (12 required raw fields; rejects partial payloads)",
+        "3. Direct CLI scenario flags (all 12 required if any flag is given)",
+        "D. Traffic Anomaly Detection (`detect-anomaly`)",
+        "1. Held-out test telemetry window",
+        "2. User JSON sequence or outage detection",
+        "3. Synthetic smoke test (-25 mph slowdown shock)",
+        "E. Model Evaluation (`evaluate`)",
+        "Inspect saved Group A evaluation metrics immediately",
+        "Re-run live held-out Accident Risk evaluation",
+        "Re-run full live evaluation across Traffic, Risk, and Anomaly (skips blocked Graph WaveNet)",
+        "F. Environment & Readiness Check (`status`)",
+        "5. Error Handling & Exit Codes",
+        "6. Known Limitations"
+      ],
+      "active_section": "ROADGUARD \u2014 Local ML Execution Guide",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [
+        {
+          "page_number": 1,
+          "table_index": 0,
+          "headers": [
+            "Component",
+            "Verified State",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "Active Python Runtime",
+              "`C:\\Python313\\python.exe` (`Python 3.13.7`)",
+              "[`pyproject.toml`](file:///e:/PROJECTS/ROADGUARD-1/pyproject.toml) declares `requires-python = \">=3.14\"`, while all core ROADGUARD ML bundles and inference tests were trained and verified on Python `3.13.7`."
+            ],
+            [
+              "Core Installed Packages",
+              "`numpy 2.2.6`, `pandas 2.3.3`, `scipy 1.16.3`, `scikit-learn 1.8.0`, `xgboost 3.4.1`, `shap 0.52.0`, `joblib 1.5.2`, `networkx 3.6.1`, `matplotlib 3.10.8`, `tensorflow 2.20.0`",
+              "Verified live via `python -B -m training.ml_runner status --strict`."
+            ],
+            [
+              "TensorFlow Cache (`KERAS_HOME`)",
+              "Auto-set to `<TEMP>/roadguard_keras` when unset",
+              "Prevents read-only HOME permission failures when loading `.keras` models (`LSTM`, `Autoencoder`)."
+            ],
+            [
+              "Missing / Optional GIS & Tracking",
+              "`osmnx`, `geopandas`, `shapely`, `mlflow`, `lightgbm`",
+              "Not installed; GIS/OSMnx road-graph extraction (`A14\u2013A16`) and `Graph WaveNet` (`A21`) are **BLOCKED**."
+            ]
+          ],
+          "markdown": "| Component | Verified State | Notes |\n| --- | --- | --- |\n| Active Python Runtime | `C:\\Python313\\python.exe` (`Python 3.13.7`) | [`pyproject.toml`](file:///e:/PROJECTS/ROADGUARD-1/pyproject.toml) declares `requires-python = \">=3.14\"`, while all core ROADGUARD ML bundles and inference tests were trained and verified on Python `3.13.7`. |\n| Core Installed Packages | `numpy 2.2.6`, `pandas 2.3.3`, `scipy 1.16.3`, `scikit-learn 1.8.0`, `xgboost 3.4.1`, `shap 0.52.0`, `joblib 1.5.2`, `networkx 3.6.1`, `matplotlib 3.10.8`, `tensorflow 2.20.0` | Verified live via `python -B -m training.ml_runner status --strict`. |\n| TensorFlow Cache (`KERAS_HOME`) | Auto-set to `<TEMP>/roadguard_keras` when unset | Prevents read-only HOME permission failures when loading `.keras` models (`LSTM`, `Autoencoder`). |\n| Missing / Optional GIS & Tracking | `osmnx`, `geopandas`, `shapely`, `mlflow`, `lightgbm` | Not installed; GIS/OSMnx road-graph extraction (`A14\u2013A16`) and `Graph WaveNet` (`A21`) are **BLOCKED**. |"
+        }
+      ],
+      "cleaned_text": "# ROADGUARD \u2014 Local ML Execution Guide\n\n**CLI Entry Point:** `python -B -m training.ml_runner <command> [options]`\n**Implementation:** [`training/ml_runner.py`](file:///e:/PROJECTS/ROADGUARD-1/training/ml_runner.py)\n**Test Suite:** [`backend/tests/test_ml_runner.py`](file:///e:/PROJECTS/ROADGUARD-1/backend/tests/test_ml_runner.py)\n\n---\n\n## 1. Purpose & Independence\n\n`training/ml_runner.py` executes and inspects all ROADGUARD Group A ML models **locally in pure Python without starting**:\n- FastAPI (`backend/app/main.py`)\n- PostgreSQL / Redis databases\n- RAG / LLM pipelines\n- The Next.js frontend\n\nAll predictions, preprocessing transforms, validations, and evaluations reuse existing production modules (`backend/app/ml/traffic/`, `backend/app/ml/accident_risk/`, `backend/app/ml/anomaly/`, `backend/app/ml/evaluation/`, `backend/app/ml/registry/`). Nothing is re-implemented inside the runner.\n\n---\n\n## 2. Python Environment & Dependencies\n\n| Component | Verified State | Notes |\n|---|---|---|\n| Active Python Runtime | `C:\\Python313\\python.exe` (`Python 3.13.7`) | [`pyproject.toml`](file:///e:/PROJECTS/ROADGUARD-1/pyproject.toml) declares `requires-python = \">=3.14\"`, while all core ROADGUARD ML bundles and inference tests were trained and verified on Python `3.13.7`. |\n| Core Installed Packages | `numpy 2.2.6`, `pandas 2.3.3`, `scipy 1.16.3`, `scikit-learn 1.8.0`, `xgboost 3.4.1`, `shap 0.52.0`, `joblib 1.5.2`, `networkx 3.6.1`, `matplotlib 3.10.8`, `tensorflow 2.20.0` | Verified live via `python -B -m training.ml_runner status --strict`. |\n| TensorFlow Cache (`KERAS_HOME`) | Auto-set to `<TEMP>/roadguard_keras` when unset | Prevents read-only HOME permission failures when loading `.keras` models (`LSTM`, `Autoencoder`). |\n| Missing / Optional GIS & Tracking | `osmnx`, `geopandas`, `shapely`, `mlflow`, `lightgbm` | Not installed; GIS/OSMnx road-graph extraction (`A14\u2013A16`) and `Graph WaveNet` (`A21`) are **BLOCKED**. |\n\nRun the built-in environment audit at any time:\n\n```bash\npython -B -m training.ml_runner status\npython -B -m training.ml_runner status --strict --save\n```\n\n---\n\n## 3. Data Provenance & Output Tagging Policy\n\nThe runner strictly isolates and tags four execution categories so real model metrics and test inputs are never conflated:\n\n1. **`HELD_OUT_TEST_SAMPLE`** \u2014 Real observations sliced directly from prepared held-out test splits (`metr_la_test.npz`, `pems_bay_test.npz`, `datasets/processed/accident_risk/splits/test.parquet`). Ground-truth targets and real errors are reported when available.\n2. **`REAL_MODEL_USER_INPUT`** \u2014 Real saved model inference executed over user-supplied `--input-json` or complete CLI scenario flags after strict schema validation.\n3. **`SYNTHETIC_SMOKE_TEST`** \u2014 Deterministic built-in smoke-test payload (`--smoke`) used strictly for offline smoke verification; never reported as real telemetry evaluation metrics.\n4. **`HISTORICAL_EVALUATION_METRICS`** (`--show-saved`) vs **Live Held-Out Evaluation** (`evaluate --scope ...`) \u2014 Cached summaries from `reports/ml/evaluation/final_evaluation_results.json` are clearly separated from live held-out re-evaluation runs.\n\n---\n\n## 4. Available Commands & Examples\n\n### A. Inspect Available & Blocked Models (`list`)\n\n```bash\npython -B -m training.ml_runner list\npython -B -m training.ml_runner list --family traffic_forecasting --save\n```\n\nLists every registered ROADGUARD catalogue model (trained, non-parametric baselines, research comparators, and explicitly blocked/excluded candidates such as `Graph WaveNet`) with training status, artifact validation count (`13/13` binary bundles), evaluation status, and inference availability.\n\n---\n\n### B. Traffic Speed Forecasting (`predict-traffic`)\n\n- **Datasets:** `metr_la`, `pems_bay`\n- **Models:** `xgboost` (selected primary), `lstm` (held-out tensor slice comparator), `persistence` (baseline), `graph_wavenet` (returns exit code `1` with A21 blocker details)\n- **Horizons:** `15`, `30`, `60` minutes\n\nPrint exact JSON input contract:\n\n```bash\npython -B -m training.ml_runner predict-traffic --dataset metr_la --print-sample-input\n```\n\nSample schema (`historical_observations` requires `12` continuous 5-minute steps matching `ForecastRequest`):\n\n```json\n{\n\"dataset_id\": \"metr_la\",\n\"sensor_id\": \"773869\",\n\"historical_observations\": [\n{\"timestamp\": \"2012-06-10T08:00:00\", \"traffic_speed\": 64.5},\n\"... 12 steps total ...\"\n]\n}\n```\n\nRun commands:\n\n```bash\n# 1. Held-out test slice prediction + actual targets + slice MAE/RMSE/MAPE\npython -B -m training.ml_runner predict-traffic --dataset metr_la --model xgboost --horizon 15 --test-index 0 --test-slice-len 3\n\n# 2. Custom user JSON prediction\npython -B -m training.ml_runner predict-traffic --dataset metr_la --model xgboost --horizon 15 --input-json path/to/traffic_input.json --output-json reports/ml/runner/traffic.json\n\n# 3. LSTM held-out checkpoint comparison\npython -B -m training.ml_runner predict-traffic --dataset metr_la --model lstm --horizon 30 --test-index 0\n\n# 4. Expected clean failure for blocked Graph WaveNet (returns exit code 1)\npython -B -m training.ml_runner predict-traffic --dataset metr_la --model graph_wavenet\n```\n\nVerified held-out output excerpt (`metr_la`, `xgboost`, `15m`, `--test-index 0 --test-slice-len 3`):\n- Sensor `773869`: `MAE = 1.9303 mph`, `RMSE = 2.0204 mph`, `MAPE = 2.898636%` (`Road mapping: None (0/532 geocoded)`).\n\n---\n\n### C. Scenario-Based Accident Risk Prediction (`predict-risk`)\n\n- **Models:** `logistic_regression` (primary, `A26.1.0-logreg`), `random_forest` (`A26.1.0-rf`), `xgboost` (`A26.1.0-xgb`)\n- **Important Caveat:** All accident-risk models output **uncalibrated relative risk propensity scores (`NOT_CALIBRATED`)**, trained on the clean synthetic Kaggle road-scenario dataset (`accident_prediction_india`). They do **not** produce calibrated real-world crash probabilities or map to road segments.\n\nPrint exact 12-field schema:\n\n```bash\npython -B -m training.ml_runner predict-risk --print-sample-input\n```\n\nRun commands:\n\n```bash\n# 1. Held-out test split row inspection (test.parquet)\npython -B -m training.ml_runner predict-risk --model logistic_regression --test-index 0\n\n# 2. User JSON scenario prediction (12 required raw fields; rejects partial payloads)\npython -B -m training.ml_runner predict-risk --model logistic_regression --input-json path/to/risk_input.json\n\n# 3. Direct CLI scenario flags (all 12 required if any flag is given)\npython -B -m training.ml_runner predict-risk --model xgboost --weather Rainy --road-type Highway --time-of-day Evening --traffic-density 2.0 --speed-limit 80.0 --number-of-vehicles 4.0 --driver-alcohol 0.0 --road-condition Wet --vehicle-type Car --driver-age 28.0 --driver-experience 5.0 --road-light-condition \"Artificial Light\"\n```\n\n---\n\n### D. Traffic Anomaly Detection (`detect-anomaly`)\n\n- **Datasets:** `metr_la`, `pems_bay`\n- **Models:** `isolation_forest` (primary `A30.1.0-isolation_forest`), `conditional_z_baseline`, `autoencoder`, `local_outlier_factor`\n- **Important Caveats:**\n- `METR-LA` and `PEMS-BAY` have **zero verified incident/crash ground-truth labels**; outputs are unsupervised statistical deviation scores (`STATISTICAL_ANOMALY`, `POSSIBLE_TRAFFIC_DISRUPTION`), never confirmed crashes.\n- Zero or missing speeds (`<= 0.0 mph`) are strictly classified as `SENSOR_OUTAGE_EXCLUDED` with `anomaly_score = null`.\n\nPrint exact input schemas (time-series `observations` window OR precomputed `10`-feature vector matching `ANOMALY_FEATURE_NAMES`):\n\n```bash\npython -B -m training.ml_runner detect-anomaly --dataset metr_la --print-sample-input\n```\n\nRun commands:\n\n```bash\n# 1. Held-out test telemetry window\npython -B -m training.ml_runner detect-anomaly --dataset metr_la --model isolation_forest --test-index 0 --window-steps 3\n\n# 2. User JSON sequence or outage detection\npython -B -m training.ml_runner detect-anomaly --dataset metr_la --model isolation_forest --input-json path/to/anomaly_input.json --save\n\n# 3. Synthetic smoke test (-25 mph slowdown shock)\npython -B -m training.ml_runner detect-anomaly --dataset metr_la --model isolation_forest --smoke\n```\n\n---\n\n### E. Model Evaluation (`evaluate`)\n\n- **Live evaluation (`--scope all|traffic|accident_risk|anomaly`)** writes CSV, JSON, and Markdown artifacts under `reports/ml/runner/evaluation/` by default (pass `--out-dir reports/ml/evaluation` only if intentionally regenerating canonical reports).\n- **Read-only historical inspection (`--show-saved`)** displays cached metrics from `reports/ml/evaluation/final_evaluation_results.json`.\n\n```bash\n# Inspect saved Group A evaluation metrics immediately\npython -B -m training.ml_runner evaluate --scope all --show-saved\n\n# Re-run live held-out Accident Risk evaluation\npython -B -m training.ml_runner evaluate --scope accident_risk\n\n# Re-run full live evaluation across Traffic, Risk, and Anomaly (skips blocked Graph WaveNet)\npython -B -m training.ml_runner evaluate --scope all\n```\n\n---\n\n### F. Environment & Readiness Check (`status`)\n\n```bash\npython -B -m training.ml_runner status --strict --output-json reports/ml/runner/status.json\n```\n\n---\n\n## 5. Error Handling & Exit Codes\n\nAll errors return process exit code `1` with an actionable message written to `stderr`:\n- Blocked / unimplemented model (`--model graph_wavenet`) -> explicit A21 sensor geocoding & missing `road_network` explanation.\n- Missing or malformed `--input-json` -> explicit file path / JSON parse failure.\n- Partial CLI flags or invalid ranges/categories (e.g., `Driver_Experience > Driver_Age`) -> rejected cleanly without inventing missing feature values.\n- Out-of-bounds `--test-index` / `--sensor-index` -> reports valid index bounds.\n\n---\n\n## 6. Known Limitations\n\n1. **Graph Models Unavailable:** `Graph WaveNet`, `DCRNN`, and `STGCN` cannot run because `0/532` sensors are geocoded and `osmnx` / `geopandas` / `shapely` + `road_network` artifacts are absent.\n2. **No Road-Segment ID Binding:** Both traffic forecasting (`road_id=None`) and anomaly detection (`road_segment_id=None`) operate solely on verified sensor IDs (`773869`, `400001`, etc.).\n3. **Uncalibrated Accident Risk Scores:** `predict-risk` outputs relative propensity scores inside the synthetic Kaggle training distribution (`NOT_CALIBRATED`).\n4. **TensorFlow Runtime Warnings:** Loading `LSTM` or `Autoencoder` initializes TensorFlow (`2.20.0`), which is slower than CPU-native `XGBoost`, `LogisticRegression`, or `IsolationForest`.",
+      "metadata": {
+        "doc_id": "technical_documentation_LOCAL_ML_EXECUTION_3343b435",
+        "source": "ROADGUARD Engineering Team (Repository Native)",
+        "title": "LOCAL ML EXECUTION",
+        "page": 1,
+        "total_pages": 1,
+        "section": "ROADGUARD \u2014 Local ML Execution Guide",
+        "publication_date": "2026-12-08",
+        "category": "technical_documentation",
+        "source_authority": "System Governance & Model Card Documentation (HIGH)",
+        "document_identifier": "ROADGUARD-DOC-LOCAL_ML_EXECUTION",
+        "source_url": "repo://docs/ml/LOCAL_ML_EXECUTION.md",
+        "file_path": "docs/ml/LOCAL_ML_EXECUTION.md",
+        "file_format": "md",
+        "sha256": "3343b4355302cf3e48709da66728f3060bcd8df2f0c7dcf75dc64f65dc05fb07",
+        "file_size_bytes": 10687,
+        "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+      }
+    }
+  ]
+}

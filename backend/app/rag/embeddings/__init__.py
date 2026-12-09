@@ -1,0 +1,21 @@
+"""Embedding model selection & incremental batch generation for ROADGUARD RAG (B9–B10)."""
+
+from .embedder import (
+    DEFAULT_EMBEDDINGS_DIR,
+    DEFAULT_EMBEDDING_CACHE_DIR,
+    EMBEDDING_SELECTION_ANALYSIS,
+    EmbeddingService,
+    SELECTED_EMBEDDING_DIM,
+    SELECTED_EMBEDDING_MODEL,
+    SELECTED_EMBEDDING_VERSION,
+)
+
+__all__ = [
+    "DEFAULT_EMBEDDINGS_DIR",
+    "DEFAULT_EMBEDDING_CACHE_DIR",
+    "EMBEDDING_SELECTION_ANALYSIS",
+    "EmbeddingService",
+    "SELECTED_EMBEDDING_DIM",
+    "SELECTED_EMBEDDING_MODEL",
+    "SELECTED_EMBEDDING_VERSION",
+]

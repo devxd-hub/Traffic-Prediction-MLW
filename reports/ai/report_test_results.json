@@ -1,0 +1,76 @@
+{
+  "generated_at_utc": "2026-12-08T15:19:23.010676+00:00",
+  "command": "python -B -m pytest -p no:cacheprovider backend/tests/reports/ -v",
+  "summary": {
+    "total": 4,
+    "passed": 2,
+    "failed": 2,
+    "skipped": 0
+  },
+  "examples": {
+    "successful_report": {
+      "report_id": "3343f2e1-1659-4ec2-bae3-74bffafa699c",
+      "report_type": "scenario_comparison",
+      "model_version": "xgboost-3.4.1-metr_la-15min",
+      "prediction_identifier": "baseline=0a900d06-c630-4536-9886-c4264a1c69e2;scenario=3a56192f-a1bf-4670-aa50-a5ee9b67fb70",
+      "valid": true,
+      "markdown_preview_ok": true
+    },
+    "rejected_empty_prediction_report": {
+      "report_id": "212e8042-288c-492e-b79d-5ac21d558b3f",
+      "report_type": "traffic_forecasting",
+      "model_version": null,
+      "prediction_identifier": null,
+      "valid": false,
+      "issues": [
+        {
+          "code": "missing_model_version",
+          "severity": "ERROR",
+          "message": "ML-backed report missing model_version."
+        },
+        {
+          "code": "missing_prediction_id",
+          "severity": "ERROR",
+          "message": "ML-backed report missing prediction_identifier."
+        }
+      ]
+    }
+  },
+  "identified_defects": [
+    "validator.py (B39): generated_at_utc only checks non-empty string, NOT valid ISO-8601 parsing ('NOT_A_VALID_ISO_TIMESTAMP' passes).",
+    "validator.py (B39): section check only asserts required key names exist, permitting empty overview/limitations/supporting_knowledge values ('', []).",
+    "validator.py (B39): road_id check on traffic/anomaly emits WARNING only and ignores anomaly 'road_segment_id' ('FAKE_NH44' passes valid=True).",
+    "validator.py (B39): missing unsupported-claim checks inside report text for Graph WaveNet predictions, CONFIRMED_INCIDENT on anomaly detection, and causal-proof claims.",
+    "generator.py (B38): generate_traffic_forecast_report({}) formats literal 'None' tokens into overview text rather than UNAVAILABLE (though model_version & prediction_id stay None cleanly)."
+  ],
+  "test_cases": [
+    {
+      "classname": "backend.tests.reports.test_report_generation_validation",
+      "name": "test_valid_reports_all_five_domains_with_real_ml_and_rag",
+      "status": "PASSED",
+      "duration_seconds": 2.787,
+      "failure_message": null
+    },
+    {
+      "classname": "backend.tests.reports.test_report_generation_validation",
+      "name": "test_missing_prediction_missing_citations_and_malformed_inputs_rejected",
+      "status": "PASSED",
+      "duration_seconds": 0.001,
+      "failure_message": null
+    },
+    {
+      "classname": "backend.tests.reports.test_report_generation_validation",
+      "name": "test_invalid_timestamp_and_empty_section_values_strictly_rejected",
+      "status": "FAILED",
+      "duration_seconds": 0.001,
+      "failure_message": "AssertionError: Expected invalid timestamp 'NOT_A_VALID_ISO_TIMESTAMP' and empty overview/limitations to fail validation, got valid=True, issues=[]\nassert True is False\n +  where True = ReportValidationResult(valid=True, report_id='ts-bad-1', report_type='general_road_safety', markdown_preview_ok=True, issues=[]).valid"
+    },
+    {
+      "classname": "backend.tests.reports.test_report_generation_validation",
+      "name": "test_invalid_road_identifier_and_unsupported_claims_strictly_rejected",
+      "status": "FAILED",
+      "duration_seconds": 0.001,
+      "failure_message": "AssertionError: Expected fabricated road_segment_id='FAKE_NH44' and Graph WaveNet / CONFIRMED_INCIDENT claims to fail validation, got valid=True, issues=[]\nassert True is False\n +  where True = ReportValidationResult(valid=True, report_id='claim-bad-1', report_type='anomaly_detection', markdown_preview_ok=True, issues=[]).valid"
+    }
+  ]
+}

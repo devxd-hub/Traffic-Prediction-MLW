@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "doc_id": "technical_documentation_traffic_baselines_a18_10212772",
+    "source": "ROADGUARD Engineering Team (Repository Native)",
+    "title": "traffic baselines a18",
+    "page": null,
+    "total_pages": 1,
+    "section": "Model Card \u2014 Traffic Forecasting Heuristic Baselines (Persistence, Historical Mean, Seasonal Naive 24h)",
+    "publication_date": "2026-12-08",
+    "category": "technical_documentation",
+    "source_authority": "System Governance & Model Card Documentation (HIGH)",
+    "document_identifier": "ROADGUARD-DOC-TRAFFIC_BASELINES_A18",
+    "source_url": "repo://docs/ml/model_cards/traffic_baselines_a18.md",
+    "file_path": "docs/ml/model_cards/traffic_baselines_a18.md",
+    "file_format": "md",
+    "sha256": "10212772214ff2fb4d751986fecffc07b8683eb893ac3bc88e80954a68c62f14",
+    "file_size_bytes": 4233,
+    "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+  },
+  "extraction_method": "markdown_parser",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "Model Card \u2014 Traffic Forecasting Heuristic Baselines (Persistence, Historical Mean, Seasonal Naive 24h)"
+    },
+    {
+      "page": 1,
+      "heading": "A. Model Identity"
+    },
+    {
+      "page": 1,
+      "heading": "B. Purpose"
+    },
+    {
+      "page": 1,
+      "heading": "C. Training Data"
+    },
+    {
+      "page": 1,
+      "heading": "D. Methodology"
+    },
+    {
+      "page": 1,
+      "heading": "E. Evaluation (`y_true > 0.0` mph, Aligned Test Origins `[val_end + 11 .. T)`)"
+    },
+    {
+      "page": 1,
+      "heading": "F. Artifacts"
+    },
+    {
+      "page": 1,
+      "heading": "G. Explainability"
+    },
+    {
+      "page": 1,
+      "heading": "H. Limitations"
+    },
+    {
+      "page": 1,
+      "heading": "I. Intended Use"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 4173,
+      "cleaned_char_count": 4164,
+      "headings": [
+        "Model Card \u2014 Traffic Forecasting Heuristic Baselines (Persistence, Historical Mean, Seasonal Naive 24h)",
+        "A. Model Identity",
+        "B. Purpose",
+        "C. Training Data",
+        "D. Methodology",
+        "E. Evaluation (`y_true > 0.0` mph, Aligned Test Origins `[val_end + 11 .. T)`)",
+        "F. Artifacts",
+        "G. Explainability",
+        "H. Limitations",
+        "I. Intended Use"
+      ],
+      "active_section": "Model Card \u2014 Traffic Forecasting Heuristic Baselines (Persistence, Historical Mean, Seasonal Naive 24h)",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "# Model Card \u2014 Traffic Forecasting Heuristic Baselines (Persistence, Historical Mean, Seasonal Naive 24h)\n\n## A. Model Identity\n- **Model Name:** `Persistence`, `Historical Mean`, `Seasonal Naive (24h)`\n- **Model Family:** `traffic_forecasting` (Heuristic Baselines)\n- **Model Version:** `baseline-a18`\n- **Experiment / Run Identifiers:** `A18` runs under `roadguard/traffic_forecasting/baselines` (`d32b4e11...`, `10a42700...`, `ab351c8f...`, `05fd761b...`, `60e8917b...`, `cae707bd...`)\n- **Current Status:** **Evaluated \u2014 Reference Baselines (`Persistence` also available as explicit `BASELINE_FALLBACK` in A23)**\n\n## B. Purpose\n- **What it does:** Generates fast reference multi-horizon speed predictions (`15`, `30`, `60` min) using deterministic historical rules (`Persistence`: latest valid observation; `Historical Mean`: train-only per-sensor mean; `Seasonal Naive 24h`: value at `target_ts - 24h`).\n- **Intended Task:** Benchmarking ML forecasting models (`XGBoost`, `LSTM`) on `traffic_speed` (`mph`).\n- **Intended Users:** ML researchers auditing skill gain; `Persistence` acts as explicit opt-in fallback (`allow_baseline_fallback=True`) in `TrafficForecastEngine`.\n\n## C. Training Data\n- **Datasets:** `metr_la` (`METR-LA`) and `pems_bay` (`PEMS-BAY`) prepared splits (`A17`)\n- **Geographical Coverage:** Los Angeles highways (`207` sensors, no GPS coords) and San Francisco Bay Area (`325` sensors, no GPS coords)\n- **Time Period:** `METR-LA` `2012-03-01` to `2012-06-27` (`34,272` steps); `PEMS-BAY` `2017-01-01` to `2017-06-30` (`52,116` steps), 5-min sampling\n- **Target Variable:** `traffic_speed` (`mph`)\n- **Important Features:** `traffic_speed` lag history and discrete timestamp offsets (1D per-sensor series)\n\n## D. Methodology\n- **Algorithm:** Non-parametric historical lookup / per-sensor train-mean aggregation (`backend/app/ml/traffic/baselines.py`)\n- **Preprocessing:** `0.0 mph` loop-detector dropouts masked (`zero_is_missing=True`); chronological `70/10/20` splits (`metr_la`: `23,990 / 3,427 / 6,855`; `pems_bay`: `36,481 / 5,211 / 10,424`)\n- **Hyperparameters:** Zero tunable ML parameters (`seasonal_period_minutes = 1440`, `history_window_steps = 12`)\n\n## E. Evaluation (`y_true > 0.0` mph, Aligned Test Origins `[val_end + 11 .. T)`)\n- **Persistence Test MAE / RMSE (`15m` / `30m` / `60m`):**\n- `METR-LA`: `3.4946 / 6.3913`, `4.1980 / 8.0110`, `5.3649 / 10.2840`\n- `PEMS-BAY`: `1.5904 / 3.3840`, `2.1701 / 4.9454`, `3.0388 / 6.9825`\n- **Seasonal Naive (24h) Test MAE / RMSE (`15m` / `30m` / `60m`):**\n- `METR-LA`: `5.7892 / 10.9763`, `5.7895 / 10.9779`, `5.7888 / 10.9787`\n- `PEMS-BAY`: `3.3625 / 7.7058`, `3.3630 / 7.7067`, `3.3638 / 7.7079`\n- **Historical Mean Test MAE (`15m`):** `METR-LA` `~7.5+` (val `7.5177`), `PEMS-BAY` Not re-tabulated separately in summary (outperformed by Persistence and XGBoost across all splits).\n- **Thresholds / Calibration:** Not applicable (point-speed heuristics).\n\n## F. Artifacts\n- **Model Artifact Location:** None (`0.0000 MB` \u2014 algorithmic rules + in-memory train means; no serialized model binary)\n- **Preprocessing / Config:** `datasets/processed/traffic_forecasting/metadata/{metr_la,pems_bay}_split_info.json`\n- **Evaluation Reports:** `reports/traffic_forecasting/baseline_results.json`, `reports/traffic_forecasting/baseline_report.md`, `reports/traffic_forecasting/model_comparison.json`\n- **Inference Module:** `backend/app/ml/traffic/inference.py` (`_predict_baseline_fallback`, opt-in only)\n\n## G. Explainability\n- **Supported Method:** Not applicable (trivial deterministic rule; no SHAP explainer registered).\n\n## H. Limitations\n- Cannot anticipate non-stationary regime transitions (rush-hour onset/recovery) or upstream congestion waves.\n- Fails if all 12 recent steps equal `0.0 mph` (outage).\n- Zero spatial or road-network topology awareness (`0/532` GPS coordinates).\n\n## I. Intended Use\n- **Appropriate:** Benchmarking ML models; explicit emergency fallback (`BASELINE_FALLBACK` status).\n- **Unsupported:** Primary operational forecasting where A19 `XGBoost` is available.\n- **Maintenance:** Frozen `baseline-a18`; maintained in `backend/app/ml/traffic/baselines.py`.",
+      "metadata": {
+        "doc_id": "technical_documentation_traffic_baselines_a18_10212772",
+        "source": "ROADGUARD Engineering Team (Repository Native)",
+        "title": "traffic baselines a18",
+        "page": 1,
+        "total_pages": 1,
+        "section": "Model Card \u2014 Traffic Forecasting Heuristic Baselines (Persistence, Historical Mean, Seasonal Naive 24h)",
+        "publication_date": "2026-12-08",
+        "category": "technical_documentation",
+        "source_authority": "System Governance & Model Card Documentation (HIGH)",
+        "document_identifier": "ROADGUARD-DOC-TRAFFIC_BASELINES_A18",
+        "source_url": "repo://docs/ml/model_cards/traffic_baselines_a18.md",
+        "file_path": "docs/ml/model_cards/traffic_baselines_a18.md",
+        "file_format": "md",
+        "sha256": "10212772214ff2fb4d751986fecffc07b8683eb893ac3bc88e80954a68c62f14",
+        "file_size_bytes": 4233,
+        "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+      }
+    }
+  ]
+}

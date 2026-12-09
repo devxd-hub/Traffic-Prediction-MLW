@@ -1,0 +1,874 @@
+{
+  "metadata": {
+    "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+    "source": "arXiv / ICLR 2018 Open-Access Preprint",
+    "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting (Li et al., ICLR 2018)",
+    "page": null,
+    "total_pages": 16,
+    "section": "D IFFUSION C ONVOLUTIONAL R ECURRENT N EURAL",
+    "publication_date": "2018-02-22",
+    "category": "research_papers",
+    "source_authority": "Peer-Reviewed ML Traffic Forecasting Paper (ICLR 2018) (HIGH)",
+    "document_identifier": "arXiv:1707.01926",
+    "source_url": "https://arxiv.org/pdf/1707.01926",
+    "file_path": "data/knowledge/raw/research_papers/dcrnn_traffic_forecasting_li_2018.pdf",
+    "file_format": "pdf",
+    "sha256": "032c978ebeb9af9d06b90dfa2715d32918d93c35308a35f73389e0ff76fb0703",
+    "file_size_bytes": 4282812,
+    "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+  },
+  "extraction_method": "pymupdf",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "D IFFUSION C ONVOLUTIONAL R ECURRENT N EURAL"
+    },
+    {
+      "page": 1,
+      "heading": "N ETWORK : D ATA -D RIVEN T RAFFIC F ORECASTING"
+    },
+    {
+      "page": 1,
+      "heading": "A BSTRACT"
+    },
+    {
+      "page": 1,
+      "heading": "I NTRODUCTION"
+    },
+    {
+      "page": 1,
+      "heading": "arXiv:1707.01926v3 [cs.LG] 22 Feb 2018"
+    },
+    {
+      "page": 2,
+      "heading": "M ETHODOLOGY"
+    },
+    {
+      "page": 4,
+      "heading": "..."
+    },
+    {
+      "page": 4,
+      "heading": "R ELATED W ORK"
+    },
+    {
+      "page": 5,
+      "heading": "E XPERIMENTS"
+    },
+    {
+      "page": 6,
+      "heading": "Iteration"
+    },
+    {
+      "page": 6,
+      "heading": "Units"
+    },
+    {
+      "page": 7,
+      "heading": "1 Hour"
+    },
+    {
+      "page": 8,
+      "heading": "C ONCLUSION"
+    },
+    {
+      "page": 9,
+      "heading": "R EFERENCES"
+    },
+    {
+      "page": 11,
+      "heading": "A PPENDIX"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 3733,
+      "cleaned_char_count": 3681,
+      "headings": [
+        "D IFFUSION C ONVOLUTIONAL R ECURRENT N EURAL",
+        "N ETWORK : D ATA -D RIVEN T RAFFIC F ORECASTING",
+        "A BSTRACT",
+        "I NTRODUCTION",
+        "arXiv:1707.01926v3 [cs.LG] 22 Feb 2018"
+      ],
+      "active_section": "D IFFUSION C ONVOLUTIONAL R ECURRENT N EURAL",
+      "image_count": 1,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "DIFFUSION CONVOLUTIONAL RECURRENT NEURAL\nNETWORK: DATA-DRIVEN TRAFFIC FORECASTING\nYaguang Li\u2020, Rose Yu\u2021, Cyrus Shahabi\u2020, Yan Liu\u2020\n\u2020 University of Southern California, \u2021 California Institute of Technology\n\u2020 {yaguang, shahabi, yanliu.cs}@usc.edu, \u2021 rose@caltech.edu\nABSTRACT\nSpatiotemporal forecasting has various applications in neuroscience, climate and\ntransportation domain. Traffic forecasting is one canonical example of such learning task. The task is challenging due to (1) complex spatial dependency on road\nnetworks, (2) non-linear temporal dynamics with changing road conditions and\n(3) inherent difficulty of long-term forecasting. To address these challenges, we\npropose to model the traffic flow as a diffusion process on a directed graph and\nintroduce Diffusion Convolutional Recurrent Neural Network (DCRNN), a deep\nlearning framework for traffic forecasting that incorporates both spatial and temporal dependency in the traffic flow. Specifically, DCRNN captures the spatial\ndependency using bidirectional random walks on the graph, and the temporal dependency using the encoder-decoder architecture with scheduled sampling. We\nevaluate the framework on two real-world large scale road network traffic datasets\nand observe consistent improvement of 12% - 15% over state-of-the-art baselines.\nINTRODUCTION\nSpatiotemporal forecasting is a crucial task for a learning system that operates in a dynamic environment. It has a wide range of applications from autonomous vehicles operations, to energy and smart\ngrid optimization, to logistics and supply chain management. In this paper, we study one important\ntask: traffic forecasting on road networks, the core component of the intelligent transportation systems.\nThe goal of traffic forecasting is to predict the future traffic speeds of a sensor network given historic\ntraffic speeds and the underlying road networks.\nFigure 1: Spatial correlation is dominated by road\nnetwork structure. (1) Traffic speed in road 1 are\nsimilar to road 2 as they locate in the same highway.\n(2) Road 1 and road 3 locate in the opposite directions of the highway. Though close to each other\nin the Euclidean space, their road network distance\nis large, and their traffic speeds differ significantly.\nThis task is challenging mainly due to the complex spatiotemporal dependencies and inherent difficulty in the long term forecasting. On\nthe one hand, traffic time series demonstrate\nstrong temporal dynamics. Recurring incidents\nsuch as rush hours or accidents can cause nonstationarity, making it difficult to forecast longterm. On the other hand, sensors on the road\nnetwork contain complex yet unique spatial correlations. Figure 1 illustrates an example. Road\n1 and road 2 are correlated, while road 1 and\nroad 3 are not. Although road 1 and road 3\nare close in the Euclidean space, they demonstrate very different behaviors. Moreover, the\nfuture traffic speed is influenced more by the\ndownstream traffic than the upstream one. This\nmeans that the spatial structure in traffic is non-\nEuclidean and directional.\nTraffic forecasting has been studied for decades,\nfalling into two main categories: knowledgedriven approach and data-driven approach. In transportation and operational research, knowledgedriven methods usually apply queuing theory and simulate user behaviors in traffic (Cascetta, 2013).\nIn time series community, data-driven methods such as Auto-Regressive Integrated Moving Average\n(ARIMA) model and Kalman filtering remain popular (Liu et al., 2011; Lippi et al., 2013). However,\nsimple time series models usually rely on the stationarity assumption, which is often violated by\narXiv:1707.01926v3 [cs.LG] 22 Feb 2018",
+      "metadata": {
+        "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+        "source": "arXiv / ICLR 2018 Open-Access Preprint",
+        "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting (Li et al., ICLR 2018)",
+        "page": 1,
+        "total_pages": 16,
+        "section": "D IFFUSION C ONVOLUTIONAL R ECURRENT N EURAL",
+        "publication_date": "2018-02-22",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed ML Traffic Forecasting Paper (ICLR 2018) (HIGH)",
+        "document_identifier": "arXiv:1707.01926",
+        "source_url": "https://arxiv.org/pdf/1707.01926",
+        "file_path": "data/knowledge/raw/research_papers/dcrnn_traffic_forecasting_li_2018.pdf",
+        "file_format": "pdf",
+        "sha256": "032c978ebeb9af9d06b90dfa2715d32918d93c35308a35f73389e0ff76fb0703",
+        "file_size_bytes": 4282812,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 2,
+      "raw_char_count": 4216,
+      "cleaned_char_count": 4182,
+      "headings": [
+        "M ETHODOLOGY"
+      ],
+      "active_section": "M ETHODOLOGY",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "the traffic data. Most recently, deep learning models for traffic forecasting have been developed\nin Lv et al. (2015); Yu et al. (2017b), but without considering the spatial structure. Wu & Tan (2016)\nand Ma et al. (2017) model the spatial correlation with Convolutional Neural Networks (CNN), but\nthe spatial structure is in the Euclidean space (e.g., 2D images). Bruna et al. (2014), Defferrard et al.\n(2016) studied graph convolution, but only for undirected graphs.\nIn this work, we represent the pair-wise spatial correlations between traffic sensors using a directed\ngraph whose nodes are sensors and edge weights denote proximity between the sensor pairs measured\nby the road network distance. We model the dynamics of the traffic flow as a diffusion process and\npropose the diffusion convolution operation to capture the spatial dependency. We further propose\nDiffusion Convolutional Recurrent Neural Network (DCRNN) that integrates diffusion convolution,\nthe sequence to sequence architecture and the scheduled sampling technique. When evaluated on realworld traffic datasets, DCRNN consistently outperforms state-of-the-art traffic forecasting baselines\nby a large margin. In summary:\n\u2022 We study the traffic forecasting problem and model the spatial dependency of traffic as\na diffusion process on a directed graph. We propose diffusion convolution, which has an\nintuitive interpretation and can be computed efficiently.\n\u2022 We propose Diffusion Convolutional Recurrent Neural Network (DCRNN), a holistic approach that captures both spatial and temporal dependencies among time series using\ndiffusion convolution and the sequence to sequence learning framework together with scheduled sampling. DCRNN is not limited to transportation and is readily applicable to other\nspatiotemporal forecasting tasks.\n\u2022 We conducted extensive experiments on two large-scale real-world datasets, and the proposed\napproach obtains significant improvement over state-of-the-art baseline methods.\nMETHODOLOGY\nWe formalize the learning problem of spatiotemporal traffic forecasting and describe how to model\nthe dependency structures using diffusion convolutional recurrent neural network.\n2.1\nTRAFFIC FORECASTING PROBLEM\nThe goal of traffic forecasting is to predict the future traffic speed given previously observed traffic\nflow from N correlated sensors on the road network. We can represent the sensor network as a\nweighted directed graph G = (V, E, W ), where V is a set of nodes |V| = N, E is a set of edges and\nW \u2208RN\u00d7N is a weighted adjacency matrix representing the nodes proximity (e.g., a function of\ntheir road network distance). Denote the traffic flow observed on G as a graph signal X \u2208RN\u00d7P ,\nwhere P is the number of features of each node (e.g., velocity, volume). Let X(t) represent the graph\nsignal observed at time t, the traffic forecasting problem aims to learn a function h(\u00b7) that maps T \u2032\nhistorical graph signals to future T graph signals, given a graph G:\n[X(t\u2212T \u2032+1), \u00b7 \u00b7 \u00b7 , X(t); G]\nh(\u00b7)\n\u2212\u2212\u2192[X(t+1), \u00b7 \u00b7 \u00b7 , X(t+T )]\n2.2\nSPATIAL DEPENDENCY MODELING\nWe model the spatial dependency by relating traffic flow to a diffusion process, which explicitly\ncaptures the stochastic nature of traffic dynamics. This diffusion process is characterized by a\nrandom walk on G with restart probability \u03b1 \u2208[0, 1], and a state transition matrix D\u22121\nO W . Here\nDO = diag(W 1) is the out-degree diagonal matrix, and 1 \u2208RN denotes the all one vector. After\nmany time steps, such Markov process converges to a stationary distribution P \u2208RN\u00d7N whose ith\nrow Pi,: \u2208RN represents the likelihood of diffusion from node vi \u2208V, hence the proximity w.r.t.\nthe node vi. The following Lemma provides a closed form solution for the stationary distribution.\nLemma 2.1. (Teng et al., 2016) The stationary distribution of the diffusion process can be represented\nas a weighted combination of infinite random walks on the graph, and be calculated in closed form:\nP =\n\u221e\nX\nk=0\n\u03b1(1 \u2212\u03b1)k D\u22121\nO W\nk\n(1)\nwhere k is the diffusion step. In practice, we use a finite K-step truncation of the diffusion process\nand assign a trainable weight to each step. We also include the reversed direction diffusion process,",
+      "metadata": {
+        "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+        "source": "arXiv / ICLR 2018 Open-Access Preprint",
+        "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting (Li et al., ICLR 2018)",
+        "page": 2,
+        "total_pages": 16,
+        "section": "M ETHODOLOGY",
+        "publication_date": "2018-02-22",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed ML Traffic Forecasting Paper (ICLR 2018) (HIGH)",
+        "document_identifier": "arXiv:1707.01926",
+        "source_url": "https://arxiv.org/pdf/1707.01926",
+        "file_path": "data/knowledge/raw/research_papers/dcrnn_traffic_forecasting_li_2018.pdf",
+        "file_format": "pdf",
+        "sha256": "032c978ebeb9af9d06b90dfa2715d32918d93c35308a35f73389e0ff76fb0703",
+        "file_size_bytes": 4282812,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 3,
+      "raw_char_count": 3606,
+      "cleaned_char_count": 3560,
+      "headings": [],
+      "active_section": "M ETHODOLOGY",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "such that the bidirectional diffusion offers the model more flexibility to capture the influence from\nboth the upstream and the downstream traffic.\nDiffusion Convolution\nThe resulted diffusion convolution operation over a graph signal X \u2208\nRN\u00d7P and a filter f\u03b8 is defined as:\nX:,p \u22c6G f\u03b8 =\nK\u22121\nX\nk=0\n\n\u03b8k,1\nD\u22121\nO W\nk + \u03b8k,2\nD\u22121\nI W \u22bak\nX:,p\nfor p \u2208{1, \u00b7 \u00b7 \u00b7 , P}\n(2)\nwhere \u03b8 \u2208RK\u00d72 are the parameters for the filter and D\u22121\nO W , D\u22121\nI W \u22barepresent the transition\nmatrices of the diffusion process and the reverse one, respectively. In general, computing the\nconvolution can be expensive. However, if G is sparse, Equation 2 can be calculated efficiently using\nO(K) recursive sparse-dense matrix multiplication with total time complexity O(K|E|) \u226aO(N 2).\nSee Appendix B for more detail.\nDiffusion Convolutional Layer\nWith the convolution operation defined in Equation 2, we can\nbuild a diffusion convolutional layer that maps P-dimensional features to Q-dimensional outputs.\nDenote the parameter tensor as \u0398 \u2208RQ\u00d7P \u00d7K\u00d72 = [\u03b8]q,p, where \u0398q,p,:,: \u2208RK\u00d72 parameterizes\nthe convolutional filter for the pth input and the qth output. The diffusion convolutional layer is thus:\nH:,q = a\nP\nX\np=1\nX:,p \u22c6G f\u0398q,p,:,:\n!\nfor q \u2208{1, \u00b7 \u00b7 \u00b7 , Q}\n(3)\nwhere X \u2208RN\u00d7P is the input, H \u2208RN\u00d7Q is the output, {f\u0398q,p,,:} are the filters and a is the\nactivation function (e.g., ReLU, Sigmoid). Diffusion convolutional layer learns the representations\nfor graph structured data and we can train it using stochastic gradient based method.\nRelation with Spectral Graph Convolution\nDiffusion convolution is defined on both directed and\nundirected graphs. When applied to undirected graphs, we show that many existing graph structured\nconvolutional operations including the popular spectral graph convolution, i.e., ChebNet (Defferrard\net al., 2016), can be considered as a special case of diffusion convolution (up to a similarity transformation). Let D denote the degree matrix, and L = D\u22121\n2 (D \u2212W )D\u22121\n2 be the normalized graph\nLaplacian, the following Proposition demonstrates the connection.\nProposition 2.2. The spectral graph convolution defined as\nX:,p \u22c6G f\u03b8 = \u03a6 F(\u03b8) \u03a6\u22baX:,p\nwith eigenvalue decomposition L = \u03a6\u039b\u03a6\u22baand F(\u03b8) = PK\u22121\n\u03b8k\u039bk, is equivalent to graph\ndiffusion convolution up to a similarity transformation, when the graph G is undirected.\nProof. See Appendix C.\n2.3\nTEMPORAL DYNAMICS MODELING\nWe leverage the recurrent neural networks (RNNs) to model the temporal dependency. In particular,\nwe use Gated Recurrent Units (GRU) (Chung et al., 2014), which is a simple yet powerful variant of\nRNNs. We replace the matrix multiplications in GRU with the diffusion convolution, which leads to\nour proposed Diffusion Convolutional Gated Recurrent Unit (DCGRU).\nr(t) =\n\u03c3(\u0398r \u22c6G [X(t), H(t\u22121)] + br)\nu(t) = \u03c3(\u0398u \u22c6G [X(t), H(t\u22121)] + bu)\nC(t) =\ntanh(\u0398C \u22c6G\n\nX(t), (r(t) \u2299H(t\u22121))\n\n+ bc)\nH(t) = u(t) \u2299H(t\u22121) + (1 \u2212u(t)) \u2299C(t)\nwhere X(t), H(t) denote the input and output of at time t, r(t), u(t) are reset gate and update gate at\ntime t, respectively. \u22c6G denotes the diffusion convolution defined in Equation 2 and \u0398r, \u0398u, \u0398C are\nparameters for the corresponding filters. Similar to GRU, DCGRU can be used to build recurrent\nneural network layers and be trained using backpropagation through time.\nIn multiple step ahead forecasting, we employ the Sequence to Sequence architecture (Sutskever\net al., 2014). Both the encoder and the decoder are recurrent neural networks with DCGRU. During\ntraining, we feed the historical time series into the encoder and use its final states to initialize the",
+      "metadata": {
+        "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+        "source": "arXiv / ICLR 2018 Open-Access Preprint",
+        "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting (Li et al., ICLR 2018)",
+        "page": 3,
+        "total_pages": 16,
+        "section": "M ETHODOLOGY",
+        "publication_date": "2018-02-22",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed ML Traffic Forecasting Paper (ICLR 2018) (HIGH)",
+        "document_identifier": "arXiv:1707.01926",
+        "source_url": "https://arxiv.org/pdf/1707.01926",
+        "file_path": "data/knowledge/raw/research_papers/dcrnn_traffic_forecasting_li_2018.pdf",
+        "file_format": "pdf",
+        "sha256": "032c978ebeb9af9d06b90dfa2715d32918d93c35308a35f73389e0ff76fb0703",
+        "file_size_bytes": 4282812,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 4,
+      "raw_char_count": 3917,
+      "cleaned_char_count": 3867,
+      "headings": [
+        "...",
+        "R ELATED W ORK"
+      ],
+      "active_section": "...",
+      "image_count": 273,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [
+        {
+          "page_number": 4,
+          "table_index": 0,
+          "headers": [
+            "... ... ...",
+            "... .. ."
+          ],
+          "rows": [],
+          "markdown": "| ... ... ... | ... .. . |\n| --- | --- |"
+        },
+        {
+          "page_number": 4,
+          "table_index": 1,
+          "headers": [
+            "... ... ...",
+            "... ... .."
+          ],
+          "rows": [],
+          "markdown": "| ... ... ... | ... ... .. |\n| --- | --- |"
+        }
+      ],
+      "cleaned_text": "\u00b7\n......\nDiffusion Convolutional\nRecurrent Layer\nInput Graph\nSignals\n...\n.........\nEncoder\n.........\n.........\nDecoder\nPredictions\nCopy States\n<GO>\nTime\nDelay =1\nDiffusion Convolutional\nRecurrent Layer\nDiffusion Convolutional\nRecurrent Layer\nDiffusion Convolutional\nRecurrent Layer\nFigure 2: System architecture for the Diffusion Convolutional Recurrent Neural Network designed\nfor spatiotemporal traffic forecasting. The historical time series are fed into an encoder whose final\nstates are used to initialize the decoder. The decoder makes predictions based on either previous\nground truth or the model output.\ndecoder. The decoder generates predictions given previous ground truth observations. At testing time,\nground truth observations are replaced by predictions generated by the model itself. The discrepancy\nbetween the input distributions of training and testing can cause degraded performance. To mitigate\nthis issue, we integrate scheduled sampling (Bengio et al., 2015) into the model, where we feed the\nmodel with either the ground truth observation with probability \u03b5i or the prediction by the model with\nprobability 1 \u2212\u03b5i at the ith iteration. During the training process, \u03b5i gradually decreases to 0 to allow\nthe model to learn the testing distribution.\nWith both spatial and temporal modeling, we build a Diffusion Convolutional Recurrent Neural\nNetwork (DCRNN). The model architecture of DCRNN is shown in Figure 2. The entire network is\ntrained by maximizing the likelihood of generating the target future time series using backpropagation\nthrough time. DCRNN is able to capture spatiotemporal dependencies among time series and can be\napplied to various spatiotemporal forecasting problems.\nRELATED WORK\nTraffic forecasting is a classic problem in transportation and operational research which are primarily\nbased on queuing theory and simulations (Drew, 1968). Data-driven approaches for traffic forecasting\nhave received considerable attention, and more details can be found in a recent survey paper (Vlahogianni et al., 2014) and the references therein. However, existing machine learning models either\nimpose strong stationary assumptions on the data (e.g., auto-regressive model) or fail to account for\nhighly non-linear temporal dependency (e.g., latent space model Yu et al. (2016); Deng et al. (2016)).\nDeep learning models deliver new promise for time series forecasting problem. For example, in Yu\net al. (2017b); Laptev et al. (2017), the authors study time series forecasting using deep Recurrent\nNeural Networks (RNN). Convolutional Neural Networks (CNN) have also been applied to traffic\nforecasting. Zhang et al. (2016; 2017) convert the road network to a regular 2-D grid and apply\ntraditional CNN to predict crowd flow. Cheng et al. (2017) propose DeepTransport which models the\nspatial dependency by explicitly collecting upstream and downstream neighborhood roads for each\nindividual road and then conduct convolution on these neighborhoods respectively.\nRecently, CNN has been generalized to arbitrary graphs based on the spectral graph theory. Graph\nconvolutional neural networks (GCN) are first introduced in Bruna et al. (2014), which bridges the\nspectral graph theory and deep neural networks. Defferrard et al. (2016) propose ChebNet which\nimproves GCN with fast localized convolutions filters. Kipf & Welling (2017) simplify ChebNet\nand achieve state-of-the-art performance in semi-supervised classification tasks. Seo et al. (2016)\ncombine ChebNet with Recurrent Neural Networks (RNN) for structured sequence modeling. Yu\net al. (2017a) model the sensor network as a undirected graph and applied ChebNet and convolutional\nsequence model (Gehring et al., 2017) to do forecasting. One limitation of the mentioned spectral\nbased convolutions is that they generally require the graph to be undirected to calculate meaningful",
+      "metadata": {
+        "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+        "source": "arXiv / ICLR 2018 Open-Access Preprint",
+        "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting (Li et al., ICLR 2018)",
+        "page": 4,
+        "total_pages": 16,
+        "section": "...",
+        "publication_date": "2018-02-22",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed ML Traffic Forecasting Paper (ICLR 2018) (HIGH)",
+        "document_identifier": "arXiv:1707.01926",
+        "source_url": "https://arxiv.org/pdf/1707.01926",
+        "file_path": "data/knowledge/raw/research_papers/dcrnn_traffic_forecasting_li_2018.pdf",
+        "file_format": "pdf",
+        "sha256": "032c978ebeb9af9d06b90dfa2715d32918d93c35308a35f73389e0ff76fb0703",
+        "file_size_bytes": 4282812,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 5,
+      "raw_char_count": 3764,
+      "cleaned_char_count": 3719,
+      "headings": [
+        "E XPERIMENTS"
+      ],
+      "active_section": "E XPERIMENTS",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [
+        {
+          "page_number": 5,
+          "table_index": 0,
+          "headers": [
+            "",
+            "T",
+            "Metric",
+            "HA ARIMA VAR SVR FNN FC-LSTM DCRNN Kal"
+          ],
+          "rows": [
+            [
+              "MAE 4.16 3.99 4.42 3.99 3.99 3.44 2.77 15 min RMSE 7.80 8.21 7.89 8.45 7.94 6.30 5.38 MAPE 13.0% 9.6% 10.2% 9.3% 9.9% 9.6% 7.3% METR-LA MAE 4.16 5.15 5.41 5.05 4.23 3.77 3.15 30 min RMSE 7.80 10.45 9.13 10.87 8.17 7.23 6.45 MAPE 13.0% 12.7% 12.7% 12.1% 12.9% 10.9% 8.8% MAE 4.16 6.90 6.52 6.72 4.49 4.37 3.60 1 hour RMSE 7.80 13.23 10.11 13.76 8.69 8.69 7.59 MAPE 13.0% 17.4% 15.8% 16.7% 14.0% 13.2% 10.5%",
+              "",
+              "",
+              ""
+            ],
+            [
+              "MAE 2.88 1.62 1.74 1.85 2.20 2.05 1.38 15 min RMSE 5.59 3.30 3.16 3.59 4.42 4.19 2.95 MAPE 6.8% 3.5% 3.6% 3.8% 5.19% 4.8% 2.9% PEMS-BAY MAE 2.88 2.33 2.32 2.48 2.30 2.20 1.74 30 min RMSE 5.59 4.76 4.25 5.18 4.63 4.55 3.97 MAPE 6.8% 5.4% 5.0% 5.5% 5.43% 5.2% 3.9% MAE 2.88 3.38 2.93 3.28 2.46 2.37 2.07 1 hour RMSE 5.59 6.50 5.44 7.08 4.98 4.96 4.74 MAPE 6.8% 8.3% 6.5% 8.0% 5.89% 5.7% 4.9%",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "30 min",
+              "MAE RMSE MAPE",
+              "2.88 2.33 2.32 2.48 2.30 2.20 1.74 5.59 4.76 4.25 5.18 4.63 4.55 3.97 6.8% 5.4% 5.0% 5.5% 5.43% 5.2% 3.9%"
+            ],
+            [
+              "",
+              "1 hour",
+              "MAE RMSE MAPE",
+              "2.88 3.38 2.93 3.28 2.46 2.37 2.07 5.59 6.50 5.44 7.08 4.98 4.96 4.74 6.8% 8.3% 6.5% 8.0% 5.89% 5.7% 4.9%"
+            ]
+          ],
+          "markdown": "|  | T | Metric | HA ARIMA VAR SVR FNN FC-LSTM DCRNN Kal |\n| --- | --- | --- | --- |\n| MAE 4.16 3.99 4.42 3.99 3.99 3.44 2.77 15 min RMSE 7.80 8.21 7.89 8.45 7.94 6.30 5.38 MAPE 13.0% 9.6% 10.2% 9.3% 9.9% 9.6% 7.3% METR-LA MAE 4.16 5.15 5.41 5.05 4.23 3.77 3.15 30 min RMSE 7.80 10.45 9.13 10.87 8.17 7.23 6.45 MAPE 13.0% 12.7% 12.7% 12.1% 12.9% 10.9% 8.8% MAE 4.16 6.90 6.52 6.72 4.49 4.37 3.60 1 hour RMSE 7.80 13.23 10.11 13.76 8.69 8.69 7.59 MAPE 13.0% 17.4% 15.8% 16.7% 14.0% 13.2% 10.5% |  |  |  |\n| MAE 2.88 1.62 1.74 1.85 2.20 2.05 1.38 15 min RMSE 5.59 3.30 3.16 3.59 4.42 4.19 2.95 MAPE 6.8% 3.5% 3.6% 3.8% 5.19% 4.8% 2.9% PEMS-BAY MAE 2.88 2.33 2.32 2.48 2.30 2.20 1.74 30 min RMSE 5.59 4.76 4.25 5.18 4.63 4.55 3.97 MAPE 6.8% 5.4% 5.0% 5.5% 5.43% 5.2% 3.9% MAE 2.88 3.38 2.93 3.28 2.46 2.37 2.07 1 hour RMSE 5.59 6.50 5.44 7.08 4.98 4.96 4.74 MAPE 6.8% 8.3% 6.5% 8.0% 5.89% 5.7% 4.9% |  |  |  |\n|  | 30 min | MAE RMSE MAPE | 2.88 2.33 2.32 2.48 2.30 2.20 1.74 5.59 4.76 4.25 5.18 4.63 4.55 3.97 6.8% 5.4% 5.0% 5.5% 5.43% 5.2% 3.9% |\n|  | 1 hour | MAE RMSE MAPE | 2.88 3.38 2.93 3.28 2.46 2.37 2.07 5.59 6.50 5.44 7.08 4.98 4.96 4.74 6.8% 8.3% 6.5% 8.0% 5.89% 5.7% 4.9% |"
+        }
+      ],
+      "cleaned_text": "Table 1: Performance comparison of different approaches for traffic speed forecasting. DCRNN\nachieves the best performance with all three metrics for all forecasting horizons, and the advantage\nbecomes more evident with the increase of the forecasting horizon.\nT\nMetric\nHA\nARIMAKal\nVAR\nSVR\nFNN\nFC-LSTM\nDCRNN\nMETR-LA\n15 min\nMAE\n4.16\n3.99\n4.42\n3.99\n3.99\n3.44\n2.77\nRMSE\n7.80\n8.21\n7.89\n8.45\n7.94\n6.30\n5.38\nMAPE\n13.0%\n9.6%\n10.2%\n9.3%\n9.9%\n9.6%\n7.3%\n30 min\nMAE\n4.16\n5.15\n5.41\n5.05\n4.23\n3.77\n3.15\nRMSE\n7.80\n10.45\n9.13\n10.87\n8.17\n7.23\n6.45\nMAPE\n13.0%\n12.7%\n12.7%\n12.1%\n12.9%\n10.9%\n8.8%\n1 hour\nMAE\n4.16\n6.90\n6.52\n6.72\n4.49\n4.37\n3.60\nRMSE\n7.80\n13.23\n10.11\n13.76\n8.69\n8.69\n7.59\nMAPE\n13.0%\n17.4%\n15.8%\n16.7%\n14.0%\n13.2%\n10.5%\nPEMS-BAY\n15 min\nMAE\n2.88\n1.62\n1.74\n1.85\n2.20\n2.05\n1.38\nRMSE\n5.59\n3.30\n3.16\n3.59\n4.42\n4.19\n2.95\nMAPE\n6.8%\n3.5%\n3.6%\n3.8%\n5.19%\n4.8%\n2.9%\n30 min\nMAE\n2.88\n2.33\n2.32\n2.48\n2.30\n2.20\n1.74\nRMSE\n5.59\n4.76\n4.25\n5.18\n4.63\n4.55\n3.97\nMAPE\n6.8%\n5.4%\n5.0%\n5.5%\n5.43%\n5.2%\n3.9%\n1 hour\nMAE\n2.88\n3.38\n2.93\n3.28\n2.46\n2.37\n2.07\nRMSE\n5.59\n6.50\n5.44\n7.08\n4.98\n4.96\n4.74\nMAPE\n6.8%\n8.3%\n6.5%\n8.0%\n5.89%\n5.7%\n4.9%\nspectral decomposition. Going from spectral domain to vertex domain, Atwood & Towsley (2016)\npropose diffusion-convolutional neural network (DCNN) which defines convolution as a diffusion\nprocess across each node in a graph-structured input. Hechtlinger et al. (2017) propose GraphCNN to\ngeneralize convolution to graph by convolving every node with its p nearest neighbors. However,\nboth these methods do not consider the temporal dynamics and mainly deal with static graph settings.\nOur approach is different from all those methods due to both the problem settings and the formulation\nof the convolution on the graph. We model the sensor network as a weighted directed graph which\nis more realistic than grid or undirected graph. Besides, the proposed convolution is defined using\nbidirectional graph random walk and is further integrated with the sequence to sequence learning\nframework as well as the scheduled sampling to model the long-term temporal dependency.\nEXPERIMENTS\nWe conduct experiments on two real-world large-scale datasets: (1) METR-LA This traffic dataset\ncontains traffic information collected from loop detectors in the highway of Los Angeles County (Jagadish et al., 2014). We select 207 sensors and collect 4 months of data ranging from Mar 1st 2012\nto Jun 30th 2012 for the experiment. (2) PEMS-BAY This traffic dataset is collected by California\nTransportation Agencies (CalTrans) Performance Measurement System (PeMS). We select 325\nsensors in the Bay Area and collect 6 months of data ranging from Jan 1st 2017 to May 31th 2017 for\nthe experiment. The sensor distributions of both datasets are visualized in Figure 8 in the Appendix.\nIn both of those datasets, we aggregate traffic speed readings into 5 minutes windows, and apply\nZ-Score normalization. 70% of data is used for training, 20% are used for testing while the remaining\n10% for validation. To construct the sensor graph, we compute the pairwise road network distances\nbetween sensors and build the adjacency matrix using thresholded Gaussian kernel (Shuman et al.,\n2013). Wij = exp\n\n\u2212dist(vi,vj)2\n\u03c32\n\nif dist(vi, vj) \u2264\u03ba, otherwise 0, where Wij represents the edge\nweight between sensor vi and sensor vj, dist(vi, vj) denotes the road network distance from sensor\nvi to sensor vj. \u03c3 is the standard deviation of distances and \u03ba is the threshold.\n4.1\nEXPERIMENTAL SETTINGS\nBaselines\nWe compare DCRNN1 with widely used time series regression models, including (1)\nHA: Historical Average, which models the traffic flow as a seasonal process, and uses weighted\n1The source code is available at https://github.com/liyaguang/DCRNN.",
+      "metadata": {
+        "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+        "source": "arXiv / ICLR 2018 Open-Access Preprint",
+        "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting (Li et al., ICLR 2018)",
+        "page": 5,
+        "total_pages": 16,
+        "section": "E XPERIMENTS",
+        "publication_date": "2018-02-22",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed ML Traffic Forecasting Paper (ICLR 2018) (HIGH)",
+        "document_identifier": "arXiv:1707.01926",
+        "source_url": "https://arxiv.org/pdf/1707.01926",
+        "file_path": "data/knowledge/raw/research_papers/dcrnn_traffic_forecasting_li_2018.pdf",
+        "file_format": "pdf",
+        "sha256": "032c978ebeb9af9d06b90dfa2715d32918d93c35308a35f73389e0ff76fb0703",
+        "file_size_bytes": 4282812,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 6,
+      "raw_char_count": 3725,
+      "cleaned_char_count": 3667,
+      "headings": [
+        "Iteration",
+        "Units"
+      ],
+      "active_section": "Iteration",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [
+        {
+          "page_number": 6,
+          "table_index": 0,
+          "headers": [
+            "DCRNN-NoConv DCRNN-UniConv DCRNN",
+            ""
+          ],
+          "rows": [],
+          "markdown": "| DCRNN-NoConv DCRNN-UniConv DCRNN |  |\n| --- | --- |"
+        },
+        {
+          "page_number": 6,
+          "table_index": 1,
+          "headers": [
+            "1 Ef yer fiel rr : l m r R ur rw ith g T g. et ar",
+            "2 fe o d esp Au e s eg al n ard fu en Th al e a",
+            "3 K cts f D wi on to eri re et n lly so e b ., 2 va",
+            "4 of C dth ds -R es ssi wo eu c rfl es 0 ila",
+            "5 K R of to eg pr on rk ral on ow t h 11) ble"
+          ],
+          "rows": [],
+          "markdown": "| 1 Ef yer fiel rr : l m r R ur rw ith g T g. et ar | 2 fe o d esp Au e s eg al n ard fu en Th al e a | 3 K cts f D wi on to eri re et n lly so e b ., 2 va | 4 of C dth ds -R es ssi wo eu c rfl es 0 ila | 5 K R of to eg pr on rk ral on ow t h 11) ble |\n| --- | --- | --- | --- | --- |"
+        },
+        {
+          "page_number": 6,
+          "table_index": 2,
+          "headers": [
+            "16 nu orre r, a be nte ; (3 ses ppr k w ST et me vali end",
+            "32 # U mb sp nd r o gra ) V lin oac ith M al., ters dat ix",
+            "64 nits er ond the f fil ted AR ear hes tw hid 20 ar ion E.",
+            "128 of s t nu ter M : V su ar o h den 16) e c da"
+          ],
+          "rows": [],
+          "markdown": "| 16 nu orre r, a be nte ; (3 ses ppr k w ST et me vali end | 32 # U mb sp nd r o gra ) V lin oac ith M al., ters dat ix | 64 nits er ond the f fil ted AR ear hes tw hid 20 ar ion E. | 128 of s t nu ter M : V su ar o h den 16) e c da |\n| --- | --- | --- | --- |"
+        }
+      ],
+      "cleaned_text": "10000 20000 30000 40000 50000\n# Iteration\n2.8\n3.0\n3.2\n3.4\n3.6\n3.8\n4.0\n4.2\nValidation MAE\nDCRNN-NoConv\nDCRNN-UniConv\nDCRNN\nFigure 3:\nLearning curve for DCRNN and\nDCRNN without diffusion convolution. Removing diffusion convolution results in much higher\nvalidation error. Moreover, DCRNN with bidirectional random walk achieves the lowest validation error.\nK\n2.6\n2.8\n3.0\n3.2\n3.4\nValidation MAE\n16 32 64 128\n# Units\n2.6\n2.8\n3.0\n3.2\n3.4\nValidation MAE\nFigure 4: Effects of K and the number of units\nin each layer of DCRNN. K corresponds to the\nreception field width of the filter, and the number\nof units corresponds to the number of filters.\naverage of previous seasons as the prediction; (2) ARIMAkal: Auto-Regressive Integrated Moving\nAverage model with Kalman filter which is widely used in time series prediction; (3) VAR: Vector\nAuto-Regression (Hamilton, 1994). (4) SVR: Support Vector Regression which uses linear support\nvector machine for the regression task; The following deep neural network based approaches are also\nincluded: (5) Feed forward Neural network (FNN): Feed forward neural network with two hidden\nlayers and L2 regularization. (6) Recurrent Neural Network with fully connected LSTM hidden units\n(FC-LSTM) (Sutskever et al., 2014).\nAll neural network based approaches are implemented using Tensorflow (Abadi et al., 2016), and\ntrained using the Adam optimizer with learning rate annealing. The best hyperparameters are chosen\nusing the Tree-structured Parzen Estimator (TPE) (Bergstra et al., 2011) on the validation dataset.\nDetailed parameter settings for DCRNN as well as baselines are available in Appendix E.\n4.2\nTRAFFIC FORECASTING PERFORMANCE COMPARISON\nTable 1 shows the comparison of different approaches for 15 minutes, 30 minutes and 1 hour ahead\nforecasting on both datasets. These methods are evaluated based on three commonly used metrics in\ntraffic forecasting, including (1) Mean Absolute Error (MAE), (2) Mean Absolute Percentage Error\n(MAPE), and (3) Root Mean Squared Error (RMSE). Missing values are excluded in calculating\nthese metrics. Detailed formulations of these metrics are provided in Appendix E.2. We observe the\nfollowing phenomenon in both of these datasets. (1) RNN-based methods, including FC-LSTM and\nDCRNN, generally outperform other baselines which emphasizes the importance of modeling the\ntemporal dependency. (2) DCRNN achieves the best performance regarding all the metrics for all\nforecasting horizons, which suggests the effectiveness of spatiotemporal dependency modeling. (3)\nDeep neural network based methods including FNN, FC-LSTM and DCRNN, tend to have better\nperformance than linear baselines for long-term forecasting, e.g., 1 hour ahead. This is because the\ntemporal dependency becomes increasingly non-linear with the growth of the horizon. Besides, as\nthe historical average method does not depend on short-term data, its performance is invariant to the\nsmall increases in the forecasting horizon.\nNote that, traffic forecasting on the METR-LA (Los Angeles, which is known for its complicated\ntraffic conditions) dataset is more challenging than that in the PEMS-BAY (Bay Area) dataset. Thus\nwe use METR-LA as the default dataset for following experiments.\n4.3\nEFFECT OF SPATIAL DEPENDENCY MODELING\nTo further investigate the effect of spatial dependency modeling, we compare DCRNN with the\nfollowing variants: (1) DCRNN-NoConv, which ignores spatial dependency by replacing the transition\nmatrices in the diffusion convolution (Equation 2) with identity matrices. This essentially means the\nforecasting of a sensor can be only be inferred from its own historical readings; (2) DCRNN-UniConv,",
+      "metadata": {
+        "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+        "source": "arXiv / ICLR 2018 Open-Access Preprint",
+        "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting (Li et al., ICLR 2018)",
+        "page": 6,
+        "total_pages": 16,
+        "section": "Iteration",
+        "publication_date": "2018-02-22",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed ML Traffic Forecasting Paper (ICLR 2018) (HIGH)",
+        "document_identifier": "arXiv:1707.01926",
+        "source_url": "https://arxiv.org/pdf/1707.01926",
+        "file_path": "data/knowledge/raw/research_papers/dcrnn_traffic_forecasting_li_2018.pdf",
+        "file_format": "pdf",
+        "sha256": "032c978ebeb9af9d06b90dfa2715d32918d93c35308a35f73389e0ff76fb0703",
+        "file_size_bytes": 4282812,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 7,
+      "raw_char_count": 3149,
+      "cleaned_char_count": 3105,
+      "headings": [
+        "1 Hour"
+      ],
+      "active_section": "1 Hour",
+      "image_count": 1,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [
+        {
+          "page_number": 7,
+          "table_index": 0,
+          "headers": [
+            "15 min 30 min 1 hour MAE RMSE MAPE MAE RMSE MAPE MAE RMSE MAPE DCRNN 2.77 5.38 7.3% 3.15 6.45 8.8% 3.60 7.60 10.5% GCRNN 2.80 5.51 7.5% 3.24 6.74 9.0% 3.81 8.16 10.9% 4.5 DCNN DCRNN-SEQ DCRNN 4.0 3.5 MAE 3.0 2.5 2.0 15 Min 30 Min 1 Hour Horizon Figure 5: Performance comparison for dif- ferent DCRNN variants. DCRNN, with the",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "15 min 30 min 1 hour",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "rows": [
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "MAE RMSE MAPE",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "MAE RMSE MAPE",
+              "MAE RMSE MAPE"
+            ],
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "DCRNN 2.77 5.38 7.3% 3.15 6.45 8.8% 3.60 7.60 10.5% GCRNN 2.80 5.51 7.5% 3.24 6.74 9.0% 3.81 8.16 10.9%",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "DCNN DCRNN-SEQ DCRNN 15 Min 30 Min 1 Hour Horizon : Performance comparison for dif- CRNN variants. DCRNN, with the",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              "4.",
+              "5",
+              "",
+              "",
+              "DC",
+              "NN",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "DC",
+              "RN",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "1 : P CR",
+              "5 Mi erf NN",
+              "n or v",
+              "ma ari",
+              "3 H nce ant",
+              "0 Mi orizo co s.",
+              "n n m DC",
+              "pa R",
+              "1 riso NN",
+              "Hou n f , w",
+              "r or ith",
+              "",
+              ""
+            ]
+          ],
+          "markdown": "| 15 min 30 min 1 hour MAE RMSE MAPE MAE RMSE MAPE MAE RMSE MAPE DCRNN 2.77 5.38 7.3% 3.15 6.45 8.8% 3.60 7.60 10.5% GCRNN 2.80 5.51 7.5% 3.24 6.74 9.0% 3.81 8.16 10.9% 4.5 DCNN DCRNN-SEQ DCRNN 4.0 3.5 MAE 3.0 2.5 2.0 15 Min 30 Min 1 Hour Horizon Figure 5: Performance comparison for dif- ferent DCRNN variants. DCRNN, with the |  |  |  |  |  |  |  |  | 15 min 30 min 1 hour |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  |  |  | MAE RMSE MAPE |  |  |  |  |  |  |  | MAE RMSE MAPE | MAE RMSE MAPE |\n|  |  |  |  |  |  | DCRNN 2.77 5.38 7.3% 3.15 6.45 8.8% 3.60 7.60 10.5% GCRNN 2.80 5.51 7.5% 3.24 6.74 9.0% 3.81 8.16 10.9% |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  | DCNN DCRNN-SEQ DCRNN 15 Min 30 Min 1 Hour Horizon : Performance comparison for dif- CRNN variants. DCRNN, with the |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  | 4. | 5 |  |  | DC | NN |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  | DC | RN |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  | 1 : P CR | 5 Mi erf NN | n or v | ma ari | 3 H nce ant | 0 Mi orizo co s. | n n m DC | pa R | 1 riso NN | Hou n f , w | r or ith |  |  |"
+        }
+      ],
+      "cleaned_text": "Table 2: Performance comparison for DCRNN and GCRNN on the METRA-LA dataset.\n15 min\n30 min\n1 hour\nMAE\nRMSE\nMAPE\nMAE\nRMSE\nMAPE\nMAE\nRMSE\nMAPE\nDCRNN\n2.77\n5.38\n7.3%\n3.15\n6.45\n8.8%\n3.60\n7.60\n10.5%\nGCRNN\n2.80\n5.51\n7.5%\n3.24\n6.74\n9.0%\n3.81\n8.16\n10.9%\n15 Min\n30 Min\n1 Hour\nHorizon\n2.0\n2.5\n3.0\n3.5\n4.0\n4.5\nMAE\nDCNN\nDCRNN-SEQ\nDCRNN\nFigure 5: Performance comparison for different DCRNN variants. DCRNN, with the\nsequence to sequence framework and scheduled sampling, achieves the lowest MAE on\nthe validation dataset. The advantage becomes more clear with the increase of the\nforecasting horizon.\nFigure 6: Traffic time series forecasting visualization.\nDCRNN generates smooth prediction and is usually\nbetter at predict the start and end of peak hours.\nwhich only uses the forward random walk transition matrix for diffusion convolution; Figure 3 shows\nthe learning curves of these three models with roughly the same number of parameters. Without\ndiffusion convolution, DCRNN-NoConv has much higher validation error. Moreover, DCRNN\nachieves the lowest validation error which shows the effectiveness of using bidirectional random\nwalk. The intuition is that the bidirectional random walk gives the model the ability and flexibility to\ncapture the influence from both the upstream and the downstream traffic.\nTo investigate the effect of graph construction, we construct a undirected graph by setting c\nWij =\nc\nWji = max(Wij, Wji), where c\nW is the new symmetric weight matrix. Then we develop a variant\nof DCRNN denotes GCRNN, which uses the sequence to sequence learning with ChebNet graph\nconvolution (Equation 5) with roughly the same amount of parameters. Table 2 shows the comparison\nbetween DCRNN and GCRNN in the METR-LA dataset. DCRNN consistently outperforms GCRNN.\nThe intuition is that directed graph better captures the asymmetric correlation between traffic sensors.\nFigure 4 shows the effects of different parameters. K roughly corresponds to the size of filters\u2019\nreception fields while the number of units corresponds to the number of filters. Larger K enables\nthe model to capture broader spatial dependency at the cost of increasing learning complexity. We\nobserve that with the increase of K, the error on the validation dataset first quickly decrease, and\nthen slightly increase. Similar behavior is observed for varying the number of units.\n4.4\nEFFECT OF TEMPORAL DEPENDENCY MODELING\nTo evaluate the effect of temporal modeling including the sequence to sequence framework as well\nas the scheduled sampling mechanism, we further design three variants of DCRNN: (1) DCNN: in\nwhich we concatenate the historical observations as a fixed length vector and feed it into stacked\ndiffusion convolutional layers to predict the future time series. We train a single model for one step\nahead prediction, and feed the previous prediction into the model as input to perform multiple steps\nahead prediction. (2) DCRNN-SEQ: which uses the encoder-decoder sequence to sequence learning\nframework to perform multiple steps ahead forecasting. (3) DCRNN: similar to DCRNN-SEQ except\nfor adding scheduled sampling.",
+      "metadata": {
+        "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+        "source": "arXiv / ICLR 2018 Open-Access Preprint",
+        "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting (Li et al., ICLR 2018)",
+        "page": 7,
+        "total_pages": 16,
+        "section": "1 Hour",
+        "publication_date": "2018-02-22",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed ML Traffic Forecasting Paper (ICLR 2018) (HIGH)",
+        "document_identifier": "arXiv:1707.01926",
+        "source_url": "https://arxiv.org/pdf/1707.01926",
+        "file_path": "data/knowledge/raw/research_papers/dcrnn_traffic_forecasting_li_2018.pdf",
+        "file_format": "pdf",
+        "sha256": "032c978ebeb9af9d06b90dfa2715d32918d93c35308a35f73389e0ff76fb0703",
+        "file_size_bytes": 4282812,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 8,
+      "raw_char_count": 3598,
+      "cleaned_char_count": 3556,
+      "headings": [
+        "C ONCLUSION"
+      ],
+      "active_section": "C ONCLUSION",
+      "image_count": 6,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "center\nMax\nMin\nFigure 7: Visualization of learned localized filters centered at different nodes with K = 3 on the\nMETR-LA dataset. The star denotes the center, and the colors represent the weights. We observe that\nweights are localized around the center, and diffuse alongside the road network.\nFigure 5 shows the comparison of those four methods with regards to MAE for different forecasting\nhorizons. We observe that: (1) DCRNN-SEQ outperforms DCNN by a large margin which conforms\nthe importance of modeling temporal dependency. (2) DCRNN achieves the best result, and its\nsuperiority becomes more evident with the increase of the forecasting horizon. This is mainly because\nthe model is trained to deal with its mistakes during multiple steps ahead prediction and thus suffers\nless from the problem of error propagation. We also train a model that always been fed its output as\ninput for multiple steps ahead prediction. However, its performance is much worse than all the three\nvariants which emphasizes the importance of scheduled sampling.\n4.5\nMODEL INTERPRETATION\nTo better understand the model, we visualize forecasting results as well as learned filters. Figure 6\nshows the visualization of 1 hour ahead forecasting. We have the following observations: (1)\nDCRNN generates smooth prediction of the mean when small oscillation exists in the traffic speeds\n(Figure 6(a)). This reflects the robustness of the model. (2) DCRNN is more likely to accurately\npredict abrupt changes in the traffic speed than baseline methods (e.g., FC-LSTM). As shown in\nFigure 6(b), DCRNN predicts the start and the end of the peak hours. This is because DCRNN\ncaptures the spatial dependency, and is able to utilize the speed changes in neighborhood sensors\nfor more accurate forecasting. Figure 7 visualizes examples of learned filters centered at different\nnodes. The star denotes the center, and colors denote the weights. We can observe that (1) weights\nare well localized around the center, and (2) the weights diffuse based on road network distance.\nMore visualizations are provided in Appendix F.\nCONCLUSION\nIn this paper, we formulated the traffic prediction on road network as a spatiotemporal forecasting\nproblem, and proposed the diffusion convolutional recurrent neural network that captures the spatiotemporal dependencies. Specifically, we use bidirectional graph random walk to model spatial\ndependency and recurrent neural network to capture the temporal dynamics. We further integrated the\nencoder-decoder architecture and the scheduled sampling technique to improve the performance for\nlong-term forecasting. When evaluated on two large-scale real-world traffic datasets, our approach\nobtained significantly better prediction than baselines. For future work, we will investigate the\nfollowing two aspects (1) applying the proposed model to other spatial-temporal forecasting tasks;\n(2) modeling the spatiotemporal dependency when the underlying graph structure is evolving, e.g.,\nthe K nearest neighbor graph for moving objects.\nACKNOWLEDGMENTS\nThis research has been funded in part by NSF grants CNS-1461963, IIS-1254206, IIS-1539608,\nCaltrans-65A0533, the USC Integrated Media Systems Center (IMSC), and the USC METRANS\nTransportation Center. Any opinions, findings, and conclusions or recommendations expressed in\nthis material are those of the authors and do not necessarily reflect the views of any of the sponsors\nsuch as NSF. Also, the authors would like to thank Shang-Hua Teng, Dehua Cheng and Siyang Li for\nhelpful discussions and comments.",
+      "metadata": {
+        "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+        "source": "arXiv / ICLR 2018 Open-Access Preprint",
+        "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting (Li et al., ICLR 2018)",
+        "page": 8,
+        "total_pages": 16,
+        "section": "C ONCLUSION",
+        "publication_date": "2018-02-22",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed ML Traffic Forecasting Paper (ICLR 2018) (HIGH)",
+        "document_identifier": "arXiv:1707.01926",
+        "source_url": "https://arxiv.org/pdf/1707.01926",
+        "file_path": "data/knowledge/raw/research_papers/dcrnn_traffic_forecasting_li_2018.pdf",
+        "file_format": "pdf",
+        "sha256": "032c978ebeb9af9d06b90dfa2715d32918d93c35308a35f73389e0ff76fb0703",
+        "file_size_bytes": 4282812,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 9,
+      "raw_char_count": 3397,
+      "cleaned_char_count": 3364,
+      "headings": [
+        "R EFERENCES"
+      ],
+      "active_section": "R EFERENCES",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "REFERENCES\nMart \u0301\u0131n Abadi et al. Tensorflow: Large-scale machine learning on heterogeneous distributed systems.\narXiv preprint arXiv:1603.04467, 2016.\nJames Atwood and Don Towsley. Diffusion-convolutional neural networks. In Advances in Neural\nInformation Processing Systems, pp. 1993\u20132001, 2016.\nSamy Bengio, Oriol Vinyals, Navdeep Jaitly, and Noam Shazeer. Scheduled sampling for sequence\nprediction with recurrent neural networks. In NIPS, pp. 1171\u20131179, 2015.\nJames S Bergstra, R \u0301emi Bardenet, Yoshua Bengio, and Bal \u0301azs K \u0301egl. Algorithms for hyper-parameter\noptimization. In Advances in Neural Information Processing Systems, pp. 2546\u20132554, 2011.\nJoan Bruna, Wojciech Zaremba, Arthur Szlam, and Yann LeCun. Spectral networks and locally\nconnected networks on graphs. In ICLR, 2014.\nPinlong Cai, Yunpeng Wang, Guangquan Lu, Peng Chen, Chuan Ding, and Jianping Sun.\nA\nspatiotemporal correlative k-nearest neighbor model for short-term traffic multistep forecasting.\nTransportation Research Part C: Emerging Technologies, 62:21\u201334, 2016.\nEnnio Cascetta. Transportation systems engineering: theory and methods, volume 49. Springer\nScience & Business Media, 2013.\nDehua Cheng, Yu Cheng, Yan Liu, Richard Peng, and Shang-Hua Teng. Efficient sampling for\ngaussian graphical models via spectral sparsification. In Conference on Learning Theory, pp.\n364\u2013390, 2015.\nXingyi Cheng, Ruiqing Zhang, Jie Zhou, and Wei Xu. Deeptransport: Learning spatial-temporal\ndependency for traffic condition forecasting. arXiv preprint arXiv:1709.09585, 2017.\nJunyoung Chung, Caglar Gulcehre, KyungHyun Cho, and Yoshua Bengio. Empirical evaluation of\ngated recurrent neural networks on sequence modeling. arXiv preprint arXiv:1412.3555, 2014.\nMicha \u0308el Defferrard, Xavier Bresson, and Pierre Vandergheynst. Convolutional neural networks on\ngraphs with fast localized spectral filtering. In NIPS, pp. 3837\u20133845, 2016.\nDingxiong Deng, Cyrus Shahabi, Ugur Demiryurek, Linhong Zhu, Rose Yu, and Yan Liu. Latent\nspace model for road networks to predict time-varying traffic. In SIGKDD, pp. 1525\u20131534, 2016.\nDonald R Drew. Traffic flow theory and control. Technical report, 1968.\nGaetano Fusco, Chiara Colombaroni, and Natalia Isaenko. Short-term speed predictions exploiting\nbig data on large urban road networks. Transportation Research Part C: Emerging Technologies,\n73:183\u2013201, 2016.\nJonas Gehring, Michael Auli, David Grangier, Denis Yarats, and Yann N Dauphin. Convolutional\nsequence to sequence learning. In ICML, 2017.\nAditya Grover and Jure Leskovec. node2vec: Scalable feature learning for networks. In Proceedings\nof the 22nd ACM SIGKDD international conference on Knowledge discovery and data mining, pp.\n855\u2013864. ACM, 2016.\nJames Douglas Hamilton. Time series analysis, volume 2. Princeton university press Princeton, 1994.\nYotam Hechtlinger, Purvasha Chakravarti, and Jining Qin. A generalization of convolutional neural\nnetworks to graph-structured data. arXiv preprint arXiv:1704.08165, 2017.\nH. V. Jagadish, Johannes Gehrke, Alexandros Labrinidis, Yannis Papakonstantinou, Jignesh M. Patel,\nRaghu Ramakrishnan, and Cyrus Shahabi. Big data and its technical challenges. Commun. ACM,\n57(7):86\u201394, July 2014.\nThomas N Kipf and Max Welling. Semi-supervised classification with graph convolutional networks.\nIn International Conference on Learning Representations (ICLR), 2017.",
+      "metadata": {
+        "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+        "source": "arXiv / ICLR 2018 Open-Access Preprint",
+        "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting (Li et al., ICLR 2018)",
+        "page": 9,
+        "total_pages": 16,
+        "section": "R EFERENCES",
+        "publication_date": "2018-02-22",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed ML Traffic Forecasting Paper (ICLR 2018) (HIGH)",
+        "document_identifier": "arXiv:1707.01926",
+        "source_url": "https://arxiv.org/pdf/1707.01926",
+        "file_path": "data/knowledge/raw/research_papers/dcrnn_traffic_forecasting_li_2018.pdf",
+        "file_format": "pdf",
+        "sha256": "032c978ebeb9af9d06b90dfa2715d32918d93c35308a35f73389e0ff76fb0703",
+        "file_size_bytes": 4282812,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 10,
+      "raw_char_count": 3564,
+      "cleaned_char_count": 3528,
+      "headings": [],
+      "active_section": "R EFERENCES",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "Nikolay Laptev, Jason Yosinski, Li Erran Li, and Slawek Smyl. Time-series extreme event forecasting\nwith neural networks at Uber. In Int. Conf. on Machine Learning Time Series Workshop, 2017.\nMarco Lippi, Marco Bertini, and Paolo Frasconi. Short-term traffic flow forecasting: An experimental\ncomparison of time-series analysis and supervised learning. ITS, IEEE Transactions on, 14(2):\n871\u2013882, 2013.\nWei Liu, Yu Zheng, Sanjay Chawla, Jing Yuan, and Xie Xing. Discovering spatio-temporal causal\ninteractions in traffic data streams. In SIGKDD, pp. 1010\u20131018. ACM, 2011.\nYisheng Lv, Yanjie Duan, Wenwen Kang, Zhengxi Li, and Fei-Yue Wang. Traffic flow prediction\nwith big data: A deep learning approach. ITS, IEEE Transactions on, 16(2):865\u2013873, 2015.\nXiaolei Ma, Zhuang Dai, Zhengbing He, Jihui Ma, Yong Wang, and Yunpeng Wang. Learning\ntraffic as images: a deep convolutional neural network for large-scale transportation network speed\nprediction. Sensors, 17(4):818, 2017.\nBryan Perozzi, Rami Al-Rfou, and Steven Skiena. Deepwalk: Online learning of social representations. In Proceedings of the 20th ACM SIGKDD international conference on Knowledge discovery\nand data mining, pp. 701\u2013710. ACM, 2014.\nYoungjoo Seo, Micha \u0308el Defferrard, Pierre Vandergheynst, and Xavier Bresson. Structured sequence\nmodeling with graph convolutional recurrent networks. arXiv preprint arXiv:1612.07659, 2016.\nDavid I Shuman, Sunil K Narang, Pascal Frossard, Antonio Ortega, and Pierre Vandergheynst.\nThe emerging field of signal processing on graphs: Extending high-dimensional data analysis to\nnetworks and other irregular domains. IEEE Signal Processing Magazine, 30(3):83\u201398, 2013.\nIlya Sutskever, Oriol Vinyals, and Quoc V Le. Sequence to sequence learning with neural networks.\nIn NIPS, pp. 3104\u20133112, 2014.\nShang-Hua Teng et al. Scalable algorithms for data and network analysis. Foundations and Trends R\u20dd\nin Theoretical Computer Science, 12(1\u20132):1\u2013274, 2016.\nEleni I Vlahogianni, Matthew G Karlaftis, and John C Golias. Short-term traffic forecasting: Where\nwe are and where were going. Transportation Research Part C: Emerging Technologies, 43:3\u201319,\n2014.\nYuankai Wu and Huachun Tan. Short-term traffic flow forecasting with spatial-temporal correlation\nin a hybrid deep learning framework. arXiv preprint arXiv:1612.01022, 2016.\nYuanchang Xie, Kaiguang Zhao, Ying Sun, and Dawei Chen. Gaussian processes for short-term traffic\nvolume forecasting. Transportation Research Record: Journal of the Transportation Research\nBoard, (2165):69\u201378, 2010.\nBing Yu, Haoteng Yin, and Zhanxing Zhu. Spatio-temporal graph convolutional neural network: A\ndeep learning framework for traffic forecasting. arXiv preprint arXiv:1709.04875, 2017a.\nHsiang-Fu Yu, Nikhil Rao, and Inderjit S Dhillon. Temporal regularized matrix factorization for\nhigh-dimensional time series prediction. In Advances in Neural Information Processing Systems,\npp. 847\u2013855, 2016.\nRose Yu, Yaguang Li, Cyrus Shahabi, Ugur Demiryurek, and Yan Liu. Deep learning: A generic\napproach for extreme condition traffic forecasting. In SIAM International Conference on Data\nMining (SDM), 2017b.\nJunbo Zhang, Yu Zheng, Dekang Qi, Ruiyuan Li, and Xiuwen Yi. Dnn-based prediction model for\nspatio-temporal data. In Proceedings of the 24th ACM SIGSPATIAL International Conference on\nAdvances in Geographic Information Systems, pp. 92. ACM, 2016.\nJunbo Zhang, Yu Zheng, and Dekang Qi. Deep spatio-temporal residual networks for citywide crowd\nflows prediction. In AAAI, pp. 1655\u20131661, 2017.",
+      "metadata": {
+        "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+        "source": "arXiv / ICLR 2018 Open-Access Preprint",
+        "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting (Li et al., ICLR 2018)",
+        "page": 10,
+        "total_pages": 16,
+        "section": "R EFERENCES",
+        "publication_date": "2018-02-22",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed ML Traffic Forecasting Paper (ICLR 2018) (HIGH)",
+        "document_identifier": "arXiv:1707.01926",
+        "source_url": "https://arxiv.org/pdf/1707.01926",
+        "file_path": "data/knowledge/raw/research_papers/dcrnn_traffic_forecasting_li_2018.pdf",
+        "file_format": "pdf",
+        "sha256": "032c978ebeb9af9d06b90dfa2715d32918d93c35308a35f73389e0ff76fb0703",
+        "file_size_bytes": 4282812,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 11,
+      "raw_char_count": 2531,
+      "cleaned_char_count": 2479,
+      "headings": [
+        "A PPENDIX"
+      ],
+      "active_section": "A PPENDIX",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [
+        {
+          "page_number": 11,
+          "table_index": 0,
+          "headers": [
+            "Name",
+            ""
+          ],
+          "rows": [
+            [
+              "G V, v i E W , W , ij D, D , D I O L \u03a6, \u039b X, X\u02c6 \u2208RN\u00d7P X(t) \u2208RN\u00d7P H \u2208RN\u00d7Q f , \u03b8 \u03b8 f , \u0398 \u0398",
+              "a graph nodes of a graph, \\|V\\| = N and the i-th node. edges of a graph weight matrix of a graph and its entries undirected degree matrix, In-degree/out-degree matrix normalized graph Laplacian eigen-vector matrix and eigen-value matrix of L a graph signal, and the predicted graph signal. a graph signal at time t. output of the diffusion convolutional layer. convolutional filter and its parameters. convolutional layer and its parameters."
+            ]
+          ],
+          "markdown": "| Name |  |\n| --- | --- |\n| G V, v i E W , W , ij D, D , D I O L \u03a6, \u039b X, X\u02c6 \u2208RN\u00d7P X(t) \u2208RN\u00d7P H \u2208RN\u00d7Q f , \u03b8 \u03b8 f , \u0398 \u0398 | a graph nodes of a graph, \\|V\\| = N and the i-th node. edges of a graph weight matrix of a graph and its entries undirected degree matrix, In-degree/out-degree matrix normalized graph Laplacian eigen-vector matrix and eigen-value matrix of L a graph signal, and the predicted graph signal. a graph signal at time t. output of the diffusion convolutional layer. convolutional filter and its parameters. convolutional layer and its parameters. |"
+        }
+      ],
+      "cleaned_text": "APPENDIX\nA\nNOTATION\nTable 3: Notation\nName\nG\na graph\nV, vi\nnodes of a graph, |V| = N and the i-th node.\nE\nedges of a graph\nW , Wij,\nweight matrix of a graph and its entries\nD, DI, DO\nundirected degree matrix, In-degree/out-degree matrix\nL\nnormalized graph Laplacian\n\u03a6, \u039b\neigen-vector matrix and eigen-value matrix of L\nX, \u02c6\nX \u2208RN\u00d7P\na graph signal, and the predicted graph signal.\nX(t) \u2208RN\u00d7P\na graph signal at time t.\nH \u2208RN\u00d7Q\noutput of the diffusion convolutional layer.\nf\u03b8, \u03b8\nconvolutional filter and its parameters.\nf\u0398, \u0398\nconvolutional layer and its parameters.\nTable 3 summarizes the main notations used in the paper.\nB\nEFFICIENT CALCULATION OF EQUATION 2\nEquation 2 can be decomposed into two parts with the same time complexity, i.e., one part with\nD\u22121\nO W and the other part with D\u22121\nI W \u22ba. Thus we will only show the time complexity of the first\npart.\nLet Tk(x) =\nD\u22121\nO W\nk x, The first part of Equation 2 can be rewritten as\nK\u22121\nX\nk=0\n\u03b8kTk(X:,p)\n(4)\nAs Tk+1(x) = D\u22121\nO W Tk(x) and D\u22121\nO W is sparse, it is easy to see that Equation 4 can be\ncalculated using O(K) recursive sparse-dense matrix multiplication each with time complexity\nO(|E|). Consequently, the time complexities of both Equation 2 and Equation 4 are O(K|E|). For\ndense graph, we may use spectral sparsification (Cheng et al., 2015) to make it sparse.\nC\nRELATION WITH SPECTRAL GRAPH CONVOLUTION\nProof. The spectral graph convolution utilizes the concept of normalized graph Laplacian L =\nD\u22121\n2 (D \u2212W )D\u22121\n2 = \u03a6\u039b\u03a6\u22ba. ChebNet parametrizes f\u03b8 to be a K order polynomial of \u039b, and\ncalculates it using stable Chebyshev polynomial basis.\nX:,p \u22c6G f\u03b8 = \u03a6\nK\u22121\nX\nk=0\n\u03b8k\u039bk\n!\n\u03a6\u22baX:,p =\nK\u22121\nX\nk=0\n\u03b8kLkX:,p =\nK\u22121\nX\nk=0\n\u0303\u03b8kTk( \u0303L)X:,p\n(5)\nwhere T0(x) = 1, T1(x) = x, Tk(x) = xTk\u22121(x) \u2212Tk\u22122(x) are the basis of the Cheyshev polynomial. Let \u03bbmax denote the largest eigenvalue of L, and \u0303L =\n\u03bbmax L \u2212I represents a rescaling of the\ngraph Laplacian that maps the eigenvalues from [0, \u03bbmax] to [\u22121, 1] since Chebyshev polynomial\nforms an orthogonal basis in [\u22121, 1]. Equation 5 can be considered as a polynomial of \u0303L and we will\nshow that the output of ChebNet Convolution is similar to the output of diffusion convolution up to\nconstant scaling factor. Assume \u03bbmax = 2 and DI = DO = D for undirected graph.\n\u0303L = D\u22121\n2 (D \u2212W )D\u22121\n2 \u2212I = \u2212D\u22121\n2 W D\u22121\n2 \u223c\u2212D\u22121W\n(6)\n\u0303L is similar to the negative random walk transition matrix, thus the output of Equation 5 is also\nsimilar to the output of Equation 2 up to constant scaling factor.",
+      "metadata": {
+        "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+        "source": "arXiv / ICLR 2018 Open-Access Preprint",
+        "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting (Li et al., ICLR 2018)",
+        "page": 11,
+        "total_pages": 16,
+        "section": "A PPENDIX",
+        "publication_date": "2018-02-22",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed ML Traffic Forecasting Paper (ICLR 2018) (HIGH)",
+        "document_identifier": "arXiv:1707.01926",
+        "source_url": "https://arxiv.org/pdf/1707.01926",
+        "file_path": "data/knowledge/raw/research_papers/dcrnn_traffic_forecasting_li_2018.pdf",
+        "file_format": "pdf",
+        "sha256": "032c978ebeb9af9d06b90dfa2715d32918d93c35308a35f73389e0ff76fb0703",
+        "file_size_bytes": 4282812,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 12,
+      "raw_char_count": 2971,
+      "cleaned_char_count": 2932,
+      "headings": [],
+      "active_section": "A PPENDIX",
+      "image_count": 1,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "Figure 8: Sensor distribution of the METR-LA and PEMS-BAY dataset.\nD\nMORE RELATED WORK AND DISCUSSION\nXie et al. (2010) introduce a Gaussian processes (GPs) based method. GPs are hard to scale to the\nlarge dataset and are generally not suitable for relatively long-term traffic prediction like 1 hour\n(i.e.,12 steps ahead), as the variance can be accumulated and becomes extremely large.\nCai et al. (2016) propose to use spatiotemporal nearest neighbor for traffic forecasting (ST-KNN).\nThough ST-KNN considers both the spatial and the temporal dependencies, it has the following\ndrawbacks. As shown in Fusco et al. (2016), ST-KNN performs independent forecasting for each\nindividual road. The prediction of a road is a weighted combination of its own historical traffic speeds.\nThis makes it hard for ST-KNN to fully utilize information from neighbors. Besides, ST-KNN is a\nnon-parametric approach and each road is modeled and calculated separately (Cai et al., 2016), which\nmakes it hard to generalize to unseen situations and to scale to large datasets. Finally, in ST-KNN, all\nthe similarities are calculated using hand-designed metrics with few learnable parameters, and this\nmay limit its representational power.\nCheng et al. (2017) propose DeepTransport which models the spatial dependency by explicitly\ncollecting certain number of upstream and downstream roads for each individual road and then\nconduct convolution on these roads respectively. Comparing with Cheng et al. (2017), DCRNN\nmodels the spatial dependency in a more systematic way, i.e., generalizing convolution to the traffic\nsensor graph based on the diffusion nature of traffic. Besides, we derive DCRNN from the property of\nrandom walk and show that the popular spectral convolution ChebNet is a special case of our method.\nThe proposed approach is also related to graph embedding techniques, e.g., Deepwalk (Perozzi et al.,\n2014), node2vec (Grover & Leskovec, 2016) which learn a low dimension representation for each\nnode in the graph. DCRNN also learns a representation for each node. The learned representations\ncapture both the spatial and the temporal dependency and at the same time are optimized with\nregarding to the objective, e.g., future traffic speeds.\nE\nDETAILED EXPERIMENTAL SETTINGS\nHA\nHistorical Average, which models the traffic flow as a seasonal process, and uses weighted\naverage of previous seasons as the prediction. The period used is 1 week, and the prediction is based\non aggregated data from previous weeks. For example, the prediction for this Wednesday is the\naveraged traffic speeds from last four Wednesdays. As the historical average method does not depend\non short-term data, its performance is invariant to the small increases in the forecasting horizon\nARIMAkal\n: Auto-Regressive Integrated Moving Average model with Kalman filter. The orders\nare (3, 0, 1), and the model is implemented using the statsmodel python package.",
+      "metadata": {
+        "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+        "source": "arXiv / ICLR 2018 Open-Access Preprint",
+        "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting (Li et al., ICLR 2018)",
+        "page": 12,
+        "total_pages": 16,
+        "section": "A PPENDIX",
+        "publication_date": "2018-02-22",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed ML Traffic Forecasting Paper (ICLR 2018) (HIGH)",
+        "document_identifier": "arXiv:1707.01926",
+        "source_url": "https://arxiv.org/pdf/1707.01926",
+        "file_path": "data/knowledge/raw/research_papers/dcrnn_traffic_forecasting_li_2018.pdf",
+        "file_format": "pdf",
+        "sha256": "032c978ebeb9af9d06b90dfa2715d32918d93c35308a35f73389e0ff76fb0703",
+        "file_size_bytes": 4282812,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 13,
+      "raw_char_count": 3433,
+      "cleaned_char_count": 3384,
+      "headings": [],
+      "active_section": "A PPENDIX",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "VAR\nVector Auto-regressive model (Hamilton, 1994). The number of lags is set to 3, and the model\nis implemented using the statsmodel python package.\nSVR\nLinear Support Vector Regression, the penalty term C = 0.1, the number of historical\nobservation is 5.\nThe following deep neural network based approaches are also included.\nFNN\nFeed forward neural network with two hidden layers, each layer contains 256 units. The initial\nlearning rate is 1e\u22123, and reduces to\n10 every 20 epochs starting at the 50th epochs. In addition, for\nall hidden layers, dropout with ratio 0.5 and L2 weight decay 1e\u22122 is used. The model is trained with\nbatch size 64 and MAE as the loss function. Early stop is performed by monitoring the validation\nerror.\nFC-LSTM\nThe Encoder-decoder framework using LSTM with peephole (Sutskever et al., 2014).\nBoth the encoder and the decoder contain two recurrent layers. In each recurrent layer, there are 256\nLSTM units, L1 weight decay is 2e\u22125, L2 weight decay 5e\u22124. The model is trained with batch size\n64 and loss function MAE. The initial learning rate is 1e-4 and reduces to 1\n10 every 10 epochs starting\nfrom the 20th epochs. Early stop is performed by monitoring the validation error.\nDCRNN\n: Diffusion Convolutional Recurrent Neural Network. Both encoder and decoder contain\ntwo recurrent layers. In each recurrent layer, there are 64 units, the initial learning rate is 1e\u22122, and\nreduces to\n10 every 10 epochs starting at the 20th epoch and early stopping on the validation dataset\nis used. Besides, the maximum steps of random walks, i.e., K, is set to 3. For scheduled sampling,\nthe thresholded inverse sigmoid function is used as the probability decay:\n\u03b5i =\n\u03c4\n\u03c4 + exp (i/\u03c4)\nwhere i is the number of iterations while \u03c4 are parameters to control the speed of convergence. \u03c4\nis set to 3,000 in the experiments. The implementation is available in https://github.com/\nliyaguang/DCRNN.\nE.1\nDATASET\nWe conduct experiments on two real-world large-scale datasets:\n\u2022 METR-LA This traffic dataset contains traffic information collected from loop detectors\nin the highway of Los Angeles County (Jagadish et al., 2014). We select 207 sensors and\ncollect 4 months of data ranging from Mar 1st 2012 to Jun 30th 2012 for the experiment.\nThe total number of observed traffic data points is 6,519,002.\n\u2022 PEMS-BAY This traffic dataset is collected by California Transportation Agencies (Cal-\nTrans) Performance Measurement System (PeMS). We select 325 sensors in the Bay Area\nand collect 6 months of data ranging from Jan 1st 2017 to May 31th 2017 for the experiment.\nThe total number of observed traffic data points is 16,937,179.\nThe sensor distributions of both datasets are visualized in Figure 8.\nIn both of those datasets, we aggregate traffic speed readings into 5 minutes windows, and apply\nZ-Score normalization. 70% of data is used for training, 20% are used for testing while the remaining\n10% for validation. To construct the sensor graph, we compute the pairwise road network distances\nbetween sensors and build the adjacency matrix using thresholded Gaussian kernel (Shuman et al.,\n2013).\nWij = exp\n\n\u2212dist(vi, vj)2\n\u03c32\n\nif dist(vi, vj) \u2264\u03ba, otherwise 0\nwhere Wij represents the edge weight between sensor vi and sensor vj, dist(vi, vj) denotes the road\nnetwork distance from sensor vi to sensor vj. \u03c3 is the standard deviation of distances and \u03ba is the\nthreshold.",
+      "metadata": {
+        "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+        "source": "arXiv / ICLR 2018 Open-Access Preprint",
+        "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting (Li et al., ICLR 2018)",
+        "page": 13,
+        "total_pages": 16,
+        "section": "A PPENDIX",
+        "publication_date": "2018-02-22",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed ML Traffic Forecasting Paper (ICLR 2018) (HIGH)",
+        "document_identifier": "arXiv:1707.01926",
+        "source_url": "https://arxiv.org/pdf/1707.01926",
+        "file_path": "data/knowledge/raw/research_papers/dcrnn_traffic_forecasting_li_2018.pdf",
+        "file_format": "pdf",
+        "sha256": "032c978ebeb9af9d06b90dfa2715d32918d93c35308a35f73389e0ff76fb0703",
+        "file_size_bytes": 4282812,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 14,
+      "raw_char_count": 898,
+      "cleaned_char_count": 836,
+      "headings": [],
+      "active_section": "A PPENDIX",
+      "image_count": 1,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "E.2\nMETRICS\nSuppose x = x1, \u00b7 \u00b7 \u00b7 , xn represents the ground truth, \u02c6x = \u02c6x1, \u00b7 \u00b7 \u00b7 , \u02c6xn represents the predicted\nvalues, and \u03a9denotes the indices of observed samples, the metrics are defined as follows.\nRoot Mean Square Error (RMSE)\nRMSE(x, \u02c6x) =\ns\n|\u03a9|\nX\ni\u2208\u03a9\n(xi \u2212\u02c6xi)2\nMean Absolute Percentage Error (MAPE)\nMAPE(x, \u02c6x) =\n|\u03a9|\nX\ni\u2208\u03a9\n\nxi \u2212\u02c6xi\nxi\n\nMean Absolute Error (MAE)\nMAE(x, \u02c6x) =\n|\u03a9|\nX\ni\u2208\u03a9\n|xi \u2212\u02c6xi|\nF\nMODEL VISUALIZATION\nFigure 9: Sensor correlations between the center sensor and its neighborhoods for different forecasting\nhorizons. The correlations are estimated using regularized VAR. We observe that the correlations are\nlocalized and closer neighborhoods usually have larger relevance, and the magnitude of correlation\nquickly decay with the increase of distance which is consistent with the diffusion process on the\ngraph.",
+      "metadata": {
+        "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+        "source": "arXiv / ICLR 2018 Open-Access Preprint",
+        "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting (Li et al., ICLR 2018)",
+        "page": 14,
+        "total_pages": 16,
+        "section": "A PPENDIX",
+        "publication_date": "2018-02-22",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed ML Traffic Forecasting Paper (ICLR 2018) (HIGH)",
+        "document_identifier": "arXiv:1707.01926",
+        "source_url": "https://arxiv.org/pdf/1707.01926",
+        "file_path": "data/knowledge/raw/research_papers/dcrnn_traffic_forecasting_li_2018.pdf",
+        "file_format": "pdf",
+        "sha256": "032c978ebeb9af9d06b90dfa2715d32918d93c35308a35f73389e0ff76fb0703",
+        "file_size_bytes": 4282812,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 15,
+      "raw_char_count": 105,
+      "cleaned_char_count": 57,
+      "headings": [],
+      "active_section": "A PPENDIX",
+      "image_count": 4,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "Figure 10: Traffic time series forecasting visualization.",
+      "metadata": {
+        "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+        "source": "arXiv / ICLR 2018 Open-Access Preprint",
+        "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting (Li et al., ICLR 2018)",
+        "page": 15,
+        "total_pages": 16,
+        "section": "A PPENDIX",
+        "publication_date": "2018-02-22",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed ML Traffic Forecasting Paper (ICLR 2018) (HIGH)",
+        "document_identifier": "arXiv:1707.01926",
+        "source_url": "https://arxiv.org/pdf/1707.01926",
+        "file_path": "data/knowledge/raw/research_papers/dcrnn_traffic_forecasting_li_2018.pdf",
+        "file_format": "pdf",
+        "sha256": "032c978ebeb9af9d06b90dfa2715d32918d93c35308a35f73389e0ff76fb0703",
+        "file_size_bytes": 4282812,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    },
+    {
+      "page_number": 16,
+      "raw_char_count": 105,
+      "cleaned_char_count": 57,
+      "headings": [],
+      "active_section": "A PPENDIX",
+      "image_count": 4,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [],
+      "cleaned_text": "Figure 11: Traffic time series forecasting visualization.",
+      "metadata": {
+        "doc_id": "research_papers_dcrnn_traffic_forecasting_li_2018_032c978e",
+        "source": "arXiv / ICLR 2018 Open-Access Preprint",
+        "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting (Li et al., ICLR 2018)",
+        "page": 16,
+        "total_pages": 16,
+        "section": "A PPENDIX",
+        "publication_date": "2018-02-22",
+        "category": "research_papers",
+        "source_authority": "Peer-Reviewed ML Traffic Forecasting Paper (ICLR 2018) (HIGH)",
+        "document_identifier": "arXiv:1707.01926",
+        "source_url": "https://arxiv.org/pdf/1707.01926",
+        "file_path": "data/knowledge/raw/research_papers/dcrnn_traffic_forecasting_li_2018.pdf",
+        "file_format": "pdf",
+        "sha256": "032c978ebeb9af9d06b90dfa2715d32918d93c35308a35f73389e0ff76fb0703",
+        "file_size_bytes": 4282812,
+        "ocr_status": "NOT_NEEDED_TEXT_EXTRACTABLE"
+      }
+    }
+  ]
+}

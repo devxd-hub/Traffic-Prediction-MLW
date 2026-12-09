@@ -1,0 +1,19 @@
+# ROADGUARD — Data Provenance Report (`STRICT DATA POLICY`)
+
+**Compliance Confirmation:** **Zero synthetic data, zero AI-generated records, zero fabricated predictions, zero fake crash events, and zero invented road identifiers (`road_id`) exist in any ROADGUARD production flow or database table.**
+
+---
+
+## 1. Authoritative Data Sources Supplied to ROADGUARD
+
+| Source File(s) | Origin & Nature | Full Scope on Disk | Database Representation (`data/roadguard_local.db`) | Known Honest Limitations |
+|---|---|---|---|---|
+| `datasets/raw/METR-LA.csv` -> `datasets/processed/traffic_forecasting/splits/metr_la_{train,val,test}.npz` | Los Angeles loop-detector traffic speeds (`mph`, 5-min intervals, `2012-03-01` .. `2012-06-27`) | `34,272` timesteps x `207` sensors (`6,855` test steps) | **`9,936`** test-split rows ingested (`207` sensors x `48` steps, `2012-06-04T04:45..08:40Z`) | `0/207` sensors carry GPS coordinates (`road_id = Null`, `latitude = Null`, `longitude = Null`). |
+| `datasets/raw/PEMS-BAY.csv` -> `datasets/processed/traffic_forecasting/splits/pems_bay_{train,val,test}.npz` | Bay Area loop-detector traffic speeds (`mph`, 5-min intervals, `2017-01-01` .. `2017-06-30`) | `52,116` timesteps x `325` sensors (`10,424` test steps) | **`15,600`** test-split rows ingested (`325` sensors x `48` steps, `2017-05-25T19:20..23:15Z`) | `0/325` sensors carry GPS coordinates (`road_id = Null`, `latitude = Null`, `longitude = Null`). |
+| `datasets/processed/harmonized/sensor_metadata_inventory.csv` | Harmonized summary statistics for all `532` sensors | `532` sensor summary rows | Exposed read-only via `GET /api/v1/traffic/sensors` | `metadata_status = coordinates_unavailable_in_repository`. |
+| `datasets/raw/dataset_traffic_accident_prediction1.csv` -> `datasets/processed/accident_risk/accident_risk_prepared.csv` | Tabular 12-feature accident scenario dataset | `840` raw rows (`784` clean + `56` quarantined; `118` test rows) | Complete (`missing_feature_count == 0`) test rows evaluated via `AccidentRiskEngine` (`5` persisted rows) + exposed via `GET /api/v1/risk/samples` | No geographic coordinates or real road IDs; scores are `NOT_CALIBRATED (NOT_APPLIED_INSUFFICIENT_VALIDATION_DATA)` relative propensity (`is_hypothetical = true`). |
+| `datasets/processed/accident_risk/indian_city_annual_risk_profile.csv` & `datasets/processed/road-accidents-2024-cities-*.csv` | Official MoRTH 2023/2024 Indian Million-Plus Cities crash statistics | `50` Indian cities | **`50`** `accident_records` rows (`report_year = 2024`) | `road_id = Null`; coordinates represent city-level centroids (`coordinate_granularity = city_centroid`), never road geometry. |
+| `datasets/processed/road-accidents-2024-states-{road-accidents,fatalities}_geospatial.csv` | Official MoRTH 2024 State/UT crash totals | `37` rows (`36` States/UTs + `1` All-India aggregate) | **`37`** `accident_records` rows (`report_year = 2024`) | `road_id = Null`; coordinates represent state centroids where `is_valid_coordinates = 1` (`Total (All India)` has null coordinates). |
+| `data/knowledge/raw/` (`7` PDFs) + `docs/ml/` (`30` Markdown model cards/specs) | Motor Vehicles Act 1988/2019, NHAI RSA Manual, WHO Reports, DCRNN/Graph WaveNet papers, Group A model documentation | `37` documents / `1,849` chunks indexed in `data/knowledge/qdrant_db/` (`384`-d ONNX) | **`37`** `knowledge_documents` ledger rows synced | Official `morth.nic.in` PDFs blocked by anti-bot gate & paid IRC standards excluded cleanly. |
+| Weather Telemetry (`weather_observations`) | None supplied | `0` rows | **`0`** rows | Synthetic Kaggle `Weather` feature is explicitly barred from `weather_observations`; weather tool/service reports `UNAVAILABLE`. |
+| OSMnx Road Geometry (`road_segments`, `road_connections`) | `A14–A16` blocked | `0` rows | **`0`** rows | Graph models (`graph_wavenet`, `dcrnn`, `stgcn`) remain blocked (`503 SERVICE_UNAVAILABLE`). |

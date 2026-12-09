@@ -1,0 +1,87 @@
+{
+  "generated_at_utc": "2026-12-08T15:19:23.009886+00:00",
+  "command": "python -B -m pytest -p no:cacheprovider backend/tests/scenarios/ -v",
+  "summary": {
+    "total": 5,
+    "passed": 4,
+    "failed": 1,
+    "skipped": 0
+  },
+  "supported_scenarios_verified": [
+    "increased_rainfall (accident_risk)",
+    "increased_traffic_volume (accident_risk)",
+    "reduced_road_speed (accident_risk, traffic_forecasting)",
+    "temporary_road_disruption (traffic_forecasting, accident_risk)"
+  ],
+  "examples": {
+    "successful_simulation": {
+      "domain": "traffic_forecasting",
+      "scenario_type": "reduced_road_speed",
+      "model": "XGBoost (xgboost-3.4.1-metr_la-15min)",
+      "is_hypothetical_simulation": true,
+      "feature_changes": [
+        {
+          "feature_name": "historical_observations.traffic_speed",
+          "original_value": 62.8,
+          "modified_value": 50.24,
+          "change_note": "Mean speed scaled by 0.80x across 12-step history window (floored >= 5.0 mph to avoid outage masking)."
+        }
+      ],
+      "baseline_predicted_mph": 61.6563,
+      "scenario_predicted_mph": 50.7439,
+      "absolute_difference_mph": -10.9124,
+      "percentage_difference": -17.6988,
+      "citations_count": 2
+    },
+    "rejected_unsupported_scenario": {
+      "requested": {
+        "scenario_type": "increased_rainfall",
+        "domain": "traffic_forecasting"
+      },
+      "exception": "ScenarioUnsupportedError",
+      "reason": "Scenario 'increased_rainfall' is NOT supported for domain 'traffic_forecasting': Traffic XGBoost/LSTM use historical speed & time features only (no Weather feature)."
+    }
+  },
+  "identified_defects": [
+    "modifier.py / AccidentRiskRequest (B34): categorical parameters such as Weather='CycloneX' are accepted without enum validation (silently treated as all-zero OHE columns).",
+    "modifier.py (B34): applying increased_rainfall to a baseline that is already Weather='Rainy', Road_Condition='Wet' emits 0 FeatureChangeRecord items without warning or no-op flag.",
+    "simulator.py (B35): invalid forecast_horizon_minutes (e.g. 45) bypasses ForecastRequest validation in modifier.py and fails later inside TrafficForecastEngine.predict (ForecastValidationError)."
+  ],
+  "test_cases": [
+    {
+      "classname": "backend.tests.scenarios.test_scenario_analysis",
+      "name": "test_supported_scenarios_unsupported_rejections_and_hypothetical_flag",
+      "status": "PASSED",
+      "duration_seconds": 0.008,
+      "failure_message": null
+    },
+    {
+      "classname": "backend.tests.scenarios.test_scenario_analysis",
+      "name": "test_feature_validation_range_clamping_and_missing_features",
+      "status": "PASSED",
+      "duration_seconds": 0.001,
+      "failure_message": null
+    },
+    {
+      "classname": "backend.tests.scenarios.test_scenario_analysis",
+      "name": "test_real_group_a_scenario_simulations_comparisons_and_non_mutation",
+      "status": "PASSED",
+      "duration_seconds": 2.453,
+      "failure_message": null
+    },
+    {
+      "classname": "backend.tests.scenarios.test_scenario_analysis",
+      "name": "test_invalid_prediction_and_missing_knowledge_handling",
+      "status": "PASSED",
+      "duration_seconds": 0.04,
+      "failure_message": null
+    },
+    {
+      "classname": "backend.tests.scenarios.test_scenario_analysis",
+      "name": "test_invalid_categorical_weather_perturbation_rejected",
+      "status": "FAILED",
+      "duration_seconds": 0.001,
+      "failure_message": "Failed: DID NOT RAISE ScenarioValidationError"
+    }
+  ]
+}

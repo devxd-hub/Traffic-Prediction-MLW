@@ -1,0 +1,296 @@
+{
+  "metadata": {
+    "doc_id": "technical_documentation_INFERENCE_MODULE_7e49d984",
+    "source": "ROADGUARD Engineering Team (Repository Native)",
+    "title": "INFERENCE MODULE",
+    "page": null,
+    "total_pages": 1,
+    "section": "ROADGUARD A28 \u2014 Accident Risk Inference Module Documentation",
+    "publication_date": "2026-12-08",
+    "category": "technical_documentation",
+    "source_authority": "System Governance & Model Card Documentation (HIGH)",
+    "document_identifier": "ROADGUARD-DOC-INFERENCE_MODULE",
+    "source_url": "repo://docs/ml/accident_risk/INFERENCE_MODULE.md",
+    "file_path": "docs/ml/accident_risk/INFERENCE_MODULE.md",
+    "file_format": "md",
+    "sha256": "7e49d9843e2d7f5841afd8d995129ade229ade91e9e4d24a534ed09db6c4016b",
+    "file_size_bytes": 7330,
+    "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+  },
+  "extraction_method": "markdown_parser",
+  "extraction_success": true,
+  "extraction_error": null,
+  "ocr_required_pages": [],
+  "headings_index": [
+    {
+      "page": 1,
+      "heading": "ROADGUARD A28 \u2014 Accident Risk Inference Module Documentation"
+    },
+    {
+      "page": 1,
+      "heading": "1. Selected Model & Required Artifacts"
+    },
+    {
+      "page": 1,
+      "heading": "2. How to Load & Call the Inference Module"
+    },
+    {
+      "page": 1,
+      "heading": "Initialize once at backend service startup (singleton / lifespan state)"
+    },
+    {
+      "page": 1,
+      "heading": "Single prediction (accepts typed AccidentRiskRequest or validated Mapping)"
+    },
+    {
+      "page": 1,
+      "heading": "Vectorized batch inference"
+    },
+    {
+      "page": 1,
+      "heading": "3. Input Contract (`AccidentRiskRequest`)"
+    },
+    {
+      "page": 1,
+      "heading": "Missing Value Policy"
+    },
+    {
+      "page": 1,
+      "heading": "4. Standardized Output Schema (`AccidentRiskPrediction`)"
+    },
+    {
+      "page": 1,
+      "heading": "5. Preprocessing Consistency"
+    },
+    {
+      "page": 1,
+      "heading": "6. Controlled Exceptions & Error Handling"
+    },
+    {
+      "page": 1,
+      "heading": "7. Backend Service Integration Requirements (Group C)"
+    },
+    {
+      "page": 1,
+      "heading": "8. Limitations"
+    }
+  ],
+  "pages": [
+    {
+      "page_number": 1,
+      "raw_char_count": 7199,
+      "cleaned_char_count": 7086,
+      "headings": [
+        "ROADGUARD A28 \u2014 Accident Risk Inference Module Documentation",
+        "1. Selected Model & Required Artifacts",
+        "2. How to Load & Call the Inference Module",
+        "Initialize once at backend service startup (singleton / lifespan state)",
+        "Single prediction (accepts typed AccidentRiskRequest or validated Mapping)",
+        "Vectorized batch inference",
+        "3. Input Contract (`AccidentRiskRequest`)",
+        "Missing Value Policy",
+        "4. Standardized Output Schema (`AccidentRiskPrediction`)",
+        "5. Preprocessing Consistency",
+        "6. Controlled Exceptions & Error Handling",
+        "7. Backend Service Integration Requirements (Group C)",
+        "8. Limitations"
+      ],
+      "active_section": "ROADGUARD A28 \u2014 Accident Risk Inference Module Documentation",
+      "image_count": 0,
+      "needs_ocr": false,
+      "ocr_applied": false,
+      "ocr_error": null,
+      "tables": [
+        {
+          "page_number": 1,
+          "table_index": 0,
+          "headers": [
+            "Artifact Role",
+            "Exact Path"
+          ],
+          "rows": [
+            [
+              "Trained Estimator Binary",
+              "`models/accident_risk/baseline/logistic_regression/model.joblib` (`1,343` B)"
+            ],
+            [
+              "Model Provenance & Schema",
+              "`models/accident_risk/baseline/logistic_regression/model_metadata.json` (`2,459` B)"
+            ],
+            [
+              "Frozen A25 Scalers & One-Hot Encoders",
+              "`datasets/processed/accident_risk/preprocessing_metadata.json` (`3,628` B)"
+            ],
+            [
+              "Train-Only Imputation Medians (Opt-In Only)",
+              "`datasets/processed/accident_risk/imputation_medians_train_only.json` (`344` B)"
+            ],
+            [
+              "Canonical 59-Feature Ordering",
+              "`datasets/processed/accident_risk/schemas/feature_schema.json` (`3,194` B)"
+            ],
+            [
+              "Validation Threshold & Tertiles",
+              "`reports/accident_risk/evaluation/evaluation_report.json` (`threshold = 0.40`, `tertiles = 0.4183 / 0.5104`, `calibration_status = NOT_CALIBRATED`)"
+            ]
+          ],
+          "markdown": "| Artifact Role | Exact Path |\n| --- | --- |\n| Trained Estimator Binary | `models/accident_risk/baseline/logistic_regression/model.joblib` (`1,343` B) |\n| Model Provenance & Schema | `models/accident_risk/baseline/logistic_regression/model_metadata.json` (`2,459` B) |\n| Frozen A25 Scalers & One-Hot Encoders | `datasets/processed/accident_risk/preprocessing_metadata.json` (`3,628` B) |\n| Train-Only Imputation Medians (Opt-In Only) | `datasets/processed/accident_risk/imputation_medians_train_only.json` (`344` B) |\n| Canonical 59-Feature Ordering | `datasets/processed/accident_risk/schemas/feature_schema.json` (`3,194` B) |\n| Validation Threshold & Tertiles | `reports/accident_risk/evaluation/evaluation_report.json` (`threshold = 0.40`, `tertiles = 0.4183 / 0.5104`, `calibration_status = NOT_CALIBRATED`) |"
+        },
+        {
+          "page_number": 1,
+          "table_index": 1,
+          "headers": [
+            "Field Name",
+            "Type",
+            "Allowed Values / Bounds (`ACCIDENT_PREDICTION_SCHEMA`)"
+          ],
+          "rows": [
+            [
+              "`Weather`",
+              "`str`",
+              "`\"Clear\"`, `\"Rainy\"`, `\"Foggy\"`, `\"Stormy\"`, `\"Snowy\"`"
+            ],
+            [
+              "`Road_Type`",
+              "`str`",
+              "`\"City Road\"`, `\"Rural Road\"`, `\"Highway\"`, `\"Mountain Road\"`"
+            ],
+            [
+              "`Time_of_Day`",
+              "`str`",
+              "`\"Morning\"`, `\"Afternoon\"`, `\"Evening\"`, `\"Night\"`"
+            ],
+            [
+              "`Traffic_Density`",
+              "`float`",
+              "Finite numeric in `[0.0, 3.0]`"
+            ],
+            [
+              "`Speed_Limit`",
+              "`float`",
+              "Finite numeric in `[10.0, 250.0]` (`> 140.0` sets `flag_speed_outlier=1` + warning)"
+            ],
+            [
+              "`Number_of_Vehicles`",
+              "`float`",
+              "Finite numeric in `[1.0, 50.0]`"
+            ],
+            [
+              "`Driver_Alcohol`",
+              "`float`",
+              "Binary `0` or `1`"
+            ],
+            [
+              "`Road_Condition`",
+              "`str`",
+              "`\"Dry\"`, `\"Wet\"`, `\"Icy\"`, `\"Under Construction\"`"
+            ],
+            [
+              "`Vehicle_Type`",
+              "`str`",
+              "`\"Car\"`, `\"Truck\"`, `\"Bus\"`, `\"Motorcycle\"`"
+            ],
+            [
+              "`Driver_Age`",
+              "`float`",
+              "Finite numeric in `[16.0, 100.0]` (`Driver_Experience <= Driver_Age` enforced)"
+            ],
+            [
+              "`Driver_Experience`",
+              "`float`",
+              "Finite numeric in `[0.0, 80.0]`"
+            ],
+            [
+              "`Road_Light_Condition`",
+              "`str`",
+              "`\"Daylight\"`, `\"Artificial Light\"`, `\"No Light\"`"
+            ]
+          ],
+          "markdown": "| Field Name | Type | Allowed Values / Bounds (`ACCIDENT_PREDICTION_SCHEMA`) |\n| --- | --- | --- |\n| `Weather` | `str` | `\"Clear\"`, `\"Rainy\"`, `\"Foggy\"`, `\"Stormy\"`, `\"Snowy\"` |\n| `Road_Type` | `str` | `\"City Road\"`, `\"Rural Road\"`, `\"Highway\"`, `\"Mountain Road\"` |\n| `Time_of_Day` | `str` | `\"Morning\"`, `\"Afternoon\"`, `\"Evening\"`, `\"Night\"` |\n| `Traffic_Density` | `float` | Finite numeric in `[0.0, 3.0]` |\n| `Speed_Limit` | `float` | Finite numeric in `[10.0, 250.0]` (`> 140.0` sets `flag_speed_outlier=1` + warning) |\n| `Number_of_Vehicles` | `float` | Finite numeric in `[1.0, 50.0]` |\n| `Driver_Alcohol` | `float` | Binary `0` or `1` |\n| `Road_Condition` | `str` | `\"Dry\"`, `\"Wet\"`, `\"Icy\"`, `\"Under Construction\"` |\n| `Vehicle_Type` | `str` | `\"Car\"`, `\"Truck\"`, `\"Bus\"`, `\"Motorcycle\"` |\n| `Driver_Age` | `float` | Finite numeric in `[16.0, 100.0]` (`Driver_Experience <= Driver_Age` enforced) |\n| `Driver_Experience` | `float` | Finite numeric in `[0.0, 80.0]` |\n| `Road_Light_Condition` | `str` | `\"Daylight\"`, `\"Artificial Light\"`, `\"No Light\"` |"
+        },
+        {
+          "page_number": 1,
+          "table_index": 2,
+          "headers": [
+            "Field",
+            "Value / Semantics"
+          ],
+          "rows": [
+            [
+              "`prediction_id`",
+              "UUID4 identifier string"
+            ],
+            [
+              "`target_definition`",
+              "`\"accident_risk_label (relative scenario risk score inside training distribution; NOT calibrated real-world probability)\"`"
+            ],
+            [
+              "`road_or_geographical_identifier`",
+              "`None` (no verified coordinates or road segment mapping exist; never fabricated)"
+            ],
+            [
+              "`prediction_timestamp`",
+              "UTC ISO-8601 execution timestamp"
+            ],
+            [
+              "`prediction_horizon`",
+              "`\"condition_based_scenario_snapshot\"` (matches A24 definition)"
+            ],
+            [
+              "`predicted_class`",
+              "`1` if `relative_risk_score >= decision_threshold` else `0`"
+            ],
+            [
+              "`relative_risk_score`",
+              "`float` in `[0.0, 1.0]` (`predict_proba[:, 1]`; never labeled a calibrated probability)"
+            ],
+            [
+              "`risk_category`",
+              "Validation-tertile band: `LOW_RELATIVE_RISK` (`< 0.4183`), `MODERATE_RELATIVE_RISK` (`[0.4183, 0.5104)`), `ELEVATED_RELATIVE_RISK` (`>= 0.5104`)"
+            ],
+            [
+              "`decision_threshold`",
+              "`0.40` (from A27 validation selection; overridable at initialization)"
+            ],
+            [
+              "`model_name`",
+              "`\"logistic_regression\"`"
+            ],
+            [
+              "`model_version`",
+              "`\"A26.1.0-logreg\"`"
+            ],
+            [
+              "`calibration_status`",
+              "`\"NOT_CALIBRATED (NOT_APPLIED_INSUFFICIENT_VALIDATION_DATA)\"`"
+            ],
+            [
+              "`warnings`",
+              "Tuple/list of explicit disclaimers and input/outlier advisories"
+            ]
+          ],
+          "markdown": "| Field | Value / Semantics |\n| --- | --- |\n| `prediction_id` | UUID4 identifier string |\n| `target_definition` | `\"accident_risk_label (relative scenario risk score inside training distribution; NOT calibrated real-world probability)\"` |\n| `road_or_geographical_identifier` | `None` (no verified coordinates or road segment mapping exist; never fabricated) |\n| `prediction_timestamp` | UTC ISO-8601 execution timestamp |\n| `prediction_horizon` | `\"condition_based_scenario_snapshot\"` (matches A24 definition) |\n| `predicted_class` | `1` if `relative_risk_score >= decision_threshold` else `0` |\n| `relative_risk_score` | `float` in `[0.0, 1.0]` (`predict_proba[:, 1]`; never labeled a calibrated probability) |\n| `risk_category` | Validation-tertile band: `LOW_RELATIVE_RISK` (`< 0.4183`), `MODERATE_RELATIVE_RISK` (`[0.4183, 0.5104)`), `ELEVATED_RELATIVE_RISK` (`>= 0.5104`) |\n| `decision_threshold` | `0.40` (from A27 validation selection; overridable at initialization) |\n| `model_name` | `\"logistic_regression\"` |\n| `model_version` | `\"A26.1.0-logreg\"` |\n| `calibration_status` | `\"NOT_CALIBRATED (NOT_APPLIED_INSUFFICIENT_VALIDATION_DATA)\"` |\n| `warnings` | Tuple/list of explicit disclaimers and input/outlier advisories |"
+        }
+      ],
+      "cleaned_text": "# ROADGUARD A28 \u2014 Accident Risk Inference Module Documentation\n\n**Status:** Completed (Implemented, Real-Artifact Verified & Tested)\n**Module:** `backend/app/ml/accident_risk/inference.py`\n**Backend Compatibility:** Pure Python / NumPy / Pandas / scikit-learn interface \u2014 zero FastAPI coupling, zero training-notebook dependencies.\n\n---\n\n## 1. Selected Model & Required Artifacts\n\nPer **A27**, the selected production risk model is **`logistic_regression`** (`A26.1.0-logreg`). `AccidentRiskEngine` loads and caches all artifacts in memory once (`~5.53 ms` cold preload):\n\n| Artifact Role | Exact Path |\n|---|---|\n| Trained Estimator Binary | `models/accident_risk/baseline/logistic_regression/model.joblib` (`1,343` B) |\n| Model Provenance & Schema | `models/accident_risk/baseline/logistic_regression/model_metadata.json` (`2,459` B) |\n| Frozen A25 Scalers & One-Hot Encoders | `datasets/processed/accident_risk/preprocessing_metadata.json` (`3,628` B) |\n| Train-Only Imputation Medians (Opt-In Only) | `datasets/processed/accident_risk/imputation_medians_train_only.json` (`344` B) |\n| Canonical 59-Feature Ordering | `datasets/processed/accident_risk/schemas/feature_schema.json` (`3,194` B) |\n| Validation Threshold & Tertiles | `reports/accident_risk/evaluation/evaluation_report.json` (`threshold = 0.40`, `tertiles = 0.4183 / 0.5104`, `calibration_status = NOT_CALIBRATED`) |\n\n---\n\n## 2. How to Load & Call the Inference Module\n\n```python\nfrom backend.app.ml.accident_risk import (\nAccidentRiskRequest,\nload_risk_inference_engine,\n)\n\n# Initialize once at backend service startup (singleton / lifespan state)\nengine = load_risk_inference_engine()\n\n# Single prediction (accepts typed AccidentRiskRequest or validated Mapping)\nresult = engine.predict(\nAccidentRiskRequest(\nWeather=\"Rainy\",\nRoad_Type=\"Highway\",\nTime_of_Day=\"Evening\",\nTraffic_Density=2.0,\nSpeed_Limit=100.0,\nNumber_of_Vehicles=3.0,\nDriver_Alcohol=0.0,\nRoad_Condition=\"Wet\",\nVehicle_Type=\"Car\",\nDriver_Age=38.0,\nDriver_Experience=12.0,\nRoad_Light_Condition=\"Artificial Light\",\n)\n)\npayload = result.to_dict()\n\n# Vectorized batch inference\nbatch_results = engine.predict_batch([payload_1, payload_2])\n```\n\n---\n\n## 3. Input Contract (`AccidentRiskRequest`)\n\nEvery request must supply **all 12 required raw fields** (`REQUIRED_RAW_INPUT_FIELDS`). Unexpected feature names (including outcome fields such as `Accident_Severity` or `Accident`) or omitted keys raise `RiskValidationError`.\n\n| Field Name | Type | Allowed Values / Bounds (`ACCIDENT_PREDICTION_SCHEMA`) |\n|---|---|---|\n| `Weather` | `str` | `\"Clear\"`, `\"Rainy\"`, `\"Foggy\"`, `\"Stormy\"`, `\"Snowy\"` |\n| `Road_Type` | `str` | `\"City Road\"`, `\"Rural Road\"`, `\"Highway\"`, `\"Mountain Road\"` |\n| `Time_of_Day` | `str` | `\"Morning\"`, `\"Afternoon\"`, `\"Evening\"`, `\"Night\"` |\n| `Traffic_Density` | `float` | Finite numeric in `[0.0, 3.0]` |\n| `Speed_Limit` | `float` | Finite numeric in `[10.0, 250.0]` (`> 140.0` sets `flag_speed_outlier=1` + warning) |\n| `Number_of_Vehicles` | `float` | Finite numeric in `[1.0, 50.0]` |\n| `Driver_Alcohol` | `float` | Binary `0` or `1` |\n| `Road_Condition` | `str` | `\"Dry\"`, `\"Wet\"`, `\"Icy\"`, `\"Under Construction\"` |\n| `Vehicle_Type` | `str` | `\"Car\"`, `\"Truck\"`, `\"Bus\"`, `\"Motorcycle\"` |\n| `Driver_Age` | `float` | Finite numeric in `[16.0, 100.0]` (`Driver_Experience <= Driver_Age` enforced) |\n| `Driver_Experience` | `float` | Finite numeric in `[0.0, 80.0]` |\n| `Road_Light_Condition` | `str` | `\"Daylight\"`, `\"Artificial Light\"`, `\"No Light\"` |\n\n### Missing Value Policy\n- **Default (`allow_missing_feature_values=False`):** `None` / `NaN` values raise `RiskValidationError` (no silent substitution).\n- **Opt-In (`allow_missing_feature_values=True`):** Explicit `None` / `NaN` cells mirror A25 training handling (`<col>_was_missing = 1` + frozen `imputation_medians_train_only.json` / `\"Unknown\"`), adding an explicit warning in `AccidentRiskPrediction.warnings`.\n\n---\n\n## 4. Standardized Output Schema (`AccidentRiskPrediction`)\n\n| Field | Value / Semantics |\n|---|---|\n| `prediction_id` | UUID4 identifier string |\n| `target_definition` | `\"accident_risk_label (relative scenario risk score inside training distribution; NOT calibrated real-world probability)\"` |\n| `road_or_geographical_identifier` | `None` (no verified coordinates or road segment mapping exist; never fabricated) |\n| `prediction_timestamp` | UTC ISO-8601 execution timestamp |\n| `prediction_horizon` | `\"condition_based_scenario_snapshot\"` (matches A24 definition) |\n| `predicted_class` | `1` if `relative_risk_score >= decision_threshold` else `0` |\n| `relative_risk_score` | `float` in `[0.0, 1.0]` (`predict_proba[:, 1]`; never labeled a calibrated probability) |\n| `risk_category` | Validation-tertile band: `LOW_RELATIVE_RISK` (`< 0.4183`), `MODERATE_RELATIVE_RISK` (`[0.4183, 0.5104)`), `ELEVATED_RELATIVE_RISK` (`>= 0.5104`) |\n| `decision_threshold` | `0.40` (from A27 validation selection; overridable at initialization) |\n| `model_name` | `\"logistic_regression\"` |\n| `model_version` | `\"A26.1.0-logreg\"` |\n| `calibration_status` | `\"NOT_CALIBRATED (NOT_APPLIED_INSUFFICIENT_VALIDATION_DATA)\"` |\n| `warnings` | Tuple/list of explicit disclaimers and input/outlier advisories |\n\n---\n\n## 5. Preprocessing Consistency\n- Zero preprocessing logic is duplicated: `AccidentRiskEngine` directly calls `_add_pre_prediction_features()` (from `backend.app.ml.accident_risk.prepare_risk_data`) and `RoadguardA5Transformer` loaded via `NormalizationPipelineMetadata.load()` (`backend.app.data.preprocessing.a5_normalization`), enforcing exact `59`-feature column order (`extract_feature_matrix()`).\n- Parity verified on held-out `test.parquet` rows against A26 predictions (`abs < 1e-5`).\n\n---\n\n## 6. Controlled Exceptions & Error Handling\n- `RiskArtifactNotFoundError`: Missing `model.joblib`, `model_metadata.json`, `preprocessing_metadata.json`, `imputation_medians_train_only.json`, or `feature_schema.json`.\n- `RiskArtifactCompatibilityError`: Corrupt binary/JSON files, feature-schema mismatch, or wrong `model_identifier`.\n- `RiskValidationError`: Missing/unexpected keys, invalid categories, booleans as numbers, out-of-range numeric bounds, `Driver_Experience > Driver_Age`, or disallowed `None`/`NaN` cells.\n- `RiskPredictionError`: Runtime prediction failure inside estimator.\n\n---\n\n## 7. Backend Service Integration Requirements (Group C)\n- `backend/app/` currently contains only `data/` and `ml/` packages (no FastAPI routes yet).\n- Group C backend endpoints should instantiate `load_risk_inference_engine()` once during app startup / dependency injection (`app.state.risk_engine`) and wrap `RiskValidationError` $\\to$ HTTP `422`, `RiskArtifactNotFoundError` / `RiskArtifactCompatibilityError` $\\to$ HTTP `503`.\n\n## 8. Limitations\n- Model outputs are uncalibrated relative propensity scores learned from `784` tabular records (`29.85%` base prevalence) with synthetic-like driver/experience margins and `24` high-speed flags.\n- `road_or_geographical_identifier` remains `None` until geocoded crash records and A14\u2013A16 road mapping are supplied.",
+      "metadata": {
+        "doc_id": "technical_documentation_INFERENCE_MODULE_7e49d984",
+        "source": "ROADGUARD Engineering Team (Repository Native)",
+        "title": "INFERENCE MODULE",
+        "page": 1,
+        "total_pages": 1,
+        "section": "ROADGUARD A28 \u2014 Accident Risk Inference Module Documentation",
+        "publication_date": "2026-12-08",
+        "category": "technical_documentation",
+        "source_authority": "System Governance & Model Card Documentation (HIGH)",
+        "document_identifier": "ROADGUARD-DOC-INFERENCE_MODULE",
+        "source_url": "repo://docs/ml/accident_risk/INFERENCE_MODULE.md",
+        "file_path": "docs/ml/accident_risk/INFERENCE_MODULE.md",
+        "file_format": "md",
+        "sha256": "7e49d9843e2d7f5841afd8d995129ade229ade91e9e4d24a534ed09db6c4016b",
+        "file_size_bytes": 7330,
+        "ocr_status": "NOT_APPLICABLE_TEXT_FILE"
+      }
+    }
+  ]
+}
