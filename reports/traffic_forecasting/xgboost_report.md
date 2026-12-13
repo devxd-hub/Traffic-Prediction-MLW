@@ -1,6 +1,6 @@
 # ROADGUARD A19 — XGBoost Traffic Forecasting Report
 
-Generated At (UTC): `2026-12-07T10:12:11.736448+00:00`
+Generated At (UTC): `2026-12-13T10:07:27.418074+00:00`
 
 ## 1. Model Design & Parameters
 - **Model:** `xgboost.XGBRegressor` (trained independently per dataset and forecast horizon)
@@ -14,24 +14,24 @@ Generated At (UTC): `2026-12-07T10:12:11.736448+00:00`
 
 | Dataset | Horizon | XGB MAE | XGB RMSE | XGB MAPE (%) | XGB sMAPE (%) | Best A18 Baseline MAE | MAE Improvement |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `metr_la` (METR-LA) | 15min | 3.1476 | 5.6926 | 8.5187 | 7.1663 | 3.4925 (persistence) | +0.3449 mph (+9.88% vs persistence) |
-| `metr_la` (METR-LA) | 30min | 3.8307 | 6.8765 | 11.0105 | 8.6742 | 4.1952 (persistence) | +0.3645 mph (+8.69% vs persistence) |
-| `metr_la` (METR-LA) | 60min | 4.6733 | 8.0641 | 14.0217 | 10.4269 | 5.3631 (persistence) | +0.6898 mph (+12.86% vs persistence) |
-| `pems_bay` (PEMS-BAY) | 15min | 1.4554 | 2.9683 | 3.1126 | 2.9212 | 1.5912 (persistence) | +0.1358 mph (+8.53% vs persistence) |
-| `pems_bay` (PEMS-BAY) | 30min | 1.9563 | 4.1141 | 4.5010 | 3.9687 | 2.1713 (persistence) | +0.2150 mph (+9.90% vs persistence) |
-| `pems_bay` (PEMS-BAY) | 60min | 2.5020 | 5.1067 | 6.0644 | 5.0382 | 3.0398 (persistence) | +0.5378 mph (+17.69% vs persistence) |
+| `metr_la` (METR-LA) | 15min | 3.1482 | 5.6954 | 8.5209 | 7.1668 | 3.4925 (persistence) | +0.3443 mph (+9.86% vs persistence) |
+| `metr_la` (METR-LA) | 30min | 3.8334 | 6.8837 | 11.0234 | 8.6807 | 4.1952 (persistence) | +0.3618 mph (+8.62% vs persistence) |
+| `metr_la` (METR-LA) | 60min | 4.6796 | 8.0769 | 14.0452 | 10.4395 | 5.3631 (persistence) | +0.6835 mph (+12.74% vs persistence) |
+| `pems_bay` (PEMS-BAY) | 15min | 1.4570 | 2.9717 | 3.1161 | 2.9247 | 1.5912 (persistence) | +0.1342 mph (+8.43% vs persistence) |
+| `pems_bay` (PEMS-BAY) | 30min | 1.9579 | 4.1171 | 4.5084 | 3.9709 | 2.1713 (persistence) | +0.2134 mph (+9.83% vs persistence) |
+| `pems_bay` (PEMS-BAY) | 60min | 2.5121 | 5.1279 | 6.0977 | 5.0566 | 3.0398 (persistence) | +0.5277 mph (+17.36% vs persistence) |
 
 ## 3. Sensor-Wise Test MAE Distribution & Top Features
 
 ### `metr_la` (METR-LA)
-- **15min** (`best_iter=None`, `train_samples=2,000,000`): sensor MAE min/median/p90/max = 1.2786/2.8481/4.6472/5.8984 mph | Top features: `traffic_speed` (0.4615), `speed_lag_1` (0.4077), `speed_rolling_mean` (0.0283), `speed_change` (0.0235), `origin_is_zero` (0.0137)
-- **30min** (`best_iter=None`, `train_samples=2,000,000`): sensor MAE min/median/p90/max = 1.378/3.5767/5.6805/7.9999 mph | Top features: `traffic_speed` (0.4312), `speed_lag_1` (0.3809), `speed_rolling_mean` (0.0256), `speed_change` (0.0237), `speed_lag_2` (0.0202)
-- **60min** (`best_iter=None`, `train_samples=2,000,000`): sensor MAE min/median/p90/max = 1.654/4.4243/7.0015/10.7017 mph | Top features: `traffic_speed` (0.3697), `speed_lag_1` (0.3404), `speed_lag_2` (0.0420), `hour_cos` (0.0391), `hour_sin` (0.0238)
+- **15min** (`best_iter=None`, `train_samples=2,000,000`): sensor MAE min/median/p90/max = 1.2637/2.8574/4.6374/5.8791 mph | Top features: `traffic_speed` (0.4600), `speed_lag_1` (0.4108), `speed_rolling_mean` (0.0276), `speed_change` (0.0228), `speed_lag_2` (0.0123)
+- **30min** (`best_iter=None`, `train_samples=2,000,000`): sensor MAE min/median/p90/max = 1.3904/3.5685/5.6971/8.0417 mph | Top features: `traffic_speed` (0.4305), `speed_lag_1` (0.3826), `speed_rolling_mean` (0.0275), `speed_change` (0.0230), `speed_lag_2` (0.0196)
+- **60min** (`best_iter=None`, `train_samples=2,000,000`): sensor MAE min/median/p90/max = 1.6683/4.3763/7.0308/10.6415 mph | Top features: `traffic_speed` (0.3714), `speed_lag_1` (0.3306), `speed_lag_2` (0.0407), `hour_cos` (0.0302), `hour_sin` (0.0301)
 
 ### `pems_bay` (PEMS-BAY)
-- **15min** (`best_iter=None`, `train_samples=2,000,000`): sensor MAE min/median/p90/max = 0.1993/1.3672/2.0214/4.9395 mph | Top features: `traffic_speed` (0.5313), `speed_lag_1` (0.4033), `speed_change` (0.0234), `hour_cos` (0.0101), `speed_rolling_mean` (0.0046)
-- **30min** (`best_iter=None`, `train_samples=2,000,000`): sensor MAE min/median/p90/max = 0.2622/1.8462/2.7811/5.7334 mph | Top features: `traffic_speed` (0.4727), `speed_lag_1` (0.3919), `hour_cos` (0.0273), `speed_change` (0.0265), `is_rush_hour` (0.0147)
-- **60min** (`best_iter=None`, `train_samples=2,000,000`): sensor MAE min/median/p90/max = 0.3753/2.3877/3.5892/6.9813 mph | Top features: `traffic_speed` (0.3888), `speed_lag_1` (0.3367), `hour_cos` (0.0577), `hour_sin` (0.0481), `is_rush_hour` (0.0354)
+- **15min** (`best_iter=None`, `train_samples=2,000,000`): sensor MAE min/median/p90/max = 0.2001/1.369/2.0258/4.9167 mph | Top features: `traffic_speed` (0.5243), `speed_lag_1` (0.4086), `speed_change` (0.0226), `hour_cos` (0.0079), `hour_sin` (0.0059)
+- **30min** (`best_iter=None`, `train_samples=2,000,000`): sensor MAE min/median/p90/max = 0.271/1.8478/2.7761/5.6911 mph | Top features: `traffic_speed` (0.4696), `speed_lag_1` (0.3976), `speed_change` (0.0272), `hour_cos` (0.0192), `hour_sin` (0.0186)
+- **60min** (`best_iter=None`, `train_samples=2,000,000`): sensor MAE min/median/p90/max = 0.4046/2.4012/3.5604/7.0442 mph | Top features: `traffic_speed` (0.3796), `speed_lag_1` (0.3492), `hour_sin` (0.0545), `is_rush_hour` (0.0423), `hour_cos` (0.0412)
 
 ## 4. Limitations
 - Operates purely on per-sensor temporal/lag features without road-graph spatial neighbor features (sensor GPS coordinates are absent in the repository).

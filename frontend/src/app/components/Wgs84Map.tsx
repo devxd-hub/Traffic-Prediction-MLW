@@ -122,7 +122,7 @@ export default function Wgs84Map({
           />
         ) : (
           <div className="space-y-3">
-            <div className="overflow-hidden rounded-xl border border-[var(--rg-border-default)] bg-[var(--rg-cream-elevated)] p-2">
+            <div className="overflow-hidden rounded-[16px] border-2 border-[#17140D] bg-[var(--rg-cream-elevated)] p-2 shadow-[3px_3px_0_0_#17140D]">
               <svg
                 viewBox="0 0 560 260"
                 role="img"
@@ -163,10 +163,10 @@ export default function Wgs84Map({
                   const isSel = selected?.id === pt.id;
                   const fill =
                     pt.kind === 'confirmed_history' || pt.kind === 'accident_point'
-                      ? ROADGUARD_PALETTE.brand.coralRed
+                      ? '#FF5B57'
                       : pt.kind === 'predicted_only'
-                        ? '#D97706'
-                        : ROADGUARD_PALETTE.brand.charcoalBlack;
+                        ? '#78008F'
+                        : '#12B3A4';
                   return (
                     <g
                       key={pt.id}
@@ -206,23 +206,23 @@ export default function Wgs84Map({
               </svg>
             </div>
 
-            <div className="flex flex-wrap gap-4 text-[11px] text-[var(--rg-ink-muted)]">
+            <div className="flex flex-wrap gap-4 text-[11px] font-medium text-[var(--rg-ink-muted)]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-2.5 w-2.5 rotate-45 bg-[#D97706]" aria-hidden="true" />
+                <span className="inline-block h-2.5 w-2.5 rotate-45 border border-[#17140D] bg-[#78008F]" aria-hidden="true" />
                 Predicted Risk Only (Not Confirmed Crash)
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--rg-coral)]" aria-hidden="true" />
+                <span className="inline-block h-2.5 w-2.5 rounded-full border border-[#17140D] bg-[#FF5B57]" aria-hidden="true" />
                 Verified Historical Crash Aggregate
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--rg-charcoal)]" aria-hidden="true" />
+                <span className="inline-block h-2.5 w-2.5 rounded-full border border-[#17140D] bg-[#12B3A4]" aria-hidden="true" />
                 Mapped Road Segment
               </span>
             </div>
 
             {selected ? (
-              <div className="rounded-xl border border-[var(--rg-border-default)] bg-[var(--rg-cream-elevated)] p-3 text-xs">
+              <div className="rounded-[14px] border-2 border-[#17140D] bg-[var(--rg-cream-elevated)] p-3 text-xs shadow-[2px_2px_0_0_#17140D]">
                 {selected.hotspot ? (
                   <div className="grid gap-2 sm:grid-cols-2">
                     <div>

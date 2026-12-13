@@ -18,6 +18,7 @@ import type {
   LogoutData,
   ReportGenerateData,
   ReportGenerateRequest,
+  ReportArchiveListData,
   RiskExplanationData,
   RiskHotspotsData,
   RiskHotspotsQueryParams,
@@ -187,7 +188,7 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
       signal: controller.signal,
     });
-  } catch (err) {
+  } catch {
     clearTimeout(timeoutHandle);
     if (options.signal) {
       options.signal.removeEventListener('abort', forwardAbort);
@@ -201,9 +202,8 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
         isTimeout: true,
       });
     }
-    const detail = err instanceof Error ? err.message : 'Network error';
     throw new ApiClientError({
-      message: `Unable to reach ROADGUARD backend (${baseUrl}): ${detail}`,
+      message: 'Backend service is currently offline. Please start the server or retry in a moment.',
       statusCode: 0,
       code: 'BACKEND_UNREACHABLE',
       isNetworkError: true,
@@ -477,5 +477,16 @@ export function postReportGenerate(
     ...opts,
     method: 'POST',
     body: payload,
+  });
+}
+
+export function fetchPersistedReports(
+  params?: { limit?: number },
+  opts?: RequestOptions,
+): Promise<APIResponse<ReportArchiveListData>> {
+  return apiRequest<ReportArchiveListData>('/reports', {
+    ...opts,
+    method: 'GET',
+    query: params,
   });
 }

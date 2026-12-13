@@ -57,7 +57,7 @@ export function AlertBanner({
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
-      className={`rounded-xl border px-4 py-3 text-xs ${s.container}`}
+      className={`rounded-[14px] border-2 px-4 py-3 text-xs shadow-[2px_2px_0_0_#17140D] ${s.container}`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-2.5 min-w-0">
@@ -116,11 +116,11 @@ export function LoadingState({
     <div
       role="status"
       aria-live="polite"
-      className="rounded-xl border border-[var(--rg-border-default)] bg-[var(--rg-cream-elevated)] px-4 py-3.5 text-xs text-[var(--rg-ink-muted)]"
+      className="rounded-[14px] border-2 border-[var(--rg-border-default)] bg-[var(--rg-cream-elevated)] px-4 py-3.5 text-xs text-[var(--rg-ink-muted)] shadow-[2px_2px_0_0_#17140D]"
     >
       <div className="flex items-center justify-between gap-3">
         <span className="font-medium text-[var(--rg-charcoal)]">{message}</span>
-        <span className="inline-block h-2 w-2 rounded-full bg-[var(--rg-coral)]" aria-hidden="true" />
+        <span className="inline-block h-2.5 w-2.5 rounded-full border border-[var(--rg-ink)] bg-[var(--rg-purple)]" aria-hidden="true" />
       </div>
       <div className="mt-2.5 space-y-2">
         <div className="rg-skeleton h-2.5 w-full" />
@@ -165,7 +165,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-[var(--rg-border-default)] bg-[var(--rg-cream-elevated)] px-4 py-4 text-xs text-[var(--rg-charcoal)]">
+    <div className="rounded-[14px] border-2 border-[var(--rg-border-default)] bg-[var(--rg-cream-elevated)] px-4 py-4 text-xs text-[var(--rg-charcoal)] shadow-[2px_2px_0_0_#17140D]">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-2.5">
           <Inbox size={16} className="mt-0.5 shrink-0 text-[var(--rg-ink-muted)]" aria-hidden="true" />

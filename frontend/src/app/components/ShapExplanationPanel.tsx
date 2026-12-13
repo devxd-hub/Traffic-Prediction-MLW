@@ -7,6 +7,7 @@ import {
   DataCard,
   EmptyState,
   ErrorState,
+  IconChip,
   LoadingState,
   StatusBadge,
 } from '../../components/ui';
@@ -26,16 +27,18 @@ export default function ShapExplanationPanel({
   return (
     <DataCard tone="white">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <div className="panel-title flex items-center gap-2">
-            <Sparkles size={16} className="text-[var(--rg-coral)]" aria-hidden="true" />
-            Model Explainability (SHAP Attribution)
-          </div>
-          <div className="panel-subtitle">
-            Local feature sensitivity from RoadguardExplainer — does not establish real-world causality.
+        <div className="flex items-start gap-2.5">
+          <IconChip color="purple" size="sm">
+            <Sparkles size={15} />
+          </IconChip>
+          <div>
+            <div className="panel-title">Model Explainability (SHAP Attribution)</div>
+            <div className="panel-subtitle">
+              Local feature sensitivity from RoadguardExplainer — does not establish real-world causality.
+            </div>
           </div>
         </div>
-        {explanation ? <StatusBadge tone="neutral">Non-Causal Attribution</StatusBadge> : null}
+        {explanation ? <StatusBadge tone="purple">Non-Causal Attribution</StatusBadge> : null}
       </div>
 
       <div className="mt-3">
@@ -69,7 +72,7 @@ export default function ShapExplanationPanel({
                 return (
                   <div
                     key={`${item.rank}-${item.feature_name}`}
-                    className="rounded-xl border border-[var(--rg-border-subtle)] bg-[var(--rg-cream-elevated)] px-3 py-2 text-xs"
+                    className="rounded-[12px] border-2 border-[#17140D] bg-[var(--rg-cream-elevated)] px-3 py-2 text-xs shadow-[2px_2px_0_0_#17140D]"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-semibold text-[var(--rg-charcoal)]">
@@ -81,20 +84,20 @@ export default function ShapExplanationPanel({
                         ) : null}
                       </span>
                       <span
-                        className={`font-mono text-[11px] font-semibold ${
-                          positivePush ? 'text-[var(--rg-coral)]' : 'text-[var(--rg-charcoal)]'
+                        className={`font-mono text-[11px] font-bold ${
+                          positivePush ? 'text-[#B91C1C]' : 'text-[#0E6960]'
                         }`}
                       >
                         {item.contribution_value >= 0 ? '+' : ''}
                         {item.contribution_value.toFixed(4)} ({item.contribution_direction})
                       </span>
                     </div>
-                    <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--rg-cream-muted)]">
+                    <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full border border-[#17140D] bg-[var(--rg-cream-muted)]">
                       <div
                         className="h-full rounded-full"
                         style={{
                           width: `${Math.max(4, widthPct)}%`,
-                          backgroundColor: positivePush ? 'var(--rg-coral)' : 'var(--rg-charcoal)',
+                          backgroundColor: positivePush ? '#FF5B57' : '#12B3A4',
                         }}
                       />
                     </div>

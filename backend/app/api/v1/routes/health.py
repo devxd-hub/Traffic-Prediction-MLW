@@ -80,6 +80,7 @@ def system_info(request: Request) -> APIResponse[SystemInfoData]:
             f"{prefix}/ai/chat",
             f"{prefix}/scenarios/simulate",
             f"{prefix}/reports/generate",
+            f"{prefix}/reports",
         ],
         settings=settings.safe_public_dict(),
     )

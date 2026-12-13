@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-07T16:00:11.350668+00:00",
+  "generated_at_utc": "2026-12-13T10:13:19.039168+00:00",
   "excluded_model": {
     "LSTM_Autoencoder": "Investigated and intentionally excluded: sliding 12-step 3D tensors (~24M windows across 532 sensors) require heavy CPU RNN unrolling and largely duplicate the backward lag/rolling context already captured in ANOMALY_FEATURE_NAMES and A23 XGBoost."
   },
@@ -8,8 +8,8 @@
       "Dataset": "METR-LA",
       "Dataset_ID": "metr_la",
       "Model": "conditional_z_baseline",
-      "Train_Sec": 0.0069,
-      "Infer_Sec": 0.0739,
+      "Train_Sec": 0.0066,
+      "Infer_Sec": 0.0671,
       "Test_Samples": 1247252,
       "Threshold": 4.890053,
       "Val_Flag_Pct": 1.334,
@@ -22,22 +22,22 @@
       "Dataset": "METR-LA",
       "Dataset_ID": "metr_la",
       "Model": "isolation_forest",
-      "Train_Sec": 1.0672,
-      "Infer_Sec": 5.1084,
+      "Train_Sec": 1.0032,
+      "Infer_Sec": 4.1463,
       "Test_Samples": 1247252,
-      "Threshold": 0.620345,
-      "Val_Flag_Pct": 1.113,
-      "Test_Flag_Pct": 1.156,
-      "AbruptDrop_Flag_Pct": 14.933,
-      "ExpectedRush_Flag_Pct": 0.226,
-      "Artifact_MB": 1.1227
+      "Threshold": 0.619224,
+      "Val_Flag_Pct": 1.118,
+      "Test_Flag_Pct": 1.16,
+      "AbruptDrop_Flag_Pct": 14.999,
+      "ExpectedRush_Flag_Pct": 0.221,
+      "Artifact_MB": 1.1259
     },
     {
       "Dataset": "METR-LA",
       "Dataset_ID": "metr_la",
       "Model": "local_outlier_factor",
-      "Train_Sec": 1.485,
-      "Infer_Sec": 15.1573,
+      "Train_Sec": 0.8569,
+      "Infer_Sec": 8.3094,
       "Test_Samples": 100000,
       "Threshold": 1.632165,
       "Val_Flag_Pct": 1.849,
@@ -50,22 +50,22 @@
       "Dataset": "METR-LA",
       "Dataset_ID": "metr_la",
       "Model": "autoencoder",
-      "Train_Sec": 2.7633,
-      "Infer_Sec": 0.5919,
+      "Train_Sec": 2.597,
+      "Infer_Sec": 0.6175,
       "Test_Samples": 1247252,
-      "Threshold": 0.76736,
-      "Val_Flag_Pct": 1.105,
-      "Test_Flag_Pct": 1.04,
-      "AbruptDrop_Flag_Pct": 9.05,
-      "ExpectedRush_Flag_Pct": 1.135,
-      "Artifact_MB": 0.037
+      "Threshold": 0.766626,
+      "Val_Flag_Pct": 1.119,
+      "Test_Flag_Pct": 1.052,
+      "AbruptDrop_Flag_Pct": 9.163,
+      "ExpectedRush_Flag_Pct": 1.153,
+      "Artifact_MB": 0.0372
     },
     {
       "Dataset": "PEMS-BAY",
       "Dataset_ID": "pems_bay",
       "Model": "conditional_z_baseline",
-      "Train_Sec": 0.0086,
-      "Infer_Sec": 0.2529,
+      "Train_Sec": 0.0062,
+      "Infer_Sec": 0.1987,
       "Test_Samples": 3387583,
       "Threshold": 4.119145,
       "Val_Flag_Pct": 1.34,
@@ -78,22 +78,22 @@
       "Dataset": "PEMS-BAY",
       "Dataset_ID": "pems_bay",
       "Model": "isolation_forest",
-      "Train_Sec": 1.3283,
-      "Infer_Sec": 12.7263,
+      "Train_Sec": 1.0573,
+      "Infer_Sec": 11.5127,
       "Test_Samples": 3387583,
-      "Threshold": 0.634456,
-      "Val_Flag_Pct": 1.37,
-      "Test_Flag_Pct": 1.181,
-      "AbruptDrop_Flag_Pct": 18.202,
-      "ExpectedRush_Flag_Pct": 0.707,
-      "Artifact_MB": 1.0832
+      "Threshold": 0.634263,
+      "Val_Flag_Pct": 1.356,
+      "Test_Flag_Pct": 1.169,
+      "AbruptDrop_Flag_Pct": 18.081,
+      "ExpectedRush_Flag_Pct": 0.691,
+      "Artifact_MB": 1.0822
     },
     {
       "Dataset": "PEMS-BAY",
       "Dataset_ID": "pems_bay",
       "Model": "local_outlier_factor",
-      "Train_Sec": 1.7901,
-      "Infer_Sec": 17.7221,
+      "Train_Sec": 1.2138,
+      "Infer_Sec": 11.879,
       "Test_Samples": 100000,
       "Threshold": 1.644243,
       "Val_Flag_Pct": 1.567,
@@ -106,15 +106,15 @@
       "Dataset": "PEMS-BAY",
       "Dataset_ID": "pems_bay",
       "Model": "autoencoder",
-      "Train_Sec": 2.7851,
-      "Infer_Sec": 1.4825,
+      "Train_Sec": 2.5481,
+      "Infer_Sec": 1.1791,
       "Test_Samples": 3387583,
-      "Threshold": 1.12544,
-      "Val_Flag_Pct": 1.333,
-      "Test_Flag_Pct": 1.26,
-      "AbruptDrop_Flag_Pct": 12.989,
-      "ExpectedRush_Flag_Pct": 1.552,
-      "Artifact_MB": 0.037
+      "Threshold": 1.163338,
+      "Val_Flag_Pct": 1.318,
+      "Test_Flag_Pct": 1.216,
+      "AbruptDrop_Flag_Pct": 11.277,
+      "ExpectedRush_Flag_Pct": 1.783,
+      "Artifact_MB": 0.0373
     }
   ],
   "datasets": {
@@ -132,8 +132,8 @@
           "Dataset": "METR-LA",
           "Dataset_ID": "metr_la",
           "Model": "conditional_z_baseline",
-          "Train_Sec": 0.0069,
-          "Infer_Sec": 0.0739,
+          "Train_Sec": 0.0066,
+          "Infer_Sec": 0.0671,
           "Test_Samples": 1247252,
           "Threshold": 4.890053,
           "Val_Flag_Pct": 1.334,
@@ -146,22 +146,22 @@
           "Dataset": "METR-LA",
           "Dataset_ID": "metr_la",
           "Model": "isolation_forest",
-          "Train_Sec": 1.0672,
-          "Infer_Sec": 5.1084,
+          "Train_Sec": 1.0032,
+          "Infer_Sec": 4.1463,
           "Test_Samples": 1247252,
-          "Threshold": 0.620345,
-          "Val_Flag_Pct": 1.113,
-          "Test_Flag_Pct": 1.156,
-          "AbruptDrop_Flag_Pct": 14.933,
-          "ExpectedRush_Flag_Pct": 0.226,
-          "Artifact_MB": 1.1227
+          "Threshold": 0.619224,
+          "Val_Flag_Pct": 1.118,
+          "Test_Flag_Pct": 1.16,
+          "AbruptDrop_Flag_Pct": 14.999,
+          "ExpectedRush_Flag_Pct": 0.221,
+          "Artifact_MB": 1.1259
         },
         {
           "Dataset": "METR-LA",
           "Dataset_ID": "metr_la",
           "Model": "local_outlier_factor",
-          "Train_Sec": 1.485,
-          "Infer_Sec": 15.1573,
+          "Train_Sec": 0.8569,
+          "Infer_Sec": 8.3094,
           "Test_Samples": 100000,
           "Threshold": 1.632165,
           "Val_Flag_Pct": 1.849,
@@ -174,21 +174,21 @@
           "Dataset": "METR-LA",
           "Dataset_ID": "metr_la",
           "Model": "autoencoder",
-          "Train_Sec": 2.7633,
-          "Infer_Sec": 0.5919,
+          "Train_Sec": 2.597,
+          "Infer_Sec": 0.6175,
           "Test_Samples": 1247252,
-          "Threshold": 0.76736,
-          "Val_Flag_Pct": 1.105,
-          "Test_Flag_Pct": 1.04,
-          "AbruptDrop_Flag_Pct": 9.05,
-          "ExpectedRush_Flag_Pct": 1.135,
-          "Artifact_MB": 0.037
+          "Threshold": 0.766626,
+          "Val_Flag_Pct": 1.119,
+          "Test_Flag_Pct": 1.052,
+          "AbruptDrop_Flag_Pct": 9.163,
+          "ExpectedRush_Flag_Pct": 1.153,
+          "Artifact_MB": 0.0372
         }
       ],
       "models": {
         "conditional_z_baseline": {
-          "train_time_sec": 0.0069,
-          "val_plus_test_infer_sec": 0.0739,
+          "train_time_sec": 0.0066,
+          "val_plus_test_infer_sec": 0.0671,
           "evaluated_test_samples": 1247252,
           "threshold": 4.890053,
           "threshold_method": "train_quantile_0.99",
@@ -233,55 +233,55 @@
           }
         },
         "isolation_forest": {
-          "train_time_sec": 1.0672,
-          "val_plus_test_infer_sec": 5.1084,
+          "train_time_sec": 1.0032,
+          "val_plus_test_infer_sec": 4.1463,
           "evaluated_test_samples": 1247252,
-          "threshold": 0.620345,
+          "threshold": 0.619224,
           "threshold_method": "train_quantile_0.99",
-          "val_flag_rate_pct": 1.113,
-          "test_disruption_flags": 4571,
-          "artifact_mb": 1.1227,
+          "val_flag_rate_pct": 1.118,
+          "test_disruption_flags": 4685,
+          "artifact_mb": 1.1259,
           "test_regimes": {
             "overall": {
               "count": 1247252,
-              "flagged_count": 14416,
-              "flag_rate_pct": 1.156,
-              "mean_score": 0.453,
-              "p95_score": 0.5652
+              "flagged_count": 14465,
+              "flag_rate_pct": 1.16,
+              "mean_score": 0.4529,
+              "p95_score": 0.5646
             },
             "free_flow_steady": {
               "count": 766445,
-              "flagged_count": 33,
-              "flag_rate_pct": 0.004,
-              "mean_score": 0.429,
+              "flagged_count": 37,
+              "flag_rate_pct": 0.005,
+              "mean_score": 0.4288,
               "p95_score": 0.5028
             },
             "expected_rush_hour": {
               "count": 340554,
-              "flagged_count": 769,
-              "flag_rate_pct": 0.226,
-              "mean_score": 0.4674,
-              "p95_score": 0.5558
+              "flagged_count": 752,
+              "flag_rate_pct": 0.221,
+              "mean_score": 0.4677,
+              "p95_score": 0.5545
             },
             "abrupt_drop_or_3sigma_slowdown": {
               "count": 90760,
-              "flagged_count": 13553,
-              "flag_rate_pct": 14.933,
-              "mean_score": 0.5595,
-              "p95_score": 0.6543
+              "flagged_count": 13613,
+              "flag_rate_pct": 14.999,
+              "mean_score": 0.5589,
+              "p95_score": 0.6531
             },
             "severe_low_speed_lt_25mph": {
               "count": 68576,
-              "flagged_count": 7769,
-              "flag_rate_pct": 11.329,
-              "mean_score": 0.5466,
-              "p95_score": 0.6494
+              "flagged_count": 7802,
+              "flag_rate_pct": 11.377,
+              "mean_score": 0.5456,
+              "p95_score": 0.6479
             }
           }
         },
         "local_outlier_factor": {
-          "train_time_sec": 1.485,
-          "val_plus_test_infer_sec": 15.1573,
+          "train_time_sec": 0.8569,
+          "val_plus_test_infer_sec": 8.3094,
           "evaluated_test_samples": 100000,
           "eval_note": "Subsampled strided eval (100,000 rows) due to O(N_ref * N_eval) k-NN cost.",
           "threshold": 1.632165,
@@ -327,58 +327,58 @@
           }
         },
         "autoencoder": {
-          "train_time_sec": 2.7633,
-          "val_plus_test_infer_sec": 0.5919,
+          "train_time_sec": 2.597,
+          "val_plus_test_infer_sec": 0.6175,
           "evaluated_test_samples": 1247252,
-          "threshold": 0.76736,
+          "threshold": 0.766626,
           "threshold_method": "train_quantile_0.99",
-          "val_flag_rate_pct": 1.105,
-          "test_disruption_flags": 2558,
-          "artifact_mb": 0.037,
+          "val_flag_rate_pct": 1.119,
+          "test_disruption_flags": 2570,
+          "artifact_mb": 0.0372,
           "test_regimes": {
             "overall": {
               "count": 1247252,
-              "flagged_count": 12974,
-              "flag_rate_pct": 1.04,
-              "mean_score": 0.1566,
-              "p95_score": 0.3649
+              "flagged_count": 13127,
+              "flag_rate_pct": 1.052,
+              "mean_score": 0.1567,
+              "p95_score": 0.3682
             },
             "free_flow_steady": {
               "count": 766445,
-              "flagged_count": 1734,
-              "flag_rate_pct": 0.226,
+              "flagged_count": 1741,
+              "flag_rate_pct": 0.227,
               "mean_score": 0.1181,
-              "p95_score": 0.2073
+              "p95_score": 0.2077
             },
             "expected_rush_hour": {
               "count": 340554,
-              "flagged_count": 3865,
-              "flag_rate_pct": 1.135,
-              "mean_score": 0.19,
-              "p95_score": 0.4041
+              "flagged_count": 3925,
+              "flag_rate_pct": 1.153,
+              "mean_score": 0.1891,
+              "p95_score": 0.409
             },
             "abrupt_drop_or_3sigma_slowdown": {
               "count": 90760,
-              "flagged_count": 8214,
-              "flag_rate_pct": 9.05,
-              "mean_score": 0.3901,
-              "p95_score": 1.0609
+              "flagged_count": 8316,
+              "flag_rate_pct": 9.163,
+              "mean_score": 0.3893,
+              "p95_score": 1.0637
             },
             "severe_low_speed_lt_25mph": {
               "count": 68576,
-              "flagged_count": 2077,
-              "flag_rate_pct": 3.029,
-              "mean_score": 0.3158,
-              "p95_score": 0.6235
+              "flagged_count": 2164,
+              "flag_rate_pct": 3.156,
+              "mean_score": 0.3165,
+              "p95_score": 0.6326
             }
           }
         }
       },
       "thresholds": {
         "conditional_z_baseline": 4.890052844047557,
-        "isolation_forest": 0.6203454848390049,
-        "local_outlier_factor": 1.6321654617786414,
-        "autoencoder": 0.7673595426567995
+        "isolation_forest": 0.6192239985095201,
+        "local_outlier_factor": 1.632165225744248,
+        "autoencoder": 0.7666259775422287
       }
     },
     "pems_bay": {
@@ -395,8 +395,8 @@
           "Dataset": "PEMS-BAY",
           "Dataset_ID": "pems_bay",
           "Model": "conditional_z_baseline",
-          "Train_Sec": 0.0086,
-          "Infer_Sec": 0.2529,
+          "Train_Sec": 0.0062,
+          "Infer_Sec": 0.1987,
           "Test_Samples": 3387583,
           "Threshold": 4.119145,
           "Val_Flag_Pct": 1.34,
@@ -409,22 +409,22 @@
           "Dataset": "PEMS-BAY",
           "Dataset_ID": "pems_bay",
           "Model": "isolation_forest",
-          "Train_Sec": 1.3283,
-          "Infer_Sec": 12.7263,
+          "Train_Sec": 1.0573,
+          "Infer_Sec": 11.5127,
           "Test_Samples": 3387583,
-          "Threshold": 0.634456,
-          "Val_Flag_Pct": 1.37,
-          "Test_Flag_Pct": 1.181,
-          "AbruptDrop_Flag_Pct": 18.202,
-          "ExpectedRush_Flag_Pct": 0.707,
-          "Artifact_MB": 1.0832
+          "Threshold": 0.634263,
+          "Val_Flag_Pct": 1.356,
+          "Test_Flag_Pct": 1.169,
+          "AbruptDrop_Flag_Pct": 18.081,
+          "ExpectedRush_Flag_Pct": 0.691,
+          "Artifact_MB": 1.0822
         },
         {
           "Dataset": "PEMS-BAY",
           "Dataset_ID": "pems_bay",
           "Model": "local_outlier_factor",
-          "Train_Sec": 1.7901,
-          "Infer_Sec": 17.7221,
+          "Train_Sec": 1.2138,
+          "Infer_Sec": 11.879,
           "Test_Samples": 100000,
           "Threshold": 1.644243,
           "Val_Flag_Pct": 1.567,
@@ -437,21 +437,21 @@
           "Dataset": "PEMS-BAY",
           "Dataset_ID": "pems_bay",
           "Model": "autoencoder",
-          "Train_Sec": 2.7851,
-          "Infer_Sec": 1.4825,
+          "Train_Sec": 2.5481,
+          "Infer_Sec": 1.1791,
           "Test_Samples": 3387583,
-          "Threshold": 1.12544,
-          "Val_Flag_Pct": 1.333,
-          "Test_Flag_Pct": 1.26,
-          "AbruptDrop_Flag_Pct": 12.989,
-          "ExpectedRush_Flag_Pct": 1.552,
-          "Artifact_MB": 0.037
+          "Threshold": 1.163338,
+          "Val_Flag_Pct": 1.318,
+          "Test_Flag_Pct": 1.216,
+          "AbruptDrop_Flag_Pct": 11.277,
+          "ExpectedRush_Flag_Pct": 1.783,
+          "Artifact_MB": 0.0373
         }
       ],
       "models": {
         "conditional_z_baseline": {
-          "train_time_sec": 0.0086,
-          "val_plus_test_infer_sec": 0.2529,
+          "train_time_sec": 0.0062,
+          "val_plus_test_infer_sec": 0.1987,
           "evaluated_test_samples": 3387583,
           "threshold": 4.119145,
           "threshold_method": "train_quantile_0.99",
@@ -496,55 +496,55 @@
           }
         },
         "isolation_forest": {
-          "train_time_sec": 1.3283,
-          "val_plus_test_infer_sec": 12.7263,
+          "train_time_sec": 1.0573,
+          "val_plus_test_infer_sec": 11.5127,
           "evaluated_test_samples": 3387583,
-          "threshold": 0.634456,
+          "threshold": 0.634263,
           "threshold_method": "train_quantile_0.99",
-          "val_flag_rate_pct": 1.37,
-          "test_disruption_flags": 18171,
-          "artifact_mb": 1.0832,
+          "val_flag_rate_pct": 1.356,
+          "test_disruption_flags": 18031,
+          "artifact_mb": 1.0822,
           "test_regimes": {
             "overall": {
               "count": 3387583,
-              "flagged_count": 39993,
-              "flag_rate_pct": 1.181,
+              "flagged_count": 39603,
+              "flag_rate_pct": 1.169,
               "mean_score": 0.4477,
-              "p95_score": 0.564
+              "p95_score": 0.5642
             },
             "free_flow_steady": {
               "count": 2971803,
-              "flagged_count": 261,
+              "flagged_count": 278,
               "flag_rate_pct": 0.009,
               "mean_score": 0.4337,
-              "p95_score": 0.4986
+              "p95_score": 0.4987
             },
             "expected_rush_hour": {
               "count": 899687,
-              "flagged_count": 6357,
-              "flag_rate_pct": 0.707,
-              "mean_score": 0.4686,
-              "p95_score": 0.5704
+              "flagged_count": 6216,
+              "flag_rate_pct": 0.691,
+              "mean_score": 0.4682,
+              "p95_score": 0.5706
             },
             "abrupt_drop_or_3sigma_slowdown": {
               "count": 148009,
-              "flagged_count": 26941,
-              "flag_rate_pct": 18.202,
-              "mean_score": 0.5557,
-              "p95_score": 0.686
+              "flagged_count": 26761,
+              "flag_rate_pct": 18.081,
+              "mean_score": 0.5551,
+              "p95_score": 0.685
             },
             "severe_low_speed_lt_25mph": {
               "count": 66389,
-              "flagged_count": 9971,
-              "flag_rate_pct": 15.019,
-              "mean_score": 0.5681,
-              "p95_score": 0.682
+              "flagged_count": 10085,
+              "flag_rate_pct": 15.191,
+              "mean_score": 0.5691,
+              "p95_score": 0.6822
             }
           }
         },
         "local_outlier_factor": {
-          "train_time_sec": 1.7901,
-          "val_plus_test_infer_sec": 17.7221,
+          "train_time_sec": 1.2138,
+          "val_plus_test_infer_sec": 11.879,
           "evaluated_test_samples": 100000,
           "eval_note": "Subsampled strided eval (100,000 rows) due to O(N_ref * N_eval) k-NN cost.",
           "threshold": 1.644243,
@@ -590,63 +590,63 @@
           }
         },
         "autoencoder": {
-          "train_time_sec": 2.7851,
-          "val_plus_test_infer_sec": 1.4825,
+          "train_time_sec": 2.5481,
+          "val_plus_test_infer_sec": 1.1791,
           "evaluated_test_samples": 3387583,
-          "threshold": 1.12544,
+          "threshold": 1.163338,
           "threshold_method": "train_quantile_0.99",
-          "val_flag_rate_pct": 1.333,
-          "test_disruption_flags": 19800,
-          "artifact_mb": 0.037,
+          "val_flag_rate_pct": 1.318,
+          "test_disruption_flags": 18691,
+          "artifact_mb": 0.0373,
           "test_regimes": {
             "overall": {
               "count": 3387583,
-              "flagged_count": 42671,
-              "flag_rate_pct": 1.26,
-              "mean_score": 0.1781,
-              "p95_score": 0.5464
+              "flagged_count": 41203,
+              "flag_rate_pct": 1.216,
+              "mean_score": 0.1788,
+              "p95_score": 0.5624
             },
             "free_flow_steady": {
               "count": 2971803,
-              "flagged_count": 11614,
-              "flag_rate_pct": 0.391,
-              "mean_score": 0.1333,
-              "p95_score": 0.3313
+              "flagged_count": 9029,
+              "flag_rate_pct": 0.304,
+              "mean_score": 0.1314,
+              "p95_score": 0.326
             },
             "expected_rush_hour": {
               "count": 899687,
-              "flagged_count": 13961,
-              "flag_rate_pct": 1.552,
-              "mean_score": 0.225,
-              "p95_score": 0.7089
+              "flagged_count": 16037,
+              "flag_rate_pct": 1.783,
+              "mean_score": 0.2334,
+              "p95_score": 0.7804
             },
             "abrupt_drop_or_3sigma_slowdown": {
               "count": 148009,
-              "flagged_count": 19225,
-              "flag_rate_pct": 12.989,
-              "mean_score": 0.6502,
-              "p95_score": 2.1611
+              "flagged_count": 16691,
+              "flag_rate_pct": 11.277,
+              "mean_score": 0.6121,
+              "p95_score": 1.9824
             },
             "severe_low_speed_lt_25mph": {
               "count": 66389,
-              "flagged_count": 8366,
-              "flag_rate_pct": 12.601,
-              "mean_score": 0.7965,
-              "p95_score": 1.9042
+              "flagged_count": 10917,
+              "flag_rate_pct": 16.444,
+              "mean_score": 0.8552,
+              "p95_score": 1.7459
             }
           }
         }
       },
       "thresholds": {
         "conditional_z_baseline": 4.119145059585588,
-        "isolation_forest": 0.6344562313629517,
+        "isolation_forest": 0.6342625060523865,
         "local_outlier_factor": 1.644242697954178,
-        "autoencoder": 1.1254398648213522
+        "autoencoder": 1.1633377581263684
       }
     }
   },
   "plots": {
-    "metr_la": "E:\\PROJECTS\\ROADGUARD-1\\reports\\anomaly\\plots\\anomaly_scores_metr_la.png",
-    "pems_bay": "E:\\PROJECTS\\ROADGUARD-1\\reports\\anomaly\\plots\\anomaly_scores_pems_bay.png"
+    "metr_la": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\reports\\anomaly\\plots\\anomaly_scores_metr_la.png",
+    "pems_bay": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\reports\\anomaly\\plots\\anomaly_scores_pems_bay.png"
   }
 }

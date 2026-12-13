@@ -535,6 +535,7 @@ export interface ReportGenerateRequest {
   citations?: CitationItem[];
   include_markdown?: boolean;
   strict_validation?: boolean;
+  persist?: boolean;
 }
 
 export interface GeneratedReport {
@@ -574,4 +575,20 @@ export interface ReportGenerateData {
   report: GeneratedReport;
   markdown: string | null;
   validation: ReportValidationResult;
+  archive_id?: string | null;
+  persisted?: boolean;
+}
+
+export interface StoredReportSummary {
+  archive_id: string;
+  report_type: ReportType | string;
+  report: GeneratedReport;
+  validation: ReportValidationResult;
+  markdown: string | null;
+  created_at_utc: string;
+}
+
+export interface ReportArchiveListData {
+  count: number;
+  reports: StoredReportSummary[];
 }

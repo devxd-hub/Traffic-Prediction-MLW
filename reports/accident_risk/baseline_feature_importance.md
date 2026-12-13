@@ -52,18 +52,18 @@
 
 | Rank | Feature | Intrinsic Importance | Val Perm ROC-AUC Drop |
 |---:|---|---:|---:|
-| 1 | `Road_Condition_Wet` | 0.0316 | +0.0029 |
-| 2 | `Road_Type_was_missing` | 0.0301 | +0.0027 |
-| 3 | `is_adverse_road_condition` | 0.0299 | -0.0030 |
-| 4 | `Road_Condition_Dry` | 0.0298 | +0.0024 |
-| 5 | `Driver_Age` | 0.0285 | +0.0037 |
-| 6 | `Driver_Age_was_missing` | 0.0280 | -0.0425 |
-| 7 | `is_low_visibility` | 0.0277 | -0.0047 |
-| 8 | `Driver_Alcohol` | 0.0264 | +0.0016 |
-| 9 | `Number_of_Vehicles` | 0.0256 | -0.0335 |
-| 10 | `Road_Condition_Icy` | 0.0253 | +0.0050 |
-| 11 | `Driver_Experience` | 0.0252 | -0.0082 |
-| 12 | `driver_age_minus_experience` | 0.0250 | -0.0087 |
-| 13 | `Road_Type_Mountain Road` | 0.0249 | +0.0000 |
-| 14 | `Vehicle_Type_Car` | 0.0249 | +0.0082 |
-| 15 | `Road_Type_City Road` | 0.0242 | -0.0015 |
+| 1 | `Vehicle_Type_Truck` | 0.0296 | -0.0068 |
+| 2 | `is_adverse_road_condition` | 0.0290 | +0.0006 |
+| 3 | `Road_Condition_Dry` | 0.0284 | -0.0003 |
+| 4 | `Vehicle_Type_Car` | 0.0278 | +0.0017 |
+| 5 | `Driver_Age` | 0.0272 | +0.0134 |
+| 6 | `Road_Condition_Wet` | 0.0269 | +0.0065 |
+| 7 | `time_of_day_approx_hour` | 0.0263 | -0.0018 |
+| 8 | `Driver_Experience` | 0.0257 | -0.0157 |
+| 9 | `Road_Type_City Road` | 0.0253 | -0.0047 |
+| 10 | `Driver_Age_was_missing` | 0.0252 | -0.0437 |
+| 11 | `time_of_day_cos` | 0.0246 | -0.0038 |
+| 12 | `driver_age_minus_experience` | 0.0244 | -0.0037 |
+| 13 | `Number_of_Vehicles` | 0.0236 | -0.0100 |
+| 14 | `Speed_Limit_was_missing` | 0.0234 | -0.0023 |
+| 15 | `Road_Light_Condition_No Light` | 0.0230 | -0.0081 |

@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { FileText, GitCompareArrows, Play } from 'lucide-react';
 import AppShell from '../components/AppShell';
 import ShapExplanationPanel from '../components/ShapExplanationPanel';
@@ -22,6 +23,7 @@ import {
   Tabs,
 } from '../../components/ui';
 import {
+  fetchPersistedReports,
   fetchRiskSamples,
   fetchTrafficSensors,
   fetchTrafficWindow,
@@ -45,12 +47,26 @@ import type {
   ReportType,
   RiskDatasetSample,
   RiskModelId,
+  StoredReportSummary,
   ScenarioSimulateData,
   ScenarioType,
   TrafficSensorSummary,
 } from '../../types/roadguard';
 
 type WorkspaceTab = 'all' | 'scenarios' | 'reports';
+
+function ScenarioTabSync({ onSync }: { onSync: (tab: WorkspaceTab) => void }) {
+  const searchParams = useSearchParams();
+  const tab = searchParams.get('tab');
+
+  useEffect(() => {
+    if (tab === 'scenarios' || tab === 'reports') {
+      onSync(tab);
+    }
+  }, [tab, onSync]);
+
+  return null;
+}
 
 export default function ScenariosAndReportsPage() {
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('all');
@@ -84,11 +100,11 @@ export default function ScenariosAndReportsPage() {
   const [simError, setSimError] = useState<string | null>(null);
   const [simSuccessMsg, setSimSuccessMsg] = useState<string | null>(null);
 
-  // Report controls & session history
+  // Report controls & durable server archive
   const [reportType, setReportType] = useState<ReportType>('traffic_forecasting');
   const [knowledgeQuery, setKnowledgeQuery] = useState('NHAI road safety speed compliance audit guidelines');
   const [reportData, setReportData] = useState<ReportGenerateData | null>(null);
-  const [reportHistory, setReportHistory] = useState<ReportGenerateData[]>([]);
+  const [reportHistory, setReportHistory] = useState<StoredReportSummary[]>([]);
   const [repLoading, setRepLoading] = useState(false);
   const [repError, setRepError] = useState<string | null>(null);
   const [repSuccessMsg, setRepSuccessMsg] = useState<string | null>(null);
@@ -126,6 +142,20 @@ export default function ScenariosAndReportsPage() {
       active = false;
     };
   }, [trafficDataset]);
+
+  useEffect(() => {
+    let active = true;
+    fetchPersistedReports({ limit: 20 })
+      .then((res) => {
+        if (active) setReportHistory(res.data?.reports ?? []);
+      })
+      .catch((err) => {
+        if (active) setRepError(formatApiErrorMessage(err).message);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const activeRiskBaseline =
     riskSamples.find((s) => s.record_id === selectedRiskId) ?? riskSamples[0] ?? null;
@@ -268,6 +298,7 @@ export default function ScenariosAndReportsPage() {
             sensor_id: trafficSensorId.trim() || '773869',
           },
           include_markdown: true,
+          persist: true,
         };
       } else if (reportType === 'accident_risk' || reportType === 'scenario_comparison') {
         if (!activeRiskBaseline) {
@@ -279,6 +310,7 @@ export default function ScenariosAndReportsPage() {
                 report_type: reportType,
                 risk_request: { model_id: riskModelId, ...activeRiskBaseline.features },
                 include_markdown: true,
+                persist: true,
               }
             : {
                 report_type: reportType,
@@ -293,6 +325,7 @@ export default function ScenariosAndReportsPage() {
                   include_knowledge: true,
                 },
                 include_markdown: true,
+                persist: true,
               };
       } else if (reportType === 'anomaly_detection') {
         payload = {
@@ -303,12 +336,14 @@ export default function ScenariosAndReportsPage() {
             test_index: 0,
           },
           include_markdown: true,
+          persist: true,
         };
       } else {
         payload = {
           report_type: reportType,
           knowledge_query: knowledgeQuery.trim(),
           include_markdown: true,
+          persist: true,
         };
       }
 
@@ -316,12 +351,19 @@ export default function ScenariosAndReportsPage() {
       if (res.data) {
         const nextReport = res.data;
         setReportData(nextReport);
-        setReportHistory((prev) => [
-          nextReport,
-          ...prev.filter((item) => item.report.report_id !== nextReport.report.report_id),
-        ].slice(0, 6));
+        if (nextReport.archive_id) {
+          const saved: StoredReportSummary = {
+            archive_id: nextReport.archive_id,
+            report_type: nextReport.report.report_type,
+            report: nextReport.report,
+            validation: nextReport.validation,
+            markdown: nextReport.markdown,
+            created_at_utc: nextReport.report.generated_at_utc,
+          };
+          setReportHistory((prev) => [saved, ...prev.filter((item) => item.archive_id !== saved.archive_id)].slice(0, 20));
+        }
         setRepSuccessMsg(
-          `Generated ${nextReport.report.report_type.replaceAll('_', ' ')} report (${nextReport.validation.valid ? 'validation passed' : 'with warnings'}).`,
+          `Generated ${nextReport.report.report_type.replaceAll('_', ' ')} report (${nextReport.validation.valid ? 'validation passed' : 'with warnings'}; ${nextReport.persisted ? 'saved to the server archive' : 'not archived'}).`,
         );
       }
     } catch (err) {
@@ -338,8 +380,13 @@ export default function ScenariosAndReportsPage() {
 
   return (
     <AppShell>
+      <Suspense fallback={null}>
+        <ScenarioTabSync onSync={setActiveTab} />
+      </Suspense>
+
       <SectionHeading
         eyebrow="Counterfactual Modeling & Audit Documentation"
+        eyebrowColor="violet"
         title="Scenarios & Validated Reports"
         subtitle="Compare genuine baseline observations against constrained hypothetical modifications, then assemble traceable structured reports."
         actions={
@@ -365,8 +412,8 @@ export default function ScenariosAndReportsPage() {
       {/* SECTION 1 & 2: SCENARIO WORKSPACE */}
       {showScenarios ? (
         <section aria-labelledby="scenario-workspace-heading" className="space-y-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--rg-border-default)] pb-2">
-            <h2 id="scenario-workspace-heading" className="text-base font-bold text-[var(--rg-charcoal)]">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-[var(--rg-ink)] pb-2">
+            <h2 id="scenario-workspace-heading" className="rg-font-display text-base font-extrabold text-[var(--rg-charcoal)]">
               1. Counterfactual Scenario Analysis
             </h2>
             <span className="text-xs text-[var(--rg-ink-muted)]">
@@ -769,8 +816,8 @@ export default function ScenariosAndReportsPage() {
           aria-labelledby="reports-workspace-heading"
           className={`${showScenarios ? 'mt-8' : ''} space-y-4`}
         >
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--rg-border-default)] pb-2">
-            <h2 id="reports-workspace-heading" className="text-base font-bold text-[var(--rg-charcoal)]">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-[var(--rg-ink)] pb-2">
+            <h2 id="reports-workspace-heading" className="rg-font-display text-base font-extrabold text-[var(--rg-charcoal)]">
               2. Validated Analytical Reports
             </h2>
             <span className="text-xs text-[var(--rg-ink-muted)]">
@@ -836,20 +883,20 @@ export default function ScenariosAndReportsPage() {
 
               <DataCard tone="cream" className="text-xs space-y-2">
                 <div className="font-bold text-[var(--rg-charcoal)]">
-                  Session Report History ({reportHistory.length})
+                  Persisted Report Archive ({reportHistory.length})
                 </div>
                 <p className="text-[11px] text-[var(--rg-ink-muted)]">
-                  Generated reports are kept in this browser session for quick comparison (backend /reports/generate is stateless and does not persist a DB archive).
+                  Generated reports are retained in the backend archive and reload when this workspace opens.
                 </p>
                 {reportHistory.length > 0 ? (
                   <ul className="space-y-1.5 pt-1">
                     {reportHistory.map((item) => {
-                      const active = reportData?.report.report_id === item.report.report_id;
+                      const active = reportData?.archive_id === item.archive_id;
                       return (
-                        <li key={item.report.report_id}>
+                        <li key={item.archive_id}>
                           <button
                             type="button"
-                            onClick={() => setReportData(item)}
+                            onClick={() => setReportData({ report: item.report, markdown: item.markdown, validation: item.validation, archive_id: item.archive_id, persisted: true })}
                             className={`w-full rounded-lg border px-3 py-2 text-left transition-colors ${
                               active
                                 ? 'border-[var(--rg-charcoal)] bg-white font-semibold'
@@ -869,7 +916,7 @@ export default function ScenariosAndReportsPage() {
               </DataCard>
             </div>
 
-            <div className="lg:col-span-8">
+            <div className="min-w-0 lg:col-span-8">
               {repLoading ? (
                 <LoadingState message="Assembling report & validating citations and model metadata..." />
               ) : !reportData ? (

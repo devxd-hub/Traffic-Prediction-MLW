@@ -81,7 +81,7 @@ export function Tabs<K extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className="inline-flex rounded-xl border border-[var(--rg-border-default)] bg-[var(--rg-cream-elevated)] p-1"
+      className="inline-flex max-w-full flex-wrap gap-1 rounded-xl border border-[var(--rg-border-default)] bg-[var(--rg-cream-elevated)] p-1"
     >
       {options.map((opt) => {
         const selected = opt.id === value;

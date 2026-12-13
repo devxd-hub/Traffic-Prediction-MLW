@@ -1134,381 +1134,393 @@
     "interpretation_note": "Measures predictive split reliance inside this tabular dataset. Does NOT establish causal accident mechanisms.",
     "top_features": [
       {
-        "feature": "Road_Condition_Wet",
-        "intrinsic_importance": 0.031593,
-        "val_perm_roc_auc_drop": 0.002904,
-        "val_perm_std": 0.013215
-      },
-      {
-        "feature": "Road_Type_was_missing",
-        "intrinsic_importance": 0.030074,
-        "val_perm_roc_auc_drop": 0.002718,
-        "val_perm_std": 0.002182
+        "feature": "Vehicle_Type_Truck",
+        "intrinsic_importance": 0.029606,
+        "val_perm_roc_auc_drop": -0.006783,
+        "val_perm_std": 0.004589
       },
       {
         "feature": "is_adverse_road_condition",
-        "intrinsic_importance": 0.029883,
-        "val_perm_roc_auc_drop": -0.00302,
-        "val_perm_std": 0.014926
+        "intrinsic_importance": 0.028987,
+        "val_perm_roc_auc_drop": 0.000557,
+        "val_perm_std": 0.016141
       },
       {
         "feature": "Road_Condition_Dry",
-        "intrinsic_importance": 0.029826,
-        "val_perm_roc_auc_drop": 0.002393,
-        "val_perm_std": 0.007084
-      },
-      {
-        "feature": "Driver_Age",
-        "intrinsic_importance": 0.028503,
-        "val_perm_roc_auc_drop": 0.003717,
-        "val_perm_std": 0.036792
-      },
-      {
-        "feature": "Driver_Age_was_missing",
-        "intrinsic_importance": 0.028042,
-        "val_perm_roc_auc_drop": -0.042509,
-        "val_perm_std": 0.014388
-      },
-      {
-        "feature": "is_low_visibility",
-        "intrinsic_importance": 0.027681,
-        "val_perm_roc_auc_drop": -0.004669,
-        "val_perm_std": 0.003835
-      },
-      {
-        "feature": "Driver_Alcohol",
-        "intrinsic_importance": 0.026404,
-        "val_perm_roc_auc_drop": 0.001603,
-        "val_perm_std": 0.004169
-      },
-      {
-        "feature": "Number_of_Vehicles",
-        "intrinsic_importance": 0.025645,
-        "val_perm_roc_auc_drop": -0.033519,
-        "val_perm_std": 0.023325
-      },
-      {
-        "feature": "Road_Condition_Icy",
-        "intrinsic_importance": 0.02526,
-        "val_perm_roc_auc_drop": 0.005017,
-        "val_perm_std": 0.004993
-      },
-      {
-        "feature": "Driver_Experience",
-        "intrinsic_importance": 0.02517,
-        "val_perm_roc_auc_drop": -0.008223,
-        "val_perm_std": 0.022889
-      },
-      {
-        "feature": "driver_age_minus_experience",
-        "intrinsic_importance": 0.025036,
-        "val_perm_roc_auc_drop": -0.008711,
-        "val_perm_std": 0.018723
-      },
-      {
-        "feature": "Road_Type_Mountain Road",
-        "intrinsic_importance": 0.024937,
-        "val_perm_roc_auc_drop": 4.6e-05,
-        "val_perm_std": 0.001531
+        "intrinsic_importance": 0.028439,
+        "val_perm_roc_auc_drop": -0.000256,
+        "val_perm_std": 0.004736
       },
       {
         "feature": "Vehicle_Type_Car",
-        "intrinsic_importance": 0.024908,
-        "val_perm_roc_auc_drop": 0.0082,
-        "val_perm_std": 0.004507
+        "intrinsic_importance": 0.027751,
+        "val_perm_roc_auc_drop": 0.001696,
+        "val_perm_std": 0.006066
+      },
+      {
+        "feature": "Driver_Age",
+        "intrinsic_importance": 0.027178,
+        "val_perm_roc_auc_drop": 0.013403,
+        "val_perm_std": 0.027834
+      },
+      {
+        "feature": "Road_Condition_Wet",
+        "intrinsic_importance": 0.026868,
+        "val_perm_roc_auc_drop": 0.006458,
+        "val_perm_std": 0.011562
+      },
+      {
+        "feature": "time_of_day_approx_hour",
+        "intrinsic_importance": 0.026272,
+        "val_perm_roc_auc_drop": -0.001835,
+        "val_perm_std": 0.008561
+      },
+      {
+        "feature": "Driver_Experience",
+        "intrinsic_importance": 0.02574,
+        "val_perm_roc_auc_drop": -0.015726,
+        "val_perm_std": 0.018981
       },
       {
         "feature": "Road_Type_City Road",
-        "intrinsic_importance": 0.024199,
-        "val_perm_roc_auc_drop": -0.001487,
-        "val_perm_std": 0.003513
+        "intrinsic_importance": 0.025323,
+        "val_perm_roc_auc_drop": -0.004669,
+        "val_perm_std": 0.007488
+      },
+      {
+        "feature": "Driver_Age_was_missing",
+        "intrinsic_importance": 0.025191,
+        "val_perm_roc_auc_drop": -0.04367,
+        "val_perm_std": 0.012615
+      },
+      {
+        "feature": "time_of_day_cos",
+        "intrinsic_importance": 0.02464,
+        "val_perm_roc_auc_drop": -0.003833,
+        "val_perm_std": 0.006901
+      },
+      {
+        "feature": "driver_age_minus_experience",
+        "intrinsic_importance": 0.024387,
+        "val_perm_roc_auc_drop": -0.00374,
+        "val_perm_std": 0.022889
+      },
+      {
+        "feature": "Number_of_Vehicles",
+        "intrinsic_importance": 0.023609,
+        "val_perm_roc_auc_drop": -0.009965,
+        "val_perm_std": 0.023437
+      },
+      {
+        "feature": "Speed_Limit_was_missing",
+        "intrinsic_importance": 0.023414,
+        "val_perm_roc_auc_drop": -0.002253,
+        "val_perm_std": 0.0037
+      },
+      {
+        "feature": "Road_Light_Condition_No Light",
+        "intrinsic_importance": 0.023007,
+        "val_perm_roc_auc_drop": -0.00806,
+        "val_perm_std": 0.005321
       }
     ],
     "all_features": [
       {
-        "feature": "Road_Condition_Wet",
-        "intrinsic_importance": 0.031593,
-        "val_perm_roc_auc_drop": 0.002904,
-        "val_perm_std": 0.013215
-      },
-      {
-        "feature": "Road_Type_was_missing",
-        "intrinsic_importance": 0.030074,
-        "val_perm_roc_auc_drop": 0.002718,
-        "val_perm_std": 0.002182
+        "feature": "Vehicle_Type_Truck",
+        "intrinsic_importance": 0.029606,
+        "val_perm_roc_auc_drop": -0.006783,
+        "val_perm_std": 0.004589
       },
       {
         "feature": "is_adverse_road_condition",
-        "intrinsic_importance": 0.029883,
-        "val_perm_roc_auc_drop": -0.00302,
-        "val_perm_std": 0.014926
+        "intrinsic_importance": 0.028987,
+        "val_perm_roc_auc_drop": 0.000557,
+        "val_perm_std": 0.016141
       },
       {
         "feature": "Road_Condition_Dry",
-        "intrinsic_importance": 0.029826,
-        "val_perm_roc_auc_drop": 0.002393,
-        "val_perm_std": 0.007084
-      },
-      {
-        "feature": "Driver_Age",
-        "intrinsic_importance": 0.028503,
-        "val_perm_roc_auc_drop": 0.003717,
-        "val_perm_std": 0.036792
-      },
-      {
-        "feature": "Driver_Age_was_missing",
-        "intrinsic_importance": 0.028042,
-        "val_perm_roc_auc_drop": -0.042509,
-        "val_perm_std": 0.014388
-      },
-      {
-        "feature": "is_low_visibility",
-        "intrinsic_importance": 0.027681,
-        "val_perm_roc_auc_drop": -0.004669,
-        "val_perm_std": 0.003835
-      },
-      {
-        "feature": "Driver_Alcohol",
-        "intrinsic_importance": 0.026404,
-        "val_perm_roc_auc_drop": 0.001603,
-        "val_perm_std": 0.004169
-      },
-      {
-        "feature": "Number_of_Vehicles",
-        "intrinsic_importance": 0.025645,
-        "val_perm_roc_auc_drop": -0.033519,
-        "val_perm_std": 0.023325
-      },
-      {
-        "feature": "Road_Condition_Icy",
-        "intrinsic_importance": 0.02526,
-        "val_perm_roc_auc_drop": 0.005017,
-        "val_perm_std": 0.004993
-      },
-      {
-        "feature": "Driver_Experience",
-        "intrinsic_importance": 0.02517,
-        "val_perm_roc_auc_drop": -0.008223,
-        "val_perm_std": 0.022889
-      },
-      {
-        "feature": "driver_age_minus_experience",
-        "intrinsic_importance": 0.025036,
-        "val_perm_roc_auc_drop": -0.008711,
-        "val_perm_std": 0.018723
-      },
-      {
-        "feature": "Road_Type_Mountain Road",
-        "intrinsic_importance": 0.024937,
-        "val_perm_roc_auc_drop": 4.6e-05,
-        "val_perm_std": 0.001531
+        "intrinsic_importance": 0.028439,
+        "val_perm_roc_auc_drop": -0.000256,
+        "val_perm_std": 0.004736
       },
       {
         "feature": "Vehicle_Type_Car",
-        "intrinsic_importance": 0.024908,
-        "val_perm_roc_auc_drop": 0.0082,
-        "val_perm_std": 0.004507
+        "intrinsic_importance": 0.027751,
+        "val_perm_roc_auc_drop": 0.001696,
+        "val_perm_std": 0.006066
       },
       {
-        "feature": "Road_Type_City Road",
-        "intrinsic_importance": 0.024199,
-        "val_perm_roc_auc_drop": -0.001487,
-        "val_perm_std": 0.003513
+        "feature": "Driver_Age",
+        "intrinsic_importance": 0.027178,
+        "val_perm_roc_auc_drop": 0.013403,
+        "val_perm_std": 0.027834
       },
       {
-        "feature": "is_rush_hour_estimate",
-        "intrinsic_importance": 0.024139,
-        "val_perm_roc_auc_drop": -0.002927,
-        "val_perm_std": 0.001623
-      },
-      {
-        "feature": "Time_of_Day_Afternoon",
-        "intrinsic_importance": 0.024091,
-        "val_perm_roc_auc_drop": 0.003391,
-        "val_perm_std": 0.002852
-      },
-      {
-        "feature": "Speed_Limit_was_missing",
-        "intrinsic_importance": 0.023546,
-        "val_perm_roc_auc_drop": -0.001882,
-        "val_perm_std": 0.004282
-      },
-      {
-        "feature": "Weather_Foggy",
-        "intrinsic_importance": 0.022908,
-        "val_perm_roc_auc_drop": 0.003531,
-        "val_perm_std": 0.002304
-      },
-      {
-        "feature": "Weather_Rainy",
-        "intrinsic_importance": 0.022724,
-        "val_perm_roc_auc_drop": 0.009315,
-        "val_perm_std": 0.014896
-      },
-      {
-        "feature": "Road_Condition_was_missing",
-        "intrinsic_importance": 0.02234,
-        "val_perm_roc_auc_drop": -0.000557,
-        "val_perm_std": 0.002447
-      },
-      {
-        "feature": "Traffic_Density",
-        "intrinsic_importance": 0.022295,
-        "val_perm_roc_auc_drop": -0.00381,
-        "val_perm_std": 0.00562
-      },
-      {
-        "feature": "Road_Condition_Under Construction",
-        "intrinsic_importance": 0.02179,
-        "val_perm_roc_auc_drop": -0.010197,
-        "val_perm_std": 0.006714
-      },
-      {
-        "feature": "Road_Light_Condition_No Light",
-        "intrinsic_importance": 0.021766,
-        "val_perm_roc_auc_drop": -0.005854,
-        "val_perm_std": 0.002714
-      },
-      {
-        "feature": "Number_of_Vehicles_was_missing",
-        "intrinsic_importance": 0.021411,
-        "val_perm_roc_auc_drop": -0.000859,
-        "val_perm_std": 0.006809
+        "feature": "Road_Condition_Wet",
+        "intrinsic_importance": 0.026868,
+        "val_perm_roc_auc_drop": 0.006458,
+        "val_perm_std": 0.011562
       },
       {
         "feature": "time_of_day_approx_hour",
-        "intrinsic_importance": 0.020764,
-        "val_perm_roc_auc_drop": -0.003113,
-        "val_perm_std": 0.007929
+        "intrinsic_importance": 0.026272,
+        "val_perm_roc_auc_drop": -0.001835,
+        "val_perm_std": 0.008561
       },
       {
-        "feature": "Road_Type_Highway",
-        "intrinsic_importance": 0.020734,
-        "val_perm_roc_auc_drop": 0.006156,
-        "val_perm_std": 0.004171
+        "feature": "Driver_Experience",
+        "intrinsic_importance": 0.02574,
+        "val_perm_roc_auc_drop": -0.015726,
+        "val_perm_std": 0.018981
       },
       {
-        "feature": "Road_Light_Condition_Daylight",
-        "intrinsic_importance": 0.02059,
-        "val_perm_roc_auc_drop": -0.002509,
-        "val_perm_std": 0.002814
+        "feature": "Road_Type_City Road",
+        "intrinsic_importance": 0.025323,
+        "val_perm_roc_auc_drop": -0.004669,
+        "val_perm_std": 0.007488
       },
       {
-        "feature": "Driver_Alcohol_was_missing",
-        "intrinsic_importance": 0.020341,
-        "val_perm_roc_auc_drop": -0.001556,
-        "val_perm_std": 0.004555
-      },
-      {
-        "feature": "Road_Light_Condition_Artificial Light",
-        "intrinsic_importance": 0.020102,
-        "val_perm_roc_auc_drop": -0.001882,
-        "val_perm_std": 0.003411
-      },
-      {
-        "feature": "Weather_Clear",
-        "intrinsic_importance": 0.020095,
-        "val_perm_roc_auc_drop": -0.000906,
-        "val_perm_std": 0.007066
-      },
-      {
-        "feature": "missing_feature_count",
-        "intrinsic_importance": 0.019424,
-        "val_perm_roc_auc_drop": 0.003693,
-        "val_perm_std": 0.009032
-      },
-      {
-        "feature": "Road_Light_Condition_was_missing",
-        "intrinsic_importance": 0.019014,
-        "val_perm_roc_auc_drop": -0.000418,
-        "val_perm_std": 0.00695
-      },
-      {
-        "feature": "Vehicle_Type_Unknown",
-        "intrinsic_importance": 0.018567,
-        "val_perm_roc_auc_drop": -0.000627,
-        "val_perm_std": 0.00204
-      },
-      {
-        "feature": "Vehicle_Type_was_missing",
-        "intrinsic_importance": 0.018284,
-        "val_perm_roc_auc_drop": -0.010197,
-        "val_perm_std": 0.005294
-      },
-      {
-        "feature": "Speed_Limit",
-        "intrinsic_importance": 0.018282,
-        "val_perm_roc_auc_drop": 0.001742,
-        "val_perm_std": 0.007332
-      },
-      {
-        "feature": "Road_Type_Rural Road",
-        "intrinsic_importance": 0.017739,
-        "val_perm_roc_auc_drop": 0.008177,
-        "val_perm_std": 0.00487
-      },
-      {
-        "feature": "time_of_day_sin",
-        "intrinsic_importance": 0.017495,
-        "val_perm_roc_auc_drop": 0.001463,
-        "val_perm_std": 0.002871
-      },
-      {
-        "feature": "Driver_Experience_was_missing",
-        "intrinsic_importance": 0.015449,
-        "val_perm_roc_auc_drop": -0.002555,
-        "val_perm_std": 0.001184
-      },
-      {
-        "feature": "Vehicle_Type_Bus",
-        "intrinsic_importance": 0.015233,
-        "val_perm_roc_auc_drop": -0.000279,
-        "val_perm_std": 0.000639
-      },
-      {
-        "feature": "is_adverse_weather",
-        "intrinsic_importance": 0.014998,
-        "val_perm_roc_auc_drop": 0.000813,
-        "val_perm_std": 0.002631
+        "feature": "Driver_Age_was_missing",
+        "intrinsic_importance": 0.025191,
+        "val_perm_roc_auc_drop": -0.04367,
+        "val_perm_std": 0.012615
       },
       {
         "feature": "time_of_day_cos",
-        "intrinsic_importance": 0.013947,
-        "val_perm_roc_auc_drop": 0.000859,
-        "val_perm_std": 0.001933
+        "intrinsic_importance": 0.02464,
+        "val_perm_roc_auc_drop": -0.003833,
+        "val_perm_std": 0.006901
       },
       {
-        "feature": "Vehicle_Type_Motorcycle",
-        "intrinsic_importance": 0.01352,
-        "val_perm_roc_auc_drop": -0.00151,
-        "val_perm_std": 0.000705
+        "feature": "driver_age_minus_experience",
+        "intrinsic_importance": 0.024387,
+        "val_perm_roc_auc_drop": -0.00374,
+        "val_perm_std": 0.022889
+      },
+      {
+        "feature": "Number_of_Vehicles",
+        "intrinsic_importance": 0.023609,
+        "val_perm_roc_auc_drop": -0.009965,
+        "val_perm_std": 0.023437
+      },
+      {
+        "feature": "Speed_Limit_was_missing",
+        "intrinsic_importance": 0.023414,
+        "val_perm_roc_auc_drop": -0.002253,
+        "val_perm_std": 0.0037
+      },
+      {
+        "feature": "Road_Light_Condition_No Light",
+        "intrinsic_importance": 0.023007,
+        "val_perm_roc_auc_drop": -0.00806,
+        "val_perm_std": 0.005321
+      },
+      {
+        "feature": "Weather_Foggy",
+        "intrinsic_importance": 0.022163,
+        "val_perm_roc_auc_drop": 0.001905,
+        "val_perm_std": 0.00415
       },
       {
         "feature": "Traffic_Density_was_missing",
-        "intrinsic_importance": 0.011776,
-        "val_perm_roc_auc_drop": -0.00065,
-        "val_perm_std": 0.001219
+        "intrinsic_importance": 0.022137,
+        "val_perm_roc_auc_drop": 0.000209,
+        "val_perm_std": 0.000959
       },
       {
-        "feature": "Weather_was_missing",
-        "intrinsic_importance": 0.011285,
-        "val_perm_roc_auc_drop": 9.3e-05,
-        "val_perm_std": 0.001006
+        "feature": "Road_Condition_Under Construction",
+        "intrinsic_importance": 0.021499,
+        "val_perm_roc_auc_drop": -0.015006,
+        "val_perm_std": 0.01238
+      },
+      {
+        "feature": "Number_of_Vehicles_was_missing",
+        "intrinsic_importance": 0.021472,
+        "val_perm_roc_auc_drop": -4.6e-05,
+        "val_perm_std": 0.009428
+      },
+      {
+        "feature": "Road_Light_Condition_Artificial Light",
+        "intrinsic_importance": 0.021424,
+        "val_perm_roc_auc_drop": -0.000418,
+        "val_perm_std": 0.00638
+      },
+      {
+        "feature": "Road_Condition_Icy",
+        "intrinsic_importance": 0.021385,
+        "val_perm_roc_auc_drop": 0.002532,
+        "val_perm_std": 0.003217
+      },
+      {
+        "feature": "Time_of_Day_Afternoon",
+        "intrinsic_importance": 0.020748,
+        "val_perm_roc_auc_drop": 0.003043,
+        "val_perm_std": 0.00295
+      },
+      {
+        "feature": "Road_Light_Condition_Unknown",
+        "intrinsic_importance": 0.020582,
+        "val_perm_roc_auc_drop": -0.000813,
+        "val_perm_std": 0.001743
+      },
+      {
+        "feature": "Vehicle_Type_Bus",
+        "intrinsic_importance": 0.020402,
+        "val_perm_roc_auc_drop": 0.000279,
+        "val_perm_std": 0.000496
+      },
+      {
+        "feature": "time_of_day_sin",
+        "intrinsic_importance": 0.020358,
+        "val_perm_roc_auc_drop": 0.003206,
+        "val_perm_std": 0.002627
+      },
+      {
+        "feature": "Weather_Rainy",
+        "intrinsic_importance": 0.02035,
+        "val_perm_roc_auc_drop": 0.011545,
+        "val_perm_std": 0.014321
+      },
+      {
+        "feature": "Road_Type_Rural Road",
+        "intrinsic_importance": 0.020274,
+        "val_perm_roc_auc_drop": 0.008037,
+        "val_perm_std": 0.004713
+      },
+      {
+        "feature": "Vehicle_Type_was_missing",
+        "intrinsic_importance": 0.020163,
+        "val_perm_roc_auc_drop": -0.006829,
+        "val_perm_std": 0.004826
+      },
+      {
+        "feature": "Road_Light_Condition_was_missing",
+        "intrinsic_importance": 0.019649,
+        "val_perm_roc_auc_drop": 0.001161,
+        "val_perm_std": 0.003647
+      },
+      {
+        "feature": "Driver_Alcohol",
+        "intrinsic_importance": 0.019611,
+        "val_perm_roc_auc_drop": 0.002114,
+        "val_perm_std": 0.0043
+      },
+      {
+        "feature": "Weather_Clear",
+        "intrinsic_importance": 0.019342,
+        "val_perm_roc_auc_drop": -0.001022,
+        "val_perm_std": 0.008461
+      },
+      {
+        "feature": "missing_feature_count",
+        "intrinsic_importance": 0.019094,
+        "val_perm_roc_auc_drop": -0.008502,
+        "val_perm_std": 0.009925
+      },
+      {
+        "feature": "Road_Type_Highway",
+        "intrinsic_importance": 0.019016,
+        "val_perm_roc_auc_drop": 0.000534,
+        "val_perm_std": 0.003371
+      },
+      {
+        "feature": "Traffic_Density",
+        "intrinsic_importance": 0.018862,
+        "val_perm_roc_auc_drop": -0.008641,
+        "val_perm_std": 0.008254
+      },
+      {
+        "feature": "Road_Condition_was_missing",
+        "intrinsic_importance": 0.018787,
+        "val_perm_roc_auc_drop": -0.001324,
+        "val_perm_std": 0.002084
+      },
+      {
+        "feature": "Weather_Stormy",
+        "intrinsic_importance": 0.018272,
+        "val_perm_roc_auc_drop": 0.004251,
+        "val_perm_std": 0.001988
+      },
+      {
+        "feature": "Vehicle_Type_Motorcycle",
+        "intrinsic_importance": 0.017788,
+        "val_perm_roc_auc_drop": 0.001045,
+        "val_perm_std": 0.002207
+      },
+      {
+        "feature": "Speed_Limit",
+        "intrinsic_importance": 0.017677,
+        "val_perm_roc_auc_drop": -0.000604,
+        "val_perm_std": 0.004428
+      },
+      {
+        "feature": "is_low_visibility",
+        "intrinsic_importance": 0.017438,
+        "val_perm_roc_auc_drop": 0.001626,
+        "val_perm_std": 0.004314
       },
       {
         "feature": "Weather_Snowy",
-        "intrinsic_importance": 0.009756,
-        "val_perm_roc_auc_drop": 0.001672,
-        "val_perm_std": 0.002726
+        "intrinsic_importance": 0.016887,
+        "val_perm_roc_auc_drop": 0.004042,
+        "val_perm_std": 0.003726
       },
       {
-        "feature": "Weather_Unknown",
-        "intrinsic_importance": 0.008432,
-        "val_perm_roc_auc_drop": 0.000302,
-        "val_perm_std": 0.000595
+        "feature": "Road_Type_Unknown",
+        "intrinsic_importance": 0.016,
+        "val_perm_roc_auc_drop": -0.000674,
+        "val_perm_std": 0.001436
+      },
+      {
+        "feature": "is_rush_hour_estimate",
+        "intrinsic_importance": 0.015394,
+        "val_perm_roc_auc_drop": -0.001789,
+        "val_perm_std": 0.001123
+      },
+      {
+        "feature": "Driver_Alcohol_was_missing",
+        "intrinsic_importance": 0.01531,
+        "val_perm_roc_auc_drop": 0.000604,
+        "val_perm_std": 0.003324
+      },
+      {
+        "feature": "Road_Light_Condition_Daylight",
+        "intrinsic_importance": 0.01486,
+        "val_perm_roc_auc_drop": -0.001812,
+        "val_perm_std": 0.002435
+      },
+      {
+        "feature": "is_adverse_weather",
+        "intrinsic_importance": 0.014603,
+        "val_perm_roc_auc_drop": -0.000859,
+        "val_perm_std": 0.001467
+      },
+      {
+        "feature": "Road_Type_was_missing",
+        "intrinsic_importance": 0.013836,
+        "val_perm_roc_auc_drop": 0.003345,
+        "val_perm_std": 0.002147
+      },
+      {
+        "feature": "Driver_Experience_was_missing",
+        "intrinsic_importance": 0.013328,
+        "val_perm_roc_auc_drop": -0.010825,
+        "val_perm_std": 0.002385
+      },
+      {
+        "feature": "Vehicle_Type_Unknown",
+        "intrinsic_importance": 0.010877,
+        "val_perm_roc_auc_drop": -0.002695,
+        "val_perm_std": 0.001806
       },
       {
         "feature": "flag_speed_outlier",
+        "intrinsic_importance": 0.0,
+        "val_perm_roc_auc_drop": 0.0,
+        "val_perm_std": 0.0
+      },
+      {
+        "feature": "Weather_was_missing",
         "intrinsic_importance": 0.0,
         "val_perm_roc_auc_drop": 0.0,
         "val_perm_std": 0.0
@@ -1526,13 +1538,13 @@
         "val_perm_std": 0.0
       },
       {
-        "feature": "Weather_Stormy",
+        "feature": "Weather_Unknown",
         "intrinsic_importance": 0.0,
         "val_perm_roc_auc_drop": 0.0,
         "val_perm_std": 0.0
       },
       {
-        "feature": "Road_Type_Unknown",
+        "feature": "Road_Type_Mountain Road",
         "intrinsic_importance": 0.0,
         "val_perm_roc_auc_drop": 0.0,
         "val_perm_std": 0.0
@@ -1563,18 +1575,6 @@
       },
       {
         "feature": "Road_Condition_Unknown",
-        "intrinsic_importance": 0.0,
-        "val_perm_roc_auc_drop": 0.0,
-        "val_perm_std": 0.0
-      },
-      {
-        "feature": "Vehicle_Type_Truck",
-        "intrinsic_importance": 0.0,
-        "val_perm_roc_auc_drop": 0.0,
-        "val_perm_std": 0.0
-      },
-      {
-        "feature": "Road_Light_Condition_Unknown",
         "intrinsic_importance": 0.0,
         "val_perm_roc_auc_drop": 0.0,
         "val_perm_std": 0.0

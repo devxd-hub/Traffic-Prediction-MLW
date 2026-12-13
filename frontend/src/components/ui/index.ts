@@ -4,3 +4,4 @@ export * from './Cards';
 export * from './Feedback';
 export * from './FormControls';
 export * from './DataDisplay';
+export * from './MemphisDecor';

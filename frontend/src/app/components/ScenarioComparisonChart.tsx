@@ -26,18 +26,18 @@ export default function ScenarioComparisonChart({
   }
 
   const data = [
-    { name: 'Baseline', value: baselineValue, fill: ROADGUARD_PALETTE.brand.charcoalBlack },
-    { name: 'Hypothetical', value: scenarioValue, fill: ROADGUARD_PALETTE.brand.coralRed },
+    { name: 'Baseline', value: baselineValue, fill: '#17140D' },
+    { name: 'Hypothetical', value: scenarioValue, fill: '#78008F' },
   ];
 
   return (
-    <div className="rounded-xl border border-[var(--rg-border-default)] bg-[var(--rg-cream-elevated)] p-3.5">
-      <div className="mb-2 flex items-center justify-between text-xs">
+    <div className="rounded-[16px] border-2 border-[#17140D] bg-[var(--rg-cream-elevated)] p-3.5 shadow-[3px_3px_0_0_#17140D]">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
         <span className="font-bold text-[var(--rg-charcoal)]">
           Baseline vs. Hypothetical Output ({unitLabel})
         </span>
         <span className="text-[11px] text-[var(--rg-ink-muted)]">
-          Charcoal = Baseline · Coral = Simulated
+          Ink = Baseline · Purple = Simulated
         </span>
       </div>
       <div className="h-44 w-full">

@@ -1,0 +1,249 @@
+{
+  "schema_version": "A37.1.0",
+  "run": {
+    "run_id": "7c5132b6-2c7a-4248-b055-cdb331905777",
+    "experiment_id": "67768517-229c-4de3-a643-5def9a3c129c",
+    "experiment_name": "roadguard/accident_risk/baselines",
+    "run_name": "a26-xgboost",
+    "task_id": "A26",
+    "model_name": "xgboost",
+    "model_version": "A26.1.0-xgb",
+    "status": "FINISHED",
+    "start_time_utc": "2026-12-13T08:04:59.341501+00:00",
+    "end_time_utc": "2026-12-13T08:04:59.341501+00:00",
+    "tags": {
+      "selected_primary_a27": "false"
+    }
+  },
+  "parameters": {
+    "algorithm": "xgboost.XGBClassifier",
+    "random_seed": 42,
+    "hyperparameters": {
+      "xgboost_version": "3.2.0",
+      "n_estimators": 100,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "reg_lambda": 2.0,
+      "scale_pos_weight": 2.3476,
+      "train_rows": 549
+    },
+    "preprocessing_version": "A5.2024.1"
+  },
+  "metrics": {
+    "train_roc_auc": 0.8915,
+    "train_pr_auc": 0.7823,
+    "train_brier_score": 0.1821,
+    "train_log_loss": 0.5514,
+    "train_balanced_accuracy": 0.8025,
+    "train_f1_pos": 0.705,
+    "val_roc_auc": 0.4617,
+    "val_pr_auc": 0.321,
+    "val_brier_score": 0.2536,
+    "val_log_loss": 0.7017,
+    "val_balanced_accuracy": 0.462,
+    "val_f1_pos": 0.2821,
+    "test_roc_auc": 0.5821,
+    "test_pr_auc": 0.3538,
+    "test_brier_score": 0.2407,
+    "test_log_loss": 0.6743,
+    "test_balanced_accuracy": 0.5478,
+    "test_f1_pos": 0.3951
+  },
+  "datasets": [
+    {
+      "dataset_name": "accident_prediction_india_kaggle",
+      "dataset_source": "Kaggle India Road Accident dataset (A24/A25 cleaned synthetic-origin scenario subset)",
+      "target_variable": "accident_risk_label",
+      "dataset_version": "A25_784_rows",
+      "dataset_fingerprint": "train_parquet_sha256:e6f6ec6073956541aca10108b4e7295edf9643bc5bd3f01310e3da8fbf7b2d89",
+      "dimensions": {
+        "train_rows": 549,
+        "val_rows": 117,
+        "test_rows": 118,
+        "feature_count": 59
+      },
+      "feature_schema": [
+        "Traffic_Density",
+        "Speed_Limit",
+        "Number_of_Vehicles",
+        "Driver_Alcohol",
+        "Driver_Age",
+        "Driver_Experience",
+        "flag_speed_outlier",
+        "Driver_Age_was_missing",
+        "Driver_Experience_was_missing",
+        "Weather_was_missing",
+        "Road_Type_was_missing",
+        "Time_of_Day_was_missing",
+        "Traffic_Density_was_missing",
+        "Speed_Limit_was_missing",
+        "Number_of_Vehicles_was_missing",
+        "Driver_Alcohol_was_missing",
+        "Road_Condition_was_missing",
+        "Vehicle_Type_was_missing",
+        "Road_Light_Condition_was_missing",
+        "time_of_day_approx_hour",
+        "time_of_day_sin",
+        "time_of_day_cos",
+        "is_rush_hour_estimate",
+        "is_adverse_weather",
+        "is_adverse_road_condition",
+        "is_low_visibility",
+        "driver_age_minus_experience",
+        "driver_license_margin_flag",
+        "missing_feature_count",
+        "Weather_Clear",
+        "Weather_Foggy",
+        "Weather_Rainy",
+        "Weather_Snowy",
+        "Weather_Stormy",
+        "Weather_Unknown",
+        "Road_Type_City Road",
+        "Road_Type_Highway",
+        "Road_Type_Mountain Road",
+        "Road_Type_Rural Road",
+        "Road_Type_Unknown",
+        "Time_of_Day_Afternoon",
+        "Time_of_Day_Evening",
+        "Time_of_Day_Morning",
+        "Time_of_Day_Night",
+        "Time_of_Day_Unknown",
+        "Road_Condition_Dry",
+        "Road_Condition_Icy",
+        "Road_Condition_Under Construction",
+        "Road_Condition_Unknown",
+        "Road_Condition_Wet",
+        "Vehicle_Type_Bus",
+        "Vehicle_Type_Car",
+        "Vehicle_Type_Motorcycle",
+        "Vehicle_Type_Truck",
+        "Vehicle_Type_Unknown",
+        "Road_Light_Condition_Artificial Light",
+        "Road_Light_Condition_Daylight",
+        "Road_Light_Condition_No Light",
+        "Road_Light_Condition_Unknown"
+      ],
+      "split_info": {
+        "strategy": "stratified_70_15_15",
+        "evaluation_period": "UNAVAILABLE_SYNTHETIC_SNAPSHOT_NO_TIMESTAMPS"
+      },
+      "missing_fields": [
+        "no_real_world_timestamps",
+        "no_gps_or_road_id",
+        "uncalibrated_target"
+      ]
+    }
+  ],
+  "evaluation_metadata": {
+    "evaluation_dataset": "accident_prediction_india_kaggle_test_split",
+    "evaluation_period": "UNAVAILABLE_NO_TIMESTAMPS",
+    "calibration_status": "NOT_CALIBRATED"
+  },
+  "artifacts": [
+    {
+      "artifact_name": "model.ubj",
+      "artifact_type": "model",
+      "artifact_path": "models/accident_risk/baseline/xgboost/model.ubj",
+      "exists_on_disk": true,
+      "size_bytes": 112935,
+      "sha256_checksum": "512ec7f4f117b28239a59cac9d5b73a69c6cf2014fd6e2a0042fdbfa68e09ecf",
+      "note": null
+    },
+    {
+      "artifact_name": "preprocessing_metadata.json",
+      "artifact_type": "preprocessing",
+      "artifact_path": "datasets/processed/accident_risk/preprocessing_metadata.json",
+      "exists_on_disk": true,
+      "size_bytes": 3628,
+      "sha256_checksum": "9d0520af1f342a4df5d0023a62e26908df6661d904fb80139d5602667e2b50a3",
+      "note": null
+    },
+    {
+      "artifact_name": "feature_schema.json",
+      "artifact_type": "config",
+      "artifact_path": "datasets/processed/accident_risk/schemas/feature_schema.json",
+      "exists_on_disk": true,
+      "size_bytes": 3194,
+      "sha256_checksum": "53a184e79f57addf46c388d09c9fd560ce595238358883846cb6d83940e88f8b",
+      "note": null
+    },
+    {
+      "artifact_name": "model_metadata.json",
+      "artifact_type": "config",
+      "artifact_path": "models/accident_risk/baseline/xgboost/model_metadata.json",
+      "exists_on_disk": true,
+      "size_bytes": 2632,
+      "sha256_checksum": "b72e8d5f091667a8a2afa03bc03c984f145e301c5cd0f645ca66d0d5fcea6309",
+      "note": null
+    },
+    {
+      "artifact_name": "baseline_model_comparison.json",
+      "artifact_type": "report",
+      "artifact_path": "reports/accident_risk/baseline_model_comparison.json",
+      "exists_on_disk": true,
+      "size_bytes": 15376,
+      "sha256_checksum": "990856998dcec135c18b965f48216d27af82d8975b2490f0e0d59264b401c0b4",
+      "note": null
+    },
+    {
+      "artifact_name": "baseline_model_comparison.csv",
+      "artifact_type": "report",
+      "artifact_path": "reports/accident_risk/baseline_model_comparison.csv",
+      "exists_on_disk": true,
+      "size_bytes": 1477,
+      "sha256_checksum": "1e4397e3e8eef3bad943598bf2cd18b024746b1b1b419058194bc513c533e46d",
+      "note": null
+    },
+    {
+      "artifact_name": "baseline_model_comparison.md",
+      "artifact_type": "report",
+      "artifact_path": "reports/accident_risk/baseline_model_comparison.md",
+      "exists_on_disk": true,
+      "size_bytes": 1474,
+      "sha256_checksum": "20bc0708da8c688d9fe526a6b1faa3b6c719e3cf527ab9fee5724860e24e1d12",
+      "note": null
+    },
+    {
+      "artifact_name": "baseline_feature_importance.json",
+      "artifact_type": "report",
+      "artifact_path": "reports/accident_risk/baseline_feature_importance.json",
+      "exists_on_disk": true,
+      "size_bytes": 50273,
+      "sha256_checksum": "d9b4bc10fb0284d79240f5cbda68d87dc6c79d6c3ff607a11149dc94a15ba218",
+      "note": null
+    },
+    {
+      "artifact_name": "baseline_feature_importance.md",
+      "artifact_type": "report",
+      "artifact_path": "reports/accident_risk/baseline_feature_importance.md",
+      "exists_on_disk": true,
+      "size_bytes": 4250,
+      "sha256_checksum": "bd7fd90be865d7c158fb088355af362960dfd2fed91986bf37294e0ef2b5f1c0",
+      "note": null
+    }
+  ],
+  "environment_info": {
+    "python_version": "3.11.1",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "package_versions": {
+      "numpy": "2.4.0",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.2.0",
+      "tensorflow": "2.20.0",
+      "shap": "0.51.0",
+      "joblib": "1.5.3",
+      "networkx": "3.6.1"
+    }
+  },
+  "reproducibility_status": "REPRODUCIBLE",
+  "missing_metadata": [
+    "dataset_calendar_period_unavailable",
+    "calibration_not_applied"
+  ],
+  "notes": []
+}

@@ -1,7 +1,7 @@
 """ROADGUARD Persistence ORM Models (All 14 Entities Registered on Base.metadata)."""
 
 from .auth_and_ai import AIConversation, AIMessage, RevokedToken, ToolLog, User
-from .intelligence import AnomalyEvent, Explanation, KnowledgeDocument, ModelVersion, Prediction
+from .intelligence import AnomalyEvent, Explanation, GeneratedReportArchive, KnowledgeDocument, ModelVersion, Prediction
 from .road import RoadConnection, RoadSegment
 from .telemetry import AccidentRecord, TrafficObservation, WeatherObservation
 
@@ -11,6 +11,7 @@ __all__ = [
     "AccidentRecord",
     "AnomalyEvent",
     "Explanation",
+    "GeneratedReportArchive",
     "KnowledgeDocument",
     "ModelVersion",
     "Prediction",

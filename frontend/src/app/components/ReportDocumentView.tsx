@@ -32,12 +32,12 @@ export default function ReportDocumentView({ data }: { data: ReportGenerateData 
   const sections = report.sections ?? {};
 
   return (
-    <article className="rounded-2xl border border-[var(--rg-border-default)] bg-white p-6 text-xs text-[var(--rg-charcoal)] shadow-sm space-y-5">
+    <article className="rounded-[20px] border-[2.5px] border-[#17140D] bg-white p-6 text-xs text-[var(--rg-charcoal)] shadow-[4px_4px_0_0_#17140D] space-y-5">
       {/* Document Header */}
-      <header className="border-b border-[var(--rg-border-default)] pb-4 space-y-2.5">
+      <header className="border-b-2 border-[#17140D] pb-4 space-y-2.5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--rg-coral)]">
+            <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#78008F]">
               {String(report.report_type).replaceAll('_', ' ')} Report
             </div>
             <h3 className="mt-1 text-lg font-bold text-[var(--rg-charcoal)]">{report.title}</h3>

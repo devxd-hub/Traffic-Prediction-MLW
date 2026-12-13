@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-07T09:19:48.003846+00:00",
+  "generated_at_utc": "2026-12-13T10:01:09.161559+00:00",
   "total_rows": 24032004,
   "total_columns": 31,
   "total_datasets": 2,
@@ -115,18 +115,18 @@
   },
   "files": {
     "parquet": {
-      "path": "E:\\PROJECTS\\ROADGUARD-1\\datasets\\processed\\harmonized\\traffic_harmonized.parquet",
+      "path": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\datasets\\processed\\harmonized\\traffic_harmonized.parquet",
       "format": "parquet (snappy)",
-      "size_bytes": 393160093,
-      "size_mb": 374.9467
+      "size_bytes": 391394459,
+      "size_mb": 373.2628
     },
     "csv": {
-      "path": "E:\\PROJECTS\\ROADGUARD-1\\datasets\\processed\\harmonized\\traffic_harmonized.csv",
+      "path": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\datasets\\processed\\harmonized\\traffic_harmonized.csv",
       "format": "csv",
-      "size_bytes": 4867190445,
-      "size_mb": 4641.7145
+      "size_bytes": 4827128501,
+      "size_mb": 4603.5085
     },
-    "sensor_metadata_inventory": "E:\\PROJECTS\\ROADGUARD-1\\datasets\\processed\\harmonized\\sensor_metadata_inventory.csv"
+    "sensor_metadata_inventory": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\datasets\\processed\\harmonized\\sensor_metadata_inventory.csv"
   },
   "dataset_statistics": {
     "metr_la": {

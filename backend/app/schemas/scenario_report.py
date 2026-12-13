@@ -86,6 +86,7 @@ class ReportGenerateRequest(BaseModel):
     citations: List[Dict[str, Any]] = Field(default_factory=list)
     include_markdown: bool = True
     strict_validation: bool = False
+    persist: bool = True
 
     @model_validator(mode="after")
     def _validate_report_inputs(self) -> "ReportGenerateRequest":
@@ -110,3 +111,19 @@ class ReportGenerateData(BaseModel):
     report: Dict[str, Any]
     markdown: Optional[str] = None
     validation: Dict[str, Any]
+    archive_id: Optional[str] = None
+    persisted: bool = False
+
+
+class StoredReportSummary(BaseModel):
+    archive_id: str
+    report_type: str
+    report: Dict[str, Any]
+    validation: Dict[str, Any]
+    markdown: Optional[str] = None
+    created_at_utc: str
+
+
+class ReportArchiveListData(BaseModel):
+    count: int
+    reports: List[StoredReportSummary] = Field(default_factory=list)

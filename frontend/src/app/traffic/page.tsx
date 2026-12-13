@@ -372,12 +372,13 @@ export default function TrafficAndMapPage() {
     <AppShell>
       <SectionHeading
         eyebrow="Traffic Intelligence"
+        eyebrowColor="purple"
         title="Sensor Telemetry & Speed Forecasting"
         subtitle="Inspect stored historical traffic speeds (mph) and XGBoost forecasts per individual sensor and dataset without merging unrelated sources."
         actions={
           <div className="flex flex-wrap items-center gap-2.5">
             {lastUpdatedUtc ? (
-              <StatusBadge tone={servedFromCache ? 'degraded' : 'neutral'}>
+              <StatusBadge tone={servedFromCache ? 'degraded' : 'teal'} dot>
                 <Clock size={12} aria-hidden="true" />
                 <span>
                   {servedFromCache ? 'Cached · ' : 'Updated · '}
@@ -386,7 +387,7 @@ export default function TrafficAndMapPage() {
               </StatusBadge>
             ) : null}
             <Button
-              variant="secondary"
+              variant="primary"
               size="sm"
               onClick={() => void loadTrafficIntelligence(datasetId, sensorId, { forceRefresh: true })}
               disabled={fcLoading || histLoading}
@@ -406,45 +407,51 @@ export default function TrafficAndMapPage() {
       <div className="grid-metrics mb-5">
         <MetricCard
           tone="charcoal"
-          accentCoral
+          accentColor="teal"
           title="Latest Valid Observation"
           value={
             histError
-              ? 'Unavailable'
+              ? '—'
               : historySummary.latestValidSpeedMph !== null
                 ? `${historySummary.latestValidSpeedMph.toFixed(1)} mph`
-                : 'Unavailable'
+                : '—'
           }
           foot={
             historySummary.latestObservedAtUtc
               ? `${datasetId} #${sensorId} · ${formatShortUtcTime(historySummary.latestObservedAtUtc)}`
-              : histError ?? 'No valid readings in range'
+              : histError
+                ? 'Waiting for live connection'
+                : 'No valid readings in range'
           }
           icon={<Activity size={17} />}
         />
 
         <MetricCard
+          accentColor="purple"
           title={`Forecast (+${horizon}m)`}
           value={
             fcError
-              ? 'Unavailable'
+              ? '—'
               : forecast && Number.isFinite(forecast.predicted_value)
                 ? `${forecast.predicted_value.toFixed(2)} ${forecast.target_unit}`
-                : 'Unavailable'
+                : '—'
           }
           trend={forecast ? forecast.model_name : undefined}
-          trendTone="coral"
+          trendTone="purple"
           foot={
             forecast
               ? `Version ${forecast.model_version} · ${formatShortUtcTime(forecast.forecast_timestamp ?? forecast.prediction_timestamp)}`
-              : fcError ?? 'Run forecast to score'
+              : fcError
+                ? 'Waiting for live connection'
+                : 'Run forecast to score'
           }
           icon={<Play size={17} />}
         />
 
         <MetricCard
+          accentColor="mustard"
           title="Data Availability"
-          value={histError ? 'Unavailable' : `${historySummary.validRows} / ${historySummary.totalRows}`}
+          value={histError ? '—' : `${historySummary.validRows} / ${historySummary.totalRows}`}
           trend={
             historySummary.missingRows > 0
               ? `${historySummary.missingRows} Gaps`
@@ -452,21 +459,22 @@ export default function TrafficAndMapPage() {
                 ? `${activeSensorMeta.zero_reading_pct}% Zero-Outage`
                 : undefined
           }
-          trendTone={historySummary.missingRows > 0 ? 'degraded' : 'neutral'}
+          trendTone={historySummary.missingRows > 0 ? 'degraded' : 'teal'}
           foot={
             activeSensorMeta
-              ? `Archive span: ${activeSensorMeta.observation_count.toLocaleString()} steps (road_id = Null)`
+              ? `Archive span: ${activeSensorMeta.observation_count.toLocaleString()} steps`
               : 'Measured completeness for active query'
           }
           icon={<Activity size={17} />}
         />
 
         <MetricCard
+          accentColor="sky"
           title="Sensor Geocoding"
           value="0 / 532"
-          trend="Coordinates Unavailable"
+          trend="GPS Pending"
           trendTone="degraded"
-          foot="Spatial graph models blocked (503); XGBoost sensor inference operational"
+          foot="Map coordinates pending · Sensor forecasting active"
           icon={<Compass size={17} />}
         />
       </div>
@@ -481,27 +489,31 @@ export default function TrafficAndMapPage() {
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
-              <FormField label="Dataset" htmlFor="tc-dataset">
-                <Select
-                  id="tc-dataset"
-                  value={datasetId}
-                  onChange={(e) => void handleDatasetSwitch(e.target.value as 'metr_la' | 'pems_bay')}
-                >
-                  <option value="metr_la">METR-LA (207 sensors)</option>
-                  <option value="pems_bay">PEMS-BAY (325 sensors)</option>
-                </Select>
-              </FormField>
+              <div className="sm:col-span-2">
+                <FormField label="Dataset" htmlFor="tc-dataset">
+                  <Select
+                    id="tc-dataset"
+                    value={datasetId}
+                    onChange={(e) => void handleDatasetSwitch(e.target.value as 'metr_la' | 'pems_bay')}
+                  >
+                    <option value="metr_la">METR-LA (207 sensors)</option>
+                    <option value="pems_bay">PEMS-BAY (325 sensors)</option>
+                  </Select>
+                </FormField>
+              </div>
 
-              <FormField label="Model" htmlFor="tc-model">
-                <Select
-                  id="tc-model"
-                  value={modelName}
-                  onChange={(e) => setModelName(e.target.value)}
-                >
-                  <option value="xgboost">xgboost (Verified Primary)</option>
-                  <option value="graph_wavenet">graph_wavenet (Blocked — unmapped)</option>
-                </Select>
-              </FormField>
+              <div className="sm:col-span-2">
+                <FormField label="Model" htmlFor="tc-model">
+                  <Select
+                    id="tc-model"
+                    value={modelName}
+                    onChange={(e) => setModelName(e.target.value)}
+                  >
+                    <option value="xgboost">XGBoost (Primary Sensor Model)</option>
+                    <option value="graph_wavenet">Graph WaveNet (GPS Pending)</option>
+                  </Select>
+                </FormField>
+              </div>
 
               <FormField label="Forecast Horizon" htmlFor="tc-horizon">
                 <Select
@@ -516,7 +528,7 @@ export default function TrafficAndMapPage() {
               </FormField>
 
               <FormField
-                label={`Sensor ID (${sensors.length || 'loading'})`}
+                label={sensors.length > 0 ? `Sensor ID (${sensors.length})` : 'Sensor ID'}
                 htmlFor="tc-sensor"
               >
                 {sensors.length > 0 ? (
@@ -620,7 +632,7 @@ export default function TrafficAndMapPage() {
           </form>
         </DataCard>
 
-        <div className="space-y-5 lg:col-span-8">
+        <div className="min-w-0 space-y-5 lg:col-span-8">
           <TrafficChart
             title={`Historical Telemetry — ${datasetId} Sensor ${sensorId}`}
             records={history}
@@ -628,6 +640,7 @@ export default function TrafficAndMapPage() {
             loading={histLoading}
             error={histError}
             isStale={servedFromCache}
+            onRetry={() => void loadTrafficIntelligence(datasetId, sensorId, { forceRefresh: true })}
           />
 
           <TrafficForecastChart
@@ -700,7 +713,7 @@ export default function TrafficAndMapPage() {
           </form>
         </DataCard>
 
-        <div className="lg:col-span-8">
+        <div className="min-w-0 lg:col-span-8">
           <Wgs84Map data={hotspots} loading={mapLoading} error={mapError} />
         </div>
       </div>

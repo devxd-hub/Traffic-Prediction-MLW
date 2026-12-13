@@ -18,7 +18,30 @@ import {
   type TrafficChartPoint,
 } from '../../lib/trafficSeries';
 import type { TrafficForecastData, TrafficHistoryRecord } from '../../types/roadguard';
-import { ChartContainer, EmptyState, ErrorState, LoadingState, StatusBadge } from '../../components/ui';
+import { Button, ChartContainer, ErrorState, LoadingState, StatusBadge } from '../../components/ui';
+
+function EmptyTrafficSensorVector() {
+  return (
+    <svg
+      viewBox="0 0 220 78"
+      fill="none"
+      aria-hidden="true"
+      className="mx-auto mb-3 h-[72px] w-[204px] rounded-[12px] border-2 border-[#17140D] bg-white"
+    >
+      {/* Empty chart area */}
+      <line x1="18" y1="22" x2="122" y2="22" stroke="#17140D" strokeOpacity="0.14" strokeDasharray="4 4" />
+      <line x1="18" y1="38" x2="122" y2="38" stroke="#17140D" strokeOpacity="0.14" strokeDasharray="4 4" />
+      <line x1="18" y1="54" x2="122" y2="54" stroke="#17140D" strokeWidth="1.8" />
+      <line x1="18" y1="14" x2="18" y2="54" stroke="#17140D" strokeWidth="1.8" />
+      {/* Mini road & traffic sensor node */}
+      <rect x="136" y="16" width="68" height="44" rx="8" fill="#FBF7EE" stroke="#17140D" strokeWidth="1.8" />
+      <rect x="142" y="34" width="56" height="16" rx="4" fill="#2E2920" stroke="#17140D" strokeWidth="1.5" />
+      <line x1="146" y1="42" x2="194" y2="42" stroke="#FFC531" strokeWidth="1.5" strokeDasharray="5 4" />
+      <circle cx="170" cy="24" r="6" fill="#12B3A4" stroke="#17140D" strokeWidth="1.8" />
+      <circle cx="170" cy="24" r="2" fill="#FFFFFF" />
+    </svg>
+  );
+}
 
 function TrafficTooltipContent({
   active,
@@ -74,6 +97,7 @@ export default function TrafficChart({
   error,
   hideForecastSeries = false,
   isStale = false,
+  onRetry,
 }: {
   title?: string;
   subtitle?: string;
@@ -83,6 +107,7 @@ export default function TrafficChart({
   error?: string | null;
   hideForecastSeries?: boolean;
   isStale?: boolean;
+  onRetry?: () => void;
 }) {
   const summary = summarizeTrafficHistory(records);
   const { points, forecastAttached, mixedSourcesBlocked } = buildObservedAndForecastSeries(
@@ -106,11 +131,11 @@ export default function TrafficChart({
         <div className="flex flex-wrap items-center gap-1.5">
           {isStale ? <StatusBadge tone="degraded">Cached / Stale</StatusBadge> : null}
           {forecast && forecastAttached ? (
-            <StatusBadge tone="coral" dot>
+            <StatusBadge tone="purple" dot>
               +{forecast.forecast_horizon_minutes}m Forecast: {forecast.predicted_value.toFixed(1)} {forecast.target_unit}
             </StatusBadge>
           ) : summary.latestValidSpeedMph !== null ? (
-            <StatusBadge tone="neutral">
+            <StatusBadge tone="teal" dot>
               Latest: {summary.latestValidSpeedMph.toFixed(1)} mph
             </StatusBadge>
           ) : null}
@@ -131,7 +156,7 @@ export default function TrafficChart({
             {summary.outageZeroRows > 0
               ? `${summary.outageZeroRows} outage-zero point(s) · `
               : ''}
-            road_id = null (0/532 geocoded)
+            Sensor telemetry (GPS pending)
           </span>
         </div>
       }
@@ -139,17 +164,40 @@ export default function TrafficChart({
       {loading ? (
         <LoadingState message="Loading historical traffic observations..." />
       ) : error ? (
-        <ErrorState title="Traffic history unavailable" message={error} />
+        <ErrorState
+          title="Traffic history unavailable"
+          message={error}
+          action={
+            onRetry ? (
+              <Button variant="outline" size="sm" onClick={onRetry}>
+                Retry Connection
+              </Button>
+            ) : undefined
+          }
+        />
       ) : mixedSourcesBlocked ? (
         <ErrorState
           title="Mixed sensor series prevented"
           message="Multiple sensors or datasets were returned together. Select a single sensor and dataset to render a coherent series."
         />
       ) : points.length === 0 ? (
-        <EmptyState
-          title="No stored traffic observations"
-          message="Zero historical records matched the selected dataset, sensor, or UTC window."
-        />
+        <div className="rounded-[14px] border-2 border-[var(--rg-ink)] bg-[var(--rg-cream-elevated)] px-5 py-6 text-center shadow-[2px_2px_0_0_#17140D]">
+          <EmptyTrafficSensorVector />
+          <div className="rg-font-display text-sm font-bold text-[var(--rg-ink)]">
+            No stored traffic observations
+          </div>
+          <p className="mx-auto mt-1 max-w-[46ch] text-xs leading-relaxed text-[var(--rg-ink-muted)]">
+            Historical traffic records matching the selected dataset, sensor and time range are not
+            currently available.
+          </p>
+          {onRetry ? (
+            <div className="mt-3 flex justify-center">
+              <Button variant="outline" size="sm" onClick={onRetry}>
+                Check Data Connection
+              </Button>
+            </div>
+          ) : null}
+        </div>
       ) : (
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center gap-5 text-xs text-[var(--rg-ink-muted)]">
@@ -158,9 +206,9 @@ export default function TrafficChart({
               Observed Speed (mph)
             </span>
             {forecastAttached ? (
-              <span className="inline-flex items-center gap-2 font-medium text-[var(--rg-coral)]">
+              <span className="inline-flex items-center gap-2 font-medium text-[var(--rg-purple)]">
                 <span
-                  className="inline-block h-0.5 w-5 border-t-2 border-dashed border-[var(--rg-coral)]"
+                  className="inline-block h-0.5 w-5 border-t-2 border-dashed border-[var(--rg-purple)]"
                   aria-hidden="true"
                 />
                 XGBoost Forecast (+{forecast?.forecast_horizon_minutes}m)
@@ -173,8 +221,8 @@ export default function TrafficChart({
               <ComposedChart data={points} margin={{ top: 10, right: 14, left: -10, bottom: 0 }}>
                 <defs>
                   <linearGradient id="rgObservedFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={ROADGUARD_PALETTE.brand.charcoalBlack} stopOpacity={0.14} />
-                    <stop offset="100%" stopColor={ROADGUARD_PALETTE.brand.charcoalBlack} stopOpacity={0.01} />
+                    <stop offset="0%" stopColor={ROADGUARD_PALETTE.brand.teal} stopOpacity={0.22} />
+                    <stop offset="100%" stopColor={ROADGUARD_PALETTE.brand.teal} stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid stroke={ROADGUARD_PALETTE.chart.gridLine} strokeDasharray="3 3" vertical={false} />
@@ -197,12 +245,12 @@ export default function TrafficChart({
                   type="monotone"
                   dataKey="observedSpeed"
                   name="Observed (mph)"
-                  stroke={ROADGUARD_PALETTE.chart.observedLine}
-                  strokeWidth={2}
+                  stroke={ROADGUARD_PALETTE.brand.charcoalBlack}
+                  strokeWidth={2.5}
                   fill="url(#rgObservedFill)"
                   connectNulls={false}
                   dot={false}
-                  activeDot={{ r: 4, fill: ROADGUARD_PALETTE.brand.charcoalBlack, stroke: '#FFFFFF', strokeWidth: 2 }}
+                  activeDot={{ r: 4.5, fill: ROADGUARD_PALETTE.brand.teal, stroke: '#17140D', strokeWidth: 2 }}
                   isAnimationActive={false}
                 />
                 {forecastAttached ? (
@@ -210,12 +258,12 @@ export default function TrafficChart({
                     type="linear"
                     dataKey="forecastSpeed"
                     name="Forecast (mph)"
-                    stroke={ROADGUARD_PALETTE.brand.coralRed}
-                    strokeWidth={2.5}
-                    strokeDasharray="5 4"
+                    stroke={ROADGUARD_PALETTE.brand.purple}
+                    strokeWidth={2.8}
+                    strokeDasharray="6 4"
                     connectNulls={false}
-                    dot={{ r: 5, fill: ROADGUARD_PALETTE.brand.coralRed, stroke: '#FFFFFF', strokeWidth: 2 }}
-                    activeDot={{ r: 6, fill: ROADGUARD_PALETTE.brand.coralRed, stroke: '#202020', strokeWidth: 2 }}
+                    dot={{ r: 5, fill: ROADGUARD_PALETTE.brand.mustard, stroke: '#17140D', strokeWidth: 2 }}
+                    activeDot={{ r: 6.5, fill: ROADGUARD_PALETTE.brand.purple, stroke: '#FFFFFF', strokeWidth: 2 }}
                     isAnimationActive={false}
                   />
                 ) : null}

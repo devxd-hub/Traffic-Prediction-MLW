@@ -12,5 +12,5 @@
   "tree_method": "hist",
   "n_jobs": -1,
   "max_train_samples": 2000000,
-  "models_dir": "E:\\PROJECTS\\ROADGUARD-1\\models\\traffic\\xgboost"
+  "models_dir": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\models\\traffic\\xgboost"
 }

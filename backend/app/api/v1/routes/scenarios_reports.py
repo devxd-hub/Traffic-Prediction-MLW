@@ -4,9 +4,11 @@ from __future__ import annotations
 
 from typing import Any, Dict, List
 
-from fastapi import APIRouter, Depends, Request, status
+from fastapi import APIRouter, Depends, Query, Request, status
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
 
-from backend.app.api.v1.deps import require_api_key
+from backend.app.api.v1.deps import get_request_db, require_api_key
 from backend.app.core.exceptions import RoadguardAPIError, ServiceUnavailableError
 from backend.app.intelligence.orchestrator.pipeline import _run_anomaly_detection_and_explanation
 from backend.app.intelligence.report_generator import (
@@ -29,11 +31,13 @@ from backend.app.ml.accident_risk.inference import RiskValidationError
 from backend.app.ml.traffic.inference import ForecastInferenceError
 from backend.app.schemas.common import APIResponse
 from backend.app.schemas.scenario_report import (
+    ReportArchiveListData,
     ReportGenerateData,
     ReportGenerateRequest,
     ScenarioSimulateData,
     ScenarioSimulateRequest,
 )
+from backend.app.services.reports import list_generated_reports, save_generated_report
 
 from ._helpers import ok_envelope, raise_for_tool_failure
 
@@ -102,6 +106,7 @@ def simulate_scenario(
 def generate_validated_report(
     payload: ReportGenerateRequest,
     request: Request,
+    db: Session = Depends(get_request_db),
 ) -> APIResponse[ReportGenerateData]:
     """Generate and validate structured multi-domain ROADGUARD reports (JSON + Markdown)."""
     backing_chunks: List[Any] = []
@@ -205,14 +210,64 @@ def generate_validated_report(
             details=[{"severity": i.severity, "code": i.code, "message": i.message} for i in val_res.issues],
         )
 
+    markdown = rep_obj.to_markdown() if payload.include_markdown else None
+    archive_id = None
+    persisted = False
+    if payload.persist:
+        try:
+            principal = getattr(request.state, "principal", None)
+            archived = save_generated_report(
+                db,
+                report_type=payload.report_type,
+                report=rep_obj.to_dict(),
+                validation=val_res.to_dict(),
+                markdown=markdown,
+                created_by_user_id=getattr(principal, "user_id", None),
+            )
+            db.commit()
+            archive_id = archived.archive_id
+            persisted = True
+        except SQLAlchemyError as exc:
+            db.rollback()
+            raise ServiceUnavailableError("report_archive", "Generated report could not be persisted.") from exc
+
     out = ReportGenerateData(
         report=rep_obj.to_dict(),
-        markdown=rep_obj.to_markdown() if payload.include_markdown else None,
+        markdown=markdown,
         validation=val_res.to_dict(),
+        archive_id=archive_id,
+        persisted=persisted,
     )
     return ok_envelope(
         request,
         out,
         status_label="OK" if val_res.valid else "VALIDATION_WARNINGS",
         message=f"Generated '{payload.report_type}' report (valid={val_res.valid}).",
+    )
+
+
+@router.get(
+    "/reports",
+    response_model=APIResponse[ReportArchiveListData],
+    summary="List Persisted Generated Reports",
+)
+def list_persisted_reports(
+    request: Request,
+    limit: int = Query(default=20, ge=1, le=100),
+    db: Session = Depends(get_request_db),
+) -> APIResponse[ReportArchiveListData]:
+    """Return server-persisted reports; unauthenticated development lists shared local records."""
+    try:
+        principal = getattr(request.state, "principal", None)
+        rows = list_generated_reports(
+            db,
+            limit=limit,
+            created_by_user_id=getattr(principal, "user_id", None),
+        )
+    except SQLAlchemyError as exc:
+        raise ServiceUnavailableError("report_archive", "Persisted report archive is unavailable.") from exc
+    return ok_envelope(
+        request,
+        ReportArchiveListData(count=len(rows), reports=rows),
+        message=f"Retrieved {len(rows)} persisted report(s).",
     )

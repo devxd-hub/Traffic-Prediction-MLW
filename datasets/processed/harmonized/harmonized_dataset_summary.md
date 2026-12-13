@@ -2,8 +2,8 @@
 
 ## Dataset Size & Shape
 
-- **Primary Parquet File:** `E:\PROJECTS\ROADGUARD-1\datasets\processed\harmonized\traffic_harmonized.parquet` (393,160,093 bytes / 374.95 MB)
-- **Portable CSV File:** `E:\PROJECTS\ROADGUARD-1\datasets\processed\harmonized\traffic_harmonized.csv` (4,867,190,445 bytes / 4641.71 MB)
+- **Primary Parquet File:** `C:\Users\ABHINAB\OneDrive\Desktop\mlw projct\Traffic-Prediction-MLW\datasets\processed\harmonized\traffic_harmonized.parquet` (391,394,459 bytes / 373.26 MB)
+- **Portable CSV File:** `C:\Users\ABHINAB\OneDrive\Desktop\mlw projct\Traffic-Prediction-MLW\datasets\processed\harmonized\traffic_harmonized.csv` (4,827,128,501 bytes / 4603.51 MB)
 - **Total Row Count:** 24,032,004
 - **Total Column Count:** 31
 - **Total Datasets:** 2

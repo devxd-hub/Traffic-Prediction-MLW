@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { Suspense, useState } from 'react';
+import Link from 'next/link';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { ChevronRight, KeyRound, LogOut, Menu, ShieldCheck } from 'lucide-react';
 import {
   clearAuthToken,
@@ -20,13 +21,77 @@ import {
   toneFromStatus,
 } from '../components/ui';
 
-const ROUTE_TITLES: Record<string, string> = {
-  '/': 'Overview',
-  '/traffic': 'Traffic & Spatial Map',
-  '/risk': 'Risk & Anomalies',
-  '/assistant': 'AI & Knowledge',
-  '/scenarios': 'Scenarios & Reports',
-};
+function resolveRouteTitle(
+  pathname: string,
+  view: string | null,
+  panel: string | null,
+  tab: string | null,
+): string {
+  if (pathname.startsWith('/traffic')) return 'Traffic Intelligence';
+  if (pathname.startsWith('/risk')) {
+    if (view === 'anomalies') return 'Anomaly Detection';
+    if (view === 'geo') return 'Hotspot Analysis';
+    if (view === 'explain') return 'Explainable AI';
+    return 'Accident Risk';
+  }
+  if (pathname.startsWith('/assistant')) {
+    return panel === 'knowledge' ? 'Safety Knowledge' : 'AI Assistant';
+  }
+  if (pathname.startsWith('/scenarios')) {
+    return tab === 'scenarios' ? 'Scenario Simulation' : 'Reports & Scenarios';
+  }
+  return 'Overview';
+}
+
+function BreadcrumbTrail() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const title = resolveRouteTitle(
+    pathname,
+    searchParams.get('view'),
+    searchParams.get('panel'),
+    searchParams.get('tab'),
+  );
+
+  return (
+    <nav aria-label="Breadcrumb" className="crumb">
+      <Link href="/" className="hidden sm:inline font-semibold hover:text-[var(--rg-purple)]">
+        ROADGUARD
+      </Link>
+      <ChevronRight size={14} className="hidden sm:inline shrink-0 text-[var(--rg-ink-subtle)]" aria-hidden="true" />
+      <strong>{title}</strong>
+    </nav>
+  );
+}
+
+function QuickTopLinks() {
+  const pathname = usePathname();
+  const items = [
+    { href: '/traffic', label: 'Traffic', active: pathname.startsWith('/traffic') },
+    { href: '/risk', label: 'Risk & SHAP', active: pathname.startsWith('/risk') },
+    { href: '/assistant', label: 'AI & RAG', active: pathname.startsWith('/assistant') },
+    { href: '/scenarios?tab=reports', label: 'Reports', active: pathname.startsWith('/scenarios') },
+  ];
+
+  return (
+    <div className="hidden xl:flex items-center gap-1.5 mr-1">
+      {items.map((item) => (
+        <Link
+          key={item.href}
+          href={item.href}
+          aria-current={item.active ? 'page' : undefined}
+          className={`rg-nav-link !px-2.5 !py-1.5 text-xs ${
+            item.active
+              ? '!border-[#17140D] !bg-[#FFC531] text-[#17140D] shadow-[2px_2px_0_0_#17140D]'
+              : ''
+          }`}
+        >
+          {item.label}
+        </Link>
+      ))}
+    </div>
+  );
+}
 
 export default function Topbar({
   currentUser,
@@ -39,9 +104,7 @@ export default function Topbar({
   backendStatus?: string;
   onOpenMobileNav?: () => void;
 }) {
-  const pathname = usePathname();
-  const title = ROUTE_TITLES[pathname] ?? 'Overview';
-  const statusLabel = backendStatus ?? 'CHECKING';
+  const statusLabel = backendStatus ?? 'CONNECTING';
   const statusTone = toneFromStatus(statusLabel);
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -92,20 +155,27 @@ export default function Topbar({
               type="button"
               onClick={onOpenMobileNav}
               aria-label="Open navigation menu"
-              className="inline-flex md:hidden items-center justify-center rounded-lg border border-[var(--rg-border-default)] bg-white p-2 text-[var(--rg-charcoal)] hover:bg-[var(--rg-cream-elevated)]"
+              className="rg-btn rg-btn-outline rg-btn-sm inline-flex lg:hidden !px-2.5"
             >
               <Menu size={17} aria-hidden="true" />
             </button>
           ) : null}
 
-          <nav aria-label="Breadcrumb" className="crumb">
-            <span className="hidden sm:inline">ROADGUARD</span>
-            <ChevronRight size={14} className="hidden sm:inline shrink-0 text-[var(--rg-ink-subtle)]" aria-hidden="true" />
-            <strong>{title}</strong>
-          </nav>
+          <Suspense
+            fallback={
+              <nav aria-label="Breadcrumb" className="crumb">
+                <strong>ROADGUARD</strong>
+              </nav>
+            }
+          >
+            <BreadcrumbTrail />
+          </Suspense>
         </div>
 
         <div className="top-actions">
+          <Suspense fallback={null}>
+            <QuickTopLinks />
+          </Suspense>
           <StatusBadge tone={statusTone} dot className="hidden sm:inline-flex">
             {statusLabel}
           </StatusBadge>

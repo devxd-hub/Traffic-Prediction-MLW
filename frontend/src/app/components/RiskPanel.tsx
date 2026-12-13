@@ -3,7 +3,7 @@
 import { ShieldAlert } from 'lucide-react';
 import { formatShortUtcTime } from '../../lib/trafficSeries';
 import type { RiskPredictionData } from '../../types/roadguard';
-import { DataCard, EmptyState, ErrorState, LoadingState, StatusBadge, type CardTone } from '../../components/ui';
+import { IconChip, DataCard, EmptyState, ErrorState, LoadingState, StatusBadge, type CardTone } from '../../components/ui';
 
 export default function RiskPanel({
   prediction,
@@ -36,9 +36,9 @@ export default function RiskPanel({
             Scenario-based propensity score — NOT an accident probability
           </div>
         </div>
-        <div className="metric-icon coral" aria-hidden="true">
-          <ShieldAlert size={17} />
-        </div>
+        <IconChip color="coral" size="sm">
+          <ShieldAlert size={16} />
+        </IconChip>
       </div>
 
       <div className="mt-3">
@@ -48,8 +48,8 @@ export default function RiskPanel({
           <ErrorState title="Risk prediction unavailable" message={error} />
         ) : !prediction || validScore === null ? (
           <EmptyState
-            title="No active risk score"
-            message="Submit the 12 scenario features or select a supplied test record to compute an uncalibrated relative risk score."
+            title="No active risk assessment"
+            message="No active risk score — submit a valid scenario or select an available test record to generate an assessment."
           />
         ) : (
           <>
@@ -72,14 +72,16 @@ export default function RiskPanel({
             </div>
 
             <div
-              className={`my-3.5 h-2 overflow-hidden rounded-full ${isDark ? 'bg-[#363636]' : 'bg-[var(--rg-cream-muted)]'}`}
+              className={`my-3.5 h-3 overflow-hidden rounded-full border-2 ${
+                isDark ? 'border-white/30 bg-[#2E2920]' : 'border-[#17140D] bg-[var(--rg-cream-muted)]'
+              }`}
               role="progressbar"
               aria-valuenow={pct}
               aria-valuemin={0}
               aria-valuemax={100}
               aria-label="Relative risk score bar"
             >
-              <span className="block h-full rounded-full bg-[var(--rg-coral)]" style={{ width: `${pct}%` }} />
+              <span className="block h-full rounded-full bg-[#FF5B57]" style={{ width: `${pct}%` }} />
             </div>
 
             <dl

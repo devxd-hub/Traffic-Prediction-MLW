@@ -1,6 +1,14 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost';
+export type ButtonVariant =
+  | 'primary'
+  | 'secondary'
+  | 'outline'
+  | 'ghost'
+  | 'teal'
+  | 'coral'
+  | 'mustard'
+  | 'sky';
 export type ButtonSize = 'sm' | 'md';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -14,6 +22,10 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
   secondary: 'rg-btn-secondary',
   outline: 'rg-btn-outline',
   ghost: 'rg-btn-ghost',
+  teal: 'rg-btn-teal',
+  coral: 'rg-btn-coral',
+  mustard: 'rg-btn-mustard',
+  sky: 'rg-btn-sky',
 };
 
 export function Button({

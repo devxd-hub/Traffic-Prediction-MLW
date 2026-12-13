@@ -5,9 +5,16 @@ import Link from 'next/link';
 import {
   Activity,
   AlertTriangle,
+  ArrowRight,
+  BookOpen,
+  BotMessageSquare,
   Clock,
+  FileBarChart2,
+  MapPin,
   RefreshCw,
+  ServerCrash,
   ShieldAlert,
+  Sparkles,
   TrendingUp,
 } from 'lucide-react';
 import AppShell from './components/AppShell';
@@ -15,9 +22,11 @@ import TrafficChart from './components/TrafficChart';
 import RiskPanel from './components/RiskPanel';
 import AlertList from './components/AlertList';
 import {
+  AlertBanner,
   Button,
   DataCard,
   ErrorState,
+  IconChip,
   LoadingState,
   MetricCard,
   SectionHeading,
@@ -30,6 +39,7 @@ import {
   fetchRiskSamples,
   fetchTrafficHistory,
   postTrafficForecast,
+  resolveApiBaseUrl,
 } from '../lib/api';
 import { fetchWithQueryCache } from '../lib/queryCache';
 import { formatShortUtcTime, summarizeTrafficHistory } from '../lib/trafficSeries';
@@ -54,7 +64,12 @@ export default function HomeOverviewPage() {
 
   const [loading, setLoading] = useState<boolean>(true);
   const [lastUpdatedUtc, setLastUpdatedUtc] = useState<string | null>(null);
+  const [lastAttemptUtc, setLastAttemptUtc] = useState<string | null>(null);
   const [servedFromCache, setServedFromCache] = useState<boolean>(false);
+  const [refreshFeedback, setRefreshFeedback] = useState<{
+    tone: 'success' | 'error';
+    message: string;
+  } | null>(null);
 
   const [historyErr, setHistoryErr] = useState<string | null>(null);
   const [anomalyErr, setAnomalyErr] = useState<string | null>(null);
@@ -64,6 +79,8 @@ export default function HomeOverviewPage() {
 
   const loadDashboard = useCallback(async (forceRefresh = false) => {
     setLoading(true);
+    setLastAttemptUtc(new Date().toISOString());
+    if (forceRefresh) setRefreshFeedback(null);
     setHealthErr(null);
     setHistoryErr(null);
     setAnomalyErr(null);
@@ -172,6 +189,19 @@ export default function HomeOverviewPage() {
 
     setLastUpdatedUtc(newestSync);
     setServedFromCache(anyCached);
+    if (forceRefresh) {
+      const anyFulfilled =
+        hRes.status === 'fulfilled' ||
+        histRes.status === 'fulfilled' ||
+        anomRes.status === 'fulfilled' ||
+        fcRes.status === 'fulfilled' ||
+        rkRes.status === 'fulfilled';
+      setRefreshFeedback(
+        anyFulfilled
+          ? { tone: 'success', message: 'Dashboard refreshed from ROADGUARD API.' }
+          : { tone: 'error', message: 'Refresh attempt could not reach the ROADGUARD backend.' },
+      );
+    }
     setLoading(false);
   }, []);
 
@@ -206,22 +236,21 @@ export default function HomeOverviewPage() {
     }
   }
 
+  const isOffline = Boolean(healthErr && historyErr && forecastErr && riskErr && anomalyErr);
+
   const historySummary = summarizeTrafficHistory(history);
-  const latestMeasurementDisplay = historyErr
-    ? 'Unavailable'
-    : historySummary.latestValidSpeedMph !== null
+  const latestMeasurementDisplay =
+    !historyErr && historySummary.latestValidSpeedMph !== null
       ? `${historySummary.latestValidSpeedMph.toFixed(1)} mph`
       : 'Unavailable';
 
-  const forecastDisplay = forecastErr
-    ? 'Unavailable'
-    : forecast && Number.isFinite(forecast.predicted_value)
+  const forecastDisplay =
+    !forecastErr && forecast && Number.isFinite(forecast.predicted_value)
       ? `${forecast.predicted_value.toFixed(1)} ${forecast.target_unit}`
       : 'Unavailable';
 
-  const riskDisplay = riskErr
-    ? 'Unavailable'
-    : latestRisk && Number.isFinite(latestRisk.relative_risk_score)
+  const riskDisplay =
+    !riskErr && latestRisk && Number.isFinite(latestRisk.relative_risk_score)
       ? `${(latestRisk.relative_risk_score * 100).toFixed(1)} / 100`
       : 'Unavailable';
 
@@ -238,21 +267,26 @@ export default function HomeOverviewPage() {
     <AppShell>
       <SectionHeading
         eyebrow="Operational Overview"
+        eyebrowColor="purple"
         title="Traffic & Safety Intelligence"
-        subtitle="Real-time operational snapshot across sensor speed telemetry, XGBoost corridor forecasts, uncalibrated risk scoring, anomaly events, and backend readiness."
+        subtitle="Real-time snapshot of sensor speeds, corridor forecasts, accident risk scoring, and detected anomalies."
         actions={
           <div className="flex flex-wrap items-center gap-2.5">
             {lastUpdatedUtc ? (
-              <StatusBadge tone={servedFromCache ? 'degraded' : 'neutral'}>
+              <StatusBadge tone={servedFromCache ? 'degraded' : 'teal'} dot>
                 <Clock size={12} aria-hidden="true" />
                 <span>
                   {servedFromCache ? 'Cached · ' : 'Updated · '}
                   {formatShortUtcTime(lastUpdatedUtc)}
                 </span>
               </StatusBadge>
-            ) : null}
+            ) : (
+              <StatusBadge tone={loading ? 'degraded' : 'coral'} dot>
+                <span>{loading ? 'CONNECTING' : 'OFFLINE'}</span>
+              </StatusBadge>
+            )}
             <Button
-              variant="secondary"
+              variant="primary"
               size="sm"
               onClick={() => void loadDashboard(true)}
               disabled={loading}
@@ -264,66 +298,134 @@ export default function HomeOverviewPage() {
         }
       />
 
+      {refreshFeedback ? (
+        <div className="mb-5">
+          <AlertBanner
+            tone={refreshFeedback.tone}
+            title={refreshFeedback.tone === 'success' ? 'Sync Complete' : 'Sync Failed'}
+            message={refreshFeedback.message}
+          />
+        </div>
+      ) : null}
+
       {loading && !lastUpdatedUtc ? (
         <div className="mb-5">
-          <LoadingState message="Synchronizing overview panels with ROADGUARD API..." />
+          <LoadingState message="Connecting to ROADGUARD backend and loading live telemetry..." />
+        </div>
+      ) : null}
+
+      {isOffline && !loading ? (
+        <div
+          role="region"
+          aria-label="Backend connection status"
+          className="mb-5 rounded-[18px] border-[2.5px] border-[#17140D] bg-white p-5 shadow-[5px_5px_0_0_#17140D]"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="flex items-start gap-3.5 min-w-0">
+              <IconChip color="coral" size="md">
+                <ServerCrash size={20} />
+              </IconChip>
+              <div className="min-w-0 space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="rg-font-display text-base font-extrabold text-[#17140D]">
+                    Live backend connection unavailable.
+                  </h2>
+                  <StatusBadge tone="coral" dot>
+                    OFFLINE
+                  </StatusBadge>
+                </div>
+                <p className="max-w-[68ch] text-xs leading-relaxed text-[#524B40]">
+                  Connect the ROADGUARD API service to load traffic observations, forecasts, risk
+                  assessments and anomaly events.
+                </p>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5 text-[11px] text-[#6A6154]">
+                  <span>
+                    Endpoint: <code className="font-mono text-[#17140D]">{resolveApiBaseUrl()}</code>
+                  </span>
+                  {lastAttemptUtc ? (
+                    <span>Last connection attempt: {formatShortUtcTime(lastAttemptUtc)}</span>
+                  ) : null}
+                  <span>Health check path: /api/v1/health</span>
+                </div>
+              </div>
+            </div>
+
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => void loadDashboard(true)}
+              disabled={loading}
+              className="shrink-0"
+            >
+              <RefreshCw size={14} className={loading ? 'animate-spin' : ''} aria-hidden="true" />
+              <span>Retry Connection</span>
+            </Button>
+          </div>
         </div>
       ) : null}
 
       <div className="grid-metrics">
         <MetricCard
           tone="charcoal"
-          accentCoral
+          accentColor="teal"
           title="Latest Traffic Measurement"
           value={latestMeasurementDisplay}
+          trend={historySummary.latestValidSpeedMph !== null && !historyErr ? 'Observed' : undefined}
+          trendTone="teal"
           foot={
             historySummary.latestObservedAtUtc
-              ? `Sensor 773869 (metr_la) · ${formatShortUtcTime(historySummary.latestObservedAtUtc)}`
-              : historyErr ?? 'No stored observation rows available'
+              ? `Sensor 773869 · ${formatShortUtcTime(historySummary.latestObservedAtUtc)}`
+              : 'Awaiting traffic data'
           }
           icon={<Activity size={17} />}
         />
 
         <MetricCard
+          accentColor="purple"
           title="XGBoost Forecast (+15m)"
           value={forecastDisplay}
           trend={forecast ? `+${forecast.forecast_horizon_minutes}m Horizon` : undefined}
-          trendTone="coral"
+          trendTone="purple"
           foot={
             forecast
-              ? `${forecast.model_name} (${forecast.model_version}) · Sensor ${forecast.sensor_id}`
-              : forecastErr ?? 'Forecast inference unavailable'
+              ? `${forecast.model_name} · Sensor ${forecast.sensor_id}`
+              : 'Forecast unavailable'
           }
           icon={<TrendingUp size={17} />}
         />
 
         <MetricCard
+          accentColor="coral"
           title="Latest Risk Score"
           value={riskDisplay}
           trend={latestRisk ? latestRisk.risk_category : undefined}
           trendTone="hypothetical"
           foot={
             latestRisk
-              ? `${latestRisk.calibration_status} · Hypothetical scenario`
-              : riskErr ?? 'No persisted risk evaluation'
+              ? 'Scenario-based propensity (uncalibrated)'
+              : 'No risk assessment available'
           }
           icon={<ShieldAlert size={17} />}
         />
 
         <MetricCard
+          accentColor="mustard"
           title="Anomaly Events"
           value={anomalyDisplay}
           trend={anomalyErr ? undefined : `${flaggedAnomalies} Flagged`}
-          trendTone={flaggedAnomalies > 0 ? 'coral' : 'neutral'}
+          trendTone={flaggedAnomalies > 0 ? 'coral' : 'teal'}
           foot={
-            anomalyErr ??
-            'IsolationForest events (is_confirmed_incident = false)'
+            anomalyErr
+              ? 'No anomaly observations available'
+              : anomalies.length === 0
+                ? 'Zero anomaly detections returned'
+                : 'Unconfirmed statistical outliers'
           }
           icon={<AlertTriangle size={17} />}
         />
       </div>
 
-      {forecastErr ? (
+      {forecastErr && !isOffline ? (
         <div className="mt-5">
           <ErrorState
             title="Live forecast request failed"
@@ -347,45 +449,51 @@ export default function HomeOverviewPage() {
           records={history}
           forecast={forecast}
           loading={loading}
-          error={historyErr && !forecast ? historyErr : null}
+          error={historyErr && !forecast && !isOffline ? historyErr : null}
           isStale={servedFromCache}
+          onRetry={() => void loadDashboard(true)}
         />
 
         <div className="space-y-5">
-          <RiskPanel prediction={latestRisk} loading={loading} error={riskErr} tone="charcoal" />
+          <RiskPanel prediction={latestRisk} loading={loading} error={isOffline ? null : riskErr} tone="charcoal" />
 
           <DataCard tone="white">
-            <div className="flex items-center justify-between gap-2">
-              <div className="panel-title">Model Status &amp; Readiness</div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="panel-title">System Readiness</div>
               {health ? (
                 <StatusBadge tone={toneFromStatus(health.overall_status)} dot>
                   {health.overall_status} ({readyCount}/{health.components.length})
                 </StatusBadge>
               ) : (
-                <StatusBadge tone="coral" dot>
-                  OFFLINE
+                <StatusBadge tone="neutral" dot>
+                  {loading ? 'CONNECTING' : 'UNAVAILABLE'}
                 </StatusBadge>
               )}
             </div>
             <div className="panel-subtitle">
-              Live service and dataset coverage checks from GET /api/v1/health
+              Backend services reported by <code className="font-mono">/api/v1/health</code>
+              {lastUpdatedUtc ? ` · Checked ${formatShortUtcTime(lastUpdatedUtc)}` : ''}
             </div>
 
             <div className="mt-3 space-y-2">
               {!health ? (
-                <ErrorState
-                  title="Health endpoint unreachable"
-                  message={
-                    healthErr ??
-                    'Start FastAPI on port 8000 or verify NEXT_PUBLIC_API_BASE_URL.'
-                  }
-                />
+                <div className="rounded-[12px] border-2 border-[var(--rg-border-default)] bg-[var(--rg-cream-elevated)] px-3.5 py-3 text-xs text-[var(--rg-ink-muted)]">
+                  Individual component readiness cannot be verified while the ROADGUARD API is
+                  disconnected.
+                </div>
               ) : (
                 health.components.map((comp) => (
-                  <div className="status-row" key={comp.name} title={comp.detail}>
-                    <span className="font-medium capitalize text-[var(--rg-charcoal)]">
-                      {comp.name.replaceAll('_', ' ')}
-                    </span>
+                  <div className="status-row" key={comp.name}>
+                    <div className="min-w-0 flex-1">
+                      <div className="font-semibold capitalize text-[var(--rg-charcoal)]">
+                        {comp.name.replaceAll('_', ' ')}
+                      </div>
+                      {comp.detail ? (
+                        <div className="truncate text-[11px] text-[var(--rg-ink-muted)]" title={comp.detail}>
+                          {comp.detail}
+                        </div>
+                      ) : null}
+                    </div>
                     <StatusBadge tone={toneFromStatus(comp.status)} dot>
                       {comp.status}
                     </StatusBadge>
@@ -394,8 +502,11 @@ export default function HomeOverviewPage() {
               )}
             </div>
 
-            <div className="footer-note">
-              Coverage: 532 sensors (0/532 geocoded; graph models blocked), 87 MoRTH 2024 crash centroids, live weather unavailable.
+            <div className="footer-note flex flex-wrap items-center justify-between gap-2">
+              <span>Coverage: 532 traffic sensors · 87 MoRTH 2024 crash zones</span>
+              {lastAttemptUtc ? (
+                <span>Last check: {formatShortUtcTime(lastAttemptUtc)}</span>
+              ) : null}
             </div>
           </DataCard>
         </div>
@@ -404,7 +515,9 @@ export default function HomeOverviewPage() {
       <div className="mt-5">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <div className="text-xs font-semibold text-[var(--rg-ink-muted)]">
-            Showing {Math.min(5, anomalies.length)} most recent anomaly detections
+            {anomalies.length > 0
+              ? `Showing ${Math.min(5, anomalies.length)} most recent anomaly detections`
+              : 'Recent anomaly detections'}
           </div>
           <Link
             href="/risk"
@@ -413,8 +526,81 @@ export default function HomeOverviewPage() {
             Inspect risk &amp; full anomaly log &rarr;
           </Link>
         </div>
-        <AlertList events={anomalies.slice(0, 5)} loading={loading} error={anomalyErr} />
+        <AlertList events={anomalies.slice(0, 5)} loading={loading} error={isOffline ? null : anomalyErr} />
       </div>
+
+      {/* Analytical Modules Directory */}
+      <section aria-label="Analytical workspace modules" className="mt-6">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="rg-font-display text-base font-extrabold text-[var(--rg-ink)]">
+            Analytical Workspaces
+          </h2>
+          <span className="text-xs font-medium text-[var(--rg-ink-muted)]">
+            Direct access to ROADGUARD ML, Geospatial, RAG &amp; Reporting modules
+          </span>
+        </div>
+
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+          {[
+            {
+              href: '/risk?view=geo',
+              title: 'Hotspot Analysis',
+              desc: 'WGS84 crash centroids & road segments',
+              chip: 'rg-icon-chip-coral',
+              icon: MapPin,
+            },
+            {
+              href: '/risk?view=explain',
+              title: 'Explainable AI',
+              desc: 'Local SHAP feature attributions',
+              chip: 'rg-icon-chip-purple',
+              icon: Sparkles,
+            },
+            {
+              href: '/assistant?panel=knowledge',
+              title: 'Safety Knowledge',
+              desc: 'Hybrid RAG regulations & research',
+              chip: 'rg-icon-chip-sky',
+              icon: BookOpen,
+            },
+            {
+              href: '/assistant?panel=chat',
+              title: 'AI Assistant',
+              desc: 'Grounded tool-calling synthesis',
+              chip: 'rg-icon-chip-violet',
+              icon: BotMessageSquare,
+            },
+            {
+              href: '/scenarios?tab=reports',
+              title: 'Validated Reports',
+              desc: 'What-if simulations & JSON/MD export',
+              chip: 'rg-icon-chip-mustard',
+              icon: FileBarChart2,
+            },
+          ].map(({ href, title, desc, chip, icon: Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              className="group flex flex-col justify-between rounded-[16px] border-2 border-[var(--rg-ink)] bg-white p-4 shadow-[3px_3px_0_0_#17140D] transition-[transform,box-shadow] duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_0_#17140D]"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <span className={`rg-icon-chip rg-icon-chip-sm ${chip}`}>
+                  <Icon size={15} />
+                </span>
+                <ArrowRight
+                  size={15}
+                  aria-hidden="true"
+                  className="text-[var(--rg-ink-muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--rg-purple)]"
+                />
+              </div>
+              <div className="mt-3">
+                <div className="rg-font-display text-sm font-bold text-[var(--rg-ink)]">{title}</div>
+                <p className="mt-0.5 text-xs text-[var(--rg-ink-muted)]">{desc}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
     </AppShell>
   );
 }

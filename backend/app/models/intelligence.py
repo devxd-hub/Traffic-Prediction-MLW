@@ -186,3 +186,23 @@ class KnowledgeDocument(Base):
     chunk_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     qdrant_collection: Mapped[str] = mapped_column(String(128), default="roadguard_knowledge", nullable=False)
     indexed_at_utc: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utc_now, nullable=False)
+
+
+class GeneratedReportArchive(Base):
+    """Durable, traceable archive for reports generated through the public API."""
+
+    __tablename__ = "generated_report_archives"
+    __table_args__ = (
+        Index("ix_generated_report_archives_created", "created_at_utc"),
+        Index("ix_generated_report_archives_type", "report_type"),
+    )
+
+    archive_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    report_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    report_payload_json: Mapped[dict] = mapped_column(JSON, nullable=False)
+    validation_json: Mapped[dict] = mapped_column(JSON, nullable=False)
+    markdown: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    created_by_user_id: Mapped[Optional[str]] = mapped_column(
+        String(64), ForeignKey("users.user_id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    created_at_utc: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utc_now, nullable=False)

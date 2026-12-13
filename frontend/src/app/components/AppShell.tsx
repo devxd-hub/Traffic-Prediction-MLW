@@ -9,6 +9,7 @@ import {
   fetchHealth,
   getAuthToken,
 } from '../../lib/api';
+import { MemphisSceneBackdrop } from '../../components/ui';
 import type { UserPublic } from '../../types/roadguard';
 
 export default function AppShell({
@@ -16,7 +17,7 @@ export default function AppShell({
 }: {
   children: ReactNode;
 }) {
-  const [backendStatus, setBackendStatus] = useState<string>('CHECKING');
+  const [backendStatus, setBackendStatus] = useState<string>('CONNECTING');
   const [currentUser, setCurrentUser] = useState<UserPublic | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState<boolean>(false);
 
@@ -64,7 +65,8 @@ export default function AppShell({
         onCloseMobile={() => setMobileNavOpen(false)}
       />
 
-      <div className="main-area">
+      <div className="main-area overflow-x-clip">
+        <MemphisSceneBackdrop variant="workspace" />
         <Topbar
           currentUser={currentUser}
           onUserChange={setCurrentUser}

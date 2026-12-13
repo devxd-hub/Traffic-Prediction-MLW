@@ -76,7 +76,7 @@ export default function TrafficForecastChart({
       subtitle="12-step (60-minute) held-out context sequence feeding the active Group A forecast model."
       headerRight={
         forecast ? (
-          <StatusBadge tone="coral" dot>
+          <StatusBadge tone="purple" dot>
             {forecast.predicted_value.toFixed(2)} {forecast.target_unit} (+{forecast.forecast_horizon_minutes}m)
           </StatusBadge>
         ) : undefined
@@ -116,9 +116,9 @@ export default function TrafficForecastChart({
               12-Step Input Sequence (mph)
             </span>
             {forecast ? (
-              <span className="inline-flex items-center gap-2 font-medium text-[var(--rg-coral)]">
+              <span className="inline-flex items-center gap-2 font-medium text-[var(--rg-purple)]">
                 <span
-                  className="inline-block h-0.5 w-5 border-t-2 border-dashed border-[var(--rg-coral)]"
+                  className="inline-block h-0.5 w-5 border-t-2 border-dashed border-[var(--rg-purple)]"
                   aria-hidden="true"
                 />
                 Model Prediction (+{forecast.forecast_horizon_minutes}m)
@@ -149,20 +149,20 @@ export default function TrafficForecastChart({
                   dataKey="observedSpeed"
                   name="12-Step Input (mph)"
                   stroke={ROADGUARD_PALETTE.brand.charcoalBlack}
-                  strokeWidth={2.2}
+                  strokeWidth={2.5}
                   connectNulls={false}
-                  dot={{ r: 3, fill: ROADGUARD_PALETTE.brand.charcoalBlack }}
+                  dot={{ r: 3.5, fill: ROADGUARD_PALETTE.brand.teal, stroke: '#17140D', strokeWidth: 1.5 }}
                   isAnimationActive={false}
                 />
                 <Line
                   type="linear"
                   dataKey="forecastSpeed"
                   name="Forecast Output (mph)"
-                  stroke={ROADGUARD_PALETTE.brand.coralRed}
-                  strokeWidth={2.8}
-                  strokeDasharray="5 4"
+                  stroke={ROADGUARD_PALETTE.brand.purple}
+                  strokeWidth={3}
+                  strokeDasharray="6 4"
                   connectNulls={false}
-                  dot={{ r: 5.5, fill: ROADGUARD_PALETTE.brand.coralRed, stroke: '#FFFFFF', strokeWidth: 2 }}
+                  dot={{ r: 5.5, fill: ROADGUARD_PALETTE.brand.mustard, stroke: '#17140D', strokeWidth: 2 }}
                   isAnimationActive={false}
                 />
               </LineChart>

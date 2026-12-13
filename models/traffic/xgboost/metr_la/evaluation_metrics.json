@@ -27,79 +27,79 @@
       "horizon_minutes": 15,
       "horizon_steps": 3,
       "val": {
-        "mae": 2.8964,
-        "rmse": 5.3492,
-        "mape_pct": 7.7533,
-        "smape_pct": 6.4936,
+        "mae": 2.8948,
+        "rmse": 5.3502,
+        "mape_pct": 7.7555,
+        "smape_pct": 6.4929,
         "evaluated_count": 659381,
         "masked_count": 50008
       },
       "test": {
-        "mae": 3.1476,
-        "rmse": 5.6926,
-        "mape_pct": 8.5187,
-        "smape_pct": 7.1663,
+        "mae": 3.1482,
+        "rmse": 5.6954,
+        "mape_pct": 8.5209,
+        "smape_pct": 7.1668,
         "evaluated_count": 1246634,
         "masked_count": 172351
       },
       "sensor_wise_test": {
         "evaluated_sensors": 207,
-        "mae_min": 1.2786,
-        "mae_median": 2.8481,
-        "mae_mean": 3.1564,
-        "mae_p90": 4.6472,
-        "mae_max": 5.8984,
+        "mae_min": 1.2637,
+        "mae_median": 2.8574,
+        "mae_mean": 3.1571,
+        "mae_p90": 4.6374,
+        "mae_max": 5.8791,
         "best_5_sensors": [
           {
             "sensor_id": "767495",
-            "mae": 1.2786,
+            "mae": 1.2637,
             "samples": 6013
           },
           {
             "sensor_id": "767455",
-            "mae": 1.4455,
+            "mae": 1.4413,
             "samples": 6181
           },
           {
             "sensor_id": "718076",
-            "mae": 1.4492,
+            "mae": 1.4457,
             "samples": 5783
           },
           {
             "sensor_id": "717595",
-            "mae": 1.4889,
+            "mae": 1.4702,
             "samples": 6159
           },
           {
             "sensor_id": "767585",
-            "mae": 1.503,
+            "mae": 1.4936,
             "samples": 6057
           }
         ],
         "worst_5_sensors": [
           {
             "sensor_id": "717462",
-            "mae": 5.5632,
+            "mae": 5.5473,
             "samples": 6183
           },
           {
             "sensor_id": "718496",
-            "mae": 5.5967,
+            "mae": 5.5855,
             "samples": 6185
           },
           {
             "sensor_id": "716960",
-            "mae": 5.6707,
+            "mae": 5.6702,
             "samples": 5907
           },
           {
             "sensor_id": "718045",
-            "mae": 5.8434,
+            "mae": 5.809,
             "samples": 5871
           },
           {
             "sensor_id": "773939",
-            "mae": 5.8984,
+            "mae": 5.8791,
             "samples": 6179
           }
         ]
@@ -107,71 +107,71 @@
       "feature_importances": [
         {
           "feature": "traffic_speed",
-          "importance": 0.46152
+          "importance": 0.460048
         },
         {
           "feature": "speed_lag_1",
-          "importance": 0.407653
+          "importance": 0.410771
         },
         {
           "feature": "speed_rolling_mean",
-          "importance": 0.028305
+          "importance": 0.027585
         },
         {
           "feature": "speed_change",
-          "importance": 0.023517
-        },
-        {
-          "feature": "origin_is_zero",
-          "importance": 0.013656
+          "importance": 0.022764
         },
         {
           "feature": "speed_lag_2",
-          "importance": 0.012046
+          "importance": 0.01225
         },
         {
-          "feature": "hour_cos",
-          "importance": 0.009809
+          "feature": "origin_is_zero",
+          "importance": 0.011065
         },
         {
           "feature": "speed_lag_3",
-          "importance": 0.008585
+          "importance": 0.009854
+        },
+        {
+          "feature": "hour_cos",
+          "importance": 0.009719
         },
         {
           "feature": "is_weekend",
-          "importance": 0.005784
+          "importance": 0.00663
         },
         {
           "feature": "hour_sin",
-          "importance": 0.005081
+          "importance": 0.006107
         },
         {
           "feature": "day_sin",
-          "importance": 0.004909
+          "importance": 0.005025
         },
         {
           "feature": "speed_rolling_std",
-          "importance": 0.003708
-        },
-        {
-          "feature": "is_rush_hour",
-          "importance": 0.003478
+          "importance": 0.003597
         },
         {
           "feature": "sensor_index",
-          "importance": 0.003241
-        },
-        {
-          "feature": "speed_lag_11",
-          "importance": 0.003165
+          "importance": 0.003322
         },
         {
           "feature": "speed_lag_6",
-          "importance": 0.003154
+          "importance": 0.003203
+        },
+        {
+          "feature": "speed_lag_11",
+          "importance": 0.002899
+        },
+        {
+          "feature": "is_rush_hour",
+          "importance": 0.002818
         },
         {
           "feature": "day_cos",
-          "importance": 0.00239
+          "importance": 0.002343
         }
       ]
     },
@@ -179,79 +179,79 @@
       "horizon_minutes": 30,
       "horizon_steps": 6,
       "val": {
-        "mae": 3.4967,
-        "rmse": 6.4526,
-        "mape_pct": 9.9861,
-        "smape_pct": 7.8049,
+        "mae": 3.5004,
+        "rmse": 6.4581,
+        "mape_pct": 10.0044,
+        "smape_pct": 7.8151,
         "evaluated_count": 658768,
         "masked_count": 50621
       },
       "test": {
-        "mae": 3.8307,
-        "rmse": 6.8765,
-        "mape_pct": 11.0105,
-        "smape_pct": 8.6742,
+        "mae": 3.8334,
+        "rmse": 6.8837,
+        "mape_pct": 11.0234,
+        "smape_pct": 8.6807,
         "evaluated_count": 1246016,
         "masked_count": 172969
       },
       "sensor_wise_test": {
         "evaluated_sensors": 207,
-        "mae_min": 1.378,
-        "mae_median": 3.5767,
-        "mae_mean": 3.8427,
-        "mae_p90": 5.6805,
-        "mae_max": 7.9999,
+        "mae_min": 1.3904,
+        "mae_median": 3.5685,
+        "mae_mean": 3.8452,
+        "mae_p90": 5.6971,
+        "mae_max": 8.0417,
         "best_5_sensors": [
           {
             "sensor_id": "767495",
-            "mae": 1.378,
+            "mae": 1.3904,
             "samples": 6010
           },
           {
             "sensor_id": "767455",
-            "mae": 1.529,
+            "mae": 1.5486,
             "samples": 6178
           },
           {
             "sensor_id": "718076",
-            "mae": 1.6019,
+            "mae": 1.608,
             "samples": 5780
           },
           {
             "sensor_id": "717595",
-            "mae": 1.6103,
+            "mae": 1.6145,
             "samples": 6156
           },
           {
             "sensor_id": "767585",
-            "mae": 1.6743,
+            "mae": 1.6623,
             "samples": 6054
           }
         ],
         "worst_5_sensors": [
           {
-            "sensor_id": "717466",
-            "mae": 7.3773,
-            "samples": 6179
-          },
-          {
             "sensor_id": "717461",
-            "mae": 7.3871,
+            "mae": 7.3308,
             "samples": 5503
           },
           {
+            "sensor_id": "717466",
+            "mae": 7.4008,
+            "samples": 6179
+          },
+          {
             "sensor_id": "718045",
-            "mae": 7.394,
+            "mae": 7.4291,
             "samples": 5868
           },
           {
             "sensor_id": "717462",
-            "mae": 7.9295,
+            "mae": 7.8899,
             "samples": 6180
           },
           {
             "sensor_id": "773939",
-            "mae": 7.9999,
+            "mae": 8.0417,
             "samples": 6176
           }
         ]
@@ -259,71 +259,71 @@
       "feature_importances": [
         {
           "feature": "traffic_speed",
-          "importance": 0.43117
+          "importance": 0.430491
         },
         {
           "feature": "speed_lag_1",
-          "importance": 0.380885
+          "importance": 0.382622
         },
         {
           "feature": "speed_rolling_mean",
-          "importance": 0.025614
+          "importance": 0.027547
         },
         {
           "feature": "speed_change",
-          "importance": 0.023671
+          "importance": 0.022965
         },
         {
           "feature": "speed_lag_2",
-          "importance": 0.020187
+          "importance": 0.01963
         },
         {
           "feature": "hour_cos",
-          "importance": 0.018193
+          "importance": 0.016629
         },
         {
           "feature": "origin_is_zero",
-          "importance": 0.016381
+          "importance": 0.015287
         },
         {
           "feature": "speed_lag_3",
-          "importance": 0.013803
-        },
-        {
-          "feature": "is_weekend",
-          "importance": 0.011769
+          "importance": 0.013494
         },
         {
           "feature": "hour_sin",
-          "importance": 0.010465
+          "importance": 0.012624
+        },
+        {
+          "feature": "is_weekend",
+          "importance": 0.010961
         },
         {
           "feature": "day_sin",
-          "importance": 0.010224
+          "importance": 0.010449
         },
         {
           "feature": "is_rush_hour",
-          "importance": 0.007575
+          "importance": 0.008204
         },
         {
           "feature": "speed_lag_6",
-          "importance": 0.007086
+          "importance": 0.006939
         },
         {
           "feature": "sensor_index",
-          "importance": 0.006891
+          "importance": 0.006523
         },
         {
           "feature": "speed_rolling_std",
-          "importance": 0.006874
+          "importance": 0.006158
         },
         {
           "feature": "speed_lag_11",
-          "importance": 0.004773
+          "importance": 0.005018
         },
         {
           "feature": "day_cos",
-          "importance": 0.004439
+          "importance": 0.00446
         }
       ]
     },
@@ -331,79 +331,79 @@
       "horizon_minutes": 60,
       "horizon_steps": 12,
       "val": {
-        "mae": 4.2562,
-        "rmse": 7.5277,
-        "mape_pct": 12.6492,
-        "smape_pct": 9.3447,
+        "mae": 4.259,
+        "rmse": 7.5362,
+        "mape_pct": 12.6677,
+        "smape_pct": 9.3507,
         "evaluated_count": 657549,
         "masked_count": 51840
       },
       "test": {
-        "mae": 4.6733,
-        "rmse": 8.0641,
-        "mape_pct": 14.0217,
-        "smape_pct": 10.4269,
+        "mae": 4.6796,
+        "rmse": 8.0769,
+        "mape_pct": 14.0452,
+        "smape_pct": 10.4395,
         "evaluated_count": 1244780,
         "masked_count": 174205
       },
       "sensor_wise_test": {
         "evaluated_sensors": 207,
-        "mae_min": 1.654,
-        "mae_median": 4.4243,
-        "mae_mean": 4.6887,
-        "mae_p90": 7.0015,
-        "mae_max": 10.7017,
+        "mae_min": 1.6683,
+        "mae_median": 4.3763,
+        "mae_mean": 4.6949,
+        "mae_p90": 7.0308,
+        "mae_max": 10.6415,
         "best_5_sensors": [
           {
             "sensor_id": "767495",
-            "mae": 1.654,
+            "mae": 1.6683,
             "samples": 6004
           },
           {
             "sensor_id": "767455",
-            "mae": 1.7585,
+            "mae": 1.7694,
             "samples": 6172
           },
           {
-            "sensor_id": "718076",
-            "mae": 1.8694,
-            "samples": 5774
-          },
-          {
             "sensor_id": "717595",
-            "mae": 1.8899,
+            "mae": 1.909,
             "samples": 6150
           },
           {
-            "sensor_id": "767585",
-            "mae": 1.9404,
-            "samples": 6048
+            "sensor_id": "718076",
+            "mae": 1.914,
+            "samples": 5774
+          },
+          {
+            "sensor_id": "767620",
+            "mae": 2.0106,
+            "samples": 6174
           }
         ],
         "worst_5_sensors": [
           {
             "sensor_id": "717461",
-            "mae": 9.8362,
+            "mae": 9.7875,
             "samples": 5497
           },
           {
-            "sensor_id": "717472",
-            "mae": 9.8695,
-            "samples": 5925
-          },
-          {
             "sensor_id": "717468",
-            "mae": 9.8991,
+            "mae": 9.96,
             "samples": 6174
           },
           {
             "sensor_id": "773939",
-            "mae": 10.1437,
+            "mae": 9.9869,
             "samples": 6170
           },
           {
+            "sensor_id": "717472",
+            "mae": 9.9934,
+            "samples": 5925
+          },
+          {
             "sensor_id": "717462",
-            "mae": 10.7017,
+            "mae": 10.6415,
             "samples": 6174
           }
         ]
@@ -411,71 +411,71 @@
       "feature_importances": [
         {
           "feature": "traffic_speed",
-          "importance": 0.369698
+          "importance": 0.371431
         },
         {
           "feature": "speed_lag_1",
-          "importance": 0.340388
+          "importance": 0.330637
         },
         {
           "feature": "speed_lag_2",
-          "importance": 0.04195
+          "importance": 0.040654
         },
         {
           "feature": "hour_cos",
-          "importance": 0.039056
+          "importance": 0.030165
         },
         {
           "feature": "hour_sin",
-          "importance": 0.023779
-        },
-        {
-          "feature": "is_weekend",
-          "importance": 0.022075
+          "importance": 0.03013
         },
         {
           "feature": "speed_lag_3",
-          "importance": 0.021693
+          "importance": 0.028989
         },
         {
-          "feature": "speed_rolling_mean",
-          "importance": 0.020573
+          "feature": "is_weekend",
+          "importance": 0.024648
         },
         {
           "feature": "speed_change",
-          "importance": 0.02008
+          "importance": 0.022455
+        },
+        {
+          "feature": "speed_rolling_mean",
+          "importance": 0.021577
         },
         {
           "feature": "day_sin",
-          "importance": 0.019424
-        },
-        {
-          "feature": "is_rush_hour",
-          "importance": 0.018151
+          "importance": 0.019862
         },
         {
           "feature": "sensor_index",
-          "importance": 0.014361
+          "importance": 0.014127
         },
         {
-          "feature": "speed_rolling_std",
-          "importance": 0.011991
-        },
-        {
-          "feature": "speed_lag_6",
-          "importance": 0.011245
+          "feature": "is_rush_hour",
+          "importance": 0.013833
         },
         {
           "feature": "origin_is_zero",
-          "importance": 0.009704
+          "importance": 0.012092
+        },
+        {
+          "feature": "speed_rolling_std",
+          "importance": 0.011864
+        },
+        {
+          "feature": "speed_lag_6",
+          "importance": 0.0105
         },
         {
           "feature": "day_cos",
-          "importance": 0.008239
+          "importance": 0.009491
         },
         {
           "feature": "speed_lag_11",
-          "importance": 0.007593
+          "importance": 0.007547
         }
       ]
     }
@@ -501,8 +501,8 @@
     }
   },
   "model_paths": {
-    "15min": "E:\\PROJECTS\\ROADGUARD-1\\models\\traffic\\xgboost\\metr_la\\xgb_horizon_15min.ubj",
-    "30min": "E:\\PROJECTS\\ROADGUARD-1\\models\\traffic\\xgboost\\metr_la\\xgb_horizon_30min.ubj",
-    "60min": "E:\\PROJECTS\\ROADGUARD-1\\models\\traffic\\xgboost\\metr_la\\xgb_horizon_60min.ubj"
+    "15min": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\models\\traffic\\xgboost\\metr_la\\xgb_horizon_15min.ubj",
+    "30min": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\models\\traffic\\xgboost\\metr_la\\xgb_horizon_30min.ubj",
+    "60min": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\models\\traffic\\xgboost\\metr_la\\xgb_horizon_60min.ubj"
   }
 }

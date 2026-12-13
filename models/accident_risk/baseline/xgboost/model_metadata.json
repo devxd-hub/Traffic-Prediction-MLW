@@ -2,10 +2,10 @@
   "model_identifier": "xgboost",
   "model_version": "A26.1.0-xgb",
   "target_column": "accident_risk_label",
-  "training_dataset_reference": "E:\\PROJECTS\\ROADGUARD-1\\datasets\\processed\\accident_risk\\splits\\train.parquet",
+  "training_dataset_reference": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\datasets\\processed\\accident_risk\\splits\\train.parquet",
   "training_configuration": {
     "algorithm": "xgboost.XGBClassifier",
-    "xgboost_version": "3.4.1",
+    "xgboost_version": "3.2.0",
     "n_estimators": 100,
     "max_depth": 3,
     "learning_rate": 0.05,
@@ -78,6 +78,6 @@
     "Road_Light_Condition_Unknown"
   ],
   "feature_count": 59,
-  "artifact_path": "E:\\PROJECTS\\ROADGUARD-1\\models\\accident_risk\\baseline\\xgboost\\model.ubj",
-  "trained_at_utc": "2026-12-07T15:30:16.606898+00:00"
+  "artifact_path": "C:\\Users\\ABHINAB\\OneDrive\\Desktop\\mlw projct\\Traffic-Prediction-MLW\\models\\accident_risk\\baseline\\xgboost\\model.ubj",
+  "trained_at_utc": "2026-12-13T08:04:59.341501+00:00"
 }
